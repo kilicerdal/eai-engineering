@@ -13,9 +13,17 @@ class Text(HTMLParser):
   if not self.skip and t.strip():self.out.append(t.strip())
 urls={}
 for p in Path('data/art/editorial-v2').rglob('*.md'):
- for line in p.read_text().splitlines():
+ for number,line in enumerate(p.read_text().splitlines(),1):
   if line.startswith('@source '):
-   title,url,*_=line[8:].split('|');urls.setdefault(url.strip(),[]).append(str(p))
+   payload=line[len('@source '):]
+   try:
+    record=json.loads(payload) if payload.startswith('{') else None
+    url=record['url'] if record else payload.split('|')[1]
+   except (ValueError,KeyError,IndexError,TypeError) as error:
+    raise ValueError(f'{p}:{number}: malformed @source record') from error
+   if not isinstance(url,str) or not url.startswith('https://'):
+    raise ValueError(f'{p}:{number}: source URL must use HTTPS')
+   urls.setdefault(url.strip(),[]).append(str(p))
 cache=Path('tmp/art-editorial-sources');cache.mkdir(parents=True,exist_ok=True)
 def fetch(item):
  url,files=item;key=hashlib.sha256(url.encode()).hexdigest()[:16];dest=cache/(key+'.json')

@@ -1,4 +1,5 @@
 import {readFile,writeFile} from 'node:fs/promises';
+import {sanitizeAuditUrl} from './lib/sanitize-audit-url.mjs';
 
 const input=new URL('../data/knowledge/opening-stories.json',import.meta.url);
 const output=new URL('../data/knowledge/source-link-audit.json',import.meta.url);
@@ -17,7 +18,7 @@ async function check([id,source]){
   const finalPath=new URL(response.url).pathname;
   const landedOnErrorPage=/(?:^|\/)(?:404|not-found|error)(?:\.html)?(?:\/|$)/i.test(finalPath)||/aspxerrorpath=/i.test(response.url);
   const ok=response.ok&&!landedOnErrorPage;
-  return {id,title:source.title,url:source.url,status:response.status,finalUrl:response.url,ok,needsManualReview:landedOnErrorPage||(!ok&&([401,403,408,429].includes(response.status)||response.status>=500)),...(landedOnErrorPage?{error:'Redirected to a generic error page despite a successful HTTP status.'}:{}),method};
+  return {id,title:source.title,url:source.url,status:response.status,finalUrl:sanitizeAuditUrl(response.url),ok,needsManualReview:landedOnErrorPage||(!ok&&([401,403,408,429].includes(response.status)||response.status>=500)),...(landedOnErrorPage?{error:'Redirected to a generic error page despite a successful HTTP status.'}:{}),method};
  }catch(error){return {id,title:source.title,url:source.url,ok:false,needsManualReview:true,method,error:error instanceof Error?error.message:String(error)};}
 }
 async function worker(){while(queue.length){const item=queue.shift();if(item)results.push(await check(item));}}

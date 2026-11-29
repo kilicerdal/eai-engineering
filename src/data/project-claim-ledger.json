@@ -55,7 +55,7 @@
       "evidence": "/evidence/agent-reliability-lab.json",
       "id": "agent-reliability",
       "note": "V4.2.0 adds the evidence workbench and live escalation and handoff comparisons. The viewer retains the original recorded failures and approval replay. The V3 harness entered confirmations by script.",
-      "previewVersion": "V4.0 viewer screenshot",
+      "previewVersion": "V4.2.0 static showcase capture (opens on V1 recorded investigation)",
       "reviewedOn": "2026-11-23",
       "releaseObserved": "v4.2.0",
       "releaseUrl": "https://github.com/kilicerdal/agent-reliability-lab/releases/tag/v4.2.0",

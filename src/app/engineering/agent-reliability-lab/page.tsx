@@ -3,6 +3,7 @@ import Link from "next/link";
 import ProjectOwnership from "@/components/engineering/ProjectOwnership";
 import { publicPageMetadata } from "@/lib/public-metadata";
 import evidence from "../../../../public/evidence/agent-reliability-lab.json";
+import claimLedger from "@/data/project-claim-ledger.json";
 import "../../threshold.css";
 import "../main-showcase.css";
 import "../studio.css";
@@ -11,6 +12,7 @@ import "./lab.css";
 const preview = "/images/engineering/agent-reliability-lab.png";
 const title = "AI Agent Reliability Lab";
 const { evaluation, approval, source, viewer, blindEvaluation, modelComparison, evidenceHandoff } = evidence;
+const projectReview = claimLedger.projects.find((project) => project.id === "agent-reliability");
 const baseline = evaluation.baseline;
 const recovery = evaluation.recovery;
 const { sol, luna } = modelComparison.models;
@@ -47,12 +49,13 @@ export default function AgentReliabilityLab() {
                 <a href={source.repository}>View GitHub repository <span aria-hidden="true">↗</span></a>
               </div>
               <p className="main-small">Python · PostgreSQL · MCP · Next.js. The public viewer uses recorded evidence and makes no model calls.</p>
+              <p className="main-small">Release {source.tag} · Repository and case record last checked {projectReview?.reviewedOn ?? claimLedger.reviewedOn}.</p>
             </div>
             <figure className="lab-preview">
               <a href={viewer} aria-label="Open the recorded viewer shown in the screenshot">
-                <Image src={preview} width={1440} height={1050} sizes="(max-width: 760px) 90vw, 550px" alt="Agent Reliability Lab viewer showing 23 of 24 grounded diagnoses and a selector for recorded investigations" />
+                <Image src={preview} width={1440} height={1000} sizes="(max-width: 760px) 90vw, 550px" alt="V4.2.0 recorded evidence viewer showing its V1 worker incident capture, evaluation navigation, and current diagnosis scorecard" />
               </a>
-              <figcaption>V4.0 viewer capture.</figcaption>
+              <figcaption>V4.2.0 viewer capture built from the tagged release. It opens on a V1 recorded investigation; use the navigation to explore the later evaluation, blind review, comparison, escalation and approval evidence.</figcaption>
             </figure>
           </div>
           <nav className="lab-evidence main-replay-panel" id="five-minute-demo" aria-labelledby="lab-demo-heading">
@@ -141,6 +144,26 @@ export default function AgentReliabilityLab() {
             <div className="lab-links"><a href={`${viewer}#evidence-handoff`}>Open the live handoff comparison <span aria-hidden="true">↗</span></a></div>
           </section>
           <ProjectOwnership projectId="agent-reliability" anchor />
+        </div>
+      </section>
+      <section className="lab-quick-read main-section" aria-labelledby="lab-quick-read-title">
+        <div className="main-wrap">
+          <p className="atlas-eyebrow">THE LATEST RECORDED COHORT · {source.tag}</p>
+          <h2 id="lab-quick-read-title">What changed, and how much should you conclude?</h2>
+          <div className="lab-quick-read-grid">
+            <article className="main-replay-panel">
+              <p className="atlas-eyebrow">BLIND SYNTHETIC EVALUATION</p>
+              <h3>{blindEvaluation.previous.passed}/{blindEvaluation.previous.runs} → {blindEvaluation.revised.passed}/{blindEvaluation.revised.runs}</h3>
+              <p>The revised cause-label contract corrected three scored failures across {blindEvaluation.incidents} synthetic incidents, with {blindEvaluation.repeats} runs per incident and prompt.</p>
+              <a href="#blind-evaluation">Inspect the cohort and corrected trials →</a>
+            </article>
+            <article className="main-replay-panel">
+              <p className="atlas-eyebrow">HOW TO READ THIS RESULT</p>
+              <h3>A bounded result, not a reliability guarantee.</h3>
+              <p>This small, authored benchmark shows performance on its recorded fixtures. It does not establish production accuracy, generalize to unseen incident types, or replace human review.</p>
+              <div className="lab-links"><a href={`${viewer}#blind-evaluation`}>Open the recorded scorecard ↗</a><a href={`${source.repository}/releases/tag/${source.tag}`}>Review the release and source ↗</a></div>
+            </article>
+          </div>
         </div>
       </section>
       <footer className="atlas-footer">

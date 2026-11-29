@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-23T14:38:48.819Z",
+  "checkedAt": "2026-11-29T06:30:02.095Z",
   "sources": {
     "acs": {
       "title": "American Chemical Society · Discovery and Development of Penicillin",
@@ -27,7 +27,7 @@
       "title": "Nature Communications · A retrospective on lithium-ion batteries",
       "url": "https://doi.org/10.1038/s41467-020-16259-9",
       "status": 200,
-      "finalUrl": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41467-020-16259-9&code=303480bb-9018-46a5-adce-2e7691d30981",
+      "finalUrl": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41467-020-16259-9",
       "ok": true,
       "needsManualReview": false,
       "method": "HEAD"
@@ -53,15 +53,11 @@
     "crispr-jci-review": {
       "title": "Journal of Clinical Investigation · A CRISPR view of the 2020 Nobel Prize in Chemistry",
       "url": "https://www.jci.org/articles/view/145214",
-      "status": 503,
+      "status": 200,
       "finalUrl": "https://www.jci.org/articles/view/145214",
       "ok": true,
       "needsManualReview": false,
-      "method": "manual-web",
-      "manualVerified": true,
-      "manualVerifiedAt": "2026-11-23",
-      "automatedStatus": 503,
-      "automatedMethod": "HEAD"
+      "method": "HEAD"
     },
     "culture": {
       "title": "Oxford History of Science Museum · Original penicillin culture and specimen",
@@ -710,10 +706,10 @@
     "usgs-plates": {
       "title": "USGS · Plate Tectonics",
       "url": "https://www.usgs.gov/educational-resources/plate-tectonics?qt-science_support_page_related_con=1",
-      "status": 200,
+      "status": 504,
       "finalUrl": "https://www.usgs.gov/educational-resources/plate-tectonics?qt-science_support_page_related_con=1",
-      "ok": true,
-      "needsManualReview": false,
+      "ok": false,
+      "needsManualReview": true,
       "method": "HEAD"
     },
     "vessel": {

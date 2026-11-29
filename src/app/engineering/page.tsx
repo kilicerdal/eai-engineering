@@ -1,5 +1,6 @@
 import { publicPageMetadata } from "@/lib/public-metadata";
-import {RecordedReplay, Walkthroughs} from "@/components/engineering/MainShowcase";
+import {Walkthroughs} from "@/components/engineering/MainShowcase";
+import RecordedReplay from "@/components/engineering/RecordedReplay";
 import "./main-showcase.css";
 import type { Metadata } from "next";
 import Link from "next/link";

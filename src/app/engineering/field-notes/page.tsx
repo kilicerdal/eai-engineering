@@ -1,7 +1,7 @@
 import {publicPageMetadata} from "@/lib/public-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FieldNotes } from "@/components/engineering/MainShowcase";
+import { FieldNotes } from "@/components/engineering/HomeShowcaseSections";
 import "../../threshold.css";
 import "../main-showcase.css";
 import "../studio.css";

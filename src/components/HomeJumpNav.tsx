@@ -1,0 +1,22 @@
+'use client';
+
+import {useEffect,useState,type MouseEvent} from 'react';
+
+const sections=[['project-work','Projects'],['learning','Learning'],['artwork','Solve & explore'],['contact','Contact']];
+
+export default function HomeJumpNav(){
+ const [active,setActive]=useState('');
+ useEffect(()=>{
+  const sync=()=>setActive(location.hash.slice(1));sync();window.addEventListener('hashchange',sync);
+  const targets=sections.map(([id])=>document.getElementById(id)).filter((target):target is HTMLElement=>Boolean(target));
+  if(!('IntersectionObserver' in window))return()=>window.removeEventListener('hashchange',sync);
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+   if(visible[0])setActive(visible[0].target.id);
+  },{rootMargin:'-18% 0px -68% 0px',threshold:0});
+  targets.forEach(target=>observer.observe(target));
+  return()=>{window.removeEventListener('hashchange',sync);observer.disconnect();};
+ },[]);
+ function focusTarget(event:MouseEvent<HTMLElement>){const link=(event.target as HTMLElement).closest('a');const href=link?.getAttribute('href');if(href?.startsWith('#'))requestAnimationFrame(()=>{const target=document.getElementById(href.slice(1));if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}});}
+ return <nav className="home-jump-nav" aria-label="Homepage sections" onClick={focusTarget}><span>Jump to</span>{sections.map(([id,label])=><a key={id} href={`#${id}`} aria-current={active===id?'location':undefined}>{label}</a>)}</nav>;
+}

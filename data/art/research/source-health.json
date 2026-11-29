@@ -3372,7 +3372,7 @@
       ],
       "checkedAt": "2026-11-22T07:11:16.063Z",
       "status": 200,
-      "finalUrl": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs40494-022-00797-0&code=f48504c0-f01d-4083-922a-375e559da064",
+      "finalUrl": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs40494-022-00797-0",
       "availability": "Access screen · inspect the source manually",
       "contentHash": "2b11103cbab3036b041ba5297d0845b1d40a10ccb77964af4fb6b1a3fa86212b",
       "changed": true,

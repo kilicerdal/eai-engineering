@@ -272,3 +272,9 @@
 .eai-study-studio .study-glossary-empty button{min-height:44px;padding:10px 16px;border:1px solid #9d8962;background:#102335;color:#f2d294}
 @media(max-width:620px){.eai-study-studio .study-glossary-group dl>div{grid-template-columns:1fr;gap:6px}.eai-study-studio .study-glossary-page{margin-top:32px}}
 @media(prefers-contrast:more){.eai-study-studio .study-glossary-group dl>div{border-color:#aab6c0}.eai-study-studio .study-glossary-group dd,.eai-study-studio .study-glossary-intro,.eai-study-studio .study-glossary-count{color:#fff}}
+
+/* Goal-based first steps and resume/fresh-start actions. */
+.eai-study-studio .studio-start-choices{grid-template-columns:repeat(4,minmax(0,1fr));}
+.eai-study-studio .study-resume-shortcut{align-items:center;}
+@media(max-width:900px){.eai-study-studio .studio-start-choices{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.eai-study-studio .studio-start-choices{grid-template-columns:minmax(0,1fr);}}

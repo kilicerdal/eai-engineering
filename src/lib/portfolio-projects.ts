@@ -1,3 +1,6 @@
+import claimLedger from "@/data/project-claim-ledger.json";
+const reliabilityReview = claimLedger.projects.find((project) => project.id === "agent-reliability");
+
 export const projects = [
   {
     name: "AI Healthcare Quality Platform",
@@ -38,7 +41,7 @@ export const projects = [
     description:
       "A synthetic incident investigator with held-out evaluation, scoped MCP tools, and an operator-approved restart.",
     stack: ["Python", "PostgreSQL", "MCP", "Next.js"],
-    status: "V4.1.0 · Recorded public viewer",
+    status: `${reliabilityReview?.releaseObserved?.toUpperCase() ?? "V4.2.0"} · Recorded public viewer`,
   },
   {
     name: "AI Engineering Lab",

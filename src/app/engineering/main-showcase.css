@@ -13,3 +13,10 @@
 .tour-review-grid h2{font-size:20px!important;line-height:1.3!important}
 .tour-review-grid .main-link-row a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){.tour-review-grid{grid-template-columns:1fr}}
+
+/* Four flagship projects stay readable, with a stronger AI reliability entry. */
+.main-section .main-project-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.main-section .main-project-featured{border-color:#c5a26788;box-shadow:0 12px 40px #0003;}
+.main-section .main-project-featured .main-project-art{background:#102337;}
+@media(max-width:1100px){.main-section .main-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.main-section .main-project-grid{grid-template-columns:minmax(0,1fr);}}
