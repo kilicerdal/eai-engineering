@@ -15,9 +15,10 @@ const test=base.extend<{readOnlyGuard:void}>({readOnlyGuard:[async({context},use
  expect(blocked,'Production smoke must never attempt a mutation or model request').toEqual([]);
  },{auto:true}]});
 
-test('homepage showcases three projects without horizontal overflow',async({page})=>{
+test('homepage showcases four featured projects without horizontal overflow',async({page})=>{
  const response=await page.goto('/');expect(response?.status()).toBe(200);
- await expect(page.locator('.main-project')).toHaveCount(3);
+ await expect(page.locator('.main-project')).toHaveCount(4);
+ for(const path of ['order-once','claim-twice','settlementlab','agent-reliability-lab'])await expect(page.locator(`.main-project-art[href="/engineering/${path}"]`)).toHaveCount(1);
  await expect(page.locator('#contact').getByRole('link',{name:/Engineering challenges/})).toHaveAttribute('href',/^mailto:/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

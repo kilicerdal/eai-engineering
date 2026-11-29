@@ -41,8 +41,8 @@
     "katex": "^0.19.1",
     "next": "16.4.6",
     "pdfjs-dist": "6.4.299",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "react-syntax-highlighter": "^16.1.2",
     "rehype-katex": "^7.0.1",
@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.64.0",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -59,7 +59,7 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "playwright-core": "1.64.0",
+    "playwright-core": "1.65.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
