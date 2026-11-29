@@ -31,7 +31,7 @@ test('project previews enlarge without losing original proportion and close by k
  await page.goto('/');await page.getByRole('button',{name:'Enlarge screenshot',exact:false}).first().click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();await expect(dialog.locator('img')).toBeVisible();
  expect(await dialog.locator('img').evaluate((e:HTMLImageElement)=>getComputedStyle(e).objectFit)).toBe('contain');await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await expect(page.getByRole('button',{name:'Enlarge screenshot',exact:false}).first()).toBeFocused();
- await expect(page.getByRole('link',{name:'Inspect tested result →'})).toHaveCount(3);
+ await expect(page.getByRole('link',{name:'Inspect tested result →'})).toHaveCount(4);
 });
 test('walkthrough records real input and exports only reported responses without writes',async({page})=>{
  const posts:string[]=[];page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());});await page.goto('/guide/experience-review');

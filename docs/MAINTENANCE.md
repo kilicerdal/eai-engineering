@@ -44,3 +44,14 @@ A green CI badge describes that workflow's current result, not a security, acces
 ## Known development-tool advisory
 
 The 2026-11-17 audit found the upstream picomatch advisory [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) in development tooling, with no compatible patched release listed at that review. The offline CI badge is not a vulnerability-scan badge. Recheck npm audit during dependency review; do not force unrelated framework downgrades merely to remove an advisory count.
+
+## November 29, 2026 compatibility review
+
+- React and React DOM are tested as a matched 19.3.1 pair; a standalone React bump leaves the runtime pair inconsistent.
+- Playwright test/core are tested together at 1.65.1, including the matching browser binaries.
+- GitHub-hosted Actions checkout/setup-node/upload-artifact candidates use v7 with existing permissions and credential handling preserved.
+- TypeScript 7 is deferred: the locked typescript-eslint 8.73.0 declares TypeScript >=4.8.4 <6.1.0. Do not force peer resolution.
+- ESLint 10 is deferred: the locked eslint-plugin-react 7.37.5 declares ESLint ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7. Revisit after a compatible lint stack is available.
+- Ignore rules encode these two reviewed major-version boundaries; React and Playwright updates are grouped so their coupled packages stay coordinated. Current passing validation is recorded in the maintenance PR and Actions, not assumed from this policy text.
+
+Browser contracts now cover the four actual featured destinations, current Studio menu, story timeline wording and explicit companion hrefs. The AI Agent card's previously empty evidence disclosure now has a scoped problem/decision/evidence/limitation entry. Tests retain saved-work, touch-target, image-proportion and accessibility assertions.
