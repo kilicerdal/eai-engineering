@@ -1,5 +1,6 @@
 import {Suspense} from 'react';import Link from 'next/link';import ArtRoomFrame from '@/components/art/ArtRoomFrame';import ArtCompare from '@/components/art/ArtCompare';import StudyNavigation from '@/components/StudyNavigation';import {artPaintings} from '@/lib/art/collection';import '../art-room.css';
-export const metadata={title:'Two Paintings, One Idea | The Art Room'};
+import {privatePageMetadata} from '@/lib/public-metadata';
+export const metadata=privatePageMetadata('Compare Two Paintings | The Art Room','Build a personal comparison between two paintings. Your notes remain in this browser and are not included in public previews.');
 import {comparisonQuestions} from '@/lib/art/study-tools';
 type Query=Promise<{left?:string;right?:string;lens?:string}>;
 async function SelectedPair({query}:{query:Query}){const q=await query;return <>{[q.left,q.right].some(id=>id&&!artPaintings.some(p=>p.id===id))&&<p role="status" className="art-hub">One requested painting is unavailable. A collection work is shown instead; choose either painting below. Your comparison notes have not been changed.</p>}<ArtCompare key={`${q.left}-${q.right}`} initialLens={q.lens&&Object.hasOwn(comparisonQuestions,q.lens)?q.lens as keyof typeof comparisonQuestions:undefined} initialLeft={artPaintings.some(p=>p.id===q.left)?q.left:undefined} initialRight={artPaintings.some(p=>p.id===q.right)?q.right:undefined}/></>;}

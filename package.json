@@ -19,7 +19,7 @@
     "check": "npm test && npm run lint && npm run typecheck && npm run build",
     "audit:certifications": "node scripts/audit-certification-sources.mjs",
     "audit:certification-quality": "node scripts/audit-certification-quality.mjs",
-    "postbuild": "node scripts/reading/audit-packed-build.mjs && node scripts/check-learning50-size.mjs && node scripts/audit-studio-alignment.mjs",
+    "postbuild": "node scripts/reading/audit-packed-build.mjs && node scripts/check-learning50-size.mjs && node scripts/audit-studio-alignment.mjs && node scripts/audit-route-metadata.mjs",
     "audit:learning-inventory": "node scripts/audit-learning-inventory.mjs",
     "test:browser:ci": "playwright test --config=playwright.ci.config.ts",
     "test:monitor": "node --test tests/production-monitor.test.mjs",
@@ -30,7 +30,8 @@
     "audit:homepage-performance": "node scripts/audit-homepage-performance.mjs",
     "test:recruiter-browser": "playwright test --config=playwright.recruiter.config.ts",
     "audit:knowledge-links": "node scripts/audit-knowledge-source-links.mjs",
-    "audit:studio-alignment": "node scripts/audit-studio-alignment.mjs"
+    "audit:studio-alignment": "node scripts/audit-studio-alignment.mjs",
+    "audit:route-metadata": "node scripts/audit-route-metadata.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

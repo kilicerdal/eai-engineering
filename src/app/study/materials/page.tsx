@@ -1,6 +1,9 @@
 import StudyGuide from "@/components/StudyGuide";
 import StudyNavigation from "@/components/StudyNavigation";
 import CourseMaterials from "@/components/CourseMaterials";
+import {privatePageMetadata} from '@/lib/public-metadata';
+
+export const metadata=privatePageMetadata('Your Library | dAI Learning Studio','Bring your own files and notes to study privately in this browser. Your materials and saved questions are not public.');
 
 export default function MaterialsPage() {
   return <main className="studio-materials">

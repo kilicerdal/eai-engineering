@@ -2,6 +2,7 @@
 import StudyGuide from "@/components/StudyGuide";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import {
   accountConfigured,
@@ -22,6 +23,7 @@ import {
 } from "@/lib/study-cloud";
 
 export default function StudyAccount() {
+  const router = useRouter();
   const [user, setUser] = useState<User | null>(null),
     [ready, setReady] = useState(!accountConfigured);
   const [email, setEmail] = useState(""),
@@ -167,7 +169,7 @@ export default function StudyAccount() {
     exportStudy(await captureStudy());
     await restoreCloud(latest.snapshot);
     bindCloud(user.id, latest);
-    location.assign("/study#my-learning");
+    router.push("/study#my-learning");
   }
   async function remove() {
     if (!user || !record) return;

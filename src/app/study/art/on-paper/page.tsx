@@ -12,7 +12,8 @@ import notebooks from '../../../../../data/art/research/notebook-encounters.json
 import acquisition from '../../../../../data/art/research/on-paper-acquisition.json';
 import type {ArtPainting} from '@/lib/art/collection';
 import '../art-room.css';
-export const metadata={title:'Drawings & working process | The Art Room',description:'Look at materials, revisions, copies and the physical sheet through individually sourced works on paper.'};
+import {publicPageMetadata} from '@/lib/public-metadata';
+export const metadata=publicPageMetadata('/study/art/on-paper','Drawings and Working Process | The Art Room','Study drawings, sketches and works on paper through materials, revisions, copies and documented relationships to finished works.','/social/art-card');
 const groups=[['leonardo','Leonardo da Vinci'],['michelangelo','Michelangelo and his legacy'],['raphael','Raphael and an attributed sheet'],['rembrandt','Rembrandt'],['degas','Edgar Degas'],['kollwitz','Käthe Kollwitz']];
 const routes=[{title:'One page, several decisions',ids:['leonardo-paper-1','rembrandt-paper-2','raphael-paper-3'],text:'Compare a composition, separate figure encounters and a group of bodily studies. Shared paper does not necessarily mean a single scene.'},{title:'Material makes a difference',ids:['degas-paper-4','michelangelo-paper-2','kollwitz-paper-2'],text:'Move from white heightening on gray to red chalk and then to an etched impression. Similar-looking marks can belong to different processes.'},{title:'What can a name establish?',ids:['michelangelo-paper-3','raphael-paper-4','rembrandt-paper-3'],text:'Distinguish a school attribution, an uncertain attribution and an identified artist studying another artist’s image.'}];
 const paperSummaries=acquisition.records.map(r=>({id:r.id,title:r.title,maker:r.maker,artist:r.artist,medium:r.medium}));
