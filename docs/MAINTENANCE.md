@@ -55,3 +55,12 @@ The 2026-11-17 audit found the upstream picomatch advisory [GHSA-fc5q-39xc-vjpf]
 - Ignore rules encode these two reviewed major-version boundaries; React and Playwright updates are grouped so their coupled packages stay coordinated. Current passing validation is recorded in the maintenance PR and Actions, not assumed from this policy text.
 
 Browser contracts now cover the four actual featured destinations, current Studio menu, story timeline wording and explicit companion hrefs. The AI Agent card's previously empty evidence disclosure now has a scoped problem/decision/evidence/limitation entry. Tests retain saved-work, touch-target, image-proportion and accessibility assertions.
+
+
+## November 29 verification follow-through
+
+The saved-practice return test now waits for the correct responsive navigation control instead of treating a transient missing navigation element as a mobile viewport. Its saved-state and return-navigation assertions are unchanged.
+
+On macOS, recruiter Firefox projects get a separate temporary app-data home through `CFFIXED_USER_HOME`. This avoids reading the installed Firefox app-data directory protected by macOS privacy controls; browser sandboxing and normal temporary test profiles remain enabled. Linux CI is unchanged. Upstream context: [Playwright issue 42768](https://github.com/microsoft/playwright/issues/42768).
+
+The new patch candidates are Upstash rate limiting 2.2.2, Tailwind Turbopack 4.3.5 and React types 19.3.3. They are verified together with the navigation fix and Firefox configuration before merge.

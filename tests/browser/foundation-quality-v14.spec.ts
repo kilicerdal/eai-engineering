@@ -1,5 +1,18 @@
 import {test,expect} from '@playwright/test';
-async function homeLink(page:import('@playwright/test').Page){const nav=page.getByRole('navigation',{name:'Study navigation',exact:true});if(!await nav.isVisible())await page.locator('#study-menu-toggle').click();const details=nav.locator('details.studio-more');if(!await details.evaluate((node:HTMLDetailsElement)=>node.open))await details.locator('summary').click();return nav.getByRole('link',{name:'← eAI Engineering',exact:true});}
+async function homeLink(page:import('@playwright/test').Page){
+ const nav=page.getByRole('navigation',{name:'Study navigation',exact:true});
+ // Match the responsive CSS; an immediate isVisible() can observe navigation
+ // before it is attached and incorrectly choose the hidden desktop menu button.
+ if((page.viewportSize()?.width ?? 1440)<=760){
+  const toggle=page.locator('#study-menu-toggle');
+  await expect(toggle).toBeVisible();
+  if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
+ }
+ await expect(nav).toBeVisible();
+ const details=nav.locator('details.studio-more');
+ if(!await details.evaluate((node:HTMLDetailsElement)=>node.open))await details.locator('summary').click();
+ return nav.getByRole('link',{name:'← eAI Engineering',exact:true});
+}
 const key='eai-certification-v1:cloud-practitioner';
 function retained(revision='quality-v14'){const question='cloud-practitioner-01';return {version:1,track:'cloud-practitioner',plan:{minutes:20,days:14},session:{id:'contrast-local-only',mode:'practice',questions:[question,'cloud-practitioner-02'],index:0,answers:{[question]:{selected:0,reason:'Retain my explanation',checked:true}},startedAt:Date.now()-1000,deadline:null,finishedAt:null,contentRevision:revision},attempts:[],notebook:{}};}
 test('Learning Studio offers a visible dependable return to eAI on desktop and phone',async({page})=>{for(const width of [390,1440]){await page.setViewportSize({width,height:844});await page.goto('/study');const back=await homeLink(page);await expect(back).toBeVisible();expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);await back.click();await expect(page).toHaveURL(/\/$/);await page.goto('/study/reading');await expect(await homeLink(page)).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}});
