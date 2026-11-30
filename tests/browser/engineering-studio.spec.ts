@@ -138,6 +138,48 @@ test("studio fits desktop and mobile and passes selected accessibility checks", 
   ).toEqual([]);
 });
 
+test("project trust workbench switches evidence, compares records, and guides a resettable walkthrough", async ({ page }) => {
+  await page.goto("/engineering#projects");
+  const workbench = page.locator(".trust-workbench");
+  await expect(workbench).toBeVisible();
+  const picker = page.getByRole("group", { name: "Choose a project to inspect" });
+  for (const name of ["Playwright AI Automation", "AI Healthcare Quality Platform", "SettlementLab", "AI Agent Reliability Lab"]) {
+    const button = picker.getByRole("button", { name, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(workbench.getByRole("heading", { name, level: 4 })).toBeVisible();
+    await expect(workbench.getByRole("heading", { name: "Check or rerun the record" })).toBeVisible();
+  }
+  await workbench.getByText("Compare two projects side by side").click();
+  await workbench.locator(".trust-compare-controls select").nth(0).selectOption("settlement");
+  await expect(workbench.getByRole("columnheader", { name: "SettlementLab" })).toBeVisible();
+  await workbench.getByText(/Guided walkthrough/).click();
+  await workbench.getByRole("button", { name: "Next step →" }).click();
+  await expect(workbench.getByText("STEP 2 OF 4")).toBeVisible();
+  await picker.getByRole("button", { name: "Playwright AI Automation" }).click();
+  await expect(workbench.getByText("STEP 1 OF 4")).toBeVisible();
+  expect((await new AxeBuilder({ page }).include(".trust-workbench").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("engineering case navigation, reproduction routes, and review guide remain accessible on phone and desktop", async ({ page }) => {
+  for (const [route, navName] of [
+    ["/engineering/order-once", "Case study navigation"],
+    ["/engineering/claim-twice", "Case study navigation"],
+    ["/engineering/settlementlab", "Case study navigation"],
+    ["/engineering/agent-reliability-lab", "AI Reliability Lab sections"],
+    ["/engineering/review-guide", ""],
+  ]) {
+    await page.goto(route);
+    if (navName) await expect(page.getByRole("navigation", { name: navName })).toBeVisible();
+    await expect(page.locator("main")).toBeVisible();
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(axe.violations, `${route} accessibility violations`).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} horizontal overflow`).toBe(true);
+  }
+});
+
 
 test("Studio backgrounds and homepage artwork rows reach both viewport edges on wide displays", async ({ page }, info) => {
   if (info.project.name !== "desktop") return;

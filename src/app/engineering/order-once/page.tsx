@@ -213,7 +213,7 @@ export default function OrderOncePage() {
             </p>
           </article>
         </div>
-        <details className="failure-record">
+        <details className="failure-record" id="reproduction">
           <summary>Capture identity, full step record and reproduction</summary>
           <dl>
             <div>

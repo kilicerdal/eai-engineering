@@ -1,0 +1,22 @@
+.review-guide { min-height:100vh; background:#071522; color:#f1eee8; padding:28px clamp(20px,6vw,92px) 64px; }
+.review-skip { position:absolute; top:-100px; left:16px; z-index:10; background:#dfbd80; color:#071522; padding:10px 14px; }
+.review-skip:focus { top:12px; }
+.review-header { display:flex; justify-content:space-between; align-items:center; gap:18px; max-width:1040px; margin:0 auto 52px; padding-bottom:18px; border-bottom:1px solid #dfbd8040; }
+.review-header a,.review-guide footer a { color:#dfbd80; text-underline-offset:4px; }
+.review-header button { min-height:44px; padding:0 18px; border:1px solid #dfbd8060; background:#102535; color:#f1eee8; font:inherit; cursor:pointer; }
+.review-guide article { max-width:900px; margin:0 auto; }
+.review-eyebrow { color:#dfbd80; font-size:12px; letter-spacing:.18em; }
+.review-guide h1 { max-width:800px; margin:18px 0; font:clamp(42px,6vw,78px)/1.04 Georgia,serif; }
+.review-intro,.review-guide section p { color:#bdc7d2; font-size:17px; line-height:1.75; }
+.review-status { margin:28px 0 52px; padding:18px 20px; border-left:3px solid #dfbd80; background:#102535; color:#f1eee8; line-height:1.7; }
+.review-guide h2 { margin:38px 0 20px; font:34px/1.15 Georgia,serif; }
+.review-guide ol { padding-left:26px; }
+.review-guide li { padding:0 0 20px 8px; margin-bottom:22px; border-bottom:1px solid #ffffff20; }
+.review-guide li::marker { color:#dfbd80; }
+.review-guide li p { margin:0; font-size:18px; line-height:1.6; }
+.review-notes { height:30px; margin-top:12px; border-bottom:1px solid #ffffff30; }
+.review-method { margin-top:48px; }
+.review-guide footer { max-width:900px; margin:52px auto 0; padding-top:24px; border-top:1px solid #dfbd8040; }
+.review-guide :focus-visible { outline:2px solid #ffe0a6; outline-offset:4px; }
+@media(max-width:600px) { .review-guide { padding:18px 20px 44px; } .review-header { margin-bottom:36px; } .review-intro,.review-guide section p { font-size:16px; } }
+@media print { .review-guide { color:#161616; background:white; padding:0; } .review-header button,.review-skip,.review-guide footer { display:none; } .review-header a { color:#333; } .review-eyebrow,.review-guide li::marker { color:#654718; } .review-intro,.review-guide section p { color:#222; } .review-status { color:#111; background:#f5f1e8; break-inside:avoid; } .review-guide li { break-inside:avoid; border-color:#bbb; } .review-notes { height:28px; border-color:#aaa; } }

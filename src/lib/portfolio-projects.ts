@@ -1,5 +1,14 @@
 import claimLedger from "@/data/project-claim-ledger.json";
+const projectReview = (id: string) => claimLedger.projects.find((project) => project.id === id);
 const reliabilityReview = claimLedger.projects.find((project) => project.id === "agent-reliability");
+const snapshotLabel = (id: string) => {
+  const review = projectReview(id);
+  if (!review) return "Release snapshot not established in the checked record";
+  const releaseObserved = id === "agent-reliability" ? reliabilityReview?.releaseObserved : review.releaseObserved;
+  return releaseObserved
+    ? `Release snapshot checked ${claimLedger.reviewedOn}: ${releaseObserved}`
+    : "Release snapshot not established in the checked record";
+};
 
 export const projects = [
   {
@@ -10,7 +19,7 @@ export const projects = [
     description:
       "Claim redelivery, database deduplication, and recorded local S3/SQS simulation.",
     stack: ["Node.js", "PostgreSQL", "S3/SQS simulation"],
-    status: "Recorded local case · Public CI",
+    status: `Pinned synthetic case · ${snapshotLabel("healthcare")}`,
   },
   {
     name: "Playwright AI Automation",
@@ -20,7 +29,7 @@ export const projects = [
     description:
       "V5 local journey execution, PostgreSQL fault demonstrations, and reproducible evidence.",
     stack: ["Playwright", "TypeScript", "PostgreSQL"],
-    status: "V5 released · Verified locally",
+    status: `${projectReview("playwright")?.caseVersion.toUpperCase() ?? "Recorded"} captured case · ${snapshotLabel("playwright")}`,
   },
   {
     name: "SettlementLab",
@@ -30,7 +39,7 @@ export const projects = [
     description:
       "Independent matching, maker/checker instruction review, shared cash and securities settlement, and local AI investigation.",
     stack: ["Python", "SQLite", "Playwright", "Local AI"],
-    status: "V3.0 · Verified showcase release",
+    status: `${projectReview("settlement")?.caseVersion.toUpperCase() ?? "Recorded"} captured case · ${snapshotLabel("settlement")}`,
   },
   {
     name: "AI Agent Reliability Lab",
@@ -41,14 +50,16 @@ export const projects = [
     description:
       "A synthetic incident investigator with held-out evaluation, scoped MCP tools, and an operator-approved restart.",
     stack: ["Python", "PostgreSQL", "MCP", "Next.js"],
-    status: `${reliabilityReview?.releaseObserved?.toUpperCase() ?? "V4.2.0"} · Recorded public viewer`,
+    status: `${reliabilityReview?.caseVersion?.toUpperCase() ?? "Recorded"} recorded case · ${snapshotLabel("agent-reliability")}`,
   },
   {
     name: "AI Engineering Lab",
     category: "GENERATIVE AI",
     description:
-      "Experiments with local models, intelligent agents, and tool integration.",
+      "An exploratory workspace for test planning, failure investigation, and model/tool experiments. No captured project case or benchmark is published here.",
     stack: ["JavaScript", "Ollama", "LLMs"],
-    status: "Active Development",
+    status: "Exploratory tools · no captured case or benchmark",
+    actionHref: "/engineering/lab",
+    actionLabel: "Try the existing Investigation Lab",
   },
 ];

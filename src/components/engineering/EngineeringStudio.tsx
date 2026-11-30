@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { caseDiscussions } from "@/lib/case-discussion";
 import Link from "next/link";
 import { projects } from "@/lib/portfolio-projects";
+import ProjectTrustWorkbench from "@/components/engineering/ProjectTrustWorkbench";
 
 const QADashboard = dynamic(() => import("@/components/QADashboard"));
 const AITestGenerator = dynamic(() => import("@/components/AITestGenerator"));
@@ -244,11 +245,13 @@ export default function EngineeringStudio({
                     </a>
                   )}
                   {project.viewer && <a href={project.viewer}>Live evidence viewer <span aria-hidden="true">↗</span></a>}
-                  {!project.caseStudy && <span>Case study forthcoming</span>}
+                  {project.actionHref && <Link href={project.actionHref}>{project.actionLabel} <span aria-hidden="true">→</span></Link>}
+                  {!project.caseStudy && !project.actionHref && <span>No public case study is available.</span>}
                 </div>
               </article>
             ))}
           </div>
+          <ProjectTrustWorkbench />
         </section>
         <section
           id="tools"

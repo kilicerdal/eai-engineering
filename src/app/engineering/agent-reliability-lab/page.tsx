@@ -29,7 +29,8 @@ export const metadata = publicPageMetadata(
 
 export default function AgentReliabilityLab() {
   return (
-    <main className="threshold">
+    <main className="threshold" id="top">
+      <a className="lab-skip" href="#evidence">Skip to the recorded results</a>
       <header className="studio-page-header">
         <Link href="/" className="atlas-brand"><span>eAI</span><small>Intelligence Engineered</small></Link>
         <nav aria-label="Site navigation">
@@ -37,6 +38,14 @@ export default function AgentReliabilityLab() {
           <Link href="/engineering/projects">Project directory</Link>
         </nav>
       </header>
+      <nav className="lab-section-nav" aria-label="AI Reliability Lab sections">
+        <a href="#five-minute-demo">Five-minute demo</a>
+        <a href="#evidence">Recorded results</a>
+        <a href="#blind-evaluation">Blind evaluation</a>
+        <a href="#model-comparison">Model comparison</a>
+        <a href="#evidence-handoff">Evidence handoff</a>
+        <a href="#reproduction">Reproduction limits</a>
+      </nav>
       <section className="main-section" aria-labelledby="lab-heading">
         <div className="main-wrap">
           <div className="main-split lab-intro">
@@ -58,6 +67,17 @@ export default function AgentReliabilityLab() {
               <figcaption>V4.2.0 viewer capture built from the tagged release. It opens on a V1 recorded investigation; use the navigation to explore the later evaluation, blind review, comparison, escalation and approval evidence.</figcaption>
             </figure>
           </div>
+          <section className="lab-evidence main-replay-panel lab-reproduction" id="reproduction" aria-labelledby="lab-reproduction-heading">
+            <p className="atlas-eyebrow">REPRODUCIBILITY / RECORD BOUNDARY</p>
+            <h2 id="lab-reproduction-heading">What would it take to rerun this evidence?</h2>
+            <p>The website evidence index pins the record to {source.tag} and commit <code>{source.commit}</code>, but it does not include a complete environment manifest or reproduction command. I’m not claiming that opening the viewer reproduces the evaluation: it displays captured results and makes no model calls.</p>
+            <p>Use the tagged source tree and release artifacts to inspect the project’s own setup instructions. The synthetic fixture counts and scores remain specific to that recorded evaluation.</p>
+            <div className="lab-links">
+              <a href={`${source.repository}/tree/${source.tag}`}>Inspect the tagged source tree ↗</a>
+              <a href={`${source.repository}/releases/tag/${source.tag}`}>Inspect the tagged release ↗</a>
+              <a href={viewer}>Open the record-only viewer ↗</a>
+            </div>
+          </section>
           <nav className="lab-evidence main-replay-panel" id="five-minute-demo" aria-labelledby="lab-demo-heading">
             <h2 id="lab-demo-heading">Five-minute demo</h2>
             <div className="lab-links">

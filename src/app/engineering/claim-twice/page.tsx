@@ -183,7 +183,7 @@ export default function ClaimTwicePage() {
             </tbody>
           </table>
         </div>
-        <details className="failure-record">
+        <details className="failure-record" id="reproduction">
           <summary>Capture provenance and local reproduction</summary>
           <dl>
             <div>
