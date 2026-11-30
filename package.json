@@ -31,7 +31,8 @@
     "test:recruiter-browser": "playwright test --config=playwright.recruiter.config.ts",
     "audit:knowledge-links": "node scripts/audit-knowledge-source-links.mjs",
     "audit:studio-alignment": "node scripts/audit-studio-alignment.mjs",
-    "audit:route-metadata": "node scripts/audit-route-metadata.mjs"
+    "audit:route-metadata": "node scripts/audit-route-metadata.mjs",
+    "audit:site-health": "node scripts/audit-site-health.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

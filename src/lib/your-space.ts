@@ -1,5 +1,5 @@
 /** Read-only projections. Never migrate, normalize back into, or overwrite original saves. */
-export type SavedLink = {id:string;title:string;detail:string;href:string;kind:string;at:number};
+export type SavedLink = {id:string;title:string;detail:string;href:string;kind:string;at:number;status?:'In progress'|'Completed'|'Saved'};
 export const destinations=[
  {title:'Build with AI',href:'/engineering',detail:'Explore engineering work, investigate a failure, or try an AI tool.'},
  {title:'Learn something',href:'/study',detail:'Read a book, follow a discovery, or work with your tutor.'},
@@ -23,7 +23,7 @@ export function projectSavedWork(read:(key:string)=>string|null,books:ReadonlyAr
  const recent:SavedLink[]=[],notes:SavedLink[]=[],mapItems:SavedLink[]=[],warnings:string[]=[];
  function load(key:string):unknown{try{const raw=read(key);return raw?JSON.parse(raw):null;}catch{warnings.push('Some saved work could not be read. Open its original room for recovery; the saved copy is untouched.');return null;}}
  function add(list:SavedLink[],item:SavedLink){if(item.at<=now)list.push(item);}
- const shelf=load('dai-reading-shelf-v1');if(obj(shelf))for(const [id,status] of Object.entries(shelf)){const b=books.find(b=>b.id===id);if(b&&['Want to read','Reading','Finished'].includes(String(status)))mapItems.push({id:'book-'+id,title:b.title,detail:'On my bookshelf · '+status,href:'/study/reading/'+id,kind:'Book',at:0});}
+ const shelf=load('dai-reading-shelf-v1');if(obj(shelf))for(const [id,status] of Object.entries(shelf)){const b=books.find(b=>b.id===id);if(b&&['Want to read','Reading','Finished'].includes(String(status)))mapItems.push({id:'book-'+id,title:b.title,detail:'On my bookshelf · '+status,href:'/study/reading/'+id,kind:'Book',at:0,status:status==='Finished'?'Completed':status==='Reading'?'In progress':'Saved'});}
  const library=load('dai-reading-library-v1');if(obj(library)&&library.version===1){
   if(obj(library.positions))for(const [id,p] of Object.entries(library.positions)){const b=books.find(b=>b.id===id);if(b&&obj(p)&&Number.isInteger(p.section)&&Number(p.section)>=0)add(recent,{id:'book-'+id,title:b.title,detail:'Return to your saved reading place.',href:'/study/reading/'+id,kind:'Reading',at:time(p.updatedAt)});}
   if(obj(library.bookExtras))for(const [id,x] of Object.entries(library.bookExtras)){const b=books.find(b=>b.id===id);if(b&&obj(x)&&text(x.wholeNote).trim())notes.push({id:'whole-book-'+id,title:b.title,detail:text(x.wholeNote,350),href:'/study/reading/'+id,kind:'Book note',at:0});}
@@ -48,8 +48,9 @@ export function projectSavedWork(read:(key:string)=>string|null,books:ReadonlyAr
  const lab=load('eai-investigation-notebook-v1');if(obj(lab))for(const n of array(lab.reports)){const id=safeId(n.id);if(id){const at=Date.parse(text(n.createdAt));add(notes,{id:'lab-'+id,title:text(n.title)||'Investigation',detail:text(n.note,350)||text(n.question,350),href:'/engineering/lab',kind:'Investigation',at:Number.isFinite(at)?at:0});}}
  const lever=load('eai-explore-v1');if(obj(lever))for(const n of array(lever.saved)){const id=safeId(n.id);if(id){const at=Date.parse(text(n.createdAt));add(notes,{id:'lever-'+id,title:text(n.title)||'Lever exploration',detail:text(n.notes,350)||'Open Explore to revisit this saved experiment.',href:'/explore/lever',kind:'Exploration',at:Number.isFinite(at)?at:0});}}
  for(const [id,title] of Object.entries(models)){if(id==='lever')continue;const d=load('eai-explore-rooms-v1:'+id);if(!obj(d))continue;for(const n of array(d.saved)){const nid=safeId(n.id);if(nid)notes.push({id:'explore-'+id+'-'+nid,title:text(n.title)||title,detail:text(n.notes,350)||'Open the experience to load your saved setup.',href:'/explore/'+id,kind:'Exploration',at:0});}}
- const continueItem=recent.filter(item=>!(item.kind==='Reading'&&obj(shelf)&&shelf[item.id.replace('book-','')]==='Finished')).sort((a,b)=>b.at-a.at)[0]??null;
- return {continueItem,mapItems,recent:recent.sort((a,b)=>b.at-a.at).filter((item,index,items)=>items.findIndex(other=>other.kind===item.kind)===index).slice(0,4),notes:notes.sort((a,b)=>b.at-a.at),discoveries:[...new Set(discoveries)],warnings:[...new Set(warnings)]};
+ const withStatus=(item:SavedLink):SavedLink=>({...item,status:item.status??(item.kind==='Reading'&&obj(shelf)&&shelf[item.id.replace('book-','')]==='Finished'?'Completed':item.kind==='Reading'||item.kind==='Tutor'||item.kind==='Practice'||item.kind==='Engineering practice'||item.kind==='Guided journey'||item.kind==='Curiosity'?'In progress':'Saved')});
+ const continueItem=recent.map(withStatus).filter(item=>item.status!=='Completed').sort((a,b)=>b.at-a.at)[0]??null;
+ return {continueItem,mapItems:mapItems.map(withStatus),recent:recent.sort((a,b)=>b.at-a.at).filter((item,index,items)=>items.findIndex(other=>other.kind===item.kind)===index).slice(0,4).map(withStatus),notes:notes.sort((a,b)=>b.at-a.at).map(item=>({...item,status:'Saved' as const})),discoveries:[...new Set(discoveries)],warnings:[...new Set(warnings)]};
 }
 /** Share only the public destination: never serialize a private record or its query parameters. */
 export function publicPageLink(pathname:string){const path=pathname.split(/[?#]/)[0];const clean=path.startsWith('/')&&!path.startsWith('//')&&!/[\u0000-\u0020\\]/.test(path)?path:'/';return 'https://www.eai.engineering'+(clean==='/'?'/':clean.replace(/\/$/,''));}
