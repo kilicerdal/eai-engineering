@@ -6,6 +6,7 @@ import { caseDiscussions } from "@/lib/case-discussion";
 import Link from "next/link";
 import { projects } from "@/lib/portfolio-projects";
 import ProjectTrustWorkbench from "@/components/engineering/ProjectTrustWorkbench";
+import EngineeringLearningGuide from "@/components/engineering/EngineeringLearningGuide";
 
 const QADashboard = dynamic(() => import("@/components/QADashboard"));
 const AITestGenerator = dynamic(() => import("@/components/AITestGenerator"));
@@ -70,6 +71,22 @@ export default function EngineeringStudio({
   const [activeTool, setActiveTool] = useState("qa-dashboard");
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [visitedTools, setVisitedTools] = useState<string[]>([]);
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".studio-section"));
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach((section) => { section.dataset.artReady = "true"; });
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        (entry.target as HTMLElement).dataset.artReady = "true";
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "400px 0px" });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
   const selectTool = useCallback((key: string) => {
     setActiveTool(key);
     setVisitedTools((previous) =>
@@ -129,6 +146,7 @@ export default function EngineeringStudio({
           </div>
         </div>
         <nav className="studio-nav" aria-label="Engineering Studio navigation">
+          {fullPage && <a href="#start-here"><span>00</span> Start</a>}
           <a href="#case-studies">
             <span>01</span> Case Studies
           </a>
@@ -139,6 +157,7 @@ export default function EngineeringStudio({
             <span>03</span> Tools
           </a>
         </nav>
+        {fullPage && <EngineeringLearningGuide />}
         <section
           id="case-studies"
           className="studio-section"

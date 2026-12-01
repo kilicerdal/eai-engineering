@@ -1,4 +1,4 @@
-import { readFile, access, readdir, stat } from "node:fs/promises";
+import { readFile, access, readdir, stat, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
@@ -42,13 +42,19 @@ const sourceEntries = await Promise.all(files.map(async (file) => [file, await r
 const allSource = sourceEntries.map(([, text]) => text).join("\n");
 const local = new Set();
 const external = new Set();
-for (const [, text] of sourceEntries) {
+const sourceReferences = new Map();
+for (const [file, text] of sourceEntries) {
   for (const match of text.matchAll(/(?:href|src)\s*(?:=|:)\s*["']([^"']+)["']/g)) {
     const href = match[1];
     const following = text.slice(match.index + match[0].length).trimStart();
     if (following.startsWith("+")) continue;
     if (href.startsWith("/") && !href.includes("${") && !href.includes("[")) local.add(href);
-    else if (/^https?:\/\//.test(href)) external.add(href);
+    else if (/^https?:\/\//.test(href)) {
+      external.add(href);
+      const references = sourceReferences.get(href) ?? [];
+      references.push({ file: path.relative(root, file), line: text.slice(0, match.index).split("\n").length });
+      sourceReferences.set(href, references);
+    }
   }
 }
 const renderedFiles = await collectRenderedHtml(path.join(root, ".next/server/app"));
@@ -127,7 +133,8 @@ if (/\bvideo\s*:\s*["'][^"']*refs\/heads\//.test(showcase)) {
 
 if (process.argv.includes("--network")) {
   const queue = [...external];
-  const results = { checked: 0, healthy: 0, redirects: 0, review: 0, unreachable: 0 };
+  const results = { checked: 0, healthy: 0, redirects: 0, review: 0, unreachable: 0, broken: 0 };
+  const linkRecords = [];
   const worker = async () => {
     while (queue.length) {
       const href = queue.pop();
@@ -139,24 +146,34 @@ if (process.argv.includes("--network")) {
           await response.body?.cancel();
         }
         results.checked++;
+        const record = { url: href, httpStatus: response.status, finalUrl: response.url, redirected: response.redirected, sourceReferences: sourceReferences.get(href) ?? [] };
         if ([404, 410].includes(response.status)) {
           issues.push(`External link returned ${response.status}: ${href}`);
-          results.review++;
+          results.broken++;
+          record.status = "broken";
         } else if (!response.ok) {
           console.warn(`External link needs manual review (${response.status}): ${href}`);
           results.review++;
+          record.status = "manual-review";
         } else {
           results.healthy++;
           if (response.redirected) results.redirects++;
+          record.status = response.redirected ? "redirected" : "reachable";
         }
+        linkRecords.push(record);
       } catch (error) {
         results.checked++;
         results.unreachable++;
         console.warn(`External link could not be confirmed; review manually: ${href} (${error.message})`);
+        linkRecords.push({ url: href, status: "unreachable", error: error.message, sourceReferences: sourceReferences.get(href) ?? [] });
       }
     }
   };
   await Promise.all(Array.from({ length: Math.min(10, queue.length) }, worker));
+  const reportPath = process.env.ENGINEERING_LINK_REPORT || "artifacts/site-link-review/latest.json";
+  await mkdir(path.dirname(path.join(root, reportPath)), { recursive: true });
+  await writeFile(path.join(root, reportPath), JSON.stringify({ generatedAt: new Date().toISOString(), scope: "All routes and sources in this site-wide audit; HTTP success is a reachability signal, not editorial verification.", totals: results, localIssueCount: issues.length, localIssues: issues, externalLinks: linkRecords.sort((a, b) => a.url.localeCompare(b.url)) }, null, 2));
+  console.log(`Detailed link review saved to ${reportPath}.`);
   console.log(`External link check: ${results.checked} checked · ${results.healthy} reachable · ${results.redirects} redirected · ${results.review} need review · ${results.unreachable} unreachable.`);
 } else {
   console.log("External URLs were syntax-checked only. Use --network for a best-effort HTTP check.");

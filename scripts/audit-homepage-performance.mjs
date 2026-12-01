@@ -6,8 +6,9 @@ const url = process.env.HOMEPAGE_AUDIT_URL || 'https://www.eai.engineering/';
 const target = new URL(url);
 const publicSite = target.protocol === 'https:' && ['www.eai.engineering', 'eai.engineering'].includes(target.hostname);
 const localSite = ['http:', 'https:'].includes(target.protocol) && ['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname);
-if ((!publicSite && !localSite) || target.username || target.password || target.search || target.hash || target.pathname !== '/') {
-  throw new Error('Use the public eAI homepage or a credential-free loopback URL.');
+const allowedRoutes = new Set(['/', '/engineering', '/engineering/lab']);
+if ((!publicSite && !localSite) || target.username || target.password || target.search || target.hash || !allowedRoutes.has(target.pathname)) {
+  throw new Error('Use a credential-free public or loopback URL for /, /engineering, or /engineering/lab.');
 }
 const revision = process.env.HOMEPAGE_AUDIT_REVISION || null;
 if (revision && !/^(?:[a-f0-9]{7,40}|local)$/.test(revision)) throw new Error('Revision must be a Git SHA or local.');
@@ -18,6 +19,9 @@ const profiles = [
   { id: 'desktop', width: 1440, height: 1000, latencyMs: 40, downloadMbps: 10, uploadMbps: 5, cpuSlowdown: 1 },
 ].filter(profile => selection === 'both' || profile.id === selection);
 const output = process.argv[2] || 'artifacts/homepage-performance/latest.json';
+const routeHeading = target.pathname === '/' ? '#hero-title' : target.pathname === '/engineering' ? '#studio-title' : '#lab-title';
+const routeLabel = target.pathname === '/' ? 'home' : target.pathname === '/engineering' ? 'engineering' : 'investigation-lab';
+const budget = { mobile: { lcpMs: 4000, cls: 0.1, transferBytes: 1_572_864 }, desktop: { lcpMs: 2500, cls: 0.1, transferBytes: 2_621_440 } };
 const browser = await chromium.launch();
 const results = [];
 try {
@@ -53,7 +57,7 @@ try {
     cdp.on('Network.resourceChangedPriority', event => { const request = requests.find(request => request.id === event.requestId); if (request) request.finalPriority = event.newPriority; });
     const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 90000 });
     if (!response || response.status() !== 200) throw new Error(`Homepage returned HTTP ${response?.status()}`);
-    await page.locator('#hero-title').waitFor({ state: 'attached' });
+    await page.locator(routeHeading).waitFor({ state: 'attached' });
     await page.waitForTimeout(2000);
     const metrics = await page.evaluate(() => {
       const nav = performance.getEntriesByType('navigation')[0];
@@ -62,7 +66,7 @@ try {
       const lcp = audit.lcp;
       if (!lcp) throw new Error('No LCP sample was observed.');
       const resource = resources.find(resource => resource.name === lcp.url);
-      const hero = document.querySelector('.atlas-landscape');
+      const hero = document.querySelector('.atlas-landscape img, .main-project-art img');
       return {
         lcpMs: lcp.startTime, lcp, lcpHistory: audit.history, cls: audit.cls,
         fcpMs: performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
@@ -85,9 +89,18 @@ try {
     const lcpRequests = requests.filter(request => request.url === metrics.lcp.url);
     const result = { profile: profile.id, trial, httpStatus: response.status(), ...metrics, lcpRequests };
     results.push(result);
-    console.log(JSON.stringify({ profile: profile.id, trial, lcpMs: metrics.lcpMs, cls: metrics.cls, transferBytes: metrics.transferBytes, lcpElement: metrics.lcp.element, lcpRequests }));
+    console.log(JSON.stringify({ route: routeLabel, profile: profile.id, trial, lcpMs: metrics.lcpMs, cls: metrics.cls, transferBytes: metrics.transferBytes, lcpElement: metrics.lcp.element, lcpRequests }));
     await context.close();
   }
+  const summaries = profiles.map(profile => {
+    const sample = results.filter(result => result.profile === profile.id).map(result => result.lcpMs).sort((a, b) => a - b);
+    const lcpP75Approx = sample[Math.min(sample.length - 1, Math.ceil(sample.length * .75) - 1)];
+    const clsMax = Math.max(...results.filter(result => result.profile === profile.id).map(result => result.cls));
+    const transferMax = Math.max(...results.filter(result => result.profile === profile.id).map(result => result.transferBytes));
+    const limits = budget[profile.id];
+    return { profile: profile.id, lcpP75ApproxMs: lcpP75Approx, clsMax, transferMaxBytes: transferMax, limits, status: lcpP75Approx <= limits.lcpMs && clsMax <= limits.cls && transferMax <= limits.transferBytes ? 'within-target' : 'review-needed' };
+  });
   await mkdir(dirname(output), { recursive: true });
-  await writeFile(output, JSON.stringify({ phase: 'audit', url, recordedAt: new Date().toISOString(), declaredRevision: revision, profiles, conditions: { engine: 'Chromium synthetic lab; not field Core Web Vitals, Lighthouse or INP', cache: 'disabled in fresh anonymous contexts; CDN cache uncontrolled', requests: 'API/provider/analytics URLs blocked via CDP; no request interception', sample: 'initial viewport, no scrolling; 2 seconds after network idle' }, results }, null, 2));
+  await writeFile(output, JSON.stringify({ phase: 'audit', route: routeLabel, url, recordedAt: new Date().toISOString(), declaredRevision: revision, profiles, performanceTargets: budget, summaries, conditions: { engine: 'Chromium synthetic lab; not field Core Web Vitals, Lighthouse or INP', cache: 'disabled in fresh anonymous contexts; CDN cache uncontrolled', requests: 'API/provider/analytics URLs blocked via CDP; no request interception', sample: 'initial viewport, no scrolling; 2 seconds after network idle', targetMeaning: 'Review thresholds for this repeatable lab, not production service-level objectives.' }, results }, null, 2));
+  for (const summary of summaries) console.log(JSON.stringify({ route: routeLabel, ...summary }));
 } finally { await browser.close(); }

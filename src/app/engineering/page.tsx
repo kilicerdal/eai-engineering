@@ -17,6 +17,7 @@ export const metadata: Metadata = {...publicPageMetadata('/engineering','Enginee
 export default function StudioPage() {
   return (
     <main className="threshold studio-page" id="top">
+      <link rel="preload" as="image" href="/images/engineering/studio-computational-landscape-v1.webp" fetchPriority="high" />
       <a className="atlas-skip-link" href="#case-studies">
         Skip to case studies
       </a>

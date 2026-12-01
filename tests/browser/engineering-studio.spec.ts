@@ -162,6 +162,56 @@ test("project trust workbench switches evidence, compares records, and guides a 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("Studio learning guide searches the case library, follows role routes, and opens a shared evidence selection", async ({ page }) => {
+  await page.goto("/engineering?evidenceProject=healthcare#trust-workbench");
+  const workbench = page.locator("#trust-workbench");
+  await expect(workbench.getByRole("heading", { name: "AI Healthcare Quality Platform", level: 4 })).toBeVisible();
+  const guide = page.locator("#start-here");
+  await expect(guide).toBeVisible();
+  const search = guide.getByRole("searchbox", { name: "Search the Engineering Studio" });
+  await search.fill("healthcare quality");
+  await expect(guide.getByRole("link", { name: "Healthcare Quality Lab illustration" })).toBeVisible();
+  await search.fill("");
+  await guide.getByRole("button", { name: "I build or evaluate AI systems" }).click();
+  await expect(guide.getByRole("link", { name: "AI Agent Reliability Lab", exact: true }).first()).toBeVisible();
+  await expect((await new AxeBuilder({ page }).include("#start-here").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `artifacts/engineering-story/learning-guide-${page.viewportSize()?.width}-${page.viewportSize()?.height}.png`, fullPage: true });
+});
+
+test("planning workspaces offer named synthetic presets, restore local drafts, and return to a blank state", async ({ page }) => {
+  await page.goto("/engineering/lab?view=requirements#lab-workspace");
+  const requirements = page.locator(".lab-tool");
+  await requirements.getByLabel("Starter scenarios").selectOption("1");
+  const requirement = requirements.getByLabel("Requirement to review");
+  await expect(requirement).toHaveValue(/signed-in reader can download only their own report/);
+  await expect(requirements.getByRole("status")).toContainText("Draft saved");
+  await page.reload();
+  await expect(page.locator(".lab-tool").getByLabel("Requirement to review")).toHaveValue(/signed-in reader can download only their own report/);
+  await page.locator(".lab-tool").getByRole("button", { name: "Start with a blank draft" }).click();
+  await expect(page.locator(".lab-tool").getByLabel("Requirement to review")).toBeEmpty();
+  expect((await new AxeBuilder({ page }).include(".lab-tool").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
+
+  await page.goto("/engineering/lab?view=tradeoff#lab-workspace");
+  const tradeoff = page.locator(".lab-tool");
+  await tradeoff.getByLabel("Starter scenarios").selectOption("0");
+  await expect(tradeoff.getByLabel("Option A")).toHaveValue(/one database transaction/);
+  await expect(tradeoff.getByLabel("Option B")).toHaveValue(/asynchronous worker/);
+  await expect(tradeoff.getByRole("button", { name: "Build review checklist →" })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Engineering Studio landmarks and the primary investigation routes pass accessibility checks", async ({ page }) => {
+  for (const route of ["/engineering", "/engineering/projects", "/engineering/tour", "/engineering/change-story", "/engineering/lab?view=requirements", "/engineering/lab?view=tradeoff"]) {
+    await page.goto(route);
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+    const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(audit.violations, `${route} accessibility violations`).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} horizontal overflow`).toBe(true);
+  }
+});
+
 test("engineering case navigation, reproduction routes, and review guide remain accessible on phone and desktop", async ({ page }) => {
   for (const [route, navName] of [
     ["/engineering/order-once", "Case study navigation"],

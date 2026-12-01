@@ -3,15 +3,32 @@ import path from "node:path";
 
 const root = process.cwd();
 const issues = [];
+const freshnessNotes = [];
 const readJson = async (file) => JSON.parse(await readFile(path.join(root, file), "utf8"));
 const ledger = await readJson("src/data/project-claim-ledger.json");
 const ids = new Set();
+const today = new Date();
+const utcToday = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+const staleAfterDays = 120;
+
+if (!/^\d{4}-\d{2}-\d{2}$/.test(ledger.reviewedOn) || Number.isNaN(Date.parse(ledger.reviewedOn))) {
+  issues.push(`Invalid portfolio review date: ${ledger.reviewedOn}`);
+} else {
+  const ledgerAgeDays = Math.floor((utcToday - Date.parse(`${ledger.reviewedOn}T00:00:00Z`)) / 86_400_000);
+  if (ledgerAgeDays < 0) issues.push(`Portfolio review date is in the future: ${ledger.reviewedOn}`);
+  else if (ledgerAgeDays > staleAfterDays) freshnessNotes.push(`Portfolio ledger is ${ledgerAgeDays} days old; refresh release and source observations.`);
+}
 
 for (const project of ledger.projects) {
   if (ids.has(project.id)) issues.push(`Duplicate project id: ${project.id}`);
   ids.add(project.id);
   const date = project.reviewedOn ?? ledger.reviewedOn;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) issues.push(`${project.id}: invalid review date ${date}`);
+  else {
+    const ageDays = Math.floor((utcToday - Date.parse(`${date}T00:00:00Z`)) / 86_400_000);
+    if (ageDays < 0) issues.push(`${project.id}: review date is in the future (${date})`);
+    else if (ageDays > staleAfterDays) freshnessNotes.push(`${project.id}: release/source snapshot is ${ageDays} days old (reviewed ${date})`);
+  }
   if (project.sourceCommit && !/^[a-f0-9]{40}$/i.test(project.sourceCommit)) issues.push(`${project.id}: invalid source commit`);
   if (project.evidence) {
     const localPath = path.join(root, "public", project.evidence.replace(/^\//, ""));
@@ -24,6 +41,22 @@ for (const project of ledger.projects) {
   }
   for (const field of ["repository", "releaseUrl"]) {
     if (project[field] && !project[field].startsWith("https://")) issues.push(`${project.id}: ${field} must use HTTPS`);
+  }
+  if (Boolean(project.releaseObserved) !== Boolean(project.releaseUrl)) {
+    issues.push(`${project.id}: releaseObserved and releaseUrl must either both be present or both be empty`);
+  }
+  if (project.releaseObserved && project.releaseUrl && project.repository) {
+    try {
+      const repository = new URL(project.repository);
+      const release = new URL(project.releaseUrl);
+      const repositoryPath = repository.pathname.replace(/\/$/, "");
+      const expectedPath = `${repositoryPath}/releases/tag/${encodeURIComponent(project.releaseObserved)}`;
+      if (release.origin !== repository.origin || release.pathname !== expectedPath) {
+        issues.push(`${project.id}: observed release URL does not match repository and release tag ${project.releaseObserved}`);
+      }
+    } catch {
+      issues.push(`${project.id}: repository or release URL is malformed`);
+    }
   }
 }
 
@@ -53,4 +86,6 @@ if (issues.length) {
   process.exitCode = 1;
 } else {
   console.log(`Engineering evidence audit passed: ${ledger.projects.length} ledger entries, ${new Set(linkedArtifacts).size} workbench artifacts, 4 evidence records checked.`);
+  for (const note of freshnessNotes) console.warn(`REVIEW SOON: ${note}`);
+  if (!freshnessNotes.length) console.log(`Release/source freshness passed: all dated snapshots are within ${staleAfterDays} days of review.`);
 }

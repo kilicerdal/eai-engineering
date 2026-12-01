@@ -46,6 +46,16 @@ export default function ReviewGuidePage() {
           <p>Capture the route, viewport, exact wording or control, and what the reader expected to happen. Separate direct observations from your interpretation. Ask permission before recording a name or personal detail.</p>
           <p>Responses stay only in this open browser page. They are not saved or transmitted; print the page if the reviewer wants to keep their notes.</p>
         </section>
+        <details className="review-method">
+          <summary>Editorial checklist for a project update</summary>
+          <ul>
+            <li>Label each example as captured, synthetic, authored, exploratory, or live; link every factual claim to its supporting record.</li>
+            <li>Check that the source revision, capture date, release observation, and page copy agree. State when a value was not checked.</li>
+            <li>Verify local routes, downloadable files, reproduction steps, limitations, and privacy notes.</li>
+            <li>Review the main route at desktop and phone widths. Check keyboard focus, headings, labels, and announced result changes.</li>
+            <li>Run the content, evidence, route, metadata, and external-link audits; route external-link failures to editorial review rather than treating a network timeout as a broken page.</li>
+          </ul>
+        </details>
       </article>
       <footer><Link href="/engineering#projects">Return to project evidence →</Link></footer>
     </main>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { showcaseProjects } from "@/lib/main-showcase";
 import { projectStories } from "@/lib/signature-experience";
@@ -115,7 +115,59 @@ const trustProjects: TrustProject[] = [
       { title: "Check the action boundary", body: "Restart outcomes are recorded behind a separate operator confirmation; the viewer does not control a live worker.", href: "https://kilicerdal.github.io/agent-reliability-lab/#approval", label: "Inspect approval replay" },
     ],
   },
+  {
+    id: "quality-lab",
+    architecture: ["Generated test proposal", "Independent expectation", "Disagreement made visible", "Human review before acceptance"],
+    alternative: "Treat a generated test as correct because it compiles or looks plausible.",
+    rationale: "The authored illustration shows how a separate contract can challenge a proposed expectation before a person accepts it.",
+    changeSummary: "This website page is an authored synthetic design illustration. It is not a captured run from the public repository and publishes no measured model-quality result.",
+    failureTitle: "No captured repository failure is claimed",
+    failure: "The page contains a small authored boundary example to explain the design. It is not a record of a Healthcare Quality Lab execution.",
+    lesson: "Keep a design illustration distinct from recorded project evidence.",
+    tradeoff: "Independent expectations still need review and maintenance; this page does not establish that the approach has been measured in the repository.",
+    evidence: [],
+    evidenceKind: "Authored design illustration · synthetic values",
+    reproduction: { summary: "There is no repository execution to reproduce from this page. The public repository and its own artifacts are linked separately in the release record.", href: "/engineering/private-lab#evidence", label: "Review the illustration’s evidence boundary" },
+    guidedStops: [
+      { title: "Frame the question", body: "Who checks an AI-generated test’s expected result?" },
+      { title: "Follow the design", body: "A separate contract challenges the proposed expectation, then a person reviews the disagreement.", href: "/engineering/private-lab#design", label: "Read the design explanation" },
+      { title: "Keep the boundary clear", body: "This is an authored teaching illustration, not a repository capture, measured result, or clinical rule.", href: "/engineering/private-lab#evidence", label: "Read the evidence boundary" },
+    ],
+  },
+  {
+    id: "ai-lab",
+    architecture: ["Test planning", "Failure investigation", "Model and tool experiments"],
+    alternative: "Present exploratory tools as a validated product or benchmark.",
+    rationale: "The workspace lets visitors inspect the available engineering tools while keeping the project’s exploratory status visible.",
+    changeSummary: "The current public record describes exploratory tools only. It does not claim a captured project case, benchmark, or verified release.",
+    failureTitle: "No captured project failure is published",
+    failure: "The current record does not include a version-pinned failure capture for this exploratory workspace.",
+    lesson: "An interactive tool is not evidence of measured performance; keep the claim at the level the record supports.",
+    tradeoff: "Exploratory tools can help frame questions, but without a pinned capture and review they cannot support reliability or performance claims.",
+    evidence: [],
+    evidenceKind: "Exploratory engineering tools · no benchmark claimed",
+    reproduction: { summary: "Explore the current tools directly. No captured project run or benchmark is available to reproduce from this record.", href: "/engineering/lab", label: "Open the Investigation Lab" },
+    guidedStops: [
+      { title: "Choose a question", body: "The workspace covers test planning, failure investigation, and model or tool exploration." },
+      { title: "Try the available tools", body: "Open the Investigation Lab and inspect its present behavior in context.", href: "/engineering/lab", label: "Open the Investigation Lab" },
+      { title: "Read the limit", body: "The portfolio does not claim a captured project case, benchmark, or verified release for this exploratory workspace." },
+    ],
+  },
 ];
+
+function currentEvidenceProject() {
+  const requested = new URLSearchParams(window.location.search).get("evidenceProject");
+  return requested && trustProjects.some((project) => project.id === requested) ? requested : "playwright";
+}
+
+function subscribeEvidenceProject(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener("evidence-project-change", onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener("evidence-project-change", onChange);
+  };
+}
 
 function snapshot(id: string) {
   return ledger.projects.find((item) => item.id === id);
@@ -130,7 +182,7 @@ function releaseLabel(id: string) {
 }
 
 export default function ProjectTrustWorkbench() {
-  const [selectedId, setSelectedId] = useState("playwright");
+  const selectedId = useSyncExternalStore(subscribeEvidenceProject, currentEvidenceProject, () => "playwright");
   const [walkthroughStep, setWalkthroughStep] = useState(0);
   const [compareIds, setCompareIds] = useState<[string, string]>(["playwright", "healthcare"]);
   const selected = trustProjects.find((item) => item.id === selectedId)!;
@@ -141,9 +193,26 @@ export default function ProjectTrustWorkbench() {
   const activeStop = selected.guidedStops[walkthroughStep];
 
   function selectProject(id: string) {
-    setSelectedId(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("evidenceProject", id);
+    window.history.replaceState(window.history.state, "", url);
+    window.dispatchEvent(new Event("evidence-project-change"));
     setWalkthroughStep(0);
   }
+
+  async function copyEvidenceLink() {
+    const url = new URL(window.location.href);
+    url.searchParams.set("evidenceProject", selectedId);
+    url.hash = "trust-workbench";
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setShareMessage("Link copied for this project’s evidence view.");
+    } catch {
+      setShareMessage(`Copy is unavailable here. Share this link: ${url.toString()}`);
+    }
+  }
+
+  const [shareMessage, setShareMessage] = useState("");
 
   function projectSummary(id: string) {
     const authored = trustProjects.find((item) => item.id === id);
@@ -169,12 +238,12 @@ export default function ProjectTrustWorkbench() {
   }
 
   return (
-    <section className="trust-workbench" aria-labelledby="trust-workbench-title">
+    <section className="trust-workbench" id="trust-workbench" aria-labelledby="trust-workbench-title">
       <div className="trust-workbench-heading">
         <div>
           <p className="atlas-eyebrow">EVIDENCE / DESIGN / LIMITS</p>
           <h3 id="trust-workbench-title">Follow the work behind each claim.</h3>
-          <p>Choose a project to trace its system path, design decision, documented failure, and evidence boundary.</p>
+          <p>Choose any project to see its evidence status, decision, limitations, and the next useful place to look.</p>
         </div>
         <p className="trust-date-note">Release information is a dated repository observation, not a live status check.</p>
       </div>
@@ -185,6 +254,7 @@ export default function ProjectTrustWorkbench() {
           return <button key={item.id} type="button" aria-pressed={selectedId === item.id} onClick={() => selectProject(item.id)}>{project.title}</button>;
         })}
       </div>
+      <div className="trust-share-view"><button type="button" onClick={() => void copyEvidenceLink()}>Copy link to this evidence view</button><p role="status" aria-live="polite">{shareMessage}</p></div>
 
       <article className="trust-project-detail" aria-live="polite" aria-labelledby="trust-project-title">
         <div className="trust-detail-top">
@@ -211,11 +281,11 @@ export default function ProjectTrustWorkbench() {
           </section>
           <section aria-labelledby="trust-evidence-title">
             <h5 id="trust-evidence-title">Evidence trail · what this supports</h5>
-            <ul className="trust-evidence-list">{selected.evidence.map((entry) => <li key={entry.claim}><p>{entry.claim}</p><a href={entry.href}>{entry.label} ↗</a></li>)}</ul>
+            {selected.evidence.length ? <ul className="trust-evidence-list">{selected.evidence.map((entry) => <li key={entry.claim}><p>{entry.claim}</p><a href={entry.href}>{entry.label} ↗</a></li>)}</ul> : <p className="trust-evidence-empty">No recorded case artifact is attached to this project entry. Use the project links below to inspect its current source or tools.</p>}
             {selectedLedger?.sourceCommit && <p className="trust-source-pin">Pinned source commit: <a href={`${selectedLedger.repository}/commit/${selectedLedger.sourceCommit}`} target="_blank" rel="noreferrer"><code>{selectedLedger.sourceCommit.slice(0, 10)}</code> ↗</a></p>}
           </section>
           <section className="trust-failure" aria-labelledby="trust-failure-title">
-            <p className="trust-label">RECORDED FAILURE / CONTROL</p>
+            <p className="trust-label">{selected.evidence.length ? "RECORDED FAILURE / CONTROL" : "CURRENT EVIDENCE GAP"}</p>
             <h5 id="trust-failure-title">{selected.failureTitle}</h5>
             <p>{selected.failure}</p>
             <p><strong>Lesson:</strong> {selected.lesson}</p>
@@ -232,7 +302,7 @@ export default function ProjectTrustWorkbench() {
         </div>
         <p className="trust-limit"><strong>Evidence boundary:</strong> {selectedStory?.limit ?? selectedLedger?.note ?? "This project is exploratory; no benchmark or verified release is claimed."}</p>
         <section className="trust-reproduction" aria-labelledby="trust-reproduction-title">
-          <div><p className="trust-label">REPRODUCIBILITY</p><h5 id="trust-reproduction-title">Check or rerun the record</h5><p>{selected.reproduction.summary}</p></div>
+          <div><p className="trust-label">NEXT STEP</p><h5 id="trust-reproduction-title">{selected.evidence.length ? "Check or rerun the record" : "What can be inspected next"}</h5><p>{selected.reproduction.summary}</p></div>
           <Link href={selected.reproduction.href}>{selected.reproduction.label} →</Link>
         </section>
       </article>
