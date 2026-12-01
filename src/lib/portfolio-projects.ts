@@ -7,7 +7,7 @@ const snapshotLabel = (id: string) => {
   const releaseObserved = id === "agent-reliability" ? reliabilityReview?.releaseObserved : review.releaseObserved;
   return releaseObserved
     ? `Release snapshot checked ${claimLedger.reviewedOn}: ${releaseObserved}`
-    : "Release snapshot not established in the checked record";
+    : `No GitHub Release found in the checked record as of ${claimLedger.reviewedOn}`;
 };
 
 export const projects = [

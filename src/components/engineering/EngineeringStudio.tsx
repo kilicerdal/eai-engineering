@@ -41,6 +41,9 @@ const cases = [
     project: "Playwright AI Automation",
     projectIndex: 1,
     record: "/evidence/checkout-scenarios.json",
+    recordLabel: "Scenario capture JSON",
+    secondaryRecord: "/evidence/order-once.json",
+    secondaryRecordLabel: "Focused retry pair",
     label: "Checkout",
   },
   {
@@ -54,6 +57,7 @@ const cases = [
     project: "AI Healthcare Quality Platform",
     projectIndex: 0,
     record: "/evidence/claim-redelivery.json",
+    recordLabel: "Claim capture JSON",
     label: "Healthcare",
   },
 ];
@@ -172,8 +176,13 @@ export default function EngineeringStudio({
                   <Link href={`${item.path}#${item.resultAnchor}`}>View test result →</Link>
                   <Link href={`${item.path}#decisions`}>Engineering decision →</Link>
                   <a href={item.record} download>
-                    Evidence JSON <span aria-hidden="true">↓</span>
+                    {item.recordLabel} <span aria-hidden="true">↓</span>
                   </a>
+                  {"secondaryRecord" in item && item.secondaryRecord && (
+                    <a href={item.secondaryRecord} download>
+                      {item.secondaryRecordLabel} <span aria-hidden="true">↓</span>
+                    </a>
+                  )}
                 </div>
                 <div className="studio-case-project">
                   Built in{" "}

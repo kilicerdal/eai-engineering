@@ -13,10 +13,11 @@
 .review-guide ol { padding-left:26px; }
 .review-guide li { padding:0 0 20px 8px; margin-bottom:22px; border-bottom:1px solid #ffffff20; }
 .review-guide li::marker { color:#dfbd80; }
-.review-guide li p { margin:0; font-size:18px; line-height:1.6; }
-.review-notes { height:30px; margin-top:12px; border-bottom:1px solid #ffffff30; }
+.review-guide li label { display:block; font-size:18px; line-height:1.6; }
+.review-guide li textarea { display:block; width:100%; min-height:96px; margin-top:12px; padding:12px 14px; resize:vertical; border:1px solid #ffffff30; border-radius:2px; background:#0b1b29; color:#f1eee8; font:inherit; font-size:16px; line-height:1.6; }
+.review-guide li textarea::placeholder { color:#8e9baa; }
 .review-method { margin-top:48px; }
 .review-guide footer { max-width:900px; margin:52px auto 0; padding-top:24px; border-top:1px solid #dfbd8040; }
 .review-guide :focus-visible { outline:2px solid #ffe0a6; outline-offset:4px; }
 @media(max-width:600px) { .review-guide { padding:18px 20px 44px; } .review-header { margin-bottom:36px; } .review-intro,.review-guide section p { font-size:16px; } }
-@media print { .review-guide { color:#161616; background:white; padding:0; } .review-header button,.review-skip,.review-guide footer { display:none; } .review-header a { color:#333; } .review-eyebrow,.review-guide li::marker { color:#654718; } .review-intro,.review-guide section p { color:#222; } .review-status { color:#111; background:#f5f1e8; break-inside:avoid; } .review-guide li { break-inside:avoid; border-color:#bbb; } .review-notes { height:28px; border-color:#aaa; } }
+@media print { .review-guide { color:#161616; background:white; padding:0; } .review-header button,.review-skip,.review-guide footer { display:none; } .review-header a { color:#333; } .review-eyebrow,.review-guide li::marker { color:#654718; } .review-intro,.review-guide section p { color:#222; } .review-status { color:#111; background:#f5f1e8; break-inside:avoid; } .review-guide li { break-inside:avoid; border-color:#bbb; } .review-guide li textarea { min-height:68px; resize:none; border-color:#999; background:#fff; color:#161616; } .review-guide li textarea::placeholder { color:transparent; } }

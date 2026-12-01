@@ -1,6 +1,6 @@
 # The concentration of ordinary work
 @reviewed 2026-11-22
-@source {"title":"Rijksmuseum · The Milkmaid","url":"https://www.rijksmuseum.nl/en/collection/SK-A-2344","scope":"Work record and subject"}
+@source {"title":"Rijksmuseum · The Milkmaid","url":"https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0?tab=data","scope":"Work record and subject"}
 
 > The Milkmaid gives a small domestic action the structural gravity of a monumental subject.
 

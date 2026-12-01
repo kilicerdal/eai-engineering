@@ -74,7 +74,7 @@ const trustProjects: TrustProject[] = [
     architecture: ["Independent submissions", "Matching and exception review", "Maker / checker gate", "Shared synthetic balances", "Reconciliation and audit"],
     alternative: "Reuse one party’s submitted values as the expected answer, or let a single role both make and approve an instruction.",
     rationale: "Independent terms expose discrepancies; separate review and shared-balance checks make approval and value movement inspectable.",
-    changeSummary: "The website evidence is V4.1.0: 145 deterministic cases and a synthetic 240-trade day. The ledger separately observed repository V4.2.0; that release does not upgrade this V4.1 capture.",
+    changeSummary: "The website evidence remains V4.1.0: 145 deterministic cases and a synthetic 240-trade day. The repository release checked on 2026-12-01 is V4.4.2; that newer release does not upgrade this V4.1 capture.",
     failureTitle: "A duplicate reservation debited inventory twice",
     failure: "A deliberately faulty collateral service debits again on duplicate replay. The assurance framework expects HTTP 200 on replay and records the observed HTTP 201 as a failure.",
     lesson: "A healthy control and a seeded fault answer different questions; neither alone proves broad control effectiveness.",

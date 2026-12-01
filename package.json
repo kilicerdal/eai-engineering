@@ -19,7 +19,7 @@
     "check": "npm test && npm run lint && npm run typecheck && npm run build",
     "audit:certifications": "node scripts/audit-certification-sources.mjs",
     "audit:certification-quality": "node scripts/audit-certification-quality.mjs",
-    "postbuild": "node scripts/reading/audit-packed-build.mjs && node scripts/check-learning50-size.mjs && node scripts/audit-studio-alignment.mjs && node scripts/audit-route-metadata.mjs && node scripts/audit-engineering-evidence.mjs && node scripts/audit-engineering-links.mjs",
+    "postbuild": "node scripts/reading/audit-packed-build.mjs && node scripts/check-learning50-size.mjs && node scripts/audit-studio-alignment.mjs && node scripts/audit-route-metadata.mjs && node scripts/audit-engineering-evidence.mjs && node scripts/audit-engineering-links.mjs && node scripts/audit-sitemap.mjs",
     "audit:learning-inventory": "node scripts/audit-learning-inventory.mjs",
     "test:browser:ci": "playwright test --config=playwright.ci.config.ts",
     "test:monitor": "node --test tests/production-monitor.test.mjs",
@@ -34,7 +34,8 @@
     "audit:route-metadata": "node scripts/audit-route-metadata.mjs",
     "audit:site-health": "node scripts/audit-site-health.mjs",
     "audit:engineering-evidence": "node scripts/audit-engineering-evidence.mjs",
-    "audit:engineering-links": "node scripts/audit-engineering-links.mjs"
+    "audit:engineering-links": "node scripts/audit-engineering-links.mjs",
+    "audit:sitemap": "node scripts/audit-sitemap.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

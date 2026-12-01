@@ -2937,17 +2937,17 @@
       "editorialReview": "Not independently reviewed"
     },
     {
-      "url": "https://www.rijksmuseum.nl/en/collection/SK-A-2344",
+      "url": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0?tab=data",
       "title": "Rijksmuseum · The Milkmaid",
       "usedBy": [
         "paintings/vermeer-02",
         "vermeer-02"
       ],
-      "checkedAt": "2026-11-22T07:11:30.396Z",
+      "checkedAt": "2026-12-01T16:22:00Z",
       "status": 200,
-      "finalUrl": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0",
+      "finalUrl": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0?tab=data",
       "availability": "Reachable",
-      "contentHash": "a0ce27c610b78b2d6622730dfe7371d04da34f2871da4de4ab126cc1ea11a944",
+      "contentHash": "9f90592c8460d3a188a127b379783d147754aae7b2c4bc1520767179c9e0dfe0",
       "changed": false,
       "comparisonBaselineHash": null,
       "editorialReview": "Not independently reviewed"

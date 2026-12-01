@@ -55,7 +55,6 @@ export default function ClaimTwicePage() {
           Engineering Studio <span aria-hidden="true">↗</span>
         </Link>
       </header>
-      <CaseRouteMap story="claim-twice" />
       <section className="failure-hero">
         <div>
           <p className="failure-kicker">FOLLOW A FAILURE / CASE 02</p>
@@ -111,6 +110,7 @@ export default function ClaimTwicePage() {
         <span>Synthetic data only</span>
         <span>No real AWS, patients or payments</span>
       </div>
+      <CaseRouteMap story="claim-twice" />
       <aside className="failure-brief" aria-labelledby="claim-brief-heading">
         <p className="failure-kicker">THE 60-SECOND BRIEF</p>
         <h2 id="claim-brief-heading">An unacknowledged message can return.</h2>

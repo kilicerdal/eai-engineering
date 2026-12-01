@@ -5,7 +5,7 @@ const overview=docs+'whitepapers/latest/aws-overview/';
 const sources:Record<string,string>={
  benefits:overview+'six-advantages-of-cloud-computing.html',
  compute:overview+'compute-services.html',
- availability:docs+'wellarchitected/latest/framework/rel_fault_isolation_multiaz_region_system.html',
+ availability:docs+'wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html',
  sustainability:docs+'wellarchitected/latest/sustainability-pillar/sustainability-pillar.html',
  caf:docs+'whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html',
  rightsizing:docs+'compute-optimizer/latest/ug/what-is-compute-optimizer.html',

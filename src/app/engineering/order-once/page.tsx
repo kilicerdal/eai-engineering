@@ -104,7 +104,6 @@ export default function OrderOncePage() {
           Engineering Studio <span aria-hidden="true">↗</span>
         </Link>
       </header>
-      <CaseRouteMap story="order-once" />
       <section className="failure-hero">
         <div>
           <p className="failure-kicker">FOLLOW A FAILURE / CASE 01</p>
@@ -140,6 +139,7 @@ export default function OrderOncePage() {
         <span>Injected defect, separate schema</span>
         <span>No live AI or real payments</span>
       </div>
+      <CaseRouteMap story="order-once" />
       <aside
         className="failure-brief"
         id="brief"

@@ -38,13 +38,13 @@ export default function ReviewGuidePage() {
         <section id="review-prompts" aria-labelledby="prompts-heading">
           <h2 id="prompts-heading">Reader prompts</h2>
           <ol>
-            {prompts.map((prompt) => <li key={prompt}><p>{prompt}</p><div className="review-notes" aria-hidden="true" /></li>)}
+            {prompts.map((prompt, index) => <li key={prompt}><label htmlFor={`review-note-${index + 1}`}>{prompt}</label><textarea id={`review-note-${index + 1}`} name={`review-note-${index + 1}`} rows={3} aria-label={`Notes for prompt ${index + 1}`} placeholder="Record the reader’s words or what you observed." /></li>)}
           </ol>
         </section>
         <section className="review-method" aria-labelledby="method-heading">
           <h2 id="method-heading">How to record the review</h2>
           <p>Capture the route, viewport, exact wording or control, and what the reader expected to happen. Separate direct observations from your interpretation. Ask permission before recording a name or personal detail.</p>
-          <p>This page does not save or transmit responses. Notes remain with the reviewer unless they choose to share them.</p>
+          <p>Responses stay only in this open browser page. They are not saved or transmitted; print the page if the reviewer wants to keep their notes.</p>
         </section>
       </article>
       <footer><Link href="/engineering#projects">Return to project evidence →</Link></footer>
