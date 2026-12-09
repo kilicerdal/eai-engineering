@@ -182,7 +182,7 @@ test("Studio learning guide searches the case library, follows role routes, and 
 test("planning workspaces offer named synthetic presets, restore local drafts, and return to a blank state", async ({ page }) => {
   await page.goto("/engineering/lab?view=requirements#lab-workspace");
   const requirements = page.locator(".lab-tool");
-  await requirements.getByLabel("Starter scenarios").selectOption("1");
+  await requirements.locator("#requirements-preset").selectOption("1");
   const requirement = requirements.getByLabel("Requirement to review");
   await expect(requirement).toHaveValue(/signed-in reader can download only their own report/);
   await expect(requirements.getByRole("status")).toContainText("Draft saved");
@@ -194,7 +194,7 @@ test("planning workspaces offer named synthetic presets, restore local drafts, a
 
   await page.goto("/engineering/lab?view=tradeoff#lab-workspace");
   const tradeoff = page.locator(".lab-tool");
-  await tradeoff.getByLabel("Starter scenarios").selectOption("0");
+  await tradeoff.locator("#tradeoff-preset").selectOption("0");
   await expect(tradeoff.getByLabel("Option A")).toHaveValue(/one database transaction/);
   await expect(tradeoff.getByLabel("Option B")).toHaveValue(/asynchronous worker/);
   await expect(tradeoff.getByRole("button", { name: "Build review checklist →" })).toBeEnabled();
@@ -258,7 +258,10 @@ test("Studio backgrounds and homepage artwork rows reach both viewport edges on 
 test('test result links land on the interactive evidence for each download', async ({page}) => {
   for (const [path, anchor] of [['order-once', 'business-outcomes'], ['claim-twice', 'delivery']]) {
     await page.goto('/engineering');
-    await page.locator(`a[href="/engineering/${path}#${anchor}"]`).click();
+    const resultLink = page.locator(
+      `.studio-case-actions a[href="/engineering/${path}#${anchor}"]`,
+    );
+    await resultLink.click();
     const evidence = page.locator('#' + anchor);
     await expect(evidence).toBeInViewport();
     const alternate = evidence.getByRole('button').nth(1);
