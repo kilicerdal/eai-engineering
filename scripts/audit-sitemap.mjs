@@ -6,6 +6,66 @@ import path from "node:path";
 const root = process.cwd();
 const appOutput = path.join(root, ".next/server/app");
 const issues = [];
+let builtServer;
+
+async function ensureBuiltServer() {
+  if (builtServer) return builtServer;
+
+  const portProbe = createServer();
+  await new Promise((resolve, reject) => {
+    portProbe.once("error", reject);
+    portProbe.listen(0, "127.0.0.1", resolve);
+  });
+  const port = portProbe.address().port;
+  await new Promise((resolve, reject) => portProbe.close((error) => error ? reject(error) : resolve()));
+
+  const child = spawn(process.execPath, [path.join(root, "node_modules/next/dist/bin/next"), "start", "--hostname", "127.0.0.1", "--port", String(port)], {
+    cwd: root,
+    env: process.env,
+    stdio: "ignore",
+  });
+  builtServer = {
+    origin: `http://127.0.0.1:${port}`,
+    child,
+    async stop() {
+      if (child.exitCode !== null) return;
+      child.kill("SIGTERM");
+      await new Promise((resolve) => {
+        const timeout = setTimeout(() => {
+          child.kill("SIGKILL");
+          resolve();
+        }, 2000);
+        child.once("exit", () => {
+          clearTimeout(timeout);
+          resolve();
+        });
+      });
+    },
+  };
+  process.once("exit", () => child.kill("SIGKILL"));
+
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    if (child.exitCode !== null) throw new Error(`Next.js production server exited before becoming ready (code ${child.exitCode}).`);
+    try {
+      const response = await fetch(`${builtServer.origin}/sitemap.xml`, { signal: AbortSignal.timeout(3000) });
+      if (response.ok) return builtServer;
+    } catch {
+      // The server may need a few moments to initialize after next start.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  await builtServer.stop();
+  builtServer = undefined;
+  throw new Error("Timed out waiting for the built Next.js production server to respond.");
+}
+
+async function fetchBuiltRoute(route) {
+  const server = await ensureBuiltServer();
+  const response = await fetch(new URL(route, server.origin), { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error(`Built route ${route} returned HTTP ${response.status}.`);
+  return response.text();
+}
+
 const sitemapBodyPath = path.join(appOutput, "sitemap.xml.body");
 let sitemap;
 try {
@@ -21,7 +81,7 @@ try {
   if (!sitemapHandler || !(await exists(path.join(root, ".next/server", sitemapHandler)))) {
     throw new Error("The production build has neither a prerendered sitemap nor a compiled /sitemap.xml route.");
   }
-  sitemap = await fetchBuiltSitemap();
+  sitemap = await fetchBuiltRoute("/sitemap.xml");
 }
 const manifest = JSON.parse(await readFile(path.join(root, ".next/prerender-manifest.json"), "utf8"));
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -43,53 +103,6 @@ async function exists(filePath) {
   try { await access(filePath); return true; } catch { return false; }
 }
 
-async function fetchBuiltSitemap() {
-  const portProbe = createServer();
-  await new Promise((resolve, reject) => {
-    portProbe.once("error", reject);
-    portProbe.listen(0, "127.0.0.1", resolve);
-  });
-  const port = portProbe.address().port;
-  await new Promise((resolve, reject) => portProbe.close((error) => error ? reject(error) : resolve()));
-
-  const nextBin = path.join(root, "node_modules/next/dist/bin/next");
-  const server = spawn(process.execPath, [nextBin, "start", "--hostname", "127.0.0.1", "--port", String(port)], {
-    cwd: root,
-    env: process.env,
-    stdio: "ignore",
-  });
-
-  try {
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-      if (server.exitCode !== null) throw new Error(`Next.js production server exited before sitemap became available (code ${server.exitCode}).`);
-      try {
-        const response = await fetch(`http://127.0.0.1:${port}/sitemap.xml`, { signal: AbortSignal.timeout(3000) });
-        const body = await response.text();
-        if (response.ok && body.includes("<urlset") && body.includes("</urlset>")) return body;
-        if (response.status >= 400) throw new Error(`Built sitemap returned HTTP ${response.status}.`);
-      } catch (error) {
-        if (error?.message?.startsWith("Built sitemap returned")) throw error;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    }
-    throw new Error("Timed out waiting for the built /sitemap.xml route to respond.");
-  } finally {
-    if (server.exitCode === null) {
-      server.kill("SIGTERM");
-      await new Promise((resolve) => {
-        const timeout = setTimeout(() => {
-          server.kill("SIGKILL");
-          resolve();
-        }, 2000);
-        server.once("exit", () => {
-          clearTimeout(timeout);
-          resolve();
-        });
-      });
-    }
-  }
-}
-
 for (const loc of locs) {
   let url;
   try { url = new URL(loc); } catch { issues.push(`Malformed sitemap URL: ${loc}`); continue; }
@@ -100,8 +113,7 @@ for (const loc of locs) {
   if (!manifest.routes[route]) issues.push(`Sitemap route was not generated by the build: ${route}`);
   const htmlPath = path.join(appOutput, route === "/" ? "index.html" : `${route.replace(/^\//, "")}.html`);
   try {
-    await access(htmlPath);
-    const html = await readFile(htmlPath, "utf8");
+    const html = await exists(htmlPath) ? await readFile(htmlPath, "utf8") : await fetchBuiltRoute(route);
     const robots = [...html.matchAll(/<meta\b[^>]*name="robots"[^>]*content="([^"]*)"[^>]*>/gi)].map((match) => match[1]);
     if (robots.some((value) => /noindex/i.test(value))) issues.push(`No-index page is listed in the sitemap: ${route}`);
     const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/i)?.[1];
@@ -116,6 +128,9 @@ for (const loc of locs) {
 for (const route of requiredRoutes) {
   if (!listed.has(route)) issues.push(`Expected public entry route is missing from sitemap: ${route}`);
 }
+
+await builtServer?.stop();
+builtServer = undefined;
 
 if (issues.length) {
   console.error(`Sitemap audit failed (${issues.length}):\n- ${issues.join("\n- ")}`);
