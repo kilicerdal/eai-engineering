@@ -1,10 +1,28 @@
 import { access, readFile } from "node:fs/promises";
+import { createServer } from "node:net";
+import { spawn } from "node:child_process";
 import path from "node:path";
 
 const root = process.cwd();
 const appOutput = path.join(root, ".next/server/app");
 const issues = [];
-const sitemap = await readFile(path.join(appOutput, "sitemap.xml.body"), "utf8");
+const sitemapBodyPath = path.join(appOutput, "sitemap.xml.body");
+let sitemap;
+try {
+  sitemap = await readFile(sitemapBodyPath, "utf8");
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
+
+  // With Cache Components enabled, Next.js may compile metadata routes as
+  // request-time handlers instead of emitting sitemap.xml.body. Read the
+  // built route through a temporary production server in that case.
+  const appPaths = JSON.parse(await readFile(path.join(root, ".next/server/app-paths-manifest.json"), "utf8"));
+  const sitemapHandler = appPaths["/sitemap.xml/route"];
+  if (!sitemapHandler || !(await exists(path.join(root, ".next/server", sitemapHandler)))) {
+    throw new Error("The production build has neither a prerendered sitemap nor a compiled /sitemap.xml route.");
+  }
+  sitemap = await fetchBuiltSitemap();
+}
 const manifest = JSON.parse(await readFile(path.join(root, ".next/prerender-manifest.json"), "utf8"));
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const requiredRoutes = [
@@ -20,6 +38,57 @@ const requiredRoutes = [
   "/study/journeys",
 ];
 const listed = new Set();
+
+async function exists(filePath) {
+  try { await access(filePath); return true; } catch { return false; }
+}
+
+async function fetchBuiltSitemap() {
+  const portProbe = createServer();
+  await new Promise((resolve, reject) => {
+    portProbe.once("error", reject);
+    portProbe.listen(0, "127.0.0.1", resolve);
+  });
+  const port = portProbe.address().port;
+  await new Promise((resolve, reject) => portProbe.close((error) => error ? reject(error) : resolve()));
+
+  const nextBin = path.join(root, "node_modules/next/dist/bin/next");
+  const server = spawn(process.execPath, [nextBin, "start", "--hostname", "127.0.0.1", "--port", String(port)], {
+    cwd: root,
+    env: process.env,
+    stdio: "ignore",
+  });
+
+  try {
+    for (let attempt = 0; attempt < 60; attempt += 1) {
+      if (server.exitCode !== null) throw new Error(`Next.js production server exited before sitemap became available (code ${server.exitCode}).`);
+      try {
+        const response = await fetch(`http://127.0.0.1:${port}/sitemap.xml`, { signal: AbortSignal.timeout(3000) });
+        const body = await response.text();
+        if (response.ok && body.includes("<urlset") && body.includes("</urlset>")) return body;
+        if (response.status >= 400) throw new Error(`Built sitemap returned HTTP ${response.status}.`);
+      } catch (error) {
+        if (error?.message?.startsWith("Built sitemap returned")) throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    throw new Error("Timed out waiting for the built /sitemap.xml route to respond.");
+  } finally {
+    if (server.exitCode === null) {
+      server.kill("SIGTERM");
+      await new Promise((resolve) => {
+        const timeout = setTimeout(() => {
+          server.kill("SIGKILL");
+          resolve();
+        }, 2000);
+        server.once("exit", () => {
+          clearTimeout(timeout);
+          resolve();
+        });
+      });
+    }
+  }
+}
 
 for (const loc of locs) {
   let url;
