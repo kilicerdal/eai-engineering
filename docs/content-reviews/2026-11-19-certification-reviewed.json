@@ -446,10 +446,10 @@
     {
       "id": "cloud-practitioner-case-2-1",
       "edition": "quality-v14",
-      "reviewed": "2026-11-19",
+      "reviewed": "2026-12-09",
       "reviewer": "Codex agent source-and-rationale review",
       "status": "agent-reviewed-with-stated-scope",
-      "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_fault_isolation_multiaz_region_system.html",
+      "source": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html",
       "choiceChecks": [
         "Does not resolve the stated task: This concerns operational effort competing with product work, rather than the problem demonstrated here. The required condition is: “but its service still depends on one location staying available”. This alternative does not resolve that condition.",
         "Does not resolve the stated task: This concerns misunderstanding shared responsibility, rather than the problem demonstrated here. The required condition is: “but its service still depends on one location staying available”. This alternative does not resolve that condition.",
@@ -457,7 +457,7 @@
         "Fits the stated task: Identify the shared location dependency and design suitable independent placement and failover. Elastic scaling alone does not remove a location failure boundary."
       ],
       "scope": "Agent inspected the prompt, all four choices, answer identity and rationale against the cited official topic. Scenarios and recommended verification steps are authored applications, not official examination items. This is not independent expert accreditation, a guarantee of exam readiness or psychometric validation. Introductory recognition items can still have obvious alternatives; retaining a question is not evidence of measured difficulty.",
-      "fingerprint": "73008ea46806a06c7f9c9921a3ce19015e20dbd45756ec2e4efaa674195dcb60"
+      "fingerprint": "74ca9e08bee1d880f97c3e5df3b907a78f9d3307d4241003dd08df239d0378a4"
     },
     {
       "id": "cloud-practitioner-case-5-2",
@@ -510,10 +510,10 @@
     {
       "id": "cloud-practitioner-case-2-2",
       "edition": "quality-v14",
-      "reviewed": "2026-11-19",
+      "reviewed": "2026-12-09",
       "reviewer": "Codex agent source-and-rationale review",
       "status": "agent-reviewed-with-stated-scope",
-      "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_fault_isolation_multiaz_region_system.html",
+      "source": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html",
       "choiceChecks": [
         "Does not resolve the stated task: This concerns misunderstanding shared responsibility, rather than the problem demonstrated here. The required condition is: “but its service still depends on one location staying available”. This alternative does not resolve that condition.",
         "Does not resolve the stated task: This concerns loss of individual accountability, rather than the problem demonstrated here. The required condition is: “but its service still depends on one location staying available”. This alternative does not resolve that condition.",
@@ -521,7 +521,7 @@
         "Does not resolve the stated task: This concerns operational effort competing with product work, rather than the problem demonstrated here. The required condition is: “but its service still depends on one location staying available”. This alternative does not resolve that condition."
       ],
       "scope": "Agent inspected the prompt, all four choices, answer identity and rationale against the cited official topic. Scenarios and recommended verification steps are authored applications, not official examination items. This is not independent expert accreditation, a guarantee of exam readiness or psychometric validation. Introductory recognition items can still have obvious alternatives; retaining a question is not evidence of measured difficulty.",
-      "fingerprint": "4fcc36908108832a143088156e49bde99e19bc68d18b253b0040539141f2f760"
+      "fingerprint": "0c8b22bff518444ad731edb8070286302054d488fef8673c9007eebfdc5d9d28"
     },
     {
       "id": "cloud-practitioner-case-5-3",
@@ -926,10 +926,10 @@
     {
       "id": "cloud-practitioner-02",
       "edition": "quality-v14",
-      "reviewed": "2026-11-19",
+      "reviewed": "2026-12-09",
       "reviewer": "Codex agent source-and-rationale review",
       "status": "agent-reviewed-with-stated-scope",
-      "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_fault_isolation_multiaz_region_system.html",
+      "source": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html",
       "choiceChecks": [
         "Does not resolve the stated task: More capacity does not remove that dependency.",
         "Does not resolve the stated task: Purchasing does not fix the failure dependency.",
@@ -937,7 +937,7 @@
         "Fits the stated task: Independent components can improve resilience."
       ],
       "scope": "Agent inspected the prompt, all four choices, answer identity and rationale against the cited official topic. Scenarios and recommended verification steps are authored applications, not official examination items. This is not independent expert accreditation, a guarantee of exam readiness or psychometric validation. Introductory recognition items can still have obvious alternatives; retaining a question is not evidence of measured difficulty.",
-      "fingerprint": "4b861ba86777b966d32a937b135f98e34b342ef99bff8e380b31f7f2b9fc7f7b"
+      "fingerprint": "62b07ff75d26135fed93d6be52604bc9bed2c57203a5e3610e939229470e4c77"
     },
     {
       "id": "cloud-practitioner-03",
@@ -1198,10 +1198,10 @@
     {
       "id": "cloud-practitioner-19",
       "edition": "quality-v14",
-      "reviewed": "2026-11-19",
+      "reviewed": "2026-12-09",
       "reviewer": "Codex agent source-and-rationale review",
       "status": "agent-reviewed-with-stated-scope",
-      "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_fault_isolation_multiaz_region_system.html",
+      "source": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html",
       "choiceChecks": [
         "Does not resolve the stated task: More instances can add capacity, but they retain the zone as a common failure boundary.",
         "Does not resolve the stated task: A larger disk does not provide placement independent of the failing zone.",
@@ -1209,7 +1209,7 @@
         "Does not resolve the stated task: Detection is useful, but observing a zone failure is not the same as having resources outside that zone."
       ],
       "scope": "Agent inspected the prompt, all four choices, answer identity and rationale against the cited official topic. Scenarios and recommended verification steps are authored applications, not official examination items. This is not independent expert accreditation, a guarantee of exam readiness or psychometric validation. Introductory recognition items can still have obvious alternatives; retaining a question is not evidence of measured difficulty.",
-      "fingerprint": "af6773d9add5fc22e2a6035fc74910f6cba9e17a3797caaa9a855e6be52ea0d7"
+      "fingerprint": "6e4c4bb93eb332eb1258d98287353c3b53870faed131c670d23ba6b67b47c49d"
     },
     {
       "id": "cloud-practitioner-20",
@@ -1838,10 +1838,10 @@
     {
       "id": "cloud-practitioner-growth-005",
       "edition": "quality-v14",
-      "reviewed": "2026-11-19",
+      "reviewed": "2026-12-09",
       "reviewer": "Codex agent source-and-rationale review",
       "status": "agent-reviewed-with-stated-scope",
-      "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_fault_isolation_multiaz_region_system.html",
+      "source": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html",
       "choiceChecks": [
         "Fits the stated task: The design reduces dependence on a single zone rather than merely increasing capacity.",
         "Does not resolve the stated task: Agility concerns experimenting and delivering changes quickly. In this scenario, the design reduces dependence on a single zone rather than merely increasing capacity.",
@@ -1849,7 +1849,7 @@
         "Does not resolve the stated task: Aggregated demand can lower the provider’s unit costs. In this scenario, the design reduces dependence on a single zone rather than merely increasing capacity."
       ],
       "scope": "Agent inspected the prompt, all four choices, answer identity and rationale against the cited official topic. Scenarios and recommended verification steps are authored applications, not official examination items. This is not independent expert accreditation, a guarantee of exam readiness or psychometric validation. Introductory recognition items can still have obvious alternatives; retaining a question is not evidence of measured difficulty.",
-      "fingerprint": "23c7cd716467d1eefb90db5e13ea834ebc4f31095d15e3849eac3965054db0b3"
+      "fingerprint": "e26cfc0ddf3cc86b1ff3fc500e7f9d0e2a76e9c50e9539dd81f7f73358b58ef8"
     },
     {
       "id": "cloud-practitioner-growth-006",
