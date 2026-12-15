@@ -1,6 +1,6 @@
 import type {CertQuestion} from './certification-content';
 export const FOUNDATION_REVIEWED='2026-11-19';
-const pdf='https://istqb.org/?download_id=3345&sdm_process_download=1';
+const pdf='https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf';
 export function currentFoundationReference(q:{id:string;track:string;domain:string;source:string}){
  if(q.track!=='istqb-foundation')return q.source;
  if(q.id==='istqb-foundation-25'||q.id==='istqb-foundation-growth-048')return q.source; // Explicit advanced-tool enrichment keeps its own reference.

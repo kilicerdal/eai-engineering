@@ -1032,7 +1032,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns combination rules left implicit, rather than the problem demonstrated here.",
       "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1054,7 +1054,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1076,7 +1076,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
       "This directly addresses automation volume mistaken for useful detection."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1098,7 +1098,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1120,7 +1120,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses late feedback on a requirement inconsistency.",
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1142,7 +1142,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
       "This directly addresses an ambiguous requirement that cannot guide a clear test."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1164,7 +1164,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses combination rules left implicit.",
       "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1186,7 +1186,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
       "This directly addresses execution counts hiding untested risk."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1208,7 +1208,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses automation volume mistaken for useful detection.",
       "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1230,7 +1230,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
       "This directly addresses passing tests mistaken for proof of defect absence."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1252,7 +1252,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
       "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1274,7 +1274,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates an ambiguous requirement that cannot guide a clear test.",
       "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1296,7 +1296,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
       "This concerns execution counts hiding untested risk, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1318,7 +1318,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates execution counts hiding untested risk.",
       "This concerns conformance without meeting user needs, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1340,7 +1340,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
       "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1362,7 +1362,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates passing tests mistaken for proof of defect absence.",
       "This concerns conformance without meeting user needs, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1384,7 +1384,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
       "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1406,7 +1406,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
       "This directly addresses unresolved findings despite completing a review meeting."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1428,7 +1428,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
       "This concerns automation volume mistaken for useful detection, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1450,7 +1450,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
       "This directly addresses conformance without meeting user needs."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1472,7 +1472,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
       "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1494,7 +1494,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses unresolved findings despite completing a review meeting.",
       "This concerns combination rules left implicit, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -1516,7 +1516,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns passing tests mistaken for proof of defect absence, rather than the problem demonstrated here.",
       "This concerns conformance without meeting user needs, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3056,7 +3056,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3078,7 +3078,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
       "This directly addresses tool selection based on an unrepresentative demonstration."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3100,7 +3100,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses tight coupling between test intent and environment details.",
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3122,7 +3122,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses missing build-to-evidence traceability.",
       "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3144,7 +3144,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns automation investment disconnected from expected reuse, rather than the problem demonstrated here.",
       "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3166,7 +3166,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
       "This directly addresses growing maintenance and runtime without measured value."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3188,7 +3188,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
       "This directly addresses automation investment disconnected from expected reuse."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3210,7 +3210,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses tool selection based on an unrepresentative demonstration.",
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3232,7 +3232,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
       "This concerns test interference through shared mutable state, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3254,7 +3254,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns missing build-to-evidence traceability, rather than the problem demonstrated here.",
       "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3276,7 +3276,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
       "This concerns automation that executes without detecting the targeted defect, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3298,7 +3298,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3320,7 +3320,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3342,7 +3342,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses growing maintenance and runtime without measured value.",
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3364,7 +3364,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates automation investment disconnected from expected reuse.",
       "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3386,7 +3386,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3408,7 +3408,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
       "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3430,7 +3430,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
       "This directly addresses test interference through shared mutable state."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3452,7 +3452,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns automation that executes without detecting the targeted defect, rather than the problem demonstrated here.",
       "This concerns growing maintenance and runtime without measured value, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3474,7 +3474,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
       "The supplied evidence demonstrates a misleading denominator in automation reporting."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3496,7 +3496,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
       "This directly addresses automation that executes without detecting the targeted defect."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3518,7 +3518,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
       "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3540,7 +3540,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
       "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3562,7 +3562,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates test interference through shared mutable state.",
       "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3584,7 +3584,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3606,7 +3606,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
       "This directly addresses post-hoc acceptance criteria chosen to fit a result."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3628,7 +3628,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
       "This directly addresses treating a difficult oracle as the absence of all testable properties."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3650,7 +3650,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses a semantic mismatch in input data.",
       "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3672,7 +3672,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3694,7 +3694,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
       "This directly addresses an exact-output oracle mismatched to variable valid output."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3716,7 +3716,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses post-hoc acceptance criteria chosen to fit a result.",
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3738,7 +3738,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
       "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3760,7 +3760,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses treating a difficult oracle as the absence of all testable properties.",
       "This concerns a semantic mismatch in input data, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3782,7 +3782,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here.",
       "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3804,7 +3804,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns an exact-output oracle mismatched to variable valid output, rather than the problem demonstrated here.",
       "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3826,7 +3826,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
       "This directly addresses missing reproducibility of development evidence."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3848,7 +3848,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates an exact-output oracle mismatched to variable valid output.",
       "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3870,7 +3870,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3892,7 +3892,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
       "This concerns a semantic mismatch in input data, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3914,7 +3914,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
       "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3936,7 +3936,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
       "This concerns misattribution of evaluation results to the wrong artifact, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3958,7 +3958,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -3980,7 +3980,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "The supplied evidence demonstrates missing reproducibility of development evidence.",
       "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4002,7 +4002,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses aggregate performance concealing operating-condition gaps.",
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4024,7 +4024,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
       "The supplied evidence demonstrates ignoring false-positive burden when assessing a classifier."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4046,7 +4046,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
       "The supplied evidence demonstrates an aggregate gain hiding a consequential subgroup regression."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4068,7 +4068,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
       "This directly addresses misattribution of evaluation results to the wrong artifact."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4090,7 +4090,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
       "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4112,7 +4112,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
       "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4134,7 +4134,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This directly addresses misattribution of evaluation results to the wrong artifact.",
       "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {
@@ -4156,7 +4156,7 @@ export const practiceQuestions500:CertQuestion[]=[
       "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
       "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here."
     ],
-    "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+    "source": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
     "reviewed": "2026-11-15"
   },
   {

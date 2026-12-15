@@ -98,10 +98,10 @@
     "reviewer": "Codex editorial signal review; not independent subject-matter or exam-owner validation"
   },
   "cloud-practitioner-case-2-1": {
-    "sha256": "fd8a4e9ab6d212c6fb5b24f04949d7beb110a3183f2579ca61694b33245d9140",
+    "sha256": "4e1b46113e4b40e0f07edbd5cd8a79f5c0209f83861ee7e1800f2493f114a859",
     "decision": "Retain: bounded wording distinction reviewed",
-    "reason": "Case cloud-practitioner-case-2 intentionally supplies shared context for different decision, verification or interpretation tasks. This item’s task is Cloud Concepts · caselet 2 · decision. The sampler prefers unfamiliar cases and the interface labels a familiar case even when this particular task is new. This resolves the close-wording signal, not independent technical truth validation.",
-    "reviewedAt": "2026-11-19",
+    "reason": "The shared caselet asks this item to choose a response to a single-location dependency. Its paired verification item instead asks for an observable check after remediation. The repeated context is intentional; the decision and verification tasks remain distinct. Review confirms this wording distinction only, not independent subject-matter or exam-owner validation.",
+    "reviewedAt": "2026-12-09",
     "reviewer": "Codex editorial signal review; not independent subject-matter or exam-owner validation"
   },
   "cloud-practitioner-case-5-2": {
@@ -119,10 +119,10 @@
     "reviewer": "Codex editorial signal review; not independent subject-matter or exam-owner validation"
   },
   "cloud-practitioner-case-2-2": {
-    "sha256": "3b955d8470139712120961bd9dfddd836cead797428d568fd16af6b22ded5172",
+    "sha256": "fbaefca9dc19e0bce272d472fc150d28b3a8a0082560998826a4303856923a57",
     "decision": "Retain: bounded wording distinction reviewed",
-    "reason": "Case cloud-practitioner-case-2 intentionally supplies shared context for different decision, verification or interpretation tasks. This item’s task is Cloud Concepts · caselet 2 · verification. The sampler prefers unfamiliar cases and the interface labels a familiar case even when this particular task is new. This resolves the close-wording signal, not independent technical truth validation.",
-    "reviewedAt": "2026-11-19",
+    "reason": "The shared caselet asks this item to verify remediation by observing whether service stays available when the affected location is unavailable. Its paired decision item instead asks what design response addresses the dependency. The repeated context is intentional; verification and decision remain distinct tasks. Review confirms this wording distinction only, not independent subject-matter or exam-owner validation.",
+    "reviewedAt": "2026-12-09",
     "reviewer": "Codex editorial signal review; not independent subject-matter or exam-owner validation"
   },
   "cloud-practitioner-case-5-3": {
