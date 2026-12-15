@@ -185,7 +185,7 @@ test("planning workspaces offer named synthetic presets, restore local drafts, a
   await requirements.locator("#requirements-preset").selectOption("1");
   const requirement = requirements.getByLabel("Requirement to review");
   await expect(requirement).toHaveValue(/signed-in reader can download only their own report/);
-  await expect(requirements.getByRole("status")).toContainText("Draft saved");
+  await expect(requirements.getByRole("status")).toContainText("Loaded");
   await page.reload();
   await expect(page.locator(".lab-tool").getByLabel("Requirement to review")).toHaveValue(/signed-in reader can download only their own report/);
   await page.locator(".lab-tool").getByRole("button", { name: "Start with a blank draft" }).click();
