@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T05:46:05.600Z",
+  "checkedAt": "2026-12-15T06:05:33.991Z",
   "paths": 12,
   "questions": 1090,
   "documents": [
@@ -14,11 +14,11 @@
     },
     {
       "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
-      "finalURL": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=tr",
+      "finalURL": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
       "status": 200,
-      "hash": "e0ca653fbd8a1edceaa8584d94ea0a8bfca81f6d3e9f048521a158c439b77161",
+      "hash": "9b0057b44f026d533aa6158340f5791a5a59c3932c85b47d8bc2c5fcdb220ca1",
       "review": "Fingerprint changed; source-section review required",
-      "redirected": true,
+      "redirected": false,
       "questions": 4
     },
     {
@@ -370,7 +370,7 @@
       "hash": "06f40e617dcf8b1caf10208db2068d87f669246c76312dfebd3e32c2be954dd5",
       "review": "Fingerprint matches prior baseline",
       "redirected": false,
-      "questions": 11
+      "questions": 14
     },
     {
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
@@ -515,15 +515,6 @@
       "review": "Fingerprint matches prior baseline",
       "redirected": false,
       "questions": 5
-    },
-    {
-      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp02.html",
-      "finalURL": "https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp02.html",
-      "status": 200,
-      "hash": "9d518c7cceac8870d0134e85a82776bbd1cc6b92236b221ae46064f966fe0f52",
-      "review": "Fingerprint matches prior baseline",
-      "redirected": false,
-      "questions": 3
     },
     {
       "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html",
@@ -742,6 +733,24 @@
       "questions": 4
     },
     {
+      "url": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+      "finalURL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "status": 200,
+      "hash": "3b072f81db5c7671aadacc42553e726faa93913a969cc7a89e9dc28c2318d1f1",
+      "review": "No prior baseline; source-section review required",
+      "redirected": true,
+      "questions": 105
+    },
+    {
+      "url": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+      "finalURL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
+      "status": 200,
+      "hash": "b6cce409fafd779fd5a854da2f3521a8273724214c5a4f92af89483f8c5d0809",
+      "review": "No prior baseline; source-section review required",
+      "redirected": true,
+      "questions": 37
+    },
+    {
       "url": "https://istqb.org/?download_id=6295&sdm_process_download=1",
       "finalURL": "https://istqb.org/?download_id=6295&sdm_process_download=1",
       "status": 200,
@@ -758,6 +767,15 @@
       "review": "Fingerprint matches prior baseline",
       "redirected": false,
       "questions": 25
+    },
+    {
+      "url": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+      "finalURL": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
+      "status": 200,
+      "hash": "02160246f3d243aee76af79d7c1c0394c35d10ccc44484f24960e0229302fa83",
+      "review": "No prior baseline; source-section review required",
+      "redirected": true,
+      "questions": 38
     },
     {
       "url": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
@@ -794,33 +812,6 @@
       "review": "Fingerprint matches prior baseline",
       "redirected": false,
       "questions": 71
-    },
-    {
-      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
-      "finalURL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
-      "status": 200,
-      "hash": "b6cce409fafd779fd5a854da2f3521a8273724214c5a4f92af89483f8c5d0809",
-      "review": "Fingerprint matches prior baseline",
-      "redirected": false,
-      "questions": 37
-    },
-    {
-      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
-      "finalURL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
-      "status": 200,
-      "hash": "3b072f81db5c7671aadacc42553e726faa93913a969cc7a89e9dc28c2318d1f1",
-      "review": "Fingerprint matches prior baseline",
-      "redirected": false,
-      "questions": 105
-    },
-    {
-      "url": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
-      "finalURL": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
-      "status": 200,
-      "hash": "02160246f3d243aee76af79d7c1c0394c35d10ccc44484f24960e0229302fa83",
-      "review": "Fingerprint matches prior baseline",
-      "redirected": false,
-      "questions": 38
     },
     {
       "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",

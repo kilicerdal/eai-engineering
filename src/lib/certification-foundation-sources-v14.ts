@@ -36,7 +36,7 @@ const cloudCore=['compute','availability','benefits','sustainability','caf','rig
 const cloudGrowth=['compute','benefits','benefits','benefits','availability','benefits','benefits','benefits','management','security','iam','roles','iam','shared','shared','management','security','security','security','security','compute','compute','s3','storage','storage','database','database','integration','integration','cdn','network','network','network','management','network','snowball','management','marketplace','estimate','budgets','costs','spot','compute','savings','tags','billing','management','costs','budgets','compute'];
 const testingCore=[15,18,17,16,18,30,30,27,29,33,34,36,37,39,40,41,43,52,55,57,56,59,60,59,60];
 const testingGrowth=[18,18,18,18,18,16,17,17,23,20,30,30,29,29,29,29,27,18,33,34,36,36,36,36,37,39,40,41,41,42,43,44,44,44,46,40,18,52,52,52,49,49,53,53,57,56,60,60,33,59];
-const syllabus='https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=';
+const syllabus='https://istqb.org/?download_id=3345&sdm_process_download=1#page=';
 export function foundationSourceV14(q:CertQuestion):string|undefined{
  const core=/^(cloud-practitioner|istqb-foundation)-(\d{2})$/.exec(q.id);
  const growth=/^(cloud-practitioner|istqb-foundation)-growth-(\d{3})$/.exec(q.id);

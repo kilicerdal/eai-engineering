@@ -1,7 +1,7 @@
 import type {CertId} from './certification-content';
 export type Term={id:string;name:string;plain:string;technical:string;source:string};
 const awsIdempotency='https://docs.aws.amazon.com/powertools/typescript/latest/features/idempotency/';
-const ctfl='https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf';
+const ctfl='https://istqb.org/?download_id=3345&sdm_process_download=1';
 const metrics='https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall';
 const actions='https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching';
 export const certificationTerms:Term[]=[
