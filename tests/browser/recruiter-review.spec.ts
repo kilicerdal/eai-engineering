@@ -11,7 +11,7 @@ test('the settlement tour links the same dated V4.1 summary used by its case stu
 });
 
 test('claim review distinguishes website captures, older previews and repository releases',async({page})=>{
- await page.goto('/engineering/projects');const details=page.locator('.project-claim-review');await details.locator('summary').click();await expect(details).toContainText('Historical V3 screenshot');await expect(details).toContainText('v4.2.0');await expect(details).toContainText('Authored illustration');await expect(details.getByRole('link',{name:/v8.0.0/})).toHaveAttribute('href','https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.0.0');
+ await page.goto('/engineering/projects');const details=page.locator('.project-claim-review');await details.locator('summary').click();await expect(details).toContainText('Historical V3 screenshot');await expect(details).toContainText('v4.2.0');await expect(details).toContainText('Authored illustration');await expect(details.getByRole('link',{name:/v8.1.0/})).toHaveAttribute('href','https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0');
 });
 
 test('checkout evidence, contribution scope and contact remain reachable without starting services',async({page})=>{
