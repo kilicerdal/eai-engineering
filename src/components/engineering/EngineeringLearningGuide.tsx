@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { searchStudio } from "@/lib/engineering-search";
 
 type Route = {
   title: string;
@@ -192,11 +193,7 @@ export default function EngineeringLearningGuide() {
   const [query, setQuery] = useState("");
   const [activeRole, setActiveRole] = useState("reader");
   const [message, setMessage] = useState("");
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    if (!normalized) return [];
-    return searchItems.filter((item) => `${item.title} ${item.type} ${item.description} ${item.keywords}`.toLocaleLowerCase().includes(normalized));
-  }, [query]);
+  const filtered = useMemo(() => searchStudio(searchItems, query), [query]);
   const role = roles.find((item) => item.id === activeRole) ?? roles[0];
 
   async function copyLink(href: string) {
@@ -233,8 +230,8 @@ export default function EngineeringLearningGuide() {
         <section className="studio-guide-search" aria-labelledby="studio-search-title">
           <h3 id="studio-search-title">Search projects, tools, and concepts</h3>
           <label htmlFor="studio-search">Search the Engineering Studio</label>
-          <input id="studio-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “retry”, “approval”, or “AI”" aria-describedby="studio-search-help studio-search-status" />
-          <p id="studio-search-help">Search also checks project skills and plain-language definitions.</p>
+          <input id="studio-search" type="search" maxLength={120} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “retry”, “approval”, or “AI”" aria-describedby="studio-search-help studio-search-status" />
+          <p id="studio-search-help">Search titles, project skills, and definitions. Words can appear in any order.</p>
           <p className="studio-guide-status" id="studio-search-status" role="status" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length === 1 ? "result" : "results"}${filtered.length > 8 ? " · showing the first eight" : ""}` : "Search when you have a question in mind."}</p>
           {query.trim() && filtered.length > 0 && <ul className="studio-search-results">{filtered.slice(0, 8).map((item) => <li key={`${item.type}-${item.title}`}><Link href={item.href}><span>{item.type}</span><strong>{item.title}</strong><small>{item.description}</small></Link></li>)}</ul>}
           {query.trim() && filtered.length === 0 && <div className="studio-search-empty"><strong>No matches yet.</strong><p>Try a broader term such as “test,” “evidence,” or “AI.” You can also browse all <Link href="/engineering/projects">projects</Link> or open the <Link href="/engineering/lab">Investigation Lab</Link>.</p></div>}
