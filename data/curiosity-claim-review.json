@@ -1,0 +1,229 @@
+{
+  "reviewedOn": "2026-12-14",
+  "method": "Model-assisted comparison of the displayed claim with its cited institutional or research source; not an independent peer review.",
+  "scope": "The wording audit flags lexical patterns for attention. These entries were compared with their cited source and remain source-supported; source availability does not establish wider scholarly consensus.",
+  "records": [
+    {
+      "id": "moon-rotation",
+      "source": "https://science.nasa.gov/moon/facts/",
+      "decision": "supported",
+      "note": "NASA documents synchronous rotation; the displayed wording correctly says roughly the same hemisphere faces Earth and does not claim that libration is absent."
+    },
+    {
+      "id": "infinite-primes",
+      "source": "https://mathworld.wolfram.com/EuclidsTheorems.html",
+      "decision": "supported",
+      "note": "Euclid's proof establishes that primes are infinite; the finite-list framing matches the cited proof."
+    },
+    {
+      "id": "saturn-hexagon",
+      "source": "https://science.nasa.gov/saturn/facts/",
+      "decision": "supported",
+      "note": "NASA describes the north-polar feature as a six-sided jet stream first noticed by Voyager and later studied by Cassini."
+    },
+    {
+      "id": "uranus-telescope",
+      "source": "https://science.nasa.gov/uranus/facts/",
+      "decision": "supported",
+      "note": "NASA dates Herschel's discovery to 1781 and notes that he initially thought the object was a comet or star."
+    },
+    {
+      "id": "neptune-sunlight",
+      "source": "https://science.nasa.gov/neptune/neptune-facts/",
+      "decision": "supported",
+      "note": "NASA gives about four hours to Neptune and about eight minutes to Earth; the card uses approximate language."
+    },
+    {
+      "id": "neptune-long-year",
+      "source": "https://science.nasa.gov/neptune/neptune-facts/",
+      "decision": "supported",
+      "note": "NASA gives an orbital period of about 165 Earth years and says the first post-discovery orbit completed in 2011."
+    },
+    {
+      "id": "mars-olympus",
+      "source": "https://science.nasa.gov/mars/facts/",
+      "decision": "supported",
+      "note": "NASA identifies Olympus Mons as the solar system's largest volcano and compares its base with Arizona."
+    },
+    {
+      "id": "art-fresco-days",
+      "source": "https://www.nationalgallery.org.uk/paintings/glossary/fresco",
+      "decision": "supported",
+      "note": "The National Gallery distinguishes buon fresco on wet intonaco and names each day's work a giornata."
+    },
+    {
+      "id": "art-stained-glass",
+      "source": "https://www.vam.ac.uk/articles/stained-glass-gothic-revival-and-beyond",
+      "decision": "supported",
+      "note": "V&A describes pot-metal glass as colored throughout by metal oxides mixed into molten glass; the card limits the claim to this technique."
+    },
+    {
+      "id": "qr-damage",
+      "source": "https://www.qrcode.com/en/about/error_correction.html",
+      "decision": "supported",
+      "note": "DENSO WAVE documents Reed-Solomon correction levels and explains that recovery varies with damage and the selected level."
+    },
+    {
+      "id": "manchester-baby",
+      "source": "https://www.computerhistory.org/timeline/1948/",
+      "decision": "supported",
+      "note": "The Computer History Museum records the 17-instruction program run on 21 June 1948 and identifies it as the first on a digital electronic stored-program computer."
+    },
+    {
+      "id": "ocean-twilight",
+      "source": "https://oceanservice.noaa.gov/facts/light_travel.html",
+      "decision": "supported",
+      "note": "NOAA calls 200–1,000 m the twilight zone informally and dysphotic officially; the card accurately distinguishes the light condition from time of day."
+    },
+    {
+      "id": "comet-coma",
+      "source": "https://science.nasa.gov/solar-system/comets/facts/",
+      "decision": "supported",
+      "note": "NASA describes solar heating, gas and dust release, a small nucleus, and comae extending hundreds of thousands of kilometers."
+    },
+    {
+      "id": "teflon-refrigerant",
+      "source": "https://www.invent.org/inductees/roy-j-plunkett",
+      "decision": "supported",
+      "note": "The National Inventors Hall of Fame says Plunkett discovered the resin while researching refrigerants and describes its later applications."
+    },
+    {
+      "id": "snow-sixfold",
+      "source": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
+      "decision": "supported",
+      "note": "NOAA explains six-fold crystal symmetry; the card avoids claiming every flake forms a perfect star."
+    },
+    {
+      "id": "snow-clumps",
+      "source": "https://scied.ucar.edu/learning-zone/storms/snowflakes",
+      "decision": "supported",
+      "note": "UCAR says flakes may be single crystals or aggregates of many crystals."
+    },
+    {
+      "id": "anteater-teeth",
+      "source": "https://animals.sandiegozoo.org/animals/giant-anteater",
+      "decision": "supported",
+      "note": "San Diego Zoo documents the long tongue, backward-pointing spines, and sticky saliva used in feeding."
+    },
+    {
+      "id": "hippo-teeth",
+      "source": "https://animals.sandiegozoo.org/animals/hippo",
+      "decision": "supported",
+      "note": "San Diego Zoo states that canine and incisor teeth grow continuously and that canines are used in fighting."
+    },
+    {
+      "id": "first-upc-gum",
+      "source": "https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline",
+      "decision": "supported",
+      "note": "GS1 dates the first product barcode scan to a Wrigley's gum pack at Marsh in Ohio on 26 June 1974; the card scopes it to a supermarket checkout."
+    },
+    {
+      "id": "dragonfly-water",
+      "source": "https://mdc.mo.gov/discover-nature/field-guide/dragonfly-larvae",
+      "decision": "supported",
+      "note": "Missouri Department of Conservation describes dragonfly larvae as aquatic and distinguishes larval and adult stages."
+    },
+    {
+      "id": "microwave-outside",
+      "source": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "decision": "supported",
+      "note": "FDA explains limited penetration and subsequent heat transfer through food; the card rejects the inside-out simplification."
+    },
+    {
+      "id": "woodfrog-freeze",
+      "source": "https://cpw.state.co.us/species/wood-frog",
+      "decision": "supported",
+      "note": "The card carefully says ice forms between cells and avoids the false claim that the frog becomes a uniform solid block; research literature supports the arrested heartbeat during freezing."
+    },
+    {
+      "id": "whale-stall",
+      "source": "https://www.wcupa.edu/sciences-mathematics/biology/fFish/documents/2004PF-Megaptera.pdf",
+      "decision": "supported",
+      "note": "The 2004 wind-tunnel study's roughly 40% stall-angle result applies to an idealized flipper model; the card states this scope and avoids universal performance claims."
+    },
+    {
+      "id": "gps-networks",
+      "source": "https://www.nist.gov/atomic-clocks/a-technology-powerhouse/knowing-where-we-are",
+      "decision": "supported",
+      "note": "NIST describes GPS-derived precision timing and synchronization uses in communications networks and infrastructure."
+    },
+    {
+      "id": "papilio-structure",
+      "source": "https://www.np.phy.cam.ac.uk/wp-content/uploads/sites/50/2024/06/naturenanotech10-butterfly-mimic.pdf",
+      "decision": "supported",
+      "note": "The cited research concerns a particular Papilio structure; the card limits its wording to multilayers that contribute to structural color rather than describing all butterfly coloration."
+    },
+    {
+      "id": "zimbabwe-patterns",
+      "source": "https://whc.unesco.org/en/list/364/",
+      "decision": "supported",
+      "note": "UNESCO describes chevron and chequered decorations incorporated into Great Zimbabwe's dry-stone masonry."
+    },
+    {
+      "id": "cheese-rennet",
+      "source": "https://www.chhs.colostate.edu/fsi/food-articles/animal-products/cheese/",
+      "decision": "supported",
+      "note": "Colorado State explains rennet coagulation of casein and that cheese-making methods vary; the card explicitly avoids saying every cheese uses rennet."
+    },
+    {
+      "id": "blood-no-nucleus",
+      "source": "https://www.hematology.org/resources/patients/blood-basics",
+      "decision": "supported",
+      "note": "The American Society of Hematology states that mature red cells lack nuclei and that their shape supports flexibility."
+    },
+    {
+      "id": "pigeon-reused-nest",
+      "source": "https://www.allaboutbirds.org/guide/rock_pigeon/lifehistory",
+      "decision": "supported",
+      "note": "Cornell Lab describes repeated nest reuse and the gradual accumulation of nesting material and other debris."
+    },
+    {
+      "id": "glass-borosilicate",
+      "source": "https://info.cmog.org/node/626",
+      "decision": "supported",
+      "note": "Corning Museum of Glass explains borosilicate's low thermal expansion and improved tolerance of rapid temperature changes; the card does not imply it cannot break."
+    },
+    {
+      "id": "cheese-ripening",
+      "source": "https://www.chhs.colostate.edu/fsi/food-articles/animal-products/cheese/",
+      "decision": "supported",
+      "note": "Colorado State describes bacterial and mold ripening and the development of flavor and texture, including processes within the cheese."
+    },
+    {
+      "id": "snake-heat-pits",
+      "source": "https://animals.sandiegozoo.org/animals/snake",
+      "decision": "supported",
+      "note": "San Diego Zoo distinguishes pit vipers from some boas and pythons with heat-sensitive pits or facial organs."
+    },
+    {
+      "id": "jikji-metal-type",
+      "source": "https://www.bnf.fr/en/jikji-treasure-world-printing",
+      "decision": "supported",
+      "note": "BnF dates Jikji to 1377 and describes it as the oldest known book printed with movable metal type; the card retains the 'known' qualification."
+    },
+    {
+      "id": "sloth-toes",
+      "source": "https://animals.sandiegozoo.org/animals/two-toed-sloth",
+      "decision": "supported",
+      "note": "San Diego Zoo confirms two clawed digits on the front feet and three on the back feet of two-toed sloths."
+    },
+    {
+      "id": "mangrove-coast-buffer",
+      "source": "https://oceanservice.noaa.gov/facts/mangroves.html",
+      "decision": "supported",
+      "note": "NOAA says mangroves stabilize coasts and reduce erosion from storm surges, currents, waves, and tides; the card avoids a guarantee against every storm."
+    },
+    {
+      "id": "mesa-plaster-colors",
+      "source": "https://www.nps.gov/meve/learn/historyculture/cliff_palace.htm",
+      "decision": "supported",
+      "note": "National Park Service references describe earthen plaster in pink, brown, red, yellow, and white; the card presents this as evidence, not a complete reconstruction."
+    },
+    {
+      "id": "clock-sodium-first",
+      "source": "https://www.nist.gov/atomic-clocks/how-atomic-clocks-work/fountains-atoms-exquisite-timekeepers",
+      "decision": "supported",
+      "note": "NIST says the first laser-cooled atomic fountain used sodium atoms by the end of the 1980s, before later cesium and rubidium designs."
+    }
+  ]
+}
