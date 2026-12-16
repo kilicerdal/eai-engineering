@@ -169,7 +169,7 @@ test("Studio learning guide searches the case library, follows role routes, and 
   const guide = page.locator("#start-here");
   await expect(guide).toBeVisible();
   const search = guide.getByRole("searchbox", { name: "Search the Engineering Studio" });
-  await search.fill("healthcare quality");
+  await search.fill("quality healthcare");
   await expect(guide.getByRole("link", { name: "Healthcare Quality Lab illustration" })).toBeVisible();
   await search.fill("");
   await guide.getByRole("button", { name: "I build or evaluate AI systems" }).click();
