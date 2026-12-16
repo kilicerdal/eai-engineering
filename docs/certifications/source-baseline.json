@@ -1,64 +1,64 @@
 {
-  "checkedAt": "2026-12-15T05:45:30.637Z",
+  "checkedAt": "2026-12-16T05:07:32.066Z",
   "method": "PDF byte fingerprint; HTML heading fingerprint plus link/section availability. Changes require human review. Unchanged headings do not prove unchanged content.",
   "paths": [
     {
       "id": "cloud-practitioner",
-      "version": "CLF-C02 · current online exam guide",
+      "version": "CLF-C02 \u00b7 current online exam guide",
       "questions": 27,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "ai-practitioner",
-      "version": "AIF-C01 · current online exam guide",
+      "version": "AIF-C01 \u00b7 current online exam guide",
       "questions": 27,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "istqb-foundation",
-      "version": "Syllabus v4.0.1 · 2024-09-15",
+      "version": "Syllabus v4.0.1 \u00b7 2024-09-15",
       "questions": 27,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "solutions-architect",
-      "version": "SAA-C03 · current online exam guide",
+      "version": "SAA-C03 \u00b7 current online exam guide",
       "questions": 16,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "developer-associate",
-      "version": "DVA-C03 · upcoming exam from December 1, 2026",
+      "version": "DVA-C03 \u00b7 upcoming exam from December 1, 2026",
       "questions": 15,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "test-automation",
-      "version": "CTAL-TAE · syllabus v2.0",
+      "version": "CTAL-TAE \u00b7 syllabus v2.0",
       "questions": 26,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "ai-testing",
-      "version": "CT-AI · syllabus v2.0",
+      "version": "CT-AI \u00b7 syllabus v2.0",
       "questions": 23,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "generative-ai-testing",
-      "version": "CT-GenAI · syllabus v1.1",
+      "version": "CT-GenAI \u00b7 syllabus v1.1",
       "questions": 17,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "github-actions",
-      "version": "GH-200 · skills measured January 2026",
+      "version": "GH-200 \u00b7 skills measured January 2026",
       "questions": 17,
       "oldestQuestionReview": "2026-11-14"
     },
     {
       "id": "github-copilot",
-      "version": "GH-300 · skills measured August 7, 2026",
+      "version": "GH-300 \u00b7 skills measured August 7, 2026",
       "questions": 20,
       "oldestQuestionReview": "2026-11-14"
     }
@@ -113,6 +113,54 @@
       "reviewScope": "Checked recall and precision formula claims against the definitions. Does not establish metric suitability for any particular production task."
     },
     {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+      "finalURL": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "09080cd90bd6308aef789b8b6b6e7c73a45165794cb1d8cb48f7c1e63649957b",
+      "changed": false,
+      "missingFragments": [],
+      "paths": [
+        "solutions-architect-professional"
+      ],
+      "reviewed": "2026-11-22",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "891c9c6224219235a9ca65fca0af5ba871d02bc36e5c985a53e9173b4826571d",
+      "reviewScope": "Retain detection as evidence with coverage limits, not proof that all live configuration matches intent."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+      "finalURL": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "2e63e997e1f27f1668ea530ebe443ca2e1fe05a880172958e60fb17fdaddcde3",
+      "changed": null,
+      "missingFragments": [],
+      "paths": [
+        "cloud-practitioner"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "2e63e997e1f27f1668ea530ebe443ca2e1fe05a880172958e60fb17fdaddcde3",
+      "reviewScope": "Checked spare-capacity pricing and interruption caveats. Spot suitability depends on workload interruption tolerance."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html",
+      "finalURL": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "a3dcc9578f20baa6e9718b9bea5902a746597aa35fffb07711461eac4d95791a",
+      "changed": false,
+      "missingFragments": [],
+      "paths": [
+        "solutions-architect-professional"
+      ],
+      "reviewed": "2026-11-22",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "fd9c94552f3ec07bb0af145b05ebd50052583db8ba55a512174672d19ef0457a",
+      "reviewScope": "Retain duplicate-delivery examples; queue delivery does not establish exactly-once business writes."
+    },
+    {
       "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
       "finalURL": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
       "status": 200,
@@ -143,22 +191,6 @@
       "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
       "reviewedContentHash": "2552be9b8473defe9799bb4d5d182f0630a3ecb4d2535819757ebb63b1957a01",
       "reviewScope": "Retain scoped origin-access examples; do not treat OAC as a universal access grant."
-    },
-    {
-      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html",
-      "finalURL": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "aeecb3d543c60ab3e2eecb6e315072cd7b50e827e852dfc1738cfe5abd8d763e",
-      "changed": null,
-      "missingFragments": [],
-      "paths": [
-        "developer-associate"
-      ],
-      "reviewed": "2026-12-15",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "aeecb3d543c60ab3e2eecb6e315072cd7b50e827e852dfc1738cfe5abd8d763e",
-      "reviewScope": "Checked conditional-write behavior against the official examples. The cited page supports conditional updates but does not itself explain every optimistic-locking design choice."
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
@@ -208,6 +240,75 @@
       "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
       "reviewedContentHash": "18690ff8fc786b0c7dce0b78905172aa7cf51096ea48a6c631084fd39395a61b",
       "reviewScope": "Checked object-storage and object-key framing against the service overview. Suitability still depends on workload requirements and access controls."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "finalURL": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "06f40e617dcf8b1caf10208db2068d87f669246c76312dfebd3e32c2be954dd5",
+      "changed": null,
+      "missingFragments": [],
+      "paths": [
+        "cloud-practitioner",
+        "ai-practitioner",
+        "solutions-architect",
+        "developer-associate"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "06f40e617dcf8b1caf10208db2068d87f669246c76312dfebd3e32c2be954dd5",
+      "reviewScope": "Checked least privilege, MFA, workload roles and temporary credentials claims. Least privilege still requires task-specific policy design; MFA applies to relevant human sign-in contexts."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+      "finalURL": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "643ca97d9e446679a1440c62a52454eafd2bcdf128861a16d154d6abe8aafefb",
+      "changed": null,
+      "missingFragments": [],
+      "paths": [
+        "cloud-practitioner",
+        "solutions-architect",
+        "developer-associate"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "643ca97d9e446679a1440c62a52454eafd2bcdf128861a16d154d6abe8aafefb",
+      "reviewScope": "Checked the distinction between IAM roles and users, and the temporary credentials supplied when a role is assumed. Role choice still depends on trust and permission policies."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
+      "finalURL": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "d3e90cac16aa51e407dbec18aed30388aa086d5b376b7d24f360faac7b94495d",
+      "changed": false,
+      "missingFragments": [],
+      "paths": [
+        "solutions-architect-professional"
+      ],
+      "reviewed": "2026-11-22",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "4a192a97df3471a4607494ac946486bd42faaef93e1b7fcad6ec5265a145d626",
+      "reviewScope": "Keep hybrid DNS and VPC-specific context explicit; retain older names in historical saved editions."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html",
+      "finalURL": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "aeecb3d543c60ab3e2eecb6e315072cd7b50e827e852dfc1738cfe5abd8d763e",
+      "changed": null,
+      "missingFragments": [],
+      "paths": [
+        "developer-associate"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "aeecb3d543c60ab3e2eecb6e315072cd7b50e827e852dfc1738cfe5abd8d763e",
+      "reviewScope": "Checked conditional-write behavior against the official examples. The cited page supports conditional updates but does not itself explain every optimistic-locking design choice."
     },
     {
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
@@ -498,22 +599,6 @@
       "reviewScope": "Checked central billing, combined usage and account-level charge visibility. Discounts and access depend on organization configuration and eligible usage."
     },
     {
-      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
-      "finalURL": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "09080cd90bd6308aef789b8b6b6e7c73a45165794cb1d8cb48f7c1e63649957b",
-      "changed": false,
-      "missingFragments": [],
-      "paths": [
-        "solutions-architect-professional"
-      ],
-      "reviewed": "2026-11-22",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "891c9c6224219235a9ca65fca0af5ba871d02bc36e5c985a53e9173b4826571d",
-      "reviewScope": "Retain detection as evidence with coverage limits, not proof that all live configuration matches intent."
-    },
-    {
       "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html",
       "finalURL": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html",
       "status": 200,
@@ -528,38 +613,6 @@
       "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
       "reviewedContentHash": "0a99865e16968bef4eec0c9fd3a1b4533270cb2c43faeff0cc9473252ab59301",
       "reviewScope": "Retain the collection-versus-administration distinction; coverage depends on configuration."
-    },
-    {
-      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
-      "finalURL": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "2e63e997e1f27f1668ea530ebe443ca2e1fe05a880172958e60fb17fdaddcde3",
-      "changed": null,
-      "missingFragments": [],
-      "paths": [
-        "cloud-practitioner"
-      ],
-      "reviewed": "2026-12-15",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "2e63e997e1f27f1668ea530ebe443ca2e1fe05a880172958e60fb17fdaddcde3",
-      "reviewScope": "Checked spare-capacity pricing and interruption caveats. Spot suitability depends on workload interruption tolerance."
-    },
-    {
-      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html",
-      "finalURL": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "a3dcc9578f20baa6e9718b9bea5902a746597aa35fffb07711461eac4d95791a",
-      "changed": false,
-      "missingFragments": [],
-      "paths": [
-        "solutions-architect-professional"
-      ],
-      "reviewed": "2026-11-22",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "fd9c94552f3ec07bb0af145b05ebd50052583db8ba55a512174672d19ef0457a",
-      "reviewScope": "Retain duplicate-delivery examples; queue delivery does not establish exactly-once business writes."
     },
     {
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
@@ -707,43 +760,6 @@
       "reviewScope": "Retain ongoing-change capture examples; do not equate CDC with zero-lag replication or a completed cutover."
     },
     {
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
-      "finalURL": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "06f40e617dcf8b1caf10208db2068d87f669246c76312dfebd3e32c2be954dd5",
-      "changed": null,
-      "missingFragments": [],
-      "paths": [
-        "cloud-practitioner",
-        "ai-practitioner",
-        "solutions-architect",
-        "developer-associate"
-      ],
-      "reviewed": "2026-12-15",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "06f40e617dcf8b1caf10208db2068d87f669246c76312dfebd3e32c2be954dd5",
-      "reviewScope": "Checked least privilege, MFA, workload roles and temporary credentials claims. Least privilege still requires task-specific policy design; MFA applies to relevant human sign-in contexts."
-    },
-    {
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
-      "finalURL": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "643ca97d9e446679a1440c62a52454eafd2bcdf128861a16d154d6abe8aafefb",
-      "changed": null,
-      "missingFragments": [],
-      "paths": [
-        "cloud-practitioner",
-        "solutions-architect",
-        "developer-associate"
-      ],
-      "reviewed": "2026-12-15",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "643ca97d9e446679a1440c62a52454eafd2bcdf128861a16d154d6abe8aafefb",
-      "reviewScope": "Checked the distinction between IAM roles and users, and the temporary credentials supplied when a role is assumed. Role choice still depends on trust and permission policies."
-    },
-    {
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html",
       "finalURL": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html",
       "status": 200,
@@ -789,7 +805,7 @@
       "reviewed": "2026-12-15",
       "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
       "reviewedContentHash": "fc0d7831f2f73f1fd6deec1230bc99cd689043f4cd369f0919c0e0b5a631dbde",
-      "reviewScope": "Checked Marketplace’s role as a catalog and procurement channel for third-party software, data and services. The description does not imply every listing is AWS-built or free."
+      "reviewScope": "Checked Marketplace\u2019s role as a catalog and procurement channel for third-party software, data and services. The description does not imply every listing is AWS-built or free."
     },
     {
       "url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
@@ -854,22 +870,6 @@
       "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
       "reviewedContentHash": "2b4490048793cad5d440be495692a4c18e364ee92fdd2e7714b78638cd7fabf0",
       "reviewScope": "Checked pre-deployment estimate use and its dependency on entered assumptions. The estimate may omit taxes and does not represent actual future charges."
-    },
-    {
-      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
-      "finalURL": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "d3e90cac16aa51e407dbec18aed30388aa086d5b376b7d24f360faac7b94495d",
-      "changed": false,
-      "missingFragments": [],
-      "paths": [
-        "solutions-architect-professional"
-      ],
-      "reviewed": "2026-11-22",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "4a192a97df3471a4607494ac946486bd42faaef93e1b7fcad6ec5265a145d626",
-      "reviewScope": "Keep hybrid DNS and VPC-specific context explicit; retain older names in historical saved editions."
     },
     {
       "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
@@ -1364,6 +1364,50 @@
       "reviewScope": "Checked that composite actions package multiple workflow steps as one action step. This is distinct from reusable workflows, which call a workflow/job-level configuration."
     },
     {
+      "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
+      "finalURL": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "c90b3cac39bcfb3d4011035c9b95197ec0c5bfe0a18f9b86f8d75bb25c50cfb0",
+      "changed": null,
+      "missingFragments": [],
+      "paths": [
+        "github-actions"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "c90b3cac39bcfb3d4011035c9b95197ec0c5bfe0a18f9b86f8d75bb25c50cfb0",
+      "reviewScope": "Checked that workflow artifacts can share data between jobs and preserve build/test outputs after a workflow completes. This does not establish artifact confidentiality, availability, or retention beyond repository and organization settings."
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "finalURL": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "status": 200,
+      "kind": "html-headings",
+      "hash": "9c07ef880c02ceb137f9f16a402d070357a4a15c06be6cdd2d98e639afb3bbb7",
+      "changed": null,
+      "missingFragments": [],
+      "paths": [
+        "github-copilot"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
+      "reviewedContentHash": "9c07ef880c02ceb137f9f16a402d070357a4a15c06be6cdd2d98e639afb3bbb7",
+      "reviewScope": "Checked GitHub\u2019s description of inline suggestions and its cautions that generated code can be inaccurate, insecure, biased, or incomplete and should be reviewed and tested. The page is an application card, not independent evidence of model quality or a guarantee of safety."
+    },
+    {
+      "url": "https://istqb.org/?download_id=3345&sdm_process_download=1",
+      "finalURL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "status": 200,
+      "kind": "pdf",
+      "hash": "3b072f81db5c7671aadacc42553e726faa93913a969cc7a89e9dc28c2318d1f1",
+      "changed": false,
+      "missingFragments": [],
+      "paths": [
+        "istqb-foundation"
+      ]
+    },
+    {
       "url": "https://istqb.org/?download_id=3352&sdm_process_download=1",
       "finalURL": "https://istqb.org/?download_id=3352&sdm_process_download=1",
       "status": 200,
@@ -1385,6 +1429,18 @@
       "missingFragments": [],
       "paths": [
         "istqb-foundation"
+      ]
+    },
+    {
+      "url": "https://istqb.org/?download_id=3435&sdm_process_download=1",
+      "finalURL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
+      "status": 200,
+      "kind": "pdf",
+      "hash": "b6cce409fafd779fd5a854da2f3521a8273724214c5a4f92af89483f8c5d0809",
+      "changed": false,
+      "missingFragments": [],
+      "paths": [
+        "test-automation"
       ]
     },
     {
@@ -1462,6 +1518,18 @@
       "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
       "reviewedContentHash": "048dffe3fb25242592acfc7e82dcb1338c9bd57057fdaac138b1c88cdbbf5b6b",
       "reviewScope": "Retain the distinction from the older Foundation Agile extension and the limited local sample; no claim of full K4 coverage."
+    },
+    {
+      "url": "https://istqb.org/?download_id=9558&sdm_process_download=1",
+      "finalURL": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
+      "status": 200,
+      "kind": "pdf",
+      "hash": "02160246f3d243aee76af79d7c1c0394c35d10ccc44484f24960e0229302fa83",
+      "changed": false,
+      "missingFragments": [],
+      "paths": [
+        "ai-testing"
+      ]
     },
     {
       "url": "https://istqb.org/?download_id=9561&sdm_process_download=1",
@@ -1576,8 +1644,8 @@
       "finalURL": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/",
       "status": 200,
       "kind": "html-headings",
-      "hash": "ea1a5d4497c4ffc1a0605455a721061255c0d0b7cdcb232d3eb8498d5b999a6d",
-      "changed": null,
+      "hash": "a6a179716e1f0430739b085e7c9854d2125643b576d1d6afa038f82f6e496c21",
+      "changed": false,
       "missingFragments": [],
       "paths": [
         "github-actions"
@@ -1588,8 +1656,8 @@
       "finalURL": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
       "status": 200,
       "kind": "html-headings",
-      "hash": "d2b99e025dadaebb46d1a1ab91e2c645a84491fa5b29b4bb9a3c90f685cc41d7",
-      "changed": null,
+      "hash": "d34f9aa306d909ce6c84f7a097f3a402a47aa4a889f4d8627bbfc5b683369099",
+      "changed": false,
       "missingFragments": [],
       "paths": [
         "github-copilot"
@@ -1630,38 +1698,6 @@
       "paths": [
         "github-copilot"
       ]
-    },
-    {
-      "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
-      "finalURL": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "c90b3cac39bcfb3d4011035c9b95197ec0c5bfe0a18f9b86f8d75bb25c50cfb0",
-      "changed": null,
-      "missingFragments": [],
-      "paths": [
-        "github-actions"
-      ],
-      "reviewed": "2026-12-15",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "c90b3cac39bcfb3d4011035c9b95197ec0c5bfe0a18f9b86f8d75bb25c50cfb0",
-      "reviewScope": "Checked that workflow artifacts can share data between jobs and preserve build/test outputs after a workflow completes. This does not establish artifact confidentiality, availability, or retention beyond repository and organization settings."
-    },
-    {
-      "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
-      "finalURL": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
-      "status": 200,
-      "kind": "html-headings",
-      "hash": "9c07ef880c02ceb137f9f16a402d070357a4a15c06be6cdd2d98e639afb3bbb7",
-      "changed": null,
-      "missingFragments": [],
-      "paths": [
-        "github-copilot"
-      ],
-      "reviewed": "2026-12-15",
-      "reviewer": "Codex-assisted editorial scope review; not independent expert validation",
-      "reviewedContentHash": "9c07ef880c02ceb137f9f16a402d070357a4a15c06be6cdd2d98e639afb3bbb7",
-      "reviewScope": "Checked GitHub’s description of inline suggestions and its cautions that generated code can be inaccurate, insecure, biased, or incomplete and should be reviewed and tested. The page is an application card, not independent evidence of model quality or a guarantee of safety."
     }
   ],
   "lastAssistedBaselineCapture": "2026-11-22",
