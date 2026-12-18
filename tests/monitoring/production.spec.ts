@@ -18,7 +18,12 @@ const test=base.extend<{readOnlyGuard:void}>({readOnlyGuard:[async({context},use
 test('homepage showcases four featured projects without horizontal overflow',async({page})=>{
  const response=await page.goto('/');expect(response?.status()).toBe(200);
  await expect(page.locator('.main-project')).toHaveCount(4);
- for(const path of ['order-once','claim-twice','settlementlab','agent-reliability-lab'])await expect(page.locator(`.main-project-art[href="/engineering/${path}"]`)).toHaveCount(1);
+ for(const path of ['order-once','claim-twice','settlementlab','agent-reliability-lab']){
+  const project=page.locator('.main-project').filter({has:page.locator(`h3 a[href="/engineering/${path}"]`)});
+  await expect(project.locator('h3 a')).toBeVisible();
+  await expect(project.locator('.project-result')).toContainText('Recorded · Synthetic');
+  await expect(project.getByRole('link',{name:'Inspect tested result →'})).toHaveAttribute('href',`/engineering/${path}#evidence`);
+ }
  await expect(page.locator('#contact').getByRole('link',{name:/Engineering challenges/})).toHaveAttribute('href',/^mailto:/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -47,8 +52,9 @@ test('recorded engineering proof remains usable without a backend call',async({p
 
 test('hyphenated book search finds the real title',async({page})=>{
  await page.goto('/study/reading');
- await page.getByText('Looking for a particular book?',{exact:true}).click();
- await page.getByRole('searchbox',{name:'Find a book'}).fill('Melville Moby-Dick');
+ const search=page.getByRole('searchbox',{name:'Find a book'});
+ await expect(search).toBeVisible();
+ await search.fill('Melville Moby-Dick');
  await expect(page.getByRole('article',{name:'Moby Dick',exact:true})).toBeVisible();
  await expect(page.getByRole('link',{name:'Read Moby Dick',exact:true})).toHaveAttribute('href','/study/reading/2701');
 });
