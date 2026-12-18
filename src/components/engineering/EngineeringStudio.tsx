@@ -6,6 +6,7 @@ import { caseDiscussions } from "@/lib/case-discussion";
 import Link from "next/link";
 import { projects } from "@/lib/portfolio-projects";
 import ProjectTrustWorkbench from "@/components/engineering/ProjectTrustWorkbench";
+import RetryComparison from "./RetryComparison";
 import EngineeringLearningGuide from "@/components/engineering/EngineeringLearningGuide";
 
 const QADashboard = dynamic(() => import("@/components/QADashboard"));
@@ -133,7 +134,7 @@ export default function EngineeringStudio({
             )}
             <p>Explore the work. Follow the evidence. Try the tools.</p>
           </div>
-          <div className="studio-intro-aside">
+          {fullPage ? <RetryComparison/> : <div className="studio-intro-aside">
             <p>
               From a repository to a recorded result. <br />
               One place to understand how the work fits together.
@@ -143,7 +144,7 @@ export default function EngineeringStudio({
                 Open the full Studio <span aria-hidden="true">↗</span>
               </Link>
             )}
-          </div>
+          </div>}
         </div>
         <nav className="studio-nav" aria-label="Engineering Studio navigation">
           {fullPage && <a href="#start-here"><span>00</span> Start</a>}
@@ -157,7 +158,6 @@ export default function EngineeringStudio({
             <span>03</span> Tools
           </a>
         </nav>
-        {fullPage && <EngineeringLearningGuide />}
         <section
           id="case-studies"
           className="studio-section"
@@ -216,6 +216,7 @@ export default function EngineeringStudio({
             instructions, and its limitations.
           </p>
         </section>
+        {fullPage && <EngineeringLearningGuide />}
         <section
           id="projects"
           className="studio-section"

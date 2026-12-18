@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
-test('Studio offers three choices and names the work to continue',async({page})=>{
+test('Studio offers four choices and names the work to continue',async({page})=>{
  await page.addInitScript(()=>{localStorage.setItem('dai-reading-library-v1',JSON.stringify({version:1,positions:{11:{section:2,updatedAt:Date.now()-1000}}}));localStorage.setItem('preserved-work','unchanged');});
- await page.goto('/study');await expect(page.getByRole('navigation',{name:'Choose your next step'}).getByRole('link')).toHaveCount(3);
- await expect(page.locator('.studio-resume-context strong')).not.toBeEmpty();await expect(page.getByRole('link',{name:'Continue learning',exact:true})).toHaveAttribute('href','/study/reading/11');
+ await page.goto('/study');await expect(page.getByRole('navigation',{name:'Choose your next step'}).getByRole('link')).toHaveCount(4);
+ await expect(page.locator('.studio-resume-context strong')).not.toBeEmpty();await expect(page.getByRole('link',{name:/^Continue learning in /})).toHaveAttribute('href','/study/reading/11');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await page.screenshot({path:'artifacts/dai-priorities/studio-phone.png',fullPage:true});expect(await page.evaluate(()=>localStorage.getItem('preserved-work'))).toBe('unchanged');
 });

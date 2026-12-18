@@ -1,8 +1,14 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import ProjectScreenshot from '../ProjectScreenshot';
 import { projectStories } from '@/lib/signature-experience';
 import { fieldNotes, showcaseProjects } from '@/lib/main-showcase';
+
+const highlights: Record<string, [string, string]> = {
+  playwright: ["200 → 201", "Under the injected fault the retry returned a new order ID."],
+  healthcare: ["2 deliveries · 1 claim", "After a lost acknowledgement, the same claim came back with HTTP 201."],
+  settlement: ["Balanced · rejected", "Both cash legs changed together. The ledger balanced, but the amount disagreed with the accepted trade."],
+  "agent-reliability": ["11/12 → 10/12", "Citation support fell with evidence handoff. The default stayed unchanged."],
+};
 
 const previewScope: Record<string, { shows: string; limit: string }> = {
   playwright: {
@@ -56,14 +62,16 @@ export function FlagshipProjects() {
         <div className="main-project-grid">
           {showcaseProjects.slice(0, 4).map((project) => (
             <article className={`main-project${project.id === 'agent-reliability' ? ' main-project-featured' : ''}`} key={project.id}>
-              <Link href={project.href} className="main-project-art" aria-label={`Explore ${project.title}`}><Image src={project.image} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 25vw" /></Link>
               <div className="main-project-copy">
-                <p className="main-small project-decision-identity">{projectStories[project.id as keyof typeof projectStories]?.decision}</p>
-                <ProjectScreenshot src={project.image} title={project.title} demonstrates={previewScope[project.id]?.shows} limitation={previewScope[project.id]?.limit} />
-                <Link className="quiet-evidence-link" href={`${project.href}#evidence`}>Inspect tested result →</Link>
                 <p className="atlas-eyebrow">{project.group}</p>
-                <p className="main-small">{project.id === 'agent-reliability' ? 'V4.2 viewer preview · opens on a V1 recorded investigation.' : 'Project preview · inspect the recorded test to assess behavior.'}</p>
-                <h3>{project.question}</h3><p>{project.detail}</p>
+                <h3><Link href={project.href}>{project.question}</Link></h3>
+                <div className="project-result">
+                  <span>Recorded · Synthetic</span>
+                  <strong>{highlights[project.id][0]}</strong>
+                  <p>{highlights[project.id][1]}</p>
+                </div>
+                <Link className="quiet-evidence-link" href={`${project.href}#evidence`}>Inspect tested result →</Link>
+                <ProjectScreenshot src={project.image} title={project.title} demonstrates={previewScope[project.id]?.shows} limitation={previewScope[project.id]?.limit} />
                 <details className="main-project-story"><summary>Problem, decision, evidence &amp; limitation</summary>
                   {projectStories[project.id as keyof typeof projectStories] && <dl><dt>Problem</dt><dd>{projectStories[project.id as keyof typeof projectStories].problem}</dd><dt>Decision</dt><dd>{projectStories[project.id as keyof typeof projectStories].decision}</dd><dt>Evidence</dt><dd>{projectStories[project.id as keyof typeof projectStories].evidence}</dd><dt>Limitation</dt><dd>{projectStories[project.id as keyof typeof projectStories].limit}</dd></dl>}
                 </details>

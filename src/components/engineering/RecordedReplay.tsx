@@ -19,12 +19,20 @@ export default function RecordedReplay() {
         <div>
           <p className="atlas-eyebrow">SEE WHAT BREAKS / RECORDED EVIDENCE</p>
           <h2 id="replay-title">The same request.<br />A different outcome.</h2>
-          <p>A checkout response can look successful while creating a second order. Switch between captured results to inspect the difference.</p>
+          <p>A checkout response can look successful while creating a second order. Compare the identity returned in each recorded run.</p>
           <p className="main-small">Recorded local execution · Authored offline scenario · Synthetic data · PostgreSQL · No live execution or model call on this page.</p>
           <Link href="/engineering/order-once#evidence">Follow the complete evidence →</Link>
           <EvidenceReceipt kind="Historical recorded comparison" performed="A bundled comparison of a healthy checkout and a seeded duplicate-replay fault." notPerformed="No checkout request, database, model or cloud service is executed by switching these recorded views." source="/evidence/order-once.json" sourceLabel="Inspect the original record" recordedAt={recorded.generatedAt} />
         </div>
         <div className="main-replay-panel">
+          <table className="retry-table">
+            <caption>Recorded checkout retries</caption>
+            <thead><tr><th scope="col">On retry</th><th scope="col">Healthy</th><th scope="col">Defect</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">HTTP status</th>{[replay.control,replay.faulty].map((run,i)=><td key={i}>{run.at(-1)!.actual.status}</td>)}</tr>
+              <tr><th scope="row">Order ID</th>{[replay.control,replay.faulty].map((run,i)=><td key={i}>{run.at(-1)!.actual.sameOrder?"Same":"Changed"}</td>)}</tr>
+            </tbody>
+          </table>
           <div className="main-segments" role="group" aria-label="Recorded checkout scenario">
             <button aria-pressed={!fault} onClick={() => setFault(false)}>Healthy control</button>
             <button aria-pressed={fault} onClick={() => setFault(true)}>Injected defect</button>

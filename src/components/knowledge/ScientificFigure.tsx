@@ -16,6 +16,12 @@ export default function ScientificFigure({kind,compact=false}:{kind:string;compa
   'goldin-award':{year:'2023',title:'A reconstructed long-run history of work',desc:'A conceptual U-shaped curve shows market participation changing across historical periods.',caption:'Schematic only; it does not reproduce Goldin’s data or estimate.',motif:'goldin'},
   'institutions-award':{year:'2024',title:'Institutions shape incentives over time',desc:'Rules, public participation and opportunity form connected layers in a historical comparison.',caption:'Conceptual illustration of institutions and prosperity; not country-level data.',motif:'institutions'},
  };
+ if(kind==='penicillin-award')return <figure className={'knowledge-figure penicillin-people'+(compact?' knowledge-figure-compact':'')}>
+   <div className="penicillin-roll"><span>MEDICINE · 1945</span><strong>Penicillin</strong>
+   <dl><div><dt>Alexander Fleming</dt><dd>Observed bacterial inhibition around mould.</dd></div>
+   <div><dt>Ernst Chain</dt><dd>Investigated extraction and purification.</dd></div>
+   <div><dt>Howard Florey</dt><dd>Led the Oxford team’s experimental and clinical work.</dd></div></dl></div>
+   <figcaption>Three laureates in a wider collaboration. The roles overlapped.</figcaption></figure>;
  const expanded=expandedVisuals[kind];
  if(expanded){
   const motif=expanded.motif;

@@ -11,8 +11,8 @@ export default function CollectionEntrance({collection}:{collection:Collection})
   const card=(s:Story,i:number)=><article className="knowledge-story-card" key={s.slug}>
     <Link className="knowledge-card-visual" href={storyHref(s)}><ScientificFigure kind={s.visual} compact/></Link>
     <div className="knowledge-card-copy"><p className="knowledge-kicker">{String(i+1).padStart(2,'0')} / {s.topic}</p>
-      <h3><Link href={storyHref(s)}>{s.title} <span aria-hidden="true">↗</span></Link></h3>
-      <p>{s.dek}</p><div className="knowledge-card-question"><span>QUESTION TO CARRY</span><p>{s.question}</p></div><div className="knowledge-card-meta"><span>{s.period}</span><span>About {readingMinutes(s)} min</span></div>
+      <h3><Link href={storyHref(s)}>{s.name} <span aria-hidden="true">↗</span></Link></h3>
+      <p className="story-subtitle">{s.title}</p><p>{s.dek}</p><div className="knowledge-card-question"><span>QUESTION TO CARRY</span><p>{s.question}</p></div><div className="knowledge-card-meta"><span>{s.period}</span><span>About {readingMinutes(s)} min</span></div>
       <Link className="knowledge-text-link" href={storyHref(s)}>Explore this question →</Link>
     </div>
   </article>;
@@ -24,8 +24,8 @@ export default function CollectionEntrance({collection}:{collection:Collection})
       <a className="knowledge-primary" href="#opening-stories">Explore the stories <span aria-hidden="true">↓</span></a>
       <p className="knowledge-small">{selected.length} researched {discovery?'investigations':'award histories'} · Across {discovery?'science and history':'five Nobel categories + Economic Sciences'} · Read at your own pace</p>
     </div><div className="knowledge-entrance-art">{discovery?<ScientificFigure kind="penicillin"/>:<div className="knowledge-award-poster" aria-label="Eighteen award histories across five Nobel Prize categories and Economic Sciences"><p>IDEAS / EVIDENCE / RECOGNITION</p><div><span>{selected.length}</span><p>AWARD HISTORIES<br/><strong>Six fields · Eighteen stories</strong></p></div><p>THE ACHIEVEMENT IS LARGER THAN THE MOMENT OF RECOGNITION.</p></div>}</div></header>
-    <section className="knowledge-opening" id="opening-stories" aria-labelledby="opening-title">
-      <div className="knowledge-section-heading"><div><p className="knowledge-kicker">STEP 1 / START HERE</p><h2 id="opening-title">{discovery?'Follow the evidence across disciplines.':'Choose a story to begin.'}</h2></div>
+    <section className="knowledge-opening" id="opening-stories" aria-labelledby={discovery?"opening-title":"nobel-tools-title"}>
+      <div className="knowledge-section-heading" hidden={!discovery}><div><p className="knowledge-kicker">STEP 1 / START HERE</p><h2 id="opening-title">{discovery?'Follow the evidence across disciplines.':'Choose a story to begin.'}</h2></div>
         <p>{discovery?'Follow the observation, the people and the work needed to turn a promising idea into a reliable claim.':'Move across five Nobel categories and Economic Sciences, with different kinds of achievement. Each study pairs the official award record with historical context, named contributors, evidence and the questions that remain.'}</p>
       </div>
       {discovery?<><KnowledgeCollectionResume collection="discoveries"/><div className="knowledge-story-grid">{selected.map(card)}</div></>:<NobelCollectionTools stories={selected.map(story=>({...story,sourceTitles:storyReferences(story).map(id=>references[id]?.title||'')}))} processLinks={{selection:references['nobel-selection-process'].url,statutes:references['nobel-foundation-statutes'].url}}/>}

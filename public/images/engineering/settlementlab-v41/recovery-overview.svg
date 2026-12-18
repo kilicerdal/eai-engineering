@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1a3947"/><stop offset="1" stop-color="#061420"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif" fill="#eddfc5">
+<text x="54" y="62" font-size="24" letter-spacing="3">SETTLEMENTLAB  /  FOUR-TRADE DRILL</text>
+<text x="51" y="129" font-family="Georgia,serif" font-size="56">One batch, two workers.</text>
+<path d="M60 176H900" stroke="#b79870" stroke-width="3"/>
+<path d="M477 157V344" stroke="#94adb5" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="67" cy="176" r="11" fill="#ffa37b"/><circle cx="544" cy="176" r="11" fill="#79dbbe"/>
+<g font-size="26" letter-spacing="2"><text x="54" y="227" fill="#ffa37b">02s / INTERRUPTION</text><text x="532" y="227" fill="#79dbbe">04s / RECOVERY</text></g>
+<g font-size="35" fill="white"><text x="54" y="282">Worker exits</text><text x="54" y="325">before commit</text><text x="532" y="282">New worker</text><text x="532" y="325">settles once</text></g>
+</g></svg>

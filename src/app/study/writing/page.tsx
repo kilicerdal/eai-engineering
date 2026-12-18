@@ -359,7 +359,8 @@ export default function WritingStudioPage() {
   }, []);
 
   useEffect(() => {
-    if (!ready || essayPaused.current) return;
+    if (!ready || essayPaused.current || (!essayCopy.current && !content.trim() && title==="Untitled Essay")) return;
+    if (essayCopy.current === JSON.stringify({ title, content })) return;
     try {
       essayCopy.current = writeStudyCopy(localStorage, STORAGE_KEY, essayCopy.current, { title, content });
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -944,7 +945,7 @@ export default function WritingStudioPage() {
 
   function applyTemplate(template: string) {
     const start=editor.current?.selectionStart??content.length,end=editor.current?.selectionEnd??start;
-    setContent(content.slice(0,start)+(start>0?"\n\n":"")+template+(end<content.length?"\n\n":"")+content.slice(end));setTemplatesOpen(false);
+    setContent(content.slice(0,start)+(start>0?"\n\n":"")+template+(end<content.length?"\n\n":"")+content.slice(end));setTemplatesOpen(false);requestAnimationFrame(()=>editor.current?.focus());
   }
 
   return (
@@ -953,11 +954,11 @@ export default function WritingStudioPage() {
       <section className="writing-hero mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-5 px-6 pt-10">
         <div><p className="text-xs font-semibold tracking-widest text-cyan-300">THE WRITING ROOM</p><h1 className="mt-3 text-4xl">dAI Writing Studio</h1><p className="mt-3 text-sm text-slate-400">Write with confidence. Think critically. Improve your work.</p><StudyGuide section="Writing Studio">Start with a template or write in the editor. Ask for feedback on a specific issue, such as whether your evidence supports your argument. Revise your draft and download it when ready.</StudyGuide></div>
         {feedbackWarning && <p role="status">{feedbackWarning}</p>}
-        <button type="button" disabled={!ready} onClick={downloadEssay} className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950">Download Essay ↓</button>
+
       </section>
 
       <div className="writing-workspace mx-auto max-w-7xl px-6 py-8">
-        <details className="writing-templates mb-6 rounded-2xl border border-white/10 bg-[#111a2b] p-5" open={!content.trim()||templatesOpen} onToggle={e=>{if(content.trim())setTemplatesOpen(e.currentTarget.open);}}>
+        <details className="writing-templates mb-6 rounded-2xl border border-white/10 bg-[#111a2b] p-5" open={templatesOpen} onToggle={e=>setTemplatesOpen(e.currentTarget.open)}>
           <summary className="mb-3 cursor-pointer text-sm font-semibold text-slate-200">Start with a Writing Template</summary>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -981,6 +982,7 @@ export default function WritingStudioPage() {
           </div>
         </details>
 
+
         <WritingWorkbench title={title} content={content} ready={ready} busy={aiLoading} brief={brief} onBrief={setBrief} onLoad={(t,c)=>{setTitle(t);setContent(c);}} onRecheck={handleRecheck}/>
         <div className="writing-columns grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(400px,1fr)]">
           <section className="writing-editor-panel overflow-hidden rounded-2xl border border-white/10 bg-[#111a2b]">
@@ -998,7 +1000,7 @@ export default function WritingStudioPage() {
                 <span>{wordCount} words</span>
                 <span>{characterCount} characters</span>
                 <span>
-                  {essayWarning ? <strong role="status">{essayWarning}</strong> : savedAt ? `Saved: ${savedAt}` : "Preparing editor…"}
+                  {essayWarning ? <strong role="status">{essayWarning}</strong> : !ready ? "Preparing editor…" : content.trim() ? (savedAt ? `Saved at ${savedAt}` : "Saved in this browser") : "Ready to write"}
                 </span>
               </div>
             </div>
@@ -1011,10 +1013,11 @@ export default function WritingStudioPage() {
               value={content}
               onChange={(event) => setContent(event.target.value)}
               aria-label="Essay content"
-              placeholder="Start writing your essay here..."
+              placeholder="What do you want your reader to understand? Begin with one sentence."
               spellCheck
               className="writing-editor min-h-[320px] w-full resize-y bg-transparent p-6 text-base leading-8 text-slate-100 outline-none placeholder:text-slate-500"
             />
+            {content.trim() && <div className="p-4"><button type="button" disabled={!ready} onClick={downloadEssay} className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950">Download Essay ↓</button></div>}
           </section>
 
           <aside className="writing-coach rounded-2xl border border-white/10 bg-[#111a2b] p-6"><button type="button" onClick={returnToEditor} className="mb-5 rounded-lg border border-white/20 px-3 py-2 text-sm">Return to editor ↑</button>

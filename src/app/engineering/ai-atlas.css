@@ -64,3 +64,16 @@
 @media(max-width:760px){#about.ai-philosophy .intro.philosophy-editorial{grid-template-columns:minmax(0,1fr);padding:48px 0 32px;gap:30px}#about.ai-philosophy .philosophy-editorial h2{font-size:38px;max-width:580px}#about.ai-philosophy .philosophy-summary{font-size:14px!important}#about.ai-philosophy .philosophy-principles{padding:0 18px}#about.ai-philosophy .philosophy-principles>a{padding:20px 0;gap:12px}#about.ai-philosophy .philosophy-principles h3{font-size:22px}#about.ai-philosophy .philosophy-bridge>p:not(.eyebrow){font-size:24px}}
 /* Keep filter labels readable throughout selection; avoid interpolating dark text over a dark surface. */
 #about.ai-philosophy .filters button{transition:none;min-height:44px}
+
+.ai-philosophy .atlas-request{border-block:1px solid #e0c08d60;padding:14px 0;margin:12px 0}
+.ai-philosophy .atlas-request strong{display:block;font:21px/1.3 Georgia;color:#f3e4ce;margin:0 0 12px}
+.ai-philosophy .atlas-request ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.ai-philosophy .atlas-request button{border:1px solid #8c785e;padding:8px;background:#0c1d2c;color:#efcf9b;cursor:pointer}
+.ai-philosophy .atlas-request button[aria-pressed=true]{background:#efcf9b;color:#0c1d2c}
+.ai-philosophy .atlas-request p{font-size:16px;line-height:1.55}
+@media(max-width:760px){.ai-philosophy .atlas .map-tracing{max-height:260px;overflow:auto}.ai-philosophy .atlas-request button{min-height:44px}}
+
+
+.ai-philosophy .engineer-drawing{margin:0;width:100%;background:radial-gradient(ellipse at 50% 35%,#21465b,#0c2433 74%);padding-bottom:20px}
+.engineer-drawing svg{width:100%;display:block}
+.ai-philosophy .engineer-drawing figcaption{padding-inline:5.5%;font-size:15px}

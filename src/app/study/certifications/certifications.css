@@ -44,3 +44,16 @@
 .cert-choice-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
 .cert-choice-comparison section {min-width:0;padding:1rem;border:1px solid var(--cert-line, #53616c);border-radius:.5rem;overflow-wrap:anywhere;}
 @media(max-width:640px){.cert-choice-comparison{grid-template-columns:1fr;}}
+
+.cert-studio .cert-path-heading[data-track=cloud-practitioner]{background:#0b2030;padding:clamp(16px,3vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.cert-path-heading .cloud-example{grid-column:2;grid-row:1/4;border-inline-start:2px solid #d9b879;padding-inline-start:18px}
+.cert-studio .cloud-example p{font:22px/1.25 Georgia;color:#f6e9d6;margin:0 0 15px}
+.cloud-example div{display:grid;grid-template-columns:28% 1fr;gap:8px;background:#193e4b;padding:12px;margin-block:4px;font-size:14px}
+.cloud-example div+div{background:#182c42}
+.cloud-example span,.cert-studio .cloud-example a{color:#f4cf93}
+.cloud-example a{display:inline-block;padding:12px 0}
+@media(max-width:760px){
+ .cert-studio .cert-path-heading[data-track=cloud-practitioner]{display:block;margin:0 0 12px}
+ .cert-studio .cert-path-heading[data-track=cloud-practitioner] h1{font-size:34px;margin:10px 0 16px}
+ .cert-path-heading .cloud-example{border:0;padding:0}
+}

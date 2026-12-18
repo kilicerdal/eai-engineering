@@ -53,6 +53,15 @@ export default function AgentReliabilityLab() {
               <p className="atlas-eyebrow">AI SYSTEMS ASSURANCE · {source.tag}</p>
               <h1 id="lab-heading">{title}</h1>
               <p>I built a synthetic order-processing system, an AI investigator, and a separate evaluator that checks the diagnosis against the recorded evidence. I added scoped MCP tools and an operator approval step for restarting the worker.</p>
+              <aside className="handoff-decision">
+                <strong>Why I kept the existing default</strong>
+                <p>Both approaches identified the cause in {restart.cause_correct}/{restart.runs} synthetic runs. With evidence handoff, supported answers fell from {restart.supported}/{restart.runs} to {handoff.supported}/{handoff.runs}. That gave me too little reason to switch.</p>
+                <a href="#evidence-handoff">See the handoff comparison ↓</a>
+                </aside>
+              <aside className="prompt-outcome">
+                <strong>Separate prompt evaluation</strong>
+                <p>Grounded diagnoses rose from {baseline.strict_pass}/{baseline.runs} to {recovery.strict_pass}/{recovery.runs} with recovery guidance. Each prompt ran {evaluation.repeats} times on each of {evaluation.incidents} synthetic incidents. <a href={`${viewer}#failed-trial-invoice-window/recovery/3`}>Inspect a failed diagnosis ↗</a></p>
+              </aside>
               <div className="lab-links">
                 <a href={viewer} className="lab-primary">Open the live evidence viewer <span aria-hidden="true">↗</span></a>
                 <a href={source.repository}>View GitHub repository <span aria-hidden="true">↗</span></a>
@@ -62,7 +71,7 @@ export default function AgentReliabilityLab() {
             </div>
             <figure className="lab-preview">
               <a href={viewer} aria-label="Open the recorded viewer shown in the screenshot">
-                <Image src={preview} width={1440} height={1000} sizes="(max-width: 760px) 90vw, 550px" alt="V4.2.0 recorded evidence viewer showing its V1 worker incident capture, evaluation navigation, and current diagnosis scorecard" />
+                <Image loading="eager" src={preview} width={1440} height={1000} sizes="(max-width: 760px) 90vw, 550px" alt="V4.2.0 recorded evidence viewer showing its V1 worker incident capture, evaluation navigation, and current diagnosis scorecard" />
               </a>
               <figcaption>V4.2.0 viewer capture built from the tagged release. It opens on a V1 recorded investigation; use the navigation to explore the later evaluation, blind review, comparison, escalation and approval evidence.</figcaption>
             </figure>

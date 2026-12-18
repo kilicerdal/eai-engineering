@@ -17,6 +17,6 @@ export default function HomeJumpNav(){
   targets.forEach(target=>observer.observe(target));
   return()=>{window.removeEventListener('hashchange',sync);observer.disconnect();};
  },[]);
- function focusTarget(event:MouseEvent<HTMLElement>){const link=(event.target as HTMLElement).closest('a');const href=link?.getAttribute('href');if(href?.startsWith('#'))requestAnimationFrame(()=>{const target=document.getElementById(href.slice(1));if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}});}
+ function focusTarget(event:MouseEvent<HTMLElement>){const link=(event.target as HTMLElement).closest('a');const href=link?.getAttribute('href');if(href?.startsWith('#'))requestAnimationFrame(()=>{const target=document.getElementById(href==='#artwork'?'problem-entry':href.slice(1));if(target)target.closest('details.quiet-chapter')?.setAttribute('open','');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}});}
  return <nav className="home-jump-nav" aria-label="Homepage sections" onClick={focusTarget}><span>Jump to</span>{sections.map(([id,label])=><a key={id} href={`#${id}`} aria-current={active===id?'location':undefined}>{label}</a>)}</nav>;
 }

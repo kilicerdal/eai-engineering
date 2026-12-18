@@ -226,7 +226,7 @@
 @media(min-width:761px) and (max-width:1400px){.eai-study-studio .studio-nav{flex-wrap:wrap;gap:8px}.eai-study-studio .studio-nav nav{width:100%;justify-content:space-between;gap:12px;flex-wrap:wrap}}
 @media(max-width:760px){.eai-study-studio .studio-mobile-shortcuts{gap:4px 14px;flex-wrap:wrap}.eai-study-studio .studio-mobile-shortcuts a[aria-current]{color:#edc578;text-decoration:underline;text-underline-offset:5px}}
 .eai-study-studio .studio-mobile-shortcuts a:focus-visible,.eai-study-studio .studio-nav nav a:focus-visible,.eai-study-studio .studio-nav summary:focus-visible{outline:2px solid #edc578;outline-offset:4px;border-radius:2px;}
-.eai-study-studio .studio-skip-link{position:absolute;z-index:1000;left:16px;top:-120px;padding:12px 16px;background:#f4e6c8;color:#10202c;border:2px solid #8a6129;border-radius:4px;font-weight:700}.eai-study-studio .studio-skip-link:focus{top:12px}
+.eai-study-studio .studio-skip-link{position:absolute;z-index:1000;left:16px;top:12px;transform:translateY(calc(-100% - 100vh));padding:12px 16px;background:#f4e6c8;color:#10202c;border:2px solid #8a6129;border-radius:4px;font-weight:700}.eai-study-studio .studio-skip-link:focus{position:fixed;transform:none}
 
 /* Shorter first visits: the room choices follow the introduction directly. */
 .eai-study-studio .studio-intro-details{margin:14px 0;max-width:640px;font-size:16px}
@@ -278,3 +278,40 @@
 .eai-study-studio .study-resume-shortcut{align-items:center;}
 @media(max-width:900px){.eai-study-studio .studio-start-choices{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.eai-study-studio .studio-start-choices{grid-template-columns:minmax(0,1fr);}}
+
+@media(max-width:760px){
+ .eai-study-studio main .studio-hero:has(.studio-hero-copy),.eai-study-studio .studio-hero:has(.studio-hero-image){display:flex;flex-direction:column;min-height:0;height:auto;padding:0;background:#081827}
+ .eai-study-studio .studio-hero .studio-nav-overlay{position:relative;inset:auto;order:-2;width:100%}
+ .eai-study-studio .studio-hero img.studio-hero-image{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;order:-1;opacity:1}
+ .eai-study-studio .studio-hero .studio-hero-shade{display:none}
+ .eai-study-studio .studio-hero .studio-hero-copy{margin:0;padding:22px;width:100%;max-width:none}
+ .eai-study-studio .studio-hero .studio-hero-scroll{position:static;transform:none;padding:8px 22px 18px}
+ .eai-study-studio .studio-writing .writing-hero{padding:18px 18px 0}
+ .eai-study-studio .studio-writing .writing-workspace{padding:16px}
+ .eai-study-studio .studio-writing .writing-templates{padding:12px;margin-bottom:4px}
+ .studio-writing .writing-templates summary{margin:0}
+}
+
+
+@media(max-width:760px){
+ .eai-study-studio :is(.studio-writing,.tutor-room,.cert-studio) .studio-nav .studio-mobile-shortcuts{display:none}
+ .eai-study-studio main.studio-writing .writing-hero{padding:10px 16px 4px}
+ .eai-study-studio main.studio-writing .writing-hero h1{margin:6px 0;font-size:30px}
+ .eai-study-studio main.studio-writing .writing-hero p.mt-3{display:none}
+ .eai-study-studio main.studio-writing .writing-workspace{padding-top:4px}
+ .eai-study-studio main.studio-writing .writing-templates{padding:6px 12px}
+ .studio-writing .writing-editor-panel>div:first-child{padding:12px}
+}
+.studio-writing .writing-workspace .writing-workbench:not(:has(details[open])){padding:10px 12px;margin-bottom:12px}
+.studio-writing .writing-workspace .writing-workbench>details>summary{cursor:pointer}
+@media(max-width:760px){
+ .eai-study-studio .studio-home .studio-hero:has(.studio-hero-image) .studio-hero-copy{padding-block:10px 6px}
+ .eai-study-studio .studio-home .studio-hero-copy .studio-intro-details{margin-block:0}
+ .eai-study-studio .studio-home .studio-hero-copy #studio-title{margin-block:6px}
+ .eai-study-studio .studio-home .studio-hero-copy .study-resume-shortcut:not(:has(.studio-resume-context)){padding:4px 14px;margin-block:0 10px}
+ .studio-home .studio-hero .studio-hero-copy .studio-hero-note{margin-block:6px}
+ .studio-home .studio-hero .studio-hero-copy .studio-hero-subtitle{margin-block:8px}
+ .studio-home .studio-hero .studio-hero-copy .study-resume-shortcut{margin-block:4px 16px}
+ .eai-study-studio .studio-home .studio-hero img.studio-hero-image{aspect-ratio:2.15}
+ .eai-study-studio .studio-home .studio-hero .studio-hero-scroll{padding-block:0 12px}
+}

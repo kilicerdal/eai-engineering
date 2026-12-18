@@ -28,6 +28,6 @@ export default function StudyResumeShortcut(){
   queueMicrotask(refresh);window.addEventListener("eai-study-progress-change",refresh);window.addEventListener("storage",refresh);window.addEventListener("focus",refresh);window.addEventListener("dai-browser-save",refresh);
   return()=>{cancelled=true;window.removeEventListener("eai-study-progress-change",refresh);window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh);window.removeEventListener("dai-browser-save",refresh);};
  },[]);
- if(!destination)return <div className="study-resume-shortcut"><a href="/start">Start here <span aria-hidden="true">→</span></a></div>;
+ if(!destination)return <div className="study-resume-shortcut"><a href="/study/art#collection">Explore a painting <span aria-hidden="true">→</span></a></div>;
  return <div className="study-resume-shortcut"><span className="studio-resume-context"><span className="studio-resume-room">{destination.room}</span><strong>{destination.title}</strong><span>{destination.detail}</span></span><a href={destination.href} aria-label={`Continue learning in ${destination.room}: ${destination.title}`}>Continue in {destination.room} <span aria-hidden="true">→</span></a><a href="/study#learning-rooms" className="resume-all-work">Start something new</a><a href="/your-space" className="resume-all-work">All saved work</a></div>;
 }

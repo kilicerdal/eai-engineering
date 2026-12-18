@@ -692,7 +692,22 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
     void sendMessage(active?.draft||"",false,true);
   }
 
-  const composer=(<form onSubmit={handleSubmit} className="tutor-input-row">
+  const composer=(<>
+            <div className="tutor-mode-bar">
+              <label className="tutor-mobile-approach">All modes<select aria-label="Learning approach" value={active?.learning.approach || "guided"} disabled={!hydrated || loading} onChange={event=>changeLearning({approach:event.target.value as LearningProfile["approach"]})}>{Object.entries(learningApproaches).map(([value,item])=><option key={value} value={value}>{item.label}</option>)}</select></label>
+              <div role="group" aria-label="Learning approach" className="flex flex-wrap gap-2">
+                {Object.entries(learningApproaches).slice(0,3).map(([value, item]) => (
+                  <button key={value} type="button" aria-pressed={active?.learning.approach === value} disabled={!hydrated || loading}
+                    onClick={() => changeLearning({ approach: value as LearningProfile["approach"] })}
+                    className={`rounded-lg border px-3 py-2 text-sm transition disabled:opacity-50 ${active?.learning.approach === value ? "border-cyan-300 bg-cyan-300/15 text-cyan-200" : "border-white/15 text-slate-300 hover:border-cyan-400/50"}`}>
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-slate-400">{learningApproaches[active?.learning.approach || "guided"].description}</p>
+            </div>
+
+  <form onSubmit={handleSubmit} className="tutor-input-row">
                 <textarea
                   id="tutor-message-input"
                   disabled={!hydrated || !active}
@@ -712,7 +727,7 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
                 >
                   Send
                 </button>
-              </form>);
+              </form></>);
   return (
     <section ref={workspaceRoot} id="ai-assistant" aria-labelledby="tutor-heading" className={`tutor-v11 border-t border-white/10 py-24 ${dedicated?'tutor-dedicated':''} ${focus?'tutor-focus-active':''} ${wide?'tutor-wide':''}`} style={{'--tutor-font-size':`${textSize}px`} as React.CSSProperties}>
 
@@ -722,10 +737,11 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
           <div className="tutor-heading-row"><TutorHeading id="tutor-heading">Your AI Tutor</TutorHeading><button id="tutor-help-trigger" type="button" className="tutor-how-button" aria-expanded={showTutorHelp} aria-controls="tutor-help-guide" onClick={()=>setShowTutorHelp(!showTutorHelp)}>Tutor guide <span aria-hidden="true">?</span></button></div>
           <p>Ask a question, work through a problem, or review your reasoning.</p>
           {!dedicated&&<Link className="tutor-workspace-link" href={activeId?`/study/tutor?session=${encodeURIComponent(activeId)}`:'/study/tutor'}>Open full workspace ↗</Link>}
-          <TutorReturn/>{dedicated&&<Link className="tutor-workspace-link" href={activeId?`/study?session=${encodeURIComponent(activeId)}#ai-assistant`:'/study#ai-assistant'}>{activeId?'Continue this conversation on the Studio home →':'Open the Tutor on the Studio home →'}</Link>}
+          <TutorReturn/>{dedicated&&active?.messages.some(m=>m.role==="user")&&<Link className="tutor-workspace-link" href={activeId?`/study?session=${encodeURIComponent(activeId)}#ai-assistant`:'/study#ai-assistant'}>{activeId?'Continue this conversation on the Studio home →':'Open the Tutor on the Studio home →'}</Link>}
           {showTutorHelp&&<div id="tutor-help-guide" className="tutor-help-guide" role="region" aria-label="How to use your AI Tutor"><div className="tutor-help-heading"><h3>Start with a question. Build understanding.</h3><button type="button" aria-label="Close tutor guide" onClick={closeTutorHelp}>Close</button></div><ol><li><strong>Tell the tutor what you need.</strong><p>Share a subject, paste a problem or show your attempt. Add your level or goal if useful; you can begin with one question.</p></li><li><strong>Choose how to work.</strong><p><b>Guide me</b> asks guiding questions. <b>Explain</b> clarifies an idea. <b>Quiz me</b> offers practice. <b>Check my work</b> reviews your attempt. <b>Study plan</b> helps structure a goal.</p></li><li><strong>Review your message, then Send.</strong><p>Example prompts only fill your draft. Edit them freely. Follow-up and regeneration buttons request another tutor response.</p></li><li><strong>Keep learning at your pace.</strong><p>Ask for a different explanation, try a fresh question or use Recent sessions to return later. Use New session for a separate topic. To study from a document, <a href="/study/materials">open your personal library</a>.</p></li></ol><p className="tutor-help-saving">Sessions and unsent drafts are saved in this browser. {accountConfigured?<>Choose <a href="/study/account">optional account saving</a> to keep an account copy.</>:"No account is required."} Check important facts and calculations against your materials.</p></div>}
         </div>
         <div className="tutor-focus-shell" onKeyDown={event => { if(event.key === "Escape" && openPanel) { event.preventDefault(); workspaceRoot.current?.querySelector<HTMLButtonElement>(`#tutor-${openPanel}-trigger`)?.focus(); setOpenPanel(null); } }}>
+          {dedicated&&!active?.messages.some(message=>message.role==='user')&&composer}
           <header className="tutor-focus-header">
             <div className="tutor-focus-brand"><StudyGlyph kind="general"/><div><strong>dAI Learning Studio</strong><span>Your learning conversation</span></div></div>
             <div className="tutor-focus-tools">
@@ -734,7 +750,7 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
               <button type="button" disabled={!hydrated || loading} className="tutor-new-session" onClick={()=>{setOpenPanel(null);newConversation();}}>+ New session</button>
             </div>
           </header>
-          {dedicated&&!active?.messages.some(message=>message.role==='user')&&composer}
+
           {localPreviewOnly&&<p className="tutor-preview-notice" role="status">Local preview · Learning tools and saving are ready. Live tutor replies require the AI service configuration used by the live site. Your draft stays here.</p>}
           <details className="tutor-display-drawer"><summary>Reading & explanation settings</summary><div className="tutor-comfort-bar" aria-label="Tutor reading controls"><button id="tutor-focus-toggle" aria-pressed={focus} onClick={()=>setFocus(!focus)}>{focus?'Exit Focus mode':'Focus mode'}</button><button aria-label="Smaller tutor text" disabled={textSize<=16} onClick={()=>{const size=Math.max(16,textSize-2);setTextSize(size);rememberPreferences({textSize:size});}}>A−</button><span aria-live="polite">{textSize}px</span><button aria-label="Larger tutor text" disabled={textSize>=24} onClick={()=>{const size=Math.min(24,textSize+2);setTextSize(size);rememberPreferences({textSize:size});}}>A+</button><button className="tutor-width-toggle" aria-pressed={wide} onClick={()=>{setWide(!wide);rememberPreferences({wide:!wide});}}>{wide?'Comfortable width':'Wider conversation'}</button><label>Explanation<select aria-label="Explanation depth" disabled={!hydrated||loading} value={active?.learning.depth||'default'} onChange={e=>changeLearning({depth:e.target.value==='default'?undefined:e.target.value as LearningProfile['depth']})}><option value="default">Automatic · concise</option><option value="quick">Quick explanation</option><option value="steps">Step by step</option><option value="deep">Go deeper</option></select></label></div></details>
           {openPanel === "history" && <section id="tutor-session-history" aria-label="Recent sessions" className="tutor-focus-panel">
@@ -835,20 +851,6 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
             {storageWarning&&<p className="goal-notice" role="status">{storageWarning} <button type="button" onClick={downloadSessions}>Download session backup</button></p>}
             {active&&<details className="tutor-continuity-preview"><summary>What the tutor can use {active.useContinuity===false?"· extra context off":`· ${earlier.length} earlier excerpts${savedCheck?" + saved feedback":""}`}</summary><p>Recent messages, your selected level and current goal are sent with your question. Earlier excerpts stay within this session. Saved checks must match its exact objective and source version; excerpts may be shortened.</p>{active.useContinuity!==false?<>{active.continuityNote&&<div><strong>Your carry-forward note</strong><p>{active.continuityNote}</p></div>}{earlier.map((item,index)=><div key={index}><strong>{item.role==="user"?"Your earlier words":"Earlier tutor response · may contain mistakes"}</strong><p>{item.content}</p></div>)}{savedCheck&&<div><strong>Latest matching check · {checkLabel(savedCheck)} · {checkReviewMethod(savedCheck)}</strong><p>{savedCheck.result.reasoningGap}</p><p>{savedCheck.result.nextStep}</p></div>}{savedPractice.length>1&&<div><strong>{savedPractice.length} matching practice checks</strong><p>The tutor can compare these attempts for this same objective and source version. Matching outcomes alone do not establish the same misconception.</p>{savedPractice.map(c=><p key={c.id}>{checkLabel(c)} · {c.question.question.slice(0,180)}</p>)}</div>}{!active.continuityNote&&!earlier.length&&!savedCheck&&<p>No extra context yet. Add a carry-forward note in Session settings when useful.</p>}</>:<p>Your extra context is off for this session. Change this in Session settings.</p>}</details>}
             {active && active.title !== "New conversation" && <div className="tutor-context-strip"><span>CURRENT SESSION</span><strong>{active.title}</strong>{active.learning.goal && <p>{active.learning.goal}</p>}{practice && <a href="#chat-understanding-check">Check my understanding ↓</a>}{active.checkpoint && <a href="#lesson-understanding-check">Check understanding ↓</a>}</div>}
-            <div className="tutor-mode-bar">
-              <label className="tutor-mobile-approach">Learning approach<select aria-label="Learning approach" value={active?.learning.approach || "guided"} disabled={!hydrated || loading} onChange={event=>changeLearning({approach:event.target.value as LearningProfile["approach"]})}>{Object.entries(learningApproaches).map(([value,item])=><option key={value} value={value}>{item.label}</option>)}</select></label>
-              <div role="group" aria-label="Learning approach" className="flex flex-wrap gap-2">
-                {Object.entries(learningApproaches).map(([value, item]) => (
-                  <button key={value} type="button" aria-pressed={active?.learning.approach === value} disabled={!hydrated || loading}
-                    onClick={() => changeLearning({ approach: value as LearningProfile["approach"] })}
-                    className={`rounded-lg border px-3 py-2 text-sm transition disabled:opacity-50 ${active?.learning.approach === value ? "border-cyan-300 bg-cyan-300/15 text-cyan-200" : "border-white/15 text-slate-300 hover:border-cyan-400/50"}`}>
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-              <p className="text-xs text-slate-400">{learningApproaches[active?.learning.approach || "guided"].description}</p>
-            </div>
-
             {presentedMessages.some(({message})=>message.role==='user')&&<nav className="tutor-conversation-navigation" aria-label="Conversation navigation"><label>Jump to question<select aria-label="Jump to question" value="" onChange={e=>{if(e.target.value)jumpQuestion(Number(e.target.value));}}><option value="">Choose a question</option>{presentedMessages.filter(({message})=>message.role==='user').map(({message,index},i)=><option key={index} value={index}>{i+1}. {message.content.slice(0,80)}</option>)}</select></label><button onClick={focusComposer}>Write a question ↓</button><button onClick={()=>jumpQuestion(active!.messages.findLastIndex(m=>m.role==='user'))}>Back to my question ↑</button><button onClick={()=>{followLatest.current=true;const log=chatContainerRef.current;log?.scrollTo({top:log.scrollHeight,behavior:'instant'});}}>Latest reply ↓</button>{showOlder&&presentedMessages.length>8&&<button onClick={()=>{setShowOlder(false);requestAnimationFrame(()=>{const log=chatContainerRef.current;log?.scrollTo({top:log.scrollHeight});});}}>Collapse older exchanges</button>}</nav>}
             <div
               ref={chatContainerRef}

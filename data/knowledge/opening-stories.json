@@ -2726,8 +2726,8 @@
         "nobel-ligo-background"
       ],
       "lead": [
-        "The 2017 Physics prize recognized Rainer Weiss, Barry Barish and Kip Thorne for decisive contributions to LIGO and the observation of gravitational waves. The first signal, recorded in September 2015, came from two black holes merging far beyond the Milky Way. It was not simply a predicted ripple waiting to be noticed: detecting it required kilometre-scale instruments, extraordinary control of noise, theoretical models and an international scientific collaboration. The award opens a story about how a difficult measurement became a new form of astronomy—and about the many researchers whose work made that measurement credible.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Imagine watching a mirror tremble. A passing truck, movement in the ground or a disturbance inside the instrument could all account for the motion. What would persuade you to look beyond Earth for its cause?",
+        "Now put a second instrument thousands of kilometres away. Compare the shape of the signal in each detector and the interval between them. That comparison is where a noise problem becomes a question about the universe."
       ],
       "sections": [
         {
@@ -2921,8 +2921,8 @@
         "nobel-quantum-background"
       ],
       "lead": [
-        "The 2022 Physics prize recognized experiments with entangled photons that tested Bell inequalities and helped establish quantum information science. The story began as a question about whether quantum mechanics could be a complete description of physical reality. John Clauser built an early test; Alain Aspect improved the experimental design to close important loopholes; Anton Zeilinger and collaborators developed increasingly controlled experiments and demonstrated applications of entanglement. These results do not permit faster-than-light messaging. They show that correlations predicted by quantum theory cannot be explained by the class of local hidden-variable theories tested by Bell’s theorem.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Finding that two envelopes contain matching instructions would hardly be surprising, even if they were opened on different continents. The difficulty begins when the people opening them can independently choose which question to ask.",
+        "Keep track of those choices across many pairs. The pattern of agreement across different settings is the evidence to examine. A single extraordinary coincidence could never carry the argument."
       ],
       "sections": [
         {
@@ -3115,8 +3115,8 @@
         "nobel-mrna-2023"
       ],
       "lead": [
-        "The 2023 Nobel Prize in Physiology or Medicine recognized Katalin Karikó and Drew Weissman for discoveries concerning nucleoside base modifications that enabled effective mRNA vaccines against COVID-19. Messenger RNA had long seemed promising as a way to instruct cells to produce a chosen protein, but unmodified laboratory-made mRNA could trigger inflammatory responses and produce protein inefficiently. Their experiments showed that modified nucleosides could change how cells recognized the message. This was a critical contribution to the vaccine platform—not the only one: delivery systems, antigen design, clinical trials, manufacturing and public investment were also essential.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "A cell can read a message and still react against the material carrying it. For researchers trying to deliver instructions, those two responses made an awkward combination.",
+        "Follow the problem from the message to the receiving cell. Which changes affected recognition of the RNA itself? Which practical problems still had to be solved before that insight could become part of a vaccine?"
       ],
       "sections": [
         {
@@ -3314,8 +3314,8 @@
         "nobel-crispr-background"
       ],
       "lead": [
-        "The 2020 Chemistry prize recognized Emmanuelle Charpentier and Jennifer Doudna for the development of a method for genome editing using CRISPR-Cas9. The system originated in bacterial defense against viruses: guide RNA helps direct a Cas enzyme to matching genetic material. Their collaborative work demonstrated that the molecular components could be simplified and programmed to cut DNA at selected sites. The tool made genetic experiments faster and more accessible, but editing is not the same as a perfectly predictable repair. Its clinical, agricultural and ethical uses demand context-specific evidence and oversight.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Consider two tasks. In one, a bacterium must recognise a returning invader. In the other, a researcher wants to cut a chosen sequence of DNA. What could make the same molecular machinery useful for both?",
+        "The crucial distinction is between selecting an address and making the cut. Trace which component performs each job, then ask what a researcher would need to change to choose another address."
       ],
       "sections": [
         {
@@ -3506,8 +3506,8 @@
         "nobel-battery-advanced"
       ],
       "lead": [
-        "The 2019 Chemistry prize recognized M. Stanley Whittingham, John Goodenough and Akira Yoshino for the development of lithium-ion batteries. The achievement was cumulative: Whittingham demonstrated a high-voltage battery using intercalation chemistry; Goodenough identified a cathode material that raised the voltage; Yoshino developed a safer cell using lithium ions rather than metallic lithium at the anode. Commercialization then required engineering, manufacturing and further materials work. The battery enabled portable electronics and supports electric vehicles and grid storage, while its extraction, recycling, safety and supply-chain impacts remain important questions.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Discharging a battery once is the beginning of the engineering problem. On the next charge the moving ions must find their way back, and the materials that received them must be able to do it again.",
+        "Read the three contributions as a sequence of design decisions. Each changes the constraints facing the next inventor, from the energy available to the stability of the electrodes."
       ],
       "sections": [
         {
@@ -3709,8 +3709,8 @@
         "nobel-protein-background"
       ],
       "lead": [
-        "The 2024 Chemistry prize recognized two advances in protein science. David Baker was awarded for computational protein design: using methods such as Rosetta to create proteins with desired structures and functions. Demis Hassabis and John Jumper were recognized for protein-structure prediction, particularly the development of AlphaFold2, which predicts three-dimensional structures from amino-acid sequences. These achievements address complementary questions—how a protein may fold, and how to design one—not a single solved problem. Their value is substantial for research, while experimental validation, biological context and limits of prediction remain essential.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Start with a chain of amino acids and ask which shape it will adopt. Then turn the question around. Given a shape you want, which sequence might produce it?",
+        "Those directions lead to different tests of success. One invites comparison with an experimentally determined structure. The other asks whether a proposed molecule can actually be made and behave as intended."
       ],
       "sections": [
         {
@@ -3899,8 +3899,8 @@
         "nobel-han-lecture"
       ],
       "lead": [
-        "The Swedish Academy awarded Han Kang the 2024 Nobel Prize in Literature for prose that confronts historical traumas and exposes human vulnerability. Her writing often approaches political violence through intimate experience: the body, family, memory and the boundaries between speech and silence. The prize offers a frame for reading works such as The Vegetarian and Human Acts, but the novels do not function as documentary substitutes for historical records. Their power lies in literary form—voice, structure, image and perspective—and in the ethical pressure they place on readers to consider what can be represented after violence.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Who is allowed to speak about an event, and what does a change of voice do to the reader’s position? These questions become acute when the people most affected can no longer speak for themselves.",
+        "Follow the movement between bodily sensation and public history in Han Kang’s work. A pause or change of perspective can carry an ethical decision that a summary of the plot would leave invisible."
       ],
       "sections": [
         {
@@ -4094,8 +4094,8 @@
         "nobel-ernaux-lecture"
       ],
       "lead": [
-        "Annie Ernaux received the 2022 Literature prize for work that uncovers the roots and social restraints of personal memory. Her books draw on lived experience while resisting the idea that a life is purely private. Class, education, gender, language and historical change shape what can be remembered and how it can be written. Ernaux’s spare style seeks precision and distance rather than conventional confession. That method raises a central question: how can autobiography become social inquiry without claiming to speak for everyone?",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "A remembered expression can tell us who used it, who felt embarrassed by it and what it cost to leave a particular world behind. Read closely and a private recollection starts to disclose the rules of a social class.",
+        "That shift of scale is central to reading Ernaux. Notice when the narrator speaks for herself, when a collective voice enters, and what remains beyond the reach of either."
       ],
       "sections": [
         {
@@ -4286,8 +4286,8 @@
         "nobel-hidankyo-2024"
       ],
       "lead": [
-        "The Norwegian Nobel Committee awarded the 2024 Peace Prize to Nihon Hidankyo, a Japanese grassroots organization of hibakusha—survivors of the atomic bombings of Hiroshima and Nagasaki. Founded in 1956, the organization has gathered testimony, issued appeals and pressed for a world without nuclear weapons. The prize recognized witness as a form of public action: survivors made the human consequences of nuclear weapons harder to abstract away. Their testimony is indispensable, but it is not the only record needed to understand the bombings, their aftermath or nuclear policy.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "A witness describes a place, a moment and a particular loss. An organisation must carry accounts like these into public debate without reducing individual lives to interchangeable illustrations.",
+        "Consider what changes when testimony travels between generations and across borders. The distance between telling a story and sustaining a political movement is part of the achievement being recognised."
       ],
       "sections": [
         {
@@ -4473,8 +4473,8 @@
         "nobel-ican-2017"
       ],
       "lead": [
-        "The 2017 Peace Prize recognized the International Campaign to Abolish Nuclear Weapons (ICAN) for drawing attention to the humanitarian consequences of nuclear weapons and for efforts toward a treaty-based prohibition. ICAN is a coalition, not a single negotiator or government. Its campaign connected advocacy groups, survivors, medical professionals and sympathetic states, helping shift discussion toward the effects of use rather than only the strategic role of arsenals. The Treaty on the Prohibition of Nuclear Weapons was adopted in 2017, but the award did not eliminate nuclear weapons or create universal participation.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Who gets to define the question in a negotiation about nuclear weapons? A government discussing deterrence and a physician describing the consequences of a detonation may be talking about the same weapon in entirely different terms.",
+        "Follow the coalition’s effort to bring humanitarian consequences into the negotiating room. Then distinguish the adoption of a treaty from the harder question of whose behaviour it changes."
       ],
       "sections": [
         {
@@ -4661,8 +4661,8 @@
         "nobel-goldin-background"
       ],
       "lead": [
-        "Claudia Goldin received the 2023 Prize in Economic Sciences for advancing understanding of women’s labour-market outcomes. By assembling historical data across more than two centuries in the United States, she documented a U-shaped pattern in women’s labour-force participation and examined how education, technology, family formation, social expectations and workplace structures shaped change. The work is economic history as well as labour economics: imperfect records must be reconstructed before trends can be interpreted. Goldin’s research helps explain patterns, but it does not reduce the gender pay gap to one cause or imply that a U.S. history represents every country.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "Imagine two records of the same household. One gives the husband’s occupation. Another describes a business in which both spouses work. Which record would enter an economic history of employment?",
+        "The choice matters before a single graph is drawn. As you follow Goldin’s research, ask whether a change in measured participation reflects a change in work, a change in classification, or some of each."
       ],
       "sections": [
         {
@@ -4855,8 +4855,8 @@
         "nobel-institutions-background"
       ],
       "lead": [
-        "The 2024 Prize in Economic Sciences recognized Daron Acemoglu, Simon Johnson and James Robinson for studies of how institutions are formed and affect prosperity. Their influential research asks why countries developed different political and economic rules and how those rules shape incentives over time. One strand uses historical variation in colonial settlement and mortality to investigate institutional persistence. The argument has been influential and contested: measurement, historical interpretation and causal identification matter. The prize recognizes a research programme, not proof that one institutional model guarantees prosperity or that historical patterns can be copied mechanically.",
-        "This study follows the achievement as a sequence of questions and decisions, rather than treating the award as a complete explanation. It reads the official motivation alongside the scientific, literary or historical record, then asks what that record can—and cannot—support."
+        "One country is wealthier than another and has more secure institutions. Which came first? A comparison made today cannot settle the direction of influence.",
+        "The researchers turn to historical differences to investigate that question. Follow the reasoning from the historical comparison to the modern outcome, paying particular attention to what else might have travelled along the same path."
       ],
       "sections": [
         {

@@ -11,3 +11,21 @@ body:has(.signature-case){background:#071723;color:#eee8db}.signature-case{backg
 @media(max-width:600px){.short-doors{grid-template-columns:1fr}.signature-case .short-doors button{display:flex;align-items:center;justify-content:space-between;gap:10px}.short-doors small{margin:0}.short-flow{gap:16px;grid-template-columns:1fr}.short-flow li:not(:last-child):after{content:'↓';right:50%;top:auto;bottom:-23px}.signature-case section{overflow-wrap:anywhere}}
 
 .tutor-display-drawer{margin:8px 0}.tutor-display-drawer>summary{cursor:pointer;color:#dfbd7d;padding:8px 0;min-height:40px}.tutor-dedicated{padding-top:24px!important}.tutor-dedicated .tutor-section-intro{margin-bottom:16px}.tutor-dedicated .tutor-section-intro>p{margin-block:8px}
+
+.threshold .heritage-row:has(#contact) .heritage-row-picture{align-self:start;margin-top:clamp(24px,3vw,52px)}
+.threshold #contact .contact-desk-topics a{padding-block:13px}
+.threshold #contact .contact-desk-topics p{max-width:none}
+.threshold #contact .contact-desk-status:empty{display:none}
+.threshold #contact .contact-desk-proof{display:inline-flex;margin-top:14px}
+.threshold .atlas-dai-invitation .atlas-dai-art img{object-position:78% center}
+@media(max-width:760px){
+ .threshold .heritage-row:has(#contact) .heritage-row-picture{margin-top:0}
+ main.threshold#top .atlas-hero{display:block;padding:calc(74px + 50vw) 0 0;background:#071523}
+ .threshold .atlas-hero img.atlas-landscape{top:68px!important;height:calc(50vw + 6px)!important;object-fit:cover;object-position:center 58%}
+ .threshold .atlas-hero .atlas-hero-shade{display:none}
+ .threshold .atlas-hero .atlas-hero-copy{border:0;padding:22px;background:#071523}
+ .threshold .atlas-hero .atlas-caption{position:static;margin:0;padding:0 22px 16px}
+}
+@media(max-width:760px){
+ .threshold :is(#project-work,#learning,#about,#contact,#meet-the-engineer,#explore-ai-atlas,#recorded-replay){scroll-margin-top:84px}
+}

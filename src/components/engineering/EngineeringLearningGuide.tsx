@@ -190,6 +190,8 @@ function downloadBrief(route: Route) {
 }
 
 export default function EngineeringLearningGuide() {
+  const [expanded, setExpanded] = useState(false);
+  const [path, setPath] = useState(0);
   const [query, setQuery] = useState("");
   const [activeRole, setActiveRole] = useState("reader");
   const [message, setMessage] = useState("");
@@ -230,10 +232,11 @@ export default function EngineeringLearningGuide() {
         <section className="studio-guide-search" aria-labelledby="studio-search-title">
           <h3 id="studio-search-title">Search projects, tools, and concepts</h3>
           <label htmlFor="studio-search">Search the Engineering Studio</label>
-          <input id="studio-search" type="search" maxLength={120} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “retry”, “approval”, or “AI”" aria-describedby="studio-search-help studio-search-status" />
+          <input id="studio-search" type="search" maxLength={120} value={query} onChange={(event) => {setExpanded(false);setQuery(event.target.value);}} placeholder="Try “retry”, “approval”, or “AI”" aria-describedby="studio-search-help studio-search-status" />
           <p id="studio-search-help">Search titles, project skills, and definitions. Words can appear in any order.</p>
-          <p className="studio-guide-status" id="studio-search-status" role="status" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length === 1 ? "result" : "results"}${filtered.length > 8 ? " · showing the first eight" : ""}` : "Search when you have a question in mind."}</p>
-          {query.trim() && filtered.length > 0 && <ul className="studio-search-results">{filtered.slice(0, 8).map((item) => <li key={`${item.type}-${item.title}`}><Link href={item.href}><span>{item.type}</span><strong>{item.title}</strong><small>{item.description}</small></Link></li>)}</ul>}
+          <p className="studio-guide-status" id="studio-search-status" role="status" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length === 1 ? "result" : "results"}${filtered.length > 8 && !expanded ? " · showing the first eight" : ""}` : "Search when you have a question in mind."}</p>
+          {query.trim() && filtered.length > 0 && <>{filtered.length > 8 && <button type="button" aria-expanded={expanded} aria-controls="studio-matches" onClick={()=>setExpanded(!expanded)}>{expanded ? "Show first eight" : `Show all ${filtered.length} results`}</button>}
+          <ul id="studio-matches" className="studio-search-results">{(expanded ? filtered : filtered.slice(0, 8)).map((item) => <li key={`${item.type}-${item.title}`}><Link href={item.href}><span>{item.type}</span><strong>{item.title}</strong><small>{item.description}</small></Link></li>)}</ul></>}
           {query.trim() && filtered.length === 0 && <div className="studio-search-empty"><strong>No matches yet.</strong><p>Try a broader term such as “test,” “evidence,” or “AI.” You can also browse all <Link href="/engineering/projects">projects</Link> or open the <Link href="/engineering/lab">Investigation Lab</Link>.</p></div>}
         </section>
 
@@ -253,11 +256,11 @@ export default function EngineeringLearningGuide() {
 
       <section className="studio-learning-routes" aria-labelledby="learning-routes-title">
         <div className="studio-learning-title"><div><p className="atlas-eyebrow">PROJECT READING PATHS</p><h3 id="learning-routes-title">A clear route through each project.</h3></div><Link href="/engineering/projects">Browse the directory →</Link></div>
-        <div className="studio-route-grid">
-          {routes.map((route) => <article className="studio-route-card" key={route.title}>
+        <label>Choose a reading path <select value={path} onChange={event=>setPath(Number(event.target.value))}>{routes.map((route,index)=><option key={route.title} value={index}>{route.title}</option>)}</select></label>
+        <div className="studio-route-grid" aria-live="polite">
+          {routes.slice(path,path+1).map((route) => <article className="studio-route-card" key={route.title}>
             <p className="studio-small-label">{route.group} · ABOUT {route.minutes} MINUTES</p>
             <h4><Link href={route.href}>{route.title}</Link></h4>
-            <p>{route.outcome}</p>
             <dl><div><dt>Learning outcome</dt><dd>{route.outcome}</dd></div><div><dt>Starting level</dt><dd>{route.level}</dd></div><div><dt>Before you begin</dt><dd>{route.prerequisites}</dd></div><div><dt>Skills in focus</dt><dd>{route.skills.join(" · ")}</dd></div></dl>
             <details><summary>Code-reading route</summary><ol>{route.codeMap.map((step) => <li key={step}>{step}</li>)}</ol>{route.sourceLinks?.length ? <ul className="studio-source-map">{route.sourceLinks.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a><span>{source.description}</span></li>)}</ul> : route.repo && <p><a href={route.repo} target="_blank" rel="noreferrer">Open public repository to follow the map ↗</a></p>}</details>
             <details><summary>Key terms · quick explanations</summary><ul className="studio-inline-glossary">{concepts.filter((concept) => route.skills.some((skill) => `${concept.term} ${concept.tags}`.toLowerCase().includes(skill.toLowerCase()) || skill.toLowerCase().includes(concept.term.toLowerCase().split(" ")[0]))).slice(0, 4).map((concept) => <li key={concept.id}><details><summary>{concept.term}</summary><p>{concept.text}</p><Link href={concept.href}>See the example in context →</Link></details></li>)}</ul><p>Open these definitions here; the example link is optional.</p></details>

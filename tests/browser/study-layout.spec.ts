@@ -288,7 +288,7 @@ test('a damaged lesson handoff is reported once and the materials library reopen
 
 test('reading search combines author and title and preserves saved shelves', async ({page}) => {
  await page.goto('/study/reading');
- await page.getByText('Looking for a particular book?',{exact:true}).click();
+ await expect(page.getByRole('searchbox',{name:'Find a book'})).toBeVisible();
  const search=page.getByRole('searchbox',{name:'Find a book'});
  await search.fill('Melville Moby-Dick');
  await expect(page.getByRole('article',{name:'Moby Dick',exact:true})).toBeVisible();
@@ -772,7 +772,7 @@ test('reading stays available when the saved bookshelf cannot be accessed', asyn
  await page.addInitScript(()=>{const original=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(key==='dai-reading-shelf-v1')throw new DOMException('Storage blocked','SecurityError');return original.call(this,key);};});
  await page.goto('/study/reading');
  await expect(page.getByRole('alert').filter({hasText:'Bookshelf storage is unavailable'})).toBeVisible();
- await page.getByText('Looking for a particular book?',{exact:true}).click();
+ await expect(page.getByRole('searchbox',{name:'Find a book'})).toBeVisible();
  await page.getByRole('searchbox',{name:'Find a book'}).fill('Melville');
  await expect(page.getByRole('link',{name:'Read Moby Dick',exact:true})).toHaveAttribute('href','/study/reading/2701');
  await page.getByRole('button',{name:'Moby Dick',exact:true}).click();
