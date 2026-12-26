@@ -144,7 +144,9 @@ test('homepage section links support keyboard jumps without legacy route redirec
     await navigation.getByRole('link', { name, exact: true }).focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`/#${id}$`));
-    await expect(page.locator(`#${id}`)).toBeFocused();
+    const destination = page.locator(id === 'artwork' ? '#problem-entry' : `#${id}`);
+    await expect(destination).toBeFocused();
+    await expect(destination).toBeInViewport();
     const bounds = await page.locator(`#${id}`).boundingBox();
     expect(bounds).not.toBeNull();
     expect(bounds!.y).toBeGreaterThanOrEqual(50);
