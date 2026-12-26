@@ -42,6 +42,11 @@
 .eai-study-studio .curiosity-preview .curiosity-feed.curiosity-v11{height:auto;max-height:none;min-height:0;overflow:visible;display:flex;flex-direction:column}
 .eai-study-studio .curiosity-preview .curiosity-feed .curiosity-slide{height:auto;max-height:none;min-height:0;overflow:visible;flex:none;padding-block:clamp(20px,4vh,52px)}
 .curiosity-preview .curiosity-feed .curiosity-feed-bottom{position:sticky;bottom:0;z-index:5;background:#081624f7;padding-block:10px}
+/* Keep the site footer below the feed and leave reflection controls unobstructed. */
+.curiosity-preview:has(.curiosity-v11){height:auto;min-height:100svh}
+.curiosity-preview .curiosity-feed:has(.curiosity-pause) .curiosity-feed-bottom{position:static}
+.curiosity-preview .curiosity-evidence-drawer[open]{background:#081624}
+
 .curiosity-preview .curiosity-feed .curiosity-feed-top{padding-block:10px;gap:10px}
 .curiosity-preview .curiosity-feed .curiosity-fact-actions{gap:8px;margin-top:12px}
 @media(max-width:650px){
