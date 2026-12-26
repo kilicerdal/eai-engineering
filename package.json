@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
-    "@upstash/ratelimit": "^2.2.2",
+    "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.40.0",
     "@vercel/functions": "^3.12.0",
     "katex": "^0.19.1",
@@ -64,7 +64,7 @@
     "@types/react-dom": "^19",
     "@types/react-syntax-highlighter": "^15.5.13",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.1",
     "playwright-core": "1.65.1",
     "tailwindcss": "^4",
     "typescript": "^5"
