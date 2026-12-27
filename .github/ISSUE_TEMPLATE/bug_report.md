@@ -18,4 +18,4 @@ Which public page or documented command fails?
 ## Environment and evidence
 Browser/version, desktop or mobile viewport, and Node version if local. Include a small screenshot, sanitized log, or CI run link. State whether the result is local, deployed, recorded, or current CI.
 
-Do not include credentials, real resumes, private messages, or confidential healthcare/financial data. Use synthetic inputs. For vulnerabilities, follow [SECURITY.md](../../SECURITY.md) rather than posting sensitive details publicly.
+Do not include credentials, real resumes, private messages, or confidential healthcare/financial data. Use synthetic inputs. For vulnerabilities, follow [the security policy](https://github.com/kilicerdal/eai-engineering/security/policy) rather than posting sensitive details publicly.

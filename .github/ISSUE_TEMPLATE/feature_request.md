@@ -18,4 +18,4 @@ Which experience changes? How can it be checked on desktop and mobile? Identify 
 ## Alternatives
 What existing path did you try?
 
-Use synthetic examples and omit credentials or private records. Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before implementation.
+Use synthetic examples and omit credentials or private records. Read [CONTRIBUTING.md](https://github.com/kilicerdal/eai-engineering/blob/main/CONTRIBUTING.md) before implementation.
