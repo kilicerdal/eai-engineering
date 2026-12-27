@@ -9,3 +9,5 @@ Repository documentation and recorded evidence must distinguish implemented beha
 Do not change production credentials, deployment settings or the live branch as part of a repository-quality update. Vercel may deploy pushed branches independently of CI. Prepare changes locally when deployment is not authorized. See [setup and deployment boundaries](docs/LOCAL_SETUP.md).
 
 The project uses the MIT license. Preserve third-party notices and do not add employer-owned code or restricted assets.
+
+Use the [bug report](.github/ISSUE_TEMPLATE/bug_report.md) or [improvement proposal](.github/ISSUE_TEMPLATE/feature_request.md) for reproducible public issues. The pull request template asks for actual validation and evidence scope.
