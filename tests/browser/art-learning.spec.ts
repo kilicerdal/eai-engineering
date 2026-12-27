@@ -17,7 +17,31 @@ test('restore previews first, merges old gallery downloads and preserves unrelat
  await page.goto('/study/art?view=gallery#collection');await page.getByText('Backup, restore & viewing history',{exact:true}).click();await page.getByLabel('Preview an Art Room backup').setInputFiles({name:'old-gallery.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,ids:['monet-01']}))});await expect(page.getByRole('region',{name:'Restore preview'})).toBeVisible();expect(await page.evaluate(k=>localStorage.getItem(k),galleryKey)).toBeNull();await page.getByRole('button',{name:'Merge this backup',exact:true}).click();await expect(page.locator('.art-tile h3')).toHaveText('Impression, Sunrise');expect(await page.evaluate(()=>localStorage.getItem('existing-work-check'))).toBe('keep');await page.getByLabel('Preview an Art Room backup').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{not json')});await expect(page.getByRole('alert').filter({hasText:/cannot be read safely/})).toBeVisible();expect(JSON.parse((await page.evaluate(k=>localStorage.getItem(k),galleryKey))!).ids).toEqual(['monet-01']);
 });
 test('guided markers are optional and quiet viewing and larger text persist',async({page})=>{
- await page.goto('/study/art/painting/leonardo-01');await page.getByRole('button',{name:'Where should I look?',exact:true}).click();await expect(page.locator('.art-image-marker')).toHaveCount(3);await page.locator('.art-image-marker').first().click();await expect(page.locator('.art-marker-caption')).toContainText('hands');await page.screenshot({path:'artifacts/art-room/v11-guided-painting.png',fullPage:true});await page.getByRole('button',{name:'Look first, read second',exact:true}).click();await expect(page.getByRole('heading',{name:'What catches your eye?',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'What am I looking at?',exact:true})).toBeHidden();await page.getByText('Viewing comfort',{exact:true}).click();await page.getByLabel('Text size', {exact:true}).selectOption('1.3');await page.getByRole('button',{name:'Quiet viewing',exact:true}).click();await expect(page.getByRole('button',{name:'Leave quiet viewing',exact:true}).last()).toBeVisible();await page.reload();await expect(page.locator('main')).toHaveClass(/art-focused/);expect(await page.locator('main').evaluate(e=>getComputedStyle(e).getPropertyValue('--art-text-scale').trim())).toBe('1.3');await page.getByRole('button',{name:'Leave quiet viewing',exact:true}).last().click();await expect(page.locator('main')).not.toHaveClass(/art-focused/);
+ const artRoom=page.locator('main.art-room');
+ const textSize=page.getByLabel('Text size',{exact:true});
+ await page.goto('/study/art/painting/leonardo-01');
+ await page.getByRole('button',{name:'Where should I look?',exact:true}).click();
+ await expect(page.locator('.art-image-marker')).toHaveCount(3);
+ await page.locator('.art-image-marker').first().click();
+ await expect(page.locator('.art-marker-caption')).toContainText('hands');
+ await page.screenshot({path:'artifacts/art-room/v11-guided-painting.png',fullPage:true});
+ await page.getByRole('button',{name:'Look first, read second',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'What catches your eye?',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'What am I looking at?',exact:true})).toBeHidden();
+ await page.getByText('Viewing comfort',{exact:true}).click();
+ await textSize.selectOption('1.3');
+ await page.getByRole('button',{name:'Quiet viewing',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Leave quiet viewing',exact:true}).last()).toBeVisible();
+ await page.reload();
+ // Streaming can retain the loading fallback's <main> before hydration restores preferences.
+ await expect(artRoom).toBeVisible();
+ await expect(textSize).toBeEnabled();
+ await expect(textSize).toHaveValue('1.3');
+ await expect(artRoom).toHaveClass(/art-focused/);
+ await expect(artRoom).toHaveCSS('--art-text-scale','1.3');
+ await expect(page.locator('main')).toHaveCount(1);
+ await page.getByRole('button',{name:'Leave quiet viewing',exact:true}).last().click();
+ await expect(artRoom).not.toHaveClass(/art-focused/);
 });
 test('sensitive works have a notice before the image and concern reports open drafts only',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('dai-art-personal-v1',JSON.stringify({version:1,notes:{},collections:[],recent:[],next:null,textSize:1,focus:false,notices:true,hideSensitiveImages:true})));await page.goto('/study/art/painting/goya-03');await expect(page.locator('.art-main-painting .art-subject-gate')).toBeVisible();await expect(page.locator('.art-view-trigger img')).toHaveCount(0);await page.getByRole('button',{name:'Show this painting',exact:true}).click();await expect(page.locator('.art-view-trigger img')).toHaveCount(1);await page.getByText('Looking tools & artwork record',{exact:true}).click();await page.getByText('Report a factual or image concern',{exact:true}).click();await page.getByLabel('What should we check?').fill('Please check this record.');await expect(page.getByRole('link',{name:'Open concern email draft ↗'})).toHaveAttribute('href',/^mailto:hello@eai.engineering\?/);
