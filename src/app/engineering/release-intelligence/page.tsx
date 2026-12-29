@@ -21,17 +21,18 @@ export const metadata = publicPageMetadata(
   "/social/release-card",
 );
 
+// The source-only link audit recognizes single-quoted dynamic section IDs.
 const chapters = [
-  ["decision", "The decision"],
-  ["penny", "The missing penny"],
-  ["architecture", "How it works"],
-  ["policy", "Beyond green tests"],
-  ["cases", "Six investigations"],
-  ["ai", "Can we trust AI?"],
-  ["review", "Why I held my release"],
-  ["evidence", "Verification record"],
-  ["implementation", "Engineering decisions"],
-  ["explore", "Explore the project"],
+  ['decision', 'The decision'],
+  ['penny', 'The missing penny'],
+  ['architecture', 'How it works'],
+  ['policy', 'Beyond green tests'],
+  ['cases', 'Six investigations'],
+  ['ai', 'Can we trust AI?'],
+  ['review', 'Why I held my release'],
+  ['evidence', 'Verification record'],
+  ['implementation', 'Engineering decisions'],
+  ['explore', 'Explore the project'],
 ];
 const stages = [
   [
