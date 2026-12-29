@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import {releaseProject} from "@/lib/release-intelligence";
 import Link from "next/link";
 import { showcaseProjects } from "@/lib/main-showcase";
 import { projectStories } from "@/lib/signature-experience";
@@ -169,11 +170,14 @@ function subscribeEvidenceProject(onChange: () => void) {
   };
 }
 
+const comparableProjects = [releaseProject, ...showcaseProjects];
+
 function snapshot(id: string) {
   return ledger.projects.find((item) => item.id === id);
 }
 
 function releaseLabel(id: string) {
+    if (id === releaseProject.id) return "Published v16.0.0";
   const item = snapshot(id);
   if (!item) return "No project evidence record";
   const caseVersion = `Case: ${item.caseVersion}`;
@@ -189,7 +193,7 @@ export default function ProjectTrustWorkbench() {
   const selectedProject = showcaseProjects.find((item) => item.id === selected.id)!;
   const selectedStory = projectStories[selected.id as keyof typeof projectStories];
   const selectedLedger = snapshot(selected.id);
-  const pair = compareIds.map((id) => showcaseProjects.find((item) => item.id === id)!);
+  const pair = compareIds.map((id) => comparableProjects.find((item) => item.id === id)!);
   const activeStop = selected.guidedStops[walkthroughStep];
 
   function selectProject(id: string) {
@@ -215,12 +219,14 @@ export default function ProjectTrustWorkbench() {
   const [shareMessage, setShareMessage] = useState("");
 
   function projectSummary(id: string) {
+    if (id === releaseProject.id) return "Two-step GitHub Action with an expected test inventory.";
     const authored = trustProjects.find((item) => item.id === id);
     if (authored) return authored.changeSummary;
     return snapshot(id)?.note ?? "Exploratory work; no release or evidence capture is claimed.";
   }
 
   function evidenceLabel(id: string) {
+    if (id === releaseProject.id) return "Recorded synthetic cases and release history";
     const authored = trustProjects.find((item) => item.id === id);
     if (authored) return authored.evidenceKind;
     return id === "quality-lab"
@@ -310,14 +316,14 @@ export default function ProjectTrustWorkbench() {
       <details className="trust-comparison">
         <summary>Compare two projects side by side</summary>
         <div className="trust-compare-controls">
-          {[0, 1].map((index) => <label key={index}>Project {index + 1}<select value={compareIds[index]} onChange={(event) => updateCompare(index as 0 | 1, event.target.value)}>{showcaseProjects.map((project) => <option key={project.id} value={project.id}>{project.title}</option>)}</select></label>)}
+          {[0, 1].map((index) => <label key={index}>Project {index + 1}<select value={compareIds[index]} onChange={(event) => updateCompare(index as 0 | 1, event.target.value)}>{comparableProjects.map((project) => <option key={project.id} value={project.id}>{project.title}</option>)}</select></label>)}
         </div>
         <div className="trust-compare-grid" role="table" aria-label="Project comparison">
           <div role="row" className="trust-compare-header"><span role="columnheader">Comparison</span>{pair.map((project) => <strong role="columnheader" key={project.id}>{project.title}</strong>)}</div>
           <div role="row"><span role="rowheader">Purpose</span>{pair.map((project) => <span role="cell" key={project.id}>{project.detail}</span>)}</div>
           <div role="row"><span role="rowheader">Evidence status</span>{pair.map((project) => <span role="cell" key={project.id}>{evidenceLabel(project.id)}</span>)}</div>
-          <div role="row"><span role="rowheader">Case version</span>{pair.map((project) => <span role="cell" key={project.id}>{snapshot(project.id)?.caseVersion ?? "No captured case"}</span>)}</div>
-          <div role="row"><span role="rowheader">What to inspect</span>{pair.map((project) => <span role="cell" key={project.id}>{trustProjects.find((item) => item.id === project.id)?.failureTitle ?? (project.id === "quality-lab" ? "Open the public source; the site image is a design illustration." : "Try the existing engineering tools; they are exploratory.")}</span>)}</div>
+          <div role="row"><span role="rowheader">Case version</span>{pair.map((project) => <span role="cell" key={project.id}>{project.id === releaseProject.id ? project.version : snapshot(project.id)?.caseVersion ?? "No captured case"}</span>)}</div>
+          <div role="row"><span role="rowheader">What to inspect</span>{pair.map((project) => <span role="cell" key={project.id}>{project.id === releaseProject.id ? "Compare the missing tie, assertion and repair." : trustProjects.find((item) => item.id === project.id)?.failureTitle ?? (project.id === "quality-lab" ? "Open the public source; the site image is a design illustration." : "Try the existing engineering tools; they are exploratory.")}</span>)}</div>
           <div role="row"><span role="rowheader">Current record</span>{pair.map((project) => <span role="cell" key={project.id}>{releaseLabel(project.id)}</span>)}</div>
           <div role="row"><span role="rowheader">Change summary</span>{pair.map((project) => <span role="cell" key={project.id}>{projectSummary(project.id)}</span>)}</div>
           <div role="row"><span role="rowheader">Open</span>{pair.map((project) => <span role="cell" key={project.id}><Link href={project.href}>Walkthrough →</Link>{"repository" in project && <> · <a href={project.repository} target="_blank" rel="noreferrer">Source ↗</a></>}</span>)}</div>

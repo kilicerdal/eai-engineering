@@ -38,3 +38,8 @@
  .prompt-outcome strong{color:#a4d9d6;font-size:16px}
  .lab-intro .prompt-outcome p{margin-block:6px}
 .threshold .prompt-outcome a{display:inline-block;text-decoration:underline;text-underline-offset:.18em}
+
+.ri-search{display:block;margin:24px 0;color:#f7d9a4}
+.ri-search input,.ri-clear{display:block;width:min(100%,34rem);min-height:46px;margin-top:6px;padding:10px 16px;border:1px solid #8fa4b4;border-radius:4px;background:#0b1c2a;color:#fff}
+.ri-search input::placeholder{color:#b5c0cc}
+.ri-clear{cursor:pointer}

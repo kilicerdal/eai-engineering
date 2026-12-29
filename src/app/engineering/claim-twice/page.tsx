@@ -397,7 +397,7 @@ npm run showcase:capture`}</pre>
         </p>
       </section>
       <div className="case-receipt-wrap"><EvidenceReceipt kind="Historical synthetic capture" performed="A bundled local PostgreSQL and Moto simulation capture with injected acknowledgement loss, tied to its public source commit." notPerformed="No real patient data, live AWS request, clinical decision or fresh service execution occurs on this page." source="/evidence/claim-redelivery.json" sourceLabel="Inspect the recorded scope and source" recordedAt={capture.capturedAt}/></div><CaseDiscussion name="claim-twice" />
-      <footer className="failure-footer">
+      <div className="ri-related"><Link href="/engineering/release-intelligence#policy">Release Intelligence · How release checks handle missing evidence →</Link></div><footer className="failure-footer">
         <Link href="/">eAI / Intelligence Engineered</Link>
         <p>Built by Erdal Kilic · Quality engineering &amp; applied AI</p>
         <a href="#story-top">Back to top ↑</a>

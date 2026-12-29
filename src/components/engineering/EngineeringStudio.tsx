@@ -132,7 +132,7 @@ export default function EngineeringStudio({
             ) : (
               <h2 id="studio-title">Engineering you can inspect.</h2>
             )}
-            <p>Explore the work. Follow the evidence. Try the tools.</p>
+            {fullPage ? <p>Flagship · <Link className="studio-text-link" href="/engineering/release-intelligence">Release Intelligence →</Link><br/>Would you ship a rebate change that passed both tests?</p> : <p>Explore the work. Follow the evidence. Try the tools.</p>}
           </div>
           {fullPage ? <RetryComparison/> : <div className="studio-intro-aside">
             <p>
