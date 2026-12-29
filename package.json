@@ -37,7 +37,8 @@
     "audit:engineering-evidence": "node scripts/audit-engineering-evidence.mjs",
     "audit:engineering-content": "node scripts/audit-engineering-content.mjs",
     "audit:engineering-links": "node scripts/audit-engineering-links.mjs",
-    "audit:sitemap": "node scripts/audit-sitemap.mjs"
+    "audit:sitemap": "node scripts/audit-sitemap.mjs",
+    "audit:dependencies": "npm audit --audit-level=low"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

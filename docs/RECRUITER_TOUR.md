@@ -8,4 +8,6 @@ Ownership panels on the three flagship cards and case studies distinguish portfo
 
 Healthcare Quality Lab is now public. Its directory entry and authored illustration page link the public repository while preserving the distinction between that illustration and actual repository run records. The old `/engineering/private-lab` path remains valid for existing links; the page no longer claims that the repository is private.
 
-Validation covers shared tour stops, keyboard focus, Back/reload behavior, source links, ownership panels, selected accessibility rules, and narrow-layout overflow. The combined browser suite now has 218 cases. Production monitoring adds the tour route and a desktop/mobile tour smoke check: 16 HTTP pages and 14 browser checks. These checks do not invoke live AI or use production accounts.
+Validation covers shared tour stops, keyboard focus, Back/reload behavior, source links, ownership panels, selected accessibility rules, and narrow-layout overflow. Current test discovery and monitor routes are defined by the [browser/monitor configuration](BROWSER_MONITORING.md), rather than a fixed total in this guide. Production monitoring includes the tour route and desktop/mobile tour checks. These checks do not invoke live AI or use production accounts.
+
+Release Intelligence is linked from the tour and project-directory introduction as an additional public Java/JUnit release-evidence challenge. It does not change the existing three flagship cases, tour stops or recorded evidence.

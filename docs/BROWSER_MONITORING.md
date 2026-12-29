@@ -2,27 +2,28 @@
 
 ## Before merging
 
-The **Browser regression** workflow runs on pull requests targeting main, pushes to main, and manual dispatch. `npm run test:browser:ci` builds once, starts its own production-mode server on loopback port 3040, and runs the existing engineering and study suites together: 218 desktop/mobile journeys. It does not reuse an unrelated server. Retries are disabled; failure evidence is retained rather than retried away.
+The **Browser regression** workflow runs on pull requests targeting main, pushes to main, and manual dispatch. `npm run test:browser:ci` builds once, starts its own production-mode server on loopback port 3040, and runs the existing engineering and study suites together. The selected files and device projects are defined in [playwright.ci.config.ts](../playwright.ci.config.ts); use `npx playwright test --config=playwright.ci.config.ts --list` for current discovery. The [December 27 recorded run](https://github.com/kilicerdal/eai-engineering/actions/runs/52158298293) passed 772 suite executions and 30 separate recruiter executions; those are dated execution counts, not permanent coverage totals. It does not reuse an unrelated server. Retries are disabled; failure evidence is retained rather than retried away.
 
-GitHub installs the lockfile dependencies and Chromium with Linux system dependencies. No AI, mail, account, or production database credentials are supplied. Provider-dependent tests use synthetic fixtures and request mocks. The browser check appears alongside the existing Node/build quality workflow; this change does not configure a branch-protection requirement or prevent Vercel deploying main before Actions finishes.
+GitHub installs the lockfile dependencies and Chromium, Firefox and WebKit with Linux system dependencies. No AI, mail, account, or production database credentials are supplied. Provider-dependent tests use synthetic fixtures and request mocks. The browser check appears alongside Node/build quality and the separate dependency-advisory checks. Branch protection is repository configuration, not implied by workflow presence; Vercel deployment is an independent integration.
 
 Run locally:
 
 ```sh
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:browser:ci
+npm run test:recruiter-browser
 ```
 
-Open the **browser-regression** run artifact for the HTML/JSON report, screenshots, and retained failure traces. Artifacts expire after seven days. Browser CI has a 15-minute test limit and a 25-minute job limit so failed builds cannot run indefinitely.
+Open the **browser-regression** run artifact for the HTML/JSON report, screenshots, and retained failure traces. Artifacts expire after seven days. At this December 29 documentation review, [the full-suite test limit](../playwright.ci.config.ts) is 20 minutes and [the browser job limit](../.github/workflows/browser.yml) is 30 minutes so failed builds cannot run indefinitely.
 
 ## Live production checks
 
 The **Production monitor** workflow runs at minutes 17 and 47 of every hour (UTC), on a successful Vercel commit status associated with main, and through **Run workflow** in Actions. The observed Vercel integration uses commit statuses rather than GitHub Deployment objects. Preview statuses and unrelated checks are excluded. The monitor always checks the fixed canonical domain, `https://www.eai.engineering`, and checks out the deployed commit for a Vercel status event, or main for scheduled/manual checks, without persisting credentials.
 
-`npm run monitor:http` checks 16 public pages for successful HTML responses with application main content, discovers up to 40 homepage JavaScript/CSS assets and checks their HTTP availability, verifies the apex-domain redirect, and requires an unknown route to return 404. Requests time out after 15 seconds, with a shared three-minute HTTP deadline so an outage still leaves time to write evidence and run browser checks. A failed check returns a nonzero process exit code and writes both JSON and a readable summary.
+`npm run monitor:http` checks the public routes declared in [scripts/monitor-production.mjs](../scripts/monitor-production.mjs) (20 at this review) for successful HTML responses with application main content, discovers up to 40 homepage JavaScript/CSS assets and checks their HTTP availability, verifies the apex-domain redirect, and requires an unknown route to return 404. Requests time out after 15 seconds, with a shared three-minute HTTP deadline so an outage still leaves time to write evidence and run browser checks. A failed check returns a nonzero process exit code and writes both JSON and a readable summary.
 
-`npm run monitor:browser` checks seven critical journeys at desktop/mobile sizes (14 checks): flagship projects and viewport fit, Atlas hydration/interaction, recorded retry evidence, hyphenated book search, synthetic unsent tutor draft persistence, study navigation, and the shareable recruiter tour. It never presses Send. All API requests are intercepted; any attempted non-read request fails the smoke test. Browser state is isolated and discarded. These checks do not verify authenticated accounts, email delivery, live model quality, or production database writes.
+`npm run monitor:browser` checks the journeys in [production.spec.ts](../tests/monitoring/production.spec.ts) at desktop/mobile sizes (eight journeys / 16 executions at this review): flagship projects and viewport fit, Atlas hydration/interaction, recorded retry evidence, hyphenated book search, synthetic unsent tutor draft persistence, study navigation, Practice Lab, and the shareable recruiter tour. It never presses Send. All API requests are intercepted; any attempted non-read request fails the smoke test. Browser state is isolated and discarded. These checks do not verify authenticated accounts, email delivery, live model quality, or production database writes.
 
 ```sh
 npm run test:monitor  # deterministic failure controls; no network

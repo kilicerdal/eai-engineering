@@ -30,6 +30,7 @@ The checked-in compressed reading library under `data/reading/` is roughly 87 Mi
 
 | Experience | What to inspect |
 |---|---|
+| [Release Intelligence](https://kilicerdal.github.io/release-intelligence/#case-review) | Five-minute Java/JUnit release challenge with missing-test and one-cent regression evidence; [source](https://github.com/kilicerdal/release-intelligence) |
 | [Engineering Studio](https://www.eai.engineering/engineering) | Guided financial, commerce and healthcare failure/recovery stories with recorded execution evidence |
 | [SettlementLab](https://www.eai.engineering/engineering/settlementlab#showcase-v30) | Python financial assurance, shared-ledger settlement and independent-service reuse; [source](https://github.com/kilicerdal/settlementlab) |
 | [Order Once](https://www.eai.engineering/engineering/order-once) | Commerce retry, stock and duplicate-operation investigation |

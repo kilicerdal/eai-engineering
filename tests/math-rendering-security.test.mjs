@@ -29,3 +29,10 @@ test('inherited trust cannot enable external image commands in mathematical cont
     else delete Object.prototype.trust;
   }
 });
+
+test('HTML-looking input stays text while nested mathematical markup still renders', () => {
+  const html = render('Literal <img src="https://example.invalid/pixel" onerror="alert(1)"> and $\\frac{a_{1}}{b^{2}}$');
+  assert.doesNotMatch(html, /<img\b|onerror=|<script\b/);
+  assert.match(html, /class="katex"/);
+  assert.match(html, /<mfrac>/);
+});

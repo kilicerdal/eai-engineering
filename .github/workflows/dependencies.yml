@@ -1,0 +1,49 @@
+name: Dependency security
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dependencies-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Dependency advisories
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check all locked dependencies against registry advisories
+        run: |
+          mkdir -p artifacts/dependencies
+          npm audit --audit-level=low --json > artifacts/dependencies/audit.json
+      - name: Retain advisory results even on failure
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-advisories-${{ github.run_attempt }}
+          path: artifacts/dependencies/audit.json
+          retention-days: 7
+  windows-process:
+    name: Windows process arguments
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/dependency-process.test.mjs
