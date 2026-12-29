@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('recruiter shortcut exposes the three project demos, evidence and source in one step',async({page})=>{
- await page.goto('/');const shortcut=page.locator('.home-professional-intro').getByRole('link',{name:'Take the five-minute project tour →',exact:true});await expect(shortcut).toBeVisible();await shortcut.click();await expect(page).toHaveURL(/\/engineering\/tour$/);const cards=page.locator('.tour-review-grid article');await expect(cards).toHaveCount(3);
+ await page.goto('/');const shortcut=page.locator('.home-professional-intro').getByRole('link',{name:'Take the five-minute project tour →',exact:true});await expect(shortcut).toBeVisible();await shortcut.click();await expect(page).toHaveURL(/\/engineering\/tour$/);await expect(page.getByRole('link',{name:'Try the Java release challenge ↗',exact:true})).toHaveAttribute('href','https://kilicerdal.github.io/release-intelligence/#case-review');const cards=page.locator('.tour-review-grid article');await expect(cards).toHaveCount(3);
  for(let i=0;i<3;i++){await expect(cards.nth(i).getByRole('link',{name:'Demo →',exact:true})).toHaveAttribute('href',/^\/engineering\//);await expect(cards.nth(i).getByRole('link',{name:'Source ↗',exact:true})).toHaveAttribute('href',/^https:\/\/github.com\/kilicerdal\//);await expect(cards.nth(i).getByRole('link',{name:'Evidence →',exact:true})).toHaveAttribute('href',/#evidence$/);}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -11,7 +11,7 @@ test('the settlement tour links the same dated V4.1 summary used by its case stu
 });
 
 test('claim review distinguishes website captures, older previews and repository releases',async({page})=>{
- await page.goto('/engineering/projects');const details=page.locator('.project-claim-review');await details.locator('summary').click();await expect(details).toContainText('Historical V3 screenshot');await expect(details).toContainText('v4.2.0');await expect(details).toContainText('Authored illustration');await expect(details.getByRole('link',{name:/v8.1.0/})).toHaveAttribute('href','https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0');
+ await page.goto('/engineering/projects');await expect(page.getByRole('link',{name:'try the Release Intelligence challenge ↗',exact:true})).toHaveAttribute('href','https://kilicerdal.github.io/release-intelligence/#case-review');const details=page.locator('.project-claim-review');await details.locator('summary').click();await expect(details).toContainText('Historical V3 screenshot');await expect(details).toContainText('v4.2.0');await expect(details).toContainText('Authored illustration');await expect(details.getByRole('link',{name:/v8.1.0/})).toHaveAttribute('href','https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0');
 });
 
 test('checkout evidence, contribution scope and contact remain reachable without starting services',async({page})=>{

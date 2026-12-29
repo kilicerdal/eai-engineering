@@ -9,3 +9,9 @@ AI tools process user-supplied text. Failure-log redaction is best effort and ca
 Account, recruiter invitation/session and rate-limit paths have separate controls. Origin checks supplement access checks; they are not user authentication. Do not bypass an unavailable limiter or identity dependency with a permissive fallback. Review cross-user isolation before activating optional account features.
 
 The automated quality workflow uses no production credentials and performs no deployment. Vercel remains an independent integration. Deployment permission, production configuration, incident handling and provider quotas require separate review; a green test run is not a security certification.
+
+## Dependency advisory gate
+
+`npm run audit:dependencies` checks all locked runtime and development packages against the npm registry and fails on any reported severity, including low. The separate **Dependency advisories** CI check preserves its JSON on failure; registry/network errors also fail the check. There are currently no advisory exceptions. Any future exception must be reviewed, documented with its advisory and exposure rationale, and have an expiry rather than silently suppressing a package.
+
+The Windows process-argument smoke checks the patched launcher used by tooling. The existing math-rendering tests cover inline/display math, trust restrictions and HTML-looking input through the application's Markdown pipeline. These checks and a clean registry response do not certify all application, OS, container or third-party-service security. Vercel remains a separate deployment integration.
