@@ -1,3 +1,4 @@
+import ReleaseFeature from "@/components/engineering/ReleaseFeature";
 import QuietChapter from "@/components/QuietChapter";
 import BrandWordmark from "@/components/BrandWordmark";
 import ShortCaseResume from '@/components/ShortCaseResume';
@@ -49,7 +50,8 @@ export default function Home() {
   </section>
 
   <HomeJumpNav/>
-  <HeritageRow id="project-work" scene="colosseum-engineering" caption="Colosseum · Engineering across time" projects><FlagshipProjects /></HeritageRow>
+  <ReleaseFeature/>
+  <HeritageRow scene="colosseum-engineering" caption="Colosseum · Engineering across time" projects><FlagshipProjects /></HeritageRow>
   <HeritageRow scene="measure-of-time" caption="The Measure of Time · Ancient geometry, future precision" imageWidth={1122} imageHeight={1402} reverse><RecordedReplay /></HeritageRow>
   <QuietChapter title="Solve a problem or explore an idea" description="Engineering workspace, interactive experiences and the Investigation Lab">  <HeritageRow id="artwork" scene="ephesus-ai" caption="Ephesus · Ancient knowledge, future possibility"><ProblemEntry /></HeritageRow>
   <HeritageRow scene="mont-saint-michel-ai" caption="Mont-Saint-Michel · An imagined bridge to future intelligence" reverse><div className="heritage-return">

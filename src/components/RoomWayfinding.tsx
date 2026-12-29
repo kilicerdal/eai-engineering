@@ -14,6 +14,7 @@ export default function RoomWayfinding() {
   // These rooms provide a purpose-built collection header and navigation.
   if (
     !room ||
+    path === '/engineering/release-intelligence' ||
     path === '/study' ||
     path === '/study/nobel' || path.startsWith('/study/nobel/') ||
     path === '/study/curiosity/discoveries' || path.startsWith('/study/curiosity/discoveries/') ||

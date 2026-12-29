@@ -91,7 +91,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
       ].map(group=><section key={group.title}><h2>{group.title}</h2><div>{group.rooms.map(([name,detail,href])=><Link key={href} href={href}><strong>{name} <span aria-hidden="true">↗</span></strong><span className="quiet-room-outcome">{firstVisitOutcomes[name]??detail}</span></Link>)}</div></section>)}</nav>
       <QuietChapter title="Your learning and plans" description="Sessions, plans and exam preparation"><LearningHome/><GoalLearning/><ExamPreparation/></QuietChapter>
       <QuietChapter title="Ask your Tutor here" description="The full embedded workspace, including your existing sessions"><SharedAIChat/></QuietChapter>
-      <QuietChapter title="More ways to learn" description="Your library, reading resources and subject shortcuts"><LearningResources/>
+      <QuietChapter title="More ways to learn" description="Your library, reading resources and subject shortcuts"><p className="ri-related"><Link href="/engineering/release-intelligence#decision">Practice a release decision · Can two passing tests miss a defect? →</Link></p><LearningResources/>
       <section id="explore" className="studio-explore">
         <div className="studio-section-title"><div><p className="studio-eyebrow">CHOOSE A SUBJECT</p><h2>Explore by subject.</h2></div><p>Across subjects.<br />At your pace.</p></div>
         <StudyGuide section="Explore subjects">Pick a subject to set the tutor’s focus, then type your question. Writing opens a separate workspace where you can draft and revise an essay.</StudyGuide><div className="studio-subjects" aria-label="Explore learning subjects">

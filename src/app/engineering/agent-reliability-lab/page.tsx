@@ -195,7 +195,7 @@ export default function AgentReliabilityLab() {
           </div>
         </div>
       </section>
-      <footer className="atlas-footer">
+      <div className="ri-related"><Link href="/engineering/release-intelligence#ai">Release Intelligence · When AI approves a shared error →</Link></div><footer className="atlas-footer">
         <Link href="/engineering/projects">Browse projects</Link>
         <small>eAI Engineering · Erdal Kilic</small>
       </footer>

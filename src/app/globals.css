@@ -112,3 +112,7 @@ html[data-comfort-focus=on] main :is(p,blockquote,pre){max-width:72ch}html[data-
 .reading-note-study textarea{font-family:Arial,sans-serif;font-size:1rem}.reading-verified-illustration figcaption{line-height:1.7}
 
 .rr-reader-paper p.reading-drama,.rr-reader-paper p.reading-source-letter{white-space:pre-wrap}.rr-reader-paper .reading-drama .reading-speaker{display:block}.rr-reader-paper .reading-source-note{font-size:inherit;line-height:inherit}
+
+.ri-related{padding:28px 5%;background:#0b1b29;color:#cfdae2;font:16px/1.6 Arial,sans-serif}
+.ri-related a{color:#f4ca8d;text-decoration:underline;text-underline-offset:4px}
+.ri-related p{max-width:68ch;margin:16px 0}
