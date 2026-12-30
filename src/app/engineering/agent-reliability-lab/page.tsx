@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/engineering/ProjectCover";
 import Image from "next/image";
 import Link from "next/link";
 import ProjectOwnership from "@/components/engineering/ProjectOwnership";
@@ -38,6 +39,7 @@ export default function AgentReliabilityLab() {
           <Link href="/engineering/projects">Project directory</Link>
         </nav>
       </header>
+      <ProjectCover plate="agent-reliability"><h1 id="lab-heading">{title}</h1></ProjectCover>
       <nav className="lab-section-nav" aria-label="AI Reliability Lab sections">
         <a href="#five-minute-demo">Five-minute demo</a>
         <a href="#evidence">Recorded results</a>
@@ -51,7 +53,7 @@ export default function AgentReliabilityLab() {
           <div className="main-split lab-intro">
             <div>
               <p className="atlas-eyebrow">AI SYSTEMS ASSURANCE · {source.tag}</p>
-              <h1 id="lab-heading">{title}</h1>
+
               <p>I built a synthetic order-processing system, an AI investigator, and a separate evaluator that checks the diagnosis against the recorded evidence. I added scoped MCP tools and an operator approval step for restarting the worker.</p>
               <aside className="handoff-decision">
                 <strong>Why I kept the existing default</strong>

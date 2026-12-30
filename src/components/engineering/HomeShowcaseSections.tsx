@@ -1,3 +1,5 @@
+import { projectEdition } from "@/lib/project-editions";
+import Image from "next/image";
 import Link from 'next/link';
 import ProjectScreenshot from '../ProjectScreenshot';
 import { projectStories } from '@/lib/signature-experience';
@@ -10,23 +12,11 @@ const highlights: Record<string, [string, string]> = {
   "agent-reliability": ["11/12 → 10/12", "Citation support fell with evidence handoff. The default stayed unchanged."],
 };
 
-const previewScope: Record<string, { shows: string; limit: string }> = {
-  playwright: {
-    shows: 'The case-study cover introduces the repeated-checkout scenario and the tools named for the recorded exercise.',
-    limit: 'The cover is an introduction, not the assertion results. Inspect the recorded evidence to assess the behavior.',
-  },
-  healthcare: {
-    shows: 'The case-study cover introduces duplicate claim delivery and a recorded local investigation.',
-    limit: 'This cover does not show the underlying claim records or prove correct delivery. Open the evidence for the tested result.',
-  },
-  settlement: {
-    shows: 'The captured settlement dashboard displays a synthetic reconciliation run and its overview indicators.',
-    limit: 'A captured dashboard does not establish independent control effectiveness or live financial settlement.',
-  },
-  'agent-reliability': {
-    shows: 'The V4.2 static showcase opens on its V1 recorded worker failure and links to the evaluation, blind review, model comparison, escalation and approval evidence.',
-    limit: 'This screenshot is an interface preview. Its scorecards summarize bounded synthetic evidence; they do not establish production reliability or present-day model performance.',
-  },
+const captures: Record<string,string> = {
+  playwright: "A retry returns the original order in the control. The injected defect creates another order.",
+  healthcare: "The claim table compares delivery status, stored amount and the number of surviving claim records.",
+  settlement: "The recorded exercise summarizes scenario coverage, detected mutations and measured branch coverage.",
+  "agent-reliability": "The evaluation compares diagnoses and recovery outcomes for recorded lab incidents."
 };
 
 export function StartHere() {
@@ -55,30 +45,32 @@ export function FlagshipProjects() {
         <p className="atlas-eyebrow">eAI ENGINEERING STUDIO / SELECTED WORK</p>
         <div className="main-heading"><h2 id="flagship-title">Engineering you can inspect.</h2><p>Four systems. Four promises worth testing. Each story opens the implementation, evidence and trade-offs.</p></div>
         <div className="home-professional-intro">
-          <p><strong>Erdal Kilic</strong> · Senior SDET / QA Automation Engineer</p>
+
           <p>Explore API, database and browser testing, controlled faults, and reproducible engineering evidence.</p>
           <div><Link href="/engineering/tour">Take the five-minute project tour →</Link><a href="#contact">Contact Erdal →</a><Link href="/engineering/agent-reliability-lab">Explore AI Agent Reliability Lab →</Link></div>
         </div>
         <div className="main-project-grid">
           {showcaseProjects.slice(0, 4).map((project) => (
             <article className={`main-project${project.id === 'agent-reliability' ? ' main-project-featured' : ''}`} key={project.id}>
+              <Link className="ek-plate" href={project.href} aria-label={`Open ${project.title}`}><Image src={`/collection/${project.id}.webp`} alt="" width={1774} height={887} unoptimized/></Link>
               <div className="main-project-copy">
-                <p className="atlas-eyebrow">{project.group}</p>
+                <p className="atlas-eyebrow">{project.title}</p>
                 <h3><Link href={project.href}>{project.question}</Link></h3>
                 <div className="project-result">
-                  <span>Recorded · Synthetic</span>
+                  <span>{projectEdition(project.id)}</span>
                   <strong>{highlights[project.id][0]}</strong>
                   <p>{highlights[project.id][1]}</p>
                 </div>
-                <Link className="quiet-evidence-link" href={`${project.href}#evidence`}>Inspect tested result →</Link>
-                <ProjectScreenshot src={project.image} title={project.title} demonstrates={previewScope[project.id]?.shows} limitation={previewScope[project.id]?.limit} />
+
+                <ProjectScreenshot src={`/collection/${project.id}-case.webp`} title={project.title} demonstrates={captures[project.id]} limitation="This is a capture of the case study. Open the underlying records to check the scope and reproduce the result." />
+                <div className="ek-card-actions"><Link href={project.href}>Follow the story →</Link></div>
                 <details className="main-project-story"><summary>Problem, decision, evidence &amp; limitation</summary>
                   {projectStories[project.id as keyof typeof projectStories] && <dl><dt>Problem</dt><dd>{projectStories[project.id as keyof typeof projectStories].problem}</dd><dt>Decision</dt><dd>{projectStories[project.id as keyof typeof projectStories].decision}</dd><dt>Evidence</dt><dd>{projectStories[project.id as keyof typeof projectStories].evidence}</dd><dt>Limitation</dt><dd>{projectStories[project.id as keyof typeof projectStories].limit}</dd></dl>}
-                </details>
+                <Link className="quiet-evidence-link" href={`${project.href}#evidence`}>Inspect tested result →</Link>
                 <span className="main-small">{project.title} · {project.version}</span>
                 {'reviewedOn' in project && project.reviewedOn && <p className="main-small">Release record reviewed {project.reviewedOn} · Synthetic evidence</p>}
                 <p className="main-small main-project-context">Recorded synthetic case · Developed with AI assistance</p>
-                <Link className="main-project-scope" href={`${project.href}#ownership`}>Evidence, scope &amp; ownership →</Link><Link href={project.href}>Follow the story →</Link>
+                <Link className="main-project-scope" href={`${project.href}#ownership`}>Evidence, scope &amp; ownership →</Link></details>
               </div>
             </article>
           ))}

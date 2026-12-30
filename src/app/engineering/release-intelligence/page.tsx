@@ -1,3 +1,5 @@
+import StageIcon from "@/components/engineering/StageIcon";
+import Chapters from "./Chapters";
 import Link from "next/link";
 import ReleaseFeature from "@/components/engineering/ReleaseFeature";
 import { publicPageMetadata } from "@/lib/public-metadata";
@@ -203,20 +205,12 @@ export default function ReleasePage() {
       <a className="ri-skip" href="#decision">
         Skip to the release challenge
       </a>
-      <header>
-        <Link href="/">eAI</Link>
-        <Link href="/engineering">← Engineering Studio</Link>
-        <a href={repository}>GitHub ↗</a>
+      <header className="edition-head">
+        <Link href="/">✦ eAI</Link><Link href="/engineering">Engineering</Link><Link href="/engineering/projects">Projects</Link><Link href="/#about">About</Link><Link href="/#contact">Contact</Link><Link href="/study">dAI ↗</Link>
       </header>
       <ReleaseFeature cover />
-      <nav aria-label="Release Intelligence chapters">
-        {chapters.map(([id, title], i) => (
-          <a key={id} href={"#" + id}>
-            <span>{String(i + 1).padStart(2, "0")}</span> {title}
-          </a>
-        ))}
-      </nav>
-      <div className="ri-paths">
+      <Chapters chapters={chapters}/>
+      <div className="ri-paths"><a href="#architecture">See the architecture ↓</a>
         <a href={demo + "#one-minute"}>60-second tour ↗</a>
         <a href="#interview">Hiring teams · 2 minutes</a>
         <a href="#decision">Release challenge · 5 minutes</a>
@@ -275,7 +269,7 @@ export default function ReleasePage() {
                   {stages.map(([name, copy, file], n) => (
                     <details key={name}>
                       <summary>
-                        <span>0{n + 1}</span> {name}
+                        <StageIcon label={name}/><span>0{n + 1}</span> {name}
                       </summary>
                       <p>{copy}</p>
                       <a href={source(file)}>Inspect the artifact ↗</a>
@@ -352,7 +346,7 @@ export default function ReleasePage() {
                     ].map(([k, v]) => (
                       <tr key={k}>
                         <th>{k}</th>
-                        <td>{v}</td>
+                        <td><meter min={0} max={120} value={Number(v)} aria-label={k}/>{v}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -526,6 +520,7 @@ export default function ReleasePage() {
           </div>
         </section>
       ))}
+      <aside className="ek-routes"><span>Continue investigating</span><Link href="/engineering/order-once">Duplicate orders →</Link><Link href="/engineering/agent-reliability-lab">AI Agent Reliability Lab →</Link><a href={repository}>GitHub ↗</a></aside>
       <footer>
         <Link href="/engineering/projects">All projects</Link>
         <Link href="/engineering/tour">Project tour</Link>

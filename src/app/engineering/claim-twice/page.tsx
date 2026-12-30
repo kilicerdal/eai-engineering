@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
 import CaseRouteMap from "@/components/engineering/CaseRouteMap";
 import "../main-showcase.css";
@@ -55,12 +56,13 @@ export default function ClaimTwicePage() {
           Engineering Studio <span aria-hidden="true">↗</span>
         </Link>
       </header>
+      <ProjectCover plate="healthcare"><h1>
+            The claim that arrived <em>twice.</em>
+          </h1></ProjectCover>
       <section className="failure-hero">
         <div>
           <p className="failure-kicker">FOLLOW A FAILURE / CASE 02</p>
-          <h1>
-            The claim that arrived <em>twice.</em>
-          </h1>
+
           <p className="failure-lead">
             The claim was stored. The acknowledgement failed. Follow what
             happens when the queue delivers the work again.

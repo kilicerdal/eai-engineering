@@ -106,3 +106,70 @@ test("directory filtering and project comparison include the flagship", async ({
     "Published v16.0.0",
   );
 });
+
+test("artwork dialogs, project-focused About and release chapters are keyboard accessible", async ({page}) => {
+  for (const route of ["/", path]) {
+    await page.goto(route);
+    const open = page.getByRole("button", {name:/View artwork ·/});
+    await open.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await page.keyboard.press("Escape");
+    await expect(open).toBeFocused();
+    if (route === "/") {
+      await page.locator('.home-primary-actions a[href="#about"]').click();
+      await expect(page.locator("#about")).toBeInViewport();
+      await expect(page.locator("#evidence-method")).toContainText("What counts as evidence?");
+      await expect(page.locator("body")).not.toContainText(/Meet the engineer|employment history/i);
+      for (const file of ["erdal.jpg", "erdal-kilic.html"]) {
+        expect((await page.request.get("/collection/" + file)).status()).toBe(404);
+      }
+    }
+  }
+  const bar = page.locator(".chapter-bar");
+  await bar.locator("summary").click();
+  await bar.locator('a[href="#architecture"]').click();
+  await expect(page.locator("#architecture")).toBeInViewport();
+  await expect(bar.locator("progress")).toHaveAttribute("value", "3");
+  await bar.getByRole("link", {name:/Next/}).click();
+  await expect(page.locator("#policy")).toBeInViewport();
+});
+
+test("studio glossary recovers after no results and evidence views switch", async ({page}) => {
+  await page.goto("/engineering");
+  await page.getByText("Search the engineering glossary",{exact:true}).click();
+  await page.getByLabel("Find a term").fill("zzzzzz");
+  await expect(page.getByText("No matching terms.",{exact:false}).first()).toBeVisible();
+  await page.locator(".studio-concepts button").click();
+  await expect(page.locator(".studio-concept-grid article").first()).toBeVisible();
+  for (const name of ["Architecture","Decisions","Failure","Evidence"]) {
+    const tab=page.locator(".ek-tabs").getByRole("button",{name,exact:true});
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-pressed","true");
+  }
+});
+
+test("engineering illustrations open independently of the project evidence", async ({page}) => {
+  for (const route of ["", "/order-once", "/claim-twice", "/settlementlab", "/agent-reliability-lab"]) {
+    await page.goto("/engineering" + route);
+    const cover = page.locator(".project-cover");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".room-wayfinding")).toHaveCount(0);
+    const trigger = cover.getByRole("button", {name: /View artwork/});
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const study = cover.locator("#cover-study");
+    await expect(study).toBeVisible();
+    await expect.poll(() => study.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    await page.keyboard.press("Escape");
+    await expect(study).toBeHidden();
+    await expect(trigger).toBeFocused();
+    const action = cover.locator('a[href^="#"]');
+    const anchor = await action.getAttribute("href");
+    await action.click();
+    await expect(page.locator(anchor!)).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});

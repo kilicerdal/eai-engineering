@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
 import ProjectOwnership from "@/components/engineering/ProjectOwnership";
 import "../main-showcase.css";
@@ -61,9 +62,10 @@ export default function SettlementPage() {
       <nav aria-label="Case study navigation"><a href="#evidence">Evidence</a><a href="#recovery">Recovery</a><a href="#architecture">Design</a><a href="#source">Run it</a></nav>
       <Link className="failure-header-back" href="/engineering#projects">Engineering Studio ↗</Link>
     </header>
+      <ProjectCover plate="settlement"><h1>Every trade.<br /><em>Accounted for.</em></h1></ProjectCover>
     <section className="failure-hero">
       <div><p className="failure-kicker">SETTLEMENTLAB / V4.1 / PYTHON FINANCIAL ASSURANCE</p>
-        <h1>Every trade.<br /><em>Accounted for.</em></h1>
+
         <p className="failure-lead">Accepted work should survive a crash. Repeated delivery should preserve one financial effect. And a balanced journal should move the right amounts.</p>
         <p>A reusable framework for testing those promises, with a post-trade simulator, an independent collateral API, and evidence you can reproduce.</p>
         <div className="failure-actions"><a className="failure-button is-primary" href={`${evidence}/scorecard/index.html`}>Inspect the V4.1 scorecard ↗</a><a className="failure-button" href="#recovery">Watch recovery ↓</a></div>

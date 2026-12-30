@@ -168,6 +168,11 @@ export function Decision() {
             </button>
           ) : (
             <>
+              <details className="decision-paper"><summary>Read my decision report</summary>
+              <h3>Release Intelligence · REBATE-7</h3>
+              <p>Simulated review · No release authorized</p>
+              {answers.map((a,i)=><section key={i}><h4>0{i+1} / {rounds[i].title}</h4><p><strong>{rounds[i].choices[a]}</strong></p><p>{rounds[i].advice[a]}</p><p>{rounds[i].finding}</p></section>)}
+              <button onClick={()=>window.print()}>Print report</button></details>
               <a
                 download="release-review.txt"
                 href={
@@ -272,6 +277,11 @@ export function Penny() {
             ${(c / 100).toFixed(2)}
           </button>
         ))}
+      </div>
+      <div className="ri-rounding">
+        <span>Exact rebate <b>{(price / 10).toFixed(1)}¢</b></span>
+        <span>Required <b>{expected}¢</b></span>
+        <span>Returned <b className={expected === result ? "ri-pass" : "ri-fail"}>{result}¢</b></span>
       </div>
       <p role="status">
         Expected {expected}¢ · Returned {result}¢ ·{" "}

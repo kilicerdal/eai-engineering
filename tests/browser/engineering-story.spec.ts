@@ -123,12 +123,12 @@ test("homepage offers clear engineering and learning entries with chat available
   await expect(
     page.locator(".atlas-hero .atlas-button.primary"),
   ).toHaveAttribute("href", "/engineering");
-  await expect(page.locator('.atlas-hero .atlas-learning-entry')).toHaveAttribute('href','/study');
-  await expect(page.locator('.atlas-hero .home-chat-link[href="/chat"]')).toHaveAttribute('href','/chat');
+  await expect(page.locator('.atlas-header .atlas-dai-entry')).toHaveAttribute('href','/study');
+  await expect(page.locator('.ek-routes a[href="/chat"]')).toHaveAttribute('href','/chat');
   await expect(
-    page.getByRole("link", { name: "Explore Engineering Studio", exact: true }),
+    page.getByRole("link", { name: "Explore the work", exact: true }),
   ).toHaveAttribute("href", "/engineering");
-  await page.getByRole("link", { name: "Explore Engineering Studio", exact: true }).click();
+  await page.getByRole("link", { name: "Explore the work", exact: true }).click();
   await expect(
     page.getByRole("heading", {
       name: "Engineering you can inspect.",
@@ -177,7 +177,7 @@ test("hero preserves original artwork and starts one high-priority image request
   await session.send("Network.setCacheDisabled", { cacheDisabled: true });
   const requests: { url: string; priority: string }[] = [];
   session.on("Network.requestWillBeSent", event => {
-    if (event.request.url.includes("gobekli-intelligence-vitruvian-v2.webp")) {
+    if (event.request.url.includes("stones.webp")) {
       requests.push({ url: event.request.url, priority: event.request.initialPriority });
     }
   });
@@ -189,6 +189,6 @@ test("hero preserves original artwork and starts one high-priority image request
   expect(requests).toHaveLength(1);
   expect(requests[0].priority).toBe("High");
   const imageUrl = new URL(requests[0].url);
-  expect(imageUrl.searchParams.get("url")).toBe("/images/threshold/gobekli-intelligence-vitruvian-v2.webp");
+  expect(imageUrl.searchParams.get("url")).toBe("/collection/stones.webp");
   expect(imageUrl.searchParams.get("q")).toBe("75");
 });

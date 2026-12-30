@@ -14,7 +14,7 @@ export function validateCallRequest(value:unknown):CallRequest{
  return Object.fromEntries(Object.entries(v).filter(([k])=>['requestId','name','date','windows','timezone','topic'].includes(k)).map(([k,x])=>[k,(x as string).trim()])) as CallRequest;
 }
 export function callRequestText(r:CallRequest,email?:string){return `Recruiter wants to connect with Erdal\n\n${email?'Verified recruiter email: '+email+'\n':''}Name: ${r.name||'Not supplied'}\nPreferred date: ${r.date}\nPreferred time windows: ${r.windows}\nTimezone: ${r.timezone}\nTopic: ${r.topic}\n\nThis is a request only. No call has been scheduled and no availability has been promised. Erdal will review and reply with a suitable time.\nRequest reference: ${r.requestId}`;}
-export function callRequestMailto(r:CallRequest){return `mailto:${CALL_OWNER}?subject=${encodeURIComponent(CALL_SUBJECT)}&body=${encodeURIComponent(callRequestText(r))}`;}
+export function callRequestMailto(r:CallRequest){return `mailto:erdal@eai.engineering?subject=${encodeURIComponent(CALL_SUBJECT)}&body=${encodeURIComponent(callRequestText(r))}`;}
 export async function notifyCallOwner(r:CallRequest,email:string,key:string,fetcher:typeof fetch=fetch){
  const response=await fetcher('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Idempotency-Key':'recruiter-call-'+r.requestId},body:JSON.stringify({from:'eAI Recruiter Requests <signin@notify.eai.engineering>',to:[CALL_OWNER],reply_to:email,subject:CALL_SUBJECT,text:callRequestText(r,email)}),signal:AbortSignal.timeout(15000),cache:'no-store'});
  if(!response.ok)throw Error('Notification could not be confirmed. Retry the same request or email Erdal directly.');

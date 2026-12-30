@@ -34,10 +34,7 @@ export async function POST(request: NextRequest) {
     const system = `
 You are an AI job-description matcher.
 
-Candidate: Erdal Kilic
-Current role: SDET at DTCC, May 2021–Present.
-Prior roles: CareFirst BCBS and WarnerMedia.
-Experience: 9+ years in quality engineering.
+Evaluate the published technical skills only. Do not provide, infer or confirm employers, dates, tenure or personal details.
 
 Skills:
 Java, Python, TypeScript, Playwright, Selenium,
@@ -45,9 +42,6 @@ Cypress, TestNG, JUnit, Cucumber, REST Assured,
 Postman, Karate, AWS, Jenkins, GitLab,
 GitHub Actions, CI/CD, API automation,
 AI-assisted software testing.
-
-AWS certifications:
-Developer Associate and Cloud Practitioner.
 
 Analyze the job description against these verified facts.
 

@@ -1,7 +1,12 @@
 'use client';
 
 import BrandWordmark from '@/components/BrandWordmark';
-import Link from 'next/link';
+import Link, {useLinkStatus} from 'next/link';
+
+export function LinkProgress(){
+ const {pending}=useLinkStatus();
+ return pending ? <span role="status" className="ek-pending">Loading…</span> : null;
+}
 import {useRouter} from 'next/navigation';
 import {useEffect,useState,type MouseEvent} from 'react';
 
@@ -21,7 +26,7 @@ export default function HomeHeader(){
  },[router]);
 
  useEffect(()=>{
-  const targets=['artwork','about','contact'].map(id=>document.getElementById(id)).filter((target):target is HTMLElement=>Boolean(target));
+  const targets=['project-work','about','contact'].map(id=>document.getElementById(id)).filter((target):target is HTMLElement=>Boolean(target));
   if(!targets.length||!('IntersectionObserver' in window))return;
   const observer=new IntersectionObserver(entries=>{
    const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
@@ -48,8 +53,8 @@ export default function HomeHeader(){
   <span className="atlas-chapter">THE THRESHOLD</span>
   <button className="atlas-menu" aria-expanded={menuOpen} aria-controls="atlas-nav" onKeyDown={e=>{if(e.key==='Escape')setMenuOpen(false);else if(e.key==='ArrowDown'){e.preventDefault();setMenuOpen(true);requestAnimationFrame(()=>document.querySelector<HTMLAnchorElement>('#atlas-nav a')?.focus());}}} onClick={()=>setMenuOpen(!menuOpen)}>Menu {menuOpen?'−':'+'}</button>
   <nav id="atlas-nav" className={menuOpen?'is-open':''} aria-label="Main navigation" onKeyDown={e=>{if(e.key==='Escape'){setMenuOpen(false);document.querySelector<HTMLButtonElement>('.atlas-menu')?.focus();}}} onClick={focusHomeSection}>
-   <a href="#artwork" aria-current={['artwork','projects','platform'].includes(navSection)?'location':undefined}>Solve &amp; explore</a><a href="/study" aria-label="Learn · Learning Studio">Learn</a><Link href="/explore">Explore</Link><a href="#about" aria-current={navSection==='about'?'location':undefined}>About</a><a href="#contact" aria-current={navSection==='contact'?'location':undefined}>Contact</a>
+   <Link href="/engineering">Engineering<LinkProgress/></Link><a href="#project-work">Projects</a><a href="#about" aria-current={navSection==='about'?'location':undefined}>About</a><a href="#contact" aria-current={navSection==='contact'?'location':undefined}>Contact</a>
   </nav>
-  <a className="atlas-dai-entry" href="/study" aria-label="Explore dAI Learning Studio">Explore dAI <span aria-hidden="true">→</span></a>
+  <a className="atlas-dai-entry" href="/study" aria-label="Explore dAI Learning Studio">dAI <span aria-hidden="true">↗</span></a>
  </header>;
 }

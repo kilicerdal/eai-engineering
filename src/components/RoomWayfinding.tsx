@@ -13,8 +13,11 @@ export default function RoomWayfinding() {
 
   // These rooms provide a purpose-built collection header and navigation.
   if (
-    !room ||
+    !room || path === '/engineering' ||
     path === '/engineering/release-intelligence' ||
+    ['/engineering/order-once','/engineering/claim-twice','/engineering/settlementlab',
+     '/engineering/projects','/engineering/tour','/engineering/field-notes','/engineering/lab',
+     '/engineering/agent-reliability-lab','/engineering/private-lab','/engineering/problem'].includes(path) ||
     path === '/study' ||
     path === '/study/nobel' || path.startsWith('/study/nobel/') ||
     path === '/study/curiosity/discoveries' || path.startsWith('/study/curiosity/discoveries/') ||

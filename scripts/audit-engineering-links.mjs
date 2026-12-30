@@ -107,7 +107,7 @@ for (const href of local) {
   const [pathname, fragment] = href.split("#", 2);
   const route = pathname.split("?")[0] || "/";
   if (route === "/_not-found") continue;
-  if (/^\/(evidence|images|media|fonts|downloads|examples)\//.test(route)) {
+  if (/^\/(collection|evidence|images|media|fonts|downloads|examples)\//.test(route)) {
     try { await access(path.join(root, "public", route.slice(1))); } catch { issues.push(`Missing local public asset: ${href}`); }
   } else if (["/favicon.ico", "/icon.png"].includes(route)) {
     try { await access(path.join(root, "src/app", route.slice(1))); } catch { issues.push(`Missing app icon asset: ${href}`); }

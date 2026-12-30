@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("both Solve links reveal the same keyboard destination", async ({ page }) => {
+test("header and footer Projects links reveal the same keyboard destination", async ({ page }) => {
   for (const header of [true, false]) {
     await page.goto("/");
     const menu = page.locator(".atlas-menu");
     if (header && await menu.isVisible()) await menu.click();
-    const link = page.locator(header ? '#atlas-nav a[href="#artwork"]' : 'a[href="#artwork"]:not(#atlas-nav a)').first();
+    const link = page.locator(header ? '#atlas-nav a[href="#project-work"]' : '.home-jump-nav a[href="#project-work"]').first();
     await link.click();
-    await expect(page.locator("#problem-entry")).toBeFocused();
-    await expect(page.locator("#problem-entry")).toBeInViewport();
+    await expect(page.locator("#project-work")).toBeFocused();
+    await expect(page.locator("#project-work")).toBeInViewport();
   }
 });
 

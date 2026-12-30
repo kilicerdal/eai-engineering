@@ -55,7 +55,7 @@ export default function JobMatcher() {
           </h2>
 
           <p className="mt-5 text-slate-400">
-            Compare a job description with Erdal Kilic’s listed experience, skills, and certifications.
+            Compare a job description with the technical skills listed for this tool. Employment history and qualifications are outside its scope.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ export default function JobMatcher() {
               </div>
 
               <p className="mt-4 text-xs text-slate-500">
-                AI-generated assessment. Verify important details against the resume.
+                AI-generated assessment. Check important details against the role requirements.
               </p>
             </div>
           )}

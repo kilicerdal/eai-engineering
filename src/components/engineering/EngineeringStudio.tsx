@@ -28,7 +28,7 @@ const tools = [
   {
     key: "job-matcher",
     title: "Role alignment",
-    detail: "Compare a role with Erdal Kilic’s experience.",
+    detail: "Compare a role with the technical skills listed here.",
     Component: JobMatcher,
   },
 ];
@@ -99,6 +99,7 @@ export default function EngineeringStudio({
     setWorkspaceOpen(true);
     requestAnimationFrame(() => {
       const panel = document.getElementById(`panel-${key}`);
+      if (document.activeElement?.closest("#tool-workspace")) return;
       panel?.focus({preventScroll:true});
       panel?.scrollIntoView({block:"start"});
     });
@@ -128,11 +129,11 @@ export default function EngineeringStudio({
           <div>
             <p className="atlas-eyebrow">eAI ENGINEERING STUDIO</p>
             {fullPage ? (
-              <h1 id="studio-title">Engineering you can inspect.</h1>
+              <h2>Would you ship it?</h2>
             ) : (
               <h2 id="studio-title">Engineering you can inspect.</h2>
             )}
-            {fullPage ? <p>Flagship · <Link className="studio-text-link" href="/engineering/release-intelligence">Release Intelligence →</Link><br/>Would you ship a rebate change that passed both tests?</p> : <p>Explore the work. Follow the evidence. Try the tools.</p>}
+            {fullPage ? <p>Flagship · <Link className="studio-text-link" href="/engineering/release-intelligence">Release Intelligence →</Link><br/>Both tests passed. A customer still lost a penny. See which case the tests missed.</p> : <p>Explore the work. Follow the evidence. Try the tools.</p>}
           </div>
           {fullPage ? <RetryComparison/> : <div className="studio-intro-aside">
             <p>
@@ -147,16 +148,11 @@ export default function EngineeringStudio({
           </div>}
         </div>
         <nav className="studio-nav" aria-label="Engineering Studio navigation">
-          {fullPage && <a href="#start-here"><span>00</span> Start</a>}
-          <a href="#case-studies">
-            <span>01</span> Case Studies
-          </a>
-          <a href="#projects">
-            <span>02</span> Projects
-          </a>
-          <a href="#tools">
-            <span>03</span> Tools
-          </a>
+          <a href="#case-studies"><span>01</span> Investigations</a>
+          <a href="#projects"><span>02</span> Projects</a>
+          <a href="#trust-workbench"><span>03</span> Evidence</a>
+          <a href="#tools"><span>04</span> Tools</a>
+          {fullPage && <a href="#start-here">Search &amp; glossary</a>}
         </nav>
         <section
           id="case-studies"
@@ -237,6 +233,7 @@ export default function EngineeringStudio({
             </a>
           </div>
           <div className="studio-project-grid">
+            <Link className="ek-first" href="/engineering/release-intelligence"><span>Flagship project</span><strong>Release Intelligence →</strong>Trace a missed penny through the review.</Link>
             {projects.map((project, index) => (
               <article
                 id={`project-${index}`}
@@ -289,7 +286,7 @@ export default function EngineeringStudio({
         >
           <div className="studio-section-heading">
             <div>
-              <p className="atlas-eyebrow">03 / PUT AN IDEA TO WORK</p>
+              <p className="atlas-eyebrow">04 / PUT AN IDEA TO WORK</p>
               <h2 id="studio-tools-title">Your engineering workspace.</h2>
               <p>
                 Plan tests, investigate failures, or explore role alignment.
@@ -369,7 +366,7 @@ export default function EngineeringStudio({
         <div className="studio-closing">
           <p>Curious about the decisions behind the work?</p>
           <Link href="/#about">
-            Meet the engineer <span aria-hidden="true">↗</span>
+            About eAI <span aria-hidden="true">↗</span>
           </Link>
           <Link href="/study">
             Explore dAI Learning Studio <span aria-hidden="true">↗</span>

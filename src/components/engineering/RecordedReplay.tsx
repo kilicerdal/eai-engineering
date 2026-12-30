@@ -24,7 +24,7 @@ export default function RecordedReplay() {
           <Link href="/engineering/order-once#evidence">Follow the complete evidence →</Link>
           <EvidenceReceipt kind="Historical recorded comparison" performed="A bundled comparison of a healthy checkout and a seeded duplicate-replay fault." notPerformed="No checkout request, database, model or cloud service is executed by switching these recorded views." source="/evidence/order-once.json" sourceLabel="Inspect the original record" recordedAt={recorded.generatedAt} />
         </div>
-        <div className="main-replay-panel">
+        <div className="main-replay-panel" data-result={fault?"fault":"healthy"}>
           <table className="retry-table">
             <caption>Recorded checkout retries</caption>
             <thead><tr><th scope="col">On retry</th><th scope="col">Healthy</th><th scope="col">Defect</th></tr></thead>
