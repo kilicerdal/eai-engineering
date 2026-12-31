@@ -1,9 +1,31 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function Chapters({ chapters }: { chapters: string[][] }) {
+function closeAfterJump(event: React.MouseEvent<HTMLAnchorElement>) {
+  const list = event.currentTarget.closest("details");
+  if (list) requestAnimationFrame(() => { list.open = false; });
+}
+
+export default function Chapters({ chapters, paths }: { chapters: string[][]; paths: string[][] }) {
   const [current, setCurrent] = useState(0);
+  const bar = useRef<HTMLElement>(null);
   useEffect(() => {
+    // A direct link can land before fonts and the sticky bar finish sizing.
+    // Only correct a heading still obscured by the bar, never a reader's later scroll.
+    const hash = location.hash;
+    const target = document.getElementById(hash.slice(1));
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    const inputs = ["pointerdown", "wheel", "keydown", "touchstart"];
+    if (target?.matches(".ri-page h3[id]")) {
+      inputs.forEach(type => window.addEventListener(type, cancel, {once:true, passive:true}));
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        if (cancelled || location.hash !== hash || !bar.current) return;
+        const gap = target.getBoundingClientRect().top - bar.current.getBoundingClientRect().bottom;
+        if (gap < 16 && gap > -window.innerHeight / 2)
+          target.scrollIntoView({block:"start", behavior:"instant"});
+      }));
+    }
     const sections = chapters.map(([id]) => document.getElementById(id));
     let frame = 0;
     function update() {
@@ -22,10 +44,18 @@ export default function Chapters({ chapters }: { chapters: string[][] }) {
     schedule();
     const observer = new ResizeObserver(schedule);
     sections.forEach(section => { if (section) observer.observe(section); });
+    const size = new ResizeObserver(([entry]) => {
+      const height = entry.target.getBoundingClientRect().height;
+      entry.target.parentElement?.style.setProperty("--chapter-height", height + "px");
+    });
+    if (bar.current) size.observe(bar.current);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
+      cancel();
+      inputs.forEach(type => window.removeEventListener(type, cancel));
       observer.disconnect();
+      size.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -34,13 +64,27 @@ export default function Chapters({ chapters }: { chapters: string[][] }) {
 
   const previous = chapters[current - 1];
   const next = chapters[current + 1];
+  const index = (
+    <div className="ri-index">
+      {chapters.map(([id, title], i) => (
+        <a key={id} href={"#" + id} aria-current={current === i ? "location" : undefined}
+          onClick={closeAfterJump}>
+          <span>{String(i + 1).padStart(2, "0")}</span> {title}
+        </a>
+      ))}
+    </div>
+  );
   return (
-    <nav className="chapter-bar" aria-label="Release Intelligence chapters">
+    <nav className="chapter-bar" ref={bar} aria-label="Release Intelligence chapters">
       <a href={previous ? "#" + previous[0] : "#ri-top"}
         aria-label={previous ? "Previous chapter · " + previous[1] : "Back to top"}>
         {previous ? "↑ Prev" : "↑ Top"}
       </a>
       <details
+        onToggle={e => {
+          if (e.currentTarget.open && e.currentTarget.lastElementChild!.getBoundingClientRect().bottom > innerHeight)
+            bar.current?.scrollIntoView({block:"start", behavior:"instant"});
+        }}
         onKeyDown={e => {
           if (e.key === "Escape") {
             e.currentTarget.open = false;
@@ -52,23 +96,22 @@ export default function Chapters({ chapters }: { chapters: string[][] }) {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
         }}
       >
-        <summary>{current + 1} / {chapters.length}　{chapters[current][1]}</summary>
+        <summary>
+          {current + 1} / {chapters.length}　{chapters[current][1]}
+          <span>Reading paths<span> &amp; chapters</span></span>
+        </summary>
         <div>
-          {chapters.map(([id, title], i) => (
-            <a key={id} href={"#" + id} aria-current={current === i ? "location" : undefined}
-              onClick={e => {
-                const list = e.currentTarget.closest("details");
-                if (list) requestAnimationFrame(() => { list.open = false; });
-              }}>
-              {i + 1}　{title}
-            </a>
-          ))}
+          <strong className="ri-meta">Choose a reading path</strong>
+          {paths.map(([href, label]) => <a key={href} href={href} onClick={closeAfterJump}>{label}</a>)}
+          {previous && next && <a href="#ri-top" onClick={closeAfterJump}>Back to top ↑</a>}
+          {index}
         </div>
       </details>
       <a href={next ? "#" + next[0] : "#ri-top"}
-        aria-label={next ? "Next chapter · " + next[1] : "Back to top"}>
-        {next ? "Next ↓" : "Top ↑"}
+        aria-label={next ? "Next · " + next[1] : "Back to top"}>
+        {next ? <>Next<span> · {next[1]}</span> ↓</> : "Top ↑"}
       </a>
+      {index}
       <progress value={current + 1} max={chapters.length} aria-label="Current chapter" />
     </nav>
   );

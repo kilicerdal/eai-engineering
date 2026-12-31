@@ -61,49 +61,36 @@ export default function StudyPractice() {
   }
 
   return (
-    <section id="practice-lab" aria-labelledby="practice-heading" className="border-t border-white/10 bg-slate-950/40 py-16">
+    <section id="practice-lab" aria-labelledby="practice-heading" className="border-t border-white/10 bg-slate-950/40 py-6">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <h2 id="practice-heading" className="sr-only">Guided Practice</h2>
+        <div className="study-pace">
+        <label className="text-xs font-medium text-slate-300">Practice track
+          <select aria-label="Practice track" value={track} disabled={!hydrated} onChange={event => { changeTrack(event.target.value as PracticeTrack); }} className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-3 text-sm text-white">
+            {Object.entries(practiceTracks).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
           <div>
-            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-cyan-300">LEARN BY DOING</p>
-            <h2 id="practice-heading" className="text-3xl font-bold md:text-4xl">Guided Practice</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Explore our four-track practice bank. Try a question, use a hint when needed, and review the worked explanation.</p>
+            <p>{hydrated ? summary.tried : '–'} of {summary.total} tried</p>
+            <progress aria-label="Questions tried in this track" value={hydrated ? summary.tried : undefined} max={summary.total}/>
           </div>
-          <p className="rounded-full border border-white/10 px-4 py-2 text-xs text-slate-300">{practiceQuestions.length} questions · 4 learning tracks</p>
+          <a href="#guided-plan">Your guided plan ↓</a>
         </div>
-
-        <StudyLearningPlan track={track} attempts={attempts} ready={hydrated} onTrackChange={changeTrack} onPractice={practiceInWorkspace} />
-
-        <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-          <aside className="rounded-2xl border border-white/10 bg-[#101827] p-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">PRACTICE PROGRESS</p>
-            <p className="mt-3 text-sm font-medium text-slate-200">{practiceTracks[track]}</p>
-            <dl className="mt-6 space-y-5">
-              <div><dt className="text-xs text-slate-400">Questions tried in this track</dt><dd className="mt-1 text-2xl font-semibold text-white">{summary.tried}<span className="text-base text-slate-500"> / {summary.total}</span></dd></div>
-              <div><dt className="text-xs text-slate-400">Correct on first attempt</dt><dd className="mt-1 text-2xl font-semibold text-cyan-300">{summary.firstTryCorrect}</dd></div>
-              <div><dt className="text-xs text-slate-400">First attempt correct without hints</dt><dd className="mt-1 text-2xl font-semibold text-white">{summary.independentCorrect}</dd></div>
-            </dl>
-            <p className="mt-6 border-t border-white/10 pt-4 text-xs leading-5 text-slate-500">These are practice results, not a mastery assessment. Progress is stored in this browser.</p>
-            {warning&&<p role="status" className="mt-3 text-xs text-amber-200">{warning}</p>}
-            {!storageAvailable && <p role="status" className="mt-3 text-xs text-amber-200">Browser storage is unavailable. This session’s results may not be saved.</p>}
-          </aside>
-
+        {warning&&<p role="status" className="my-3 text-amber-200">{warning}</p>}
+        {!storageAvailable && <p role="status" className="my-3 text-amber-200">Browser storage is unavailable. This session’s results may not be saved.</p>}
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
           <div id="practice-question" tabIndex={-1} role="region" aria-label="Practice question workspace" className="min-w-0 scroll-mt-6 rounded-2xl border border-cyan-400/20 bg-[#101827] p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 md:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-cyan-300">{practiceTracks[track]}</p>
-              <label className="flex items-center gap-2 text-xs text-slate-400">Question
-                <select aria-label="Practice question" value={questionId} disabled={!hydrated} onChange={event => openQuestion(event.target.value)} className="max-w-[220px] rounded-lg border border-white/15 bg-slate-950 px-2 py-2 text-slate-200">
+            <label className="flex items-center gap-2 text-sm text-slate-300"><span className="sr-only sm:not-sr-only">Question</span>
+                <select aria-label="Practice question" value={questionId} disabled={!hydrated} onChange={event => openQuestion(event.target.value)} className="min-w-0 max-w-full flex-1 rounded-lg border border-white/15 bg-slate-950 px-2 py-2 text-slate-200">
                   {practiceQuestions.filter(item => item.track === track).map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {item.title}</option>)}
                 </select>
-              </label>
-            </div>
-            <h3 id="practice-question-title" tabIndex={-1} className="scroll-mt-6 mt-5 text-xl font-semibold text-white">{question.title}</h3>
-            <p className="mt-3 text-base leading-7 text-slate-200">{question.prompt}</p>
+            </label>
+            <h3 id="practice-question-title" tabIndex={-1} className="scroll-mt-6 mt-5 text-xl text-white">{question.prompt}</h3>
             {question.code && <pre className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-slate-950 p-4 text-sm text-cyan-100"><code>{question.code}</code></pre>}
-            <fieldset className="mt-6 space-y-3" disabled={!hydrated || submitted}>
+            <fieldset className="mt-3 grid gap-2 md:mt-6 md:gap-3" data-compact={question.choices.every(text=>text.length<=8)} disabled={!hydrated || submitted}>
               <legend className="sr-only">Choose your answer</legend>
               {question.choices.map((choice, index) => (
-                <label key={`${question.id}-${index}`} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-6 transition ${selected === index ? "border-cyan-300 bg-cyan-300/10 text-white" : "border-white/10 text-slate-300 hover:border-white/30"}`}>
+                <label key={`${question.id}-${index}`} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 md:p-3 text-sm leading-6 transition ${selected === index ? "border-cyan-300 bg-cyan-300/10 text-white" : "border-white/10 text-slate-300 hover:border-white/30"}`}>
                   <input type="radio" name={`answer-${question.id}`} checked={selected === index} onChange={() => setSelected(index)} className="mt-1.5 shrink-0 accent-cyan-300" />
                   <span>{choice}</span>
                 </label>
@@ -118,15 +105,25 @@ export default function StudyPractice() {
               <p className="mt-2 text-sm leading-7 text-slate-200">{question.explanation}</p>
               {question.source && <a href={question.source.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-cyan-300 underline underline-offset-4">Reference: {question.source.title} ↗</a>}
             </div>}
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-2 md:mt-6 md:gap-3">
               {!submitted ? <>
                 <button type="button" disabled={!hydrated || selected === null} onClick={checkAnswer} className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-40">Check answer</button>
                 <button type="button" disabled={!hydrated || hintsUsed === question.hints.length} onClick={() => setHintsUsed(value => value + 1)} className="rounded-xl border border-white/20 px-4 py-3 text-sm text-white disabled:opacity-40">{hintsUsed === question.hints.length ? "All hints shown" : "Show a hint"}</button>
               </> : <button type="button" onClick={() => practiceInWorkspace(nextPracticeQuestion(track, attempts, question.id).id)} className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950">Next question →</button>}
-              <a href="#ai-assistant" onClick={discussWithTutor} className={`rounded-xl border border-white/20 px-4 py-3 text-sm text-slate-200 ${!hydrated ? "pointer-events-none opacity-40" : ""}`}>Discuss with tutor</a>
+              <a href={hydrated ? "#ai-assistant" : undefined} aria-disabled={!hydrated} onClick={hydrated ? discussWithTutor : undefined} className="rounded-xl border border-white/20 px-4 py-3 text-sm text-slate-200">Discuss with tutor</a>
             </div>
           </div>
+          <aside className="practice-score">
+            <p className="studio-eyebrow">FIRST ATTEMPTS</p>
+            <h3>{practiceTracks[track]}</h3>
+            <dl>
+              <div><dt>Correct on first attempt</dt><dd>{hydrated ? summary.firstTryCorrect : '–'}</dd></div>
+              <div><dt>First attempt correct without hints</dt><dd>{hydrated ? summary.independentCorrect : '–'}</dd></div>
+            </dl>
+            <p>These counts reflect practice in this browser. They don’t establish mastery.</p>
+          </aside>
         </div>
+        <StudyLearningPlan track={track} attempts={attempts} ready={hydrated} onPractice={practiceInWorkspace} />
       </div>
     </section>
   );

@@ -1,1 +1,5 @@
-export default function LoadingReadingEdition(){return <main className="rr-loading" role="status">Opening your book…</main>;}
+import RoomLoading from "@/components/RoomLoading";
+
+export default function Loading() {
+  return <RoomLoading room="Reading Room" title="Opening your book…" href="/study/reading" />;
+}

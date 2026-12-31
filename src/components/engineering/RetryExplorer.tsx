@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   predictionOptions,
   predictionFeedback,
@@ -11,7 +11,9 @@ import {
 
 export default function RetryExplorer({
   capture,
+  children,
 }: {
+  children: ReactNode;
   capture: OrderOnceCapture;
 }) {
   const [prediction, setPrediction] = useState<Prediction | null>(null);
@@ -42,6 +44,7 @@ export default function RetryExplorer({
           An unclear response is the illustrative setup. The captured regression
           repeats the request; it does not inject a network outage.
         </p>
+        {children}
       </div>
       <form
         ref={formRef}

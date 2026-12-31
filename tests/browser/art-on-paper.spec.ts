@@ -28,7 +28,27 @@ test('paired recto and verso guidance distinguishes two sides without implying o
 });
 
 test('closed paper studies defer full reproductions until a visitor opens a sheet',async({page})=>{
- const requested:string[]=[];page.on('request',request=>{if(request.url().includes('/images/art/paper/'))requested.push(request.url());});await page.goto('/study/art/on-paper');await page.getByRole('navigation',{name:'Artist groups',exact:true}).waitFor();await expect(page.locator('.art-view-trigger img')).toHaveCount(24);expect(requested).toHaveLength(0);const sheet=page.locator('#leonardo-paper-1');await sheet.locator(':scope>summary').click();const img=sheet.locator('.art-view-trigger img');await expect.poll(()=>img.evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBe(true);expect(requested.every(url=>url.includes('/leonardo-paper-1.webp'))).toBe(true);await expect(img).toHaveAttribute('loading','lazy');await expect(img).toHaveAttribute('fetchpriority','auto');await sheet.getByRole('button',{name:/View fullscreen/}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Close ✕',exact:true}).click();await page.screenshot({path:'artifacts/art-room/on-paper/hourly-image-loading-after.png'});
+  const previews: string[] = [];
+  const fullSheets: string[] = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    const image = url.searchParams.get('url') ?? url.pathname;
+    if (!image.startsWith('/images/art/paper/')) return;
+    (image.endsWith('-thumb.webp') ? previews : fullSheets).push(image);
+  });
+  await page.goto('/study/art/on-paper');
+  await page.getByRole('navigation',{name:'Artist groups',exact:true}).waitFor();
+  await expect(page.locator('.art-view-trigger img')).toHaveCount(24);
+  await expect(page.locator('.art-route-sheets a')).toHaveCount(9);
+  await page.locator('.art-route-sheets img').first().scrollIntoViewIfNeeded();
+  await expect.poll(() => previews).toContain('/images/art/paper/leonardo-paper-1-thumb.webp');
+  expect(fullSheets).toEqual([]);
+  const sheet = page.locator('#leonardo-paper-1');
+  await sheet.locator(':scope>summary').click();
+  const img = sheet.locator('.art-view-trigger img');
+  await expect.poll(()=>img.evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBe(true);
+  expect(fullSheets).toEqual(['/images/art/paper/leonardo-paper-1.webp']);
+  await expect(img).toHaveAttribute('loading','lazy');await expect(img).toHaveAttribute('fetchpriority','auto');await sheet.getByRole('button',{name:/View fullscreen/}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Close ✕',exact:true}).click();await page.screenshot({path:'artifacts/art-room/on-paper/hourly-image-loading-after.png'});
 });
 
 test('mobile readers can move between the chosen sheet and its own process account',async({page})=>{

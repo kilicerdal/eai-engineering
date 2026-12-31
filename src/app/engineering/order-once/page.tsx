@@ -1,3 +1,5 @@
+import CasePath from "./CasePath";
+import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
 import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
@@ -49,16 +51,16 @@ function RetryDiagram() {
   return (
     <div
       className="failure-diagram"
-      aria-label="Illustrative request flow: the same key is sent twice, and both requests resolve to one order"
+      role="group" aria-label="Illustrative request flow with the same checkout key sent twice"
     >
       <div className="failure-diagram-top">
-        <span>REQUEST FLOW</span>
-        <span>Illustrative</span>
+        <span>Request → HTTP response</span>
+        <span>Illustrative request</span>
       </div>
       <div className="failure-diagram-row">
         <span className="failure-diagram-number">01</span>
         <div>
-          <strong>Checkout</strong>
+          <strong>Initial checkout</strong>
           <code>key: journey-key-one</code>
         </div>
         <span aria-hidden="true">→</span>
@@ -68,20 +70,12 @@ function RetryDiagram() {
       <div className="failure-diagram-row">
         <span className="failure-diagram-number">02</span>
         <div>
-          <strong>Retry</strong>
+          <strong>Repeat request</strong>
           <code>same customer · same key</code>
         </div>
         <span aria-hidden="true">→</span>
-        <b>200</b>
+        <b><span className="sr-only">Predict the response</span>?</b>
       </div>
-      <div className="failure-diagram-order">
-        <span aria-hidden="true">◇</span>
-        <div>
-          <strong>One durable order</strong>
-          <small>The second request confirms the first.</small>
-        </div>
-      </div>
-      <p>No second purchase. No second stock decrement.</p>
     </div>
   );
 }
@@ -92,9 +86,10 @@ export default function OrderOncePage() {
       <a className="failure-skip" href="#predict">
         Skip to the interactive case study
       </a>
+      <ProjectMasthead />
       <header className="failure-header">
-        <Link href="/" className="failure-brand" aria-label="eAI home">
-          eAI<span>Intelligence Engineered</span>
+        <Link href="/" className="failure-brand" aria-label="eAI Intelligence Engineered home">
+          eAI <span>Intelligence Engineered</span>
         </Link>
         <nav aria-label="Case study navigation">
           <a href="#predict">The retry</a>
@@ -102,37 +97,15 @@ export default function OrderOncePage() {
           <a href="#decisions">The decision</a>
           <a href="#source">The code</a>
         </nav>
-        <Link className="failure-header-back" href="/engineering#projects">
-          Engineering Studio <span aria-hidden="true">↗</span>
-        </Link>
+        <Link className="failure-header-back" href="/engineering/projects">Projects →</Link>
       </header>
       <ProjectCover plate="playwright"><h1>
             The order that should happen <em>only once.</em>
           </h1></ProjectCover>
-      <section className="failure-hero">
-        <div>
-          <p className="failure-kicker">FOLLOW A FAILURE / CHECKOUT</p>
-
-          <p className="failure-lead">
-            A checkout retry tests more than a button. Follow the request,
-            predict the outcome, and inspect what the test observed.
-          </p>
-          <div className="failure-actions">
-            <a href="#predict" className="failure-button is-primary">
-              Explore the failure <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#brief" className="failure-button">
-              The 60-second brief
-            </a>
-          </div>
-          <p className="failure-byline">
-            An engineering case study by <strong>Erdal Kilic</strong>
-            <br />
-            Playwright · TypeScript · PostgreSQL
-          </p>
-        </div>
-        <RetryDiagram />
-      </section>
+      <CasePath study="checkout" />
+      <RetryExplorer capture={capture}><RetryDiagram /></RetryExplorer>
+      <details className="retry-notes" id="brief">
+        <summary>The 60-second brief</summary>
       <div className="failure-provenance" aria-label="Evidence scope">
         <span>
           <i aria-hidden="true" />
@@ -142,10 +115,8 @@ export default function OrderOncePage() {
         <span>Injected defect, separate schema</span>
         <span>No live AI or real payments</span>
       </div>
-      <CaseRouteMap story="order-once" />
       <aside
         className="failure-brief"
-        id="brief"
         aria-labelledby="brief-heading"
       >
         <p className="failure-kicker">THE 60-SECOND BRIEF</p>
@@ -172,7 +143,8 @@ export default function OrderOncePage() {
           </div>
         </dl>
       </aside>
-      <RetryExplorer capture={capture} />
+      </details>
+      <CaseRouteMap story="order-once" />
       <CheckoutOutcomes capture={checkoutCapture} />
       <section
         className="failure-evidence"
@@ -261,15 +233,15 @@ export default function OrderOncePage() {
           >
             <table>
               <caption>
-                Checkout observations from the healthy and injected-fault runs
+                Compare step {capture.divergence.index} in each run. A new ID on retry signals another order.
               </caption>
               <thead>
                 <tr>
                   <th scope="col">Run</th>
                   <th scope="col">Step</th>
-                  <th scope="col">Expected status</th>
-                  <th scope="col">Observed status</th>
-                  <th scope="col">Original identity</th>
+                  <th scope="col">Expected HTTP</th>
+                  <th scope="col">Actual HTTP</th>
+                  <th scope="col">Order ID</th>
                 </tr>
               </thead>
               <tbody>
@@ -284,16 +256,16 @@ export default function OrderOncePage() {
                   })),
                 ].map((step) => (
                   <tr key={`${step.run}-${step.index}`}>
-                    <td>{step.run}</td>
+                    <th scope="row">{step.run}</th>
                     <td>{step.index}</td>
                     <td>{step.expected.status}</td>
                     <td>{step.actual.status}</td>
                     <td>
                       {step.actual.sameOrder === undefined
-                        ? "Initial creation"
+                        ? "Created"
                         : step.actual.sameOrder
-                          ? "Same order"
-                          : "Different order"}
+                          ? "Same ID"
+                          : "New ID"}
                     </td>
                   </tr>
                 ))}
@@ -312,15 +284,16 @@ ${capture.reproduction}`}</pre>
             project dependencies. Synthetic data only. No paid API or cloud
             deployment is required.
           </p>
-          <a
-            className="failure-inline-link"
-            href="/evidence/order-once.json"
-            download="eai-order-once-evidence.json"
-          >
-            Download the complete safe JSON record{" "}
-            <span aria-hidden="true">↗</span>
-          </a>
         </details>
+        <a
+          className="case-download"
+          href="/evidence/order-once.json"
+          download="eai-order-once-evidence.json"
+        >
+          Download the complete safe JSON record{" "}
+          <span aria-hidden="true">↓</span>
+          <small>Healthy checkout and seeded fault · JSON · <time>{capture.generatedAt.slice(0,10)}</time></small>
+        </a>
       </section>
       <section
         id="decisions"
@@ -454,7 +427,7 @@ ${capture.reproduction}`}</pre>
             className="failure-button is-primary"
             href="/engineering/claim-twice"
           >
-            Follow the healthcare case ↗
+            Follow the healthcare case →
           </Link>
           <a
             className="failure-button"
@@ -478,13 +451,12 @@ ${capture.reproduction}`}</pre>
           requests, call an AI model or start cloud services.
         </p>
       </section>
-      <div className="case-receipt-wrap"><EvidenceReceipt kind="Historical checkout record" performed="Bundled healthy and seeded-fault observations. The record labels its origin authored-offline-example; inspect the full record and pinned source." notPerformed="Viewing this page does not rerun checkout, PostgreSQL, tests or an AI model." source="/evidence/order-once.json" sourceLabel="Inspect the original record" recordedAt={capture.generatedAt}/><Link href="/engineering/change-story">Follow one public capture change →</Link></div><CaseDiscussion name="order-once" />
+      <div className="case-receipt-wrap">
+        <p className="failure-kicker">WHAT THE RECORD SHOWS</p>
+        <p className="case-takeaway">The retry needs the same order ID. A second successful response can conceal a duplicate.</p>
+        <p className="case-limit">This synthetic checkout exposed the injected defect. A real payment integration still needs a separate check for a second charge.</p>
+        <EvidenceReceipt kind="Historical checkout record" performed="Bundled healthy and seeded-fault observations. The record labels its origin authored-offline-example; inspect the full record and pinned source." notPerformed="Viewing this page does not rerun checkout, PostgreSQL, tests or an AI model." source="/evidence/order-once.json" sourceLabel="Inspect the original record" recordedAt={capture.generatedAt}/><Link href="/engineering/change-story">Follow one public capture change →</Link></div><CaseDiscussion name="order-once" />
       <NextProject current="playwright" />
-      <footer className="failure-footer">
-        <Link href="/">eAI / Intelligence Engineered</Link>
-        <p>Built by Erdal Kilic · Quality engineering &amp; applied AI</p>
-        <a href="#story-top">Back to top ↑</a>
-      </footer>
     </main>
   );
 }

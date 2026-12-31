@@ -36,3 +36,23 @@ for(const width of [1440,390])test(`gallery-wide layouts, comfort and skip navig
  }
  await page.getByRole('link',{name:'Skip Art Room navigation',exact:true}).focus();await page.keyboard.press('Enter');await expect(page.locator('.art-content-anchor')).toBeFocused();await page.getByText('Viewing comfort',{exact:true}).click();await page.getByLabel('Text size',{exact:true}).selectOption('1.3');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(errors).toEqual([]);
 });
+
+test('the Art Room keeps its destinations and drawing shortcuts usable on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/study/art');
+  const nav = page.getByRole('navigation', {name: 'Art Room navigation'});
+  await expect(nav.getByRole('link')).toHaveCount(6);
+  for (const link of await nav.getByRole('link').all()) {
+    await expect(link).toBeInViewport({ratio: 1});
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  await nav.getByRole('link', {name: 'Drawings'}).press('Enter');
+  const findSheet = page.getByRole('link', {name: 'Find a sheet ↓'});
+  await expect(findSheet).toBeInViewport({ratio: 1});
+  await findSheet.press('Enter');
+  await expect(page.getByLabel('Find a sheet', {exact: true})).toBeInViewport();
+  await page.locator('.art-route-sheets a').first().press('Enter');
+  await expect(page.locator('#leonardo-paper-1')).toHaveAttribute('open','');
+  await expect(page.locator('#leonardo-paper-1 > summary')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

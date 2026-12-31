@@ -1,3 +1,5 @@
+import CasePath from "../order-once/CasePath";
+import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
 import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
@@ -43,9 +45,10 @@ export default function ClaimTwicePage() {
       <a className="failure-skip" href="#delivery">
         Skip to the recorded delivery stages
       </a>
+      <ProjectMasthead />
       <header className="failure-header">
-        <Link href="/" className="failure-brand" aria-label="eAI home">
-          eAI<span>Intelligence Engineered</span>
+        <Link href="/" className="failure-brand" aria-label="eAI Intelligence Engineered home">
+          eAI <span>Intelligence Engineered</span>
         </Link>
         <nav aria-label="Case study navigation">
           <a href="#delivery">The delivery</a>
@@ -53,93 +56,72 @@ export default function ClaimTwicePage() {
           <a href="#decisions">The decision</a>
           <a href="#source">The code</a>
         </nav>
-        <Link className="failure-header-back" href="/engineering#projects">
-          Engineering Studio <span aria-hidden="true">↗</span>
-        </Link>
+        <Link className="failure-header-back" href="/engineering/projects">Projects →</Link>
       </header>
       <ProjectCover plate="healthcare"><h1>
             The claim that arrived <em>twice.</em>
           </h1></ProjectCover>
-      <section className="failure-hero">
-        <div>
-          <p className="failure-kicker">FOLLOW A FAILURE / CLAIMS</p>
-
-          <p className="failure-lead">
-            The claim was stored. The acknowledgement failed. Follow what
-            happens when the queue delivers the work again.
-          </p>
-          <div className="failure-actions">
-            <a href="#delivery" className="failure-button is-primary">
-              Follow the delivery ↓
-            </a>
-            <Link href="/engineering/order-once" className="failure-button">
-              Compare the checkout story
-            </Link>
-          </div>
-          <p className="failure-byline">
-            An engineering case study by <strong>Erdal Kilic</strong>
-            <br />
-            Node.js · PostgreSQL · Local S3/SQS simulation
-          </p>
-        </div>
-        <div className="failure-diagram">
-          <div className="failure-diagram-top">
-            <span>LOCAL INGESTION FLOW</span>
-            <span>Moto simulation</span>
-          </div>
-          <div className="claim-flow">
-            <span>Synthetic S3 object</span>
-            <b aria-hidden="true">↓</b>
-            <span>SQS message / worker</span>
-            <b aria-hidden="true">↓</b>
-            <span>Claims API → PostgreSQL</span>
-          </div>
-          <div className="failure-diagram-order">
-            <span aria-hidden="true">◇</span>
-            <div>
-              <strong>One persisted claim</strong>
-              <small>Redelivery returns the original identity.</small>
-            </div>
-          </div>
-          <p>Architecture illustration. Recorded observations below.</p>
-        </div>
-      </section>
-      <div className="failure-provenance">
-        <span>
-          <i aria-hidden="true" />
-          Actual local capture
-        </span>
-        <span>PostgreSQL + Moto</span>
-        <span>Synthetic data only</span>
-        <span>No real AWS, patients or payments</span>
-      </div>
-      <CaseRouteMap story="claim-twice" />
-      <aside className="failure-brief" aria-labelledby="claim-brief-heading">
-        <p className="failure-kicker">THE 60-SECOND BRIEF</p>
-        <h2 id="claim-brief-heading">An unacknowledged message can return.</h2>
-        <p>
-          Queue acknowledgement and database persistence do not share one
-          transaction here. The worker derives an idempotency key from the
-          bucket and object key. Re-delivery of unchanged content returns the
-          existing claim; changed content at the same key conflicts. The
-          database remains authoritative.
-        </p>
-        <dl>
-          <div>
-            <dt>Matching redelivery</dt>
-            <dd>201 · same claim</dd>
-          </div>
-          <div>
-            <dt>Changed content</dt>
-            <dd>409 · original preserved</dd>
-          </div>
-          <div>
-            <dt>Persisted records</dt>
-            <dd>One throughout this capture</dd>
-          </div>
-        </dl>
-      </aside>
+      <CasePath study="claims" />
       <ClaimRedeliveryExplorer capture={capture} />
+      <details className="retry-notes" id="claim-flow">
+        <summary>How the worker stores a claim · architecture and brief</summary>
+        <section className="failure-hero" aria-labelledby="claim-brief-heading">
+          <div>
+            <p className="failure-kicker">THE 60-SECOND BRIEF</p>
+            <h2 id="claim-brief-heading">An unacknowledged message can return.</h2>
+            <p>
+              The database commits the claim before the worker acknowledges the message. On redelivery the worker checks the bucket and object key. If the content matches, the API returns the original claim. If it changed, the API rejects it.
+            </p>
+            <dl className="claim-summary">
+              <div>
+                <dt>Matching redelivery</dt>
+                <dd>201 · same claim</dd>
+              </div>
+              <div>
+                <dt>Changed content</dt>
+                <dd>409 · original preserved</dd>
+              </div>
+              <div>
+                <dt>Persisted records</dt>
+                <dd>One throughout this capture</dd>
+              </div>
+            </dl>
+            <p className="failure-byline">Node.js · PostgreSQL · Local S3/SQS simulation</p>
+            <Link href="/engineering/order-once" className="failure-inline-link">Compare the checkout story →</Link>
+          </div>
+          <div className="failure-diagram">
+            <div className="failure-diagram-top">
+              <span>LOCAL INGESTION FLOW</span>
+              <span>Moto simulation</span>
+            </div>
+            <div className="claim-flow">
+              <span><small>Input</small>Synthetic S3 object</span>
+              <b aria-hidden="true">↓</b>
+              <span><small>Delivery</small>Queue → worker</span>
+              <b aria-hidden="true">↓</b>
+              <span><small>Decision</small>Compare key and content</span>
+            </div>
+            <div className="failure-diagram-order">
+              <span aria-hidden="true">◇</span>
+              <div>
+                <strong>One persisted claim</strong>
+                <small>PostgreSQL keeps one record. Matching retries return its ID. Conflicting content is rejected.</small>
+              </div>
+            </div>
+            <p>Architecture illustration. Recorded stages above.</p>
+          </div>
+        </section>
+        <div className="failure-provenance">
+          <span>
+            <i aria-hidden="true" />
+            Actual local capture
+          </span>
+          <span>PostgreSQL + Moto</span>
+          <span>Synthetic data only</span>
+          <span>No real AWS, patients or payments</span>
+        </div>
+      </details>
+      <CaseRouteMap story="claim-twice" />
       <section
         className="failure-evidence"
         id="evidence"
@@ -151,9 +133,7 @@ export default function ClaimTwicePage() {
             The database tells you what survived.
           </h2>
           <p>
-            The API returned 201 on both matching deliveries. Claim identity and
-            persisted row count establish deduplication; a repeated status code
-            alone cannot.
+            The API returned 201 on both matching deliveries. Compare the stored claim ID and row count to see whether the retry created a duplicate.
           </p>
         </div>
         <div
@@ -164,7 +144,7 @@ export default function ClaimTwicePage() {
         >
           <table>
             <caption>
-              Observed results from the local API, Moto and PostgreSQL capture
+              The row count and stored amount stay fixed across all three stages.
             </caption>
             <thead>
               <tr>
@@ -177,7 +157,7 @@ export default function ClaimTwicePage() {
             <tbody>
               {capture.stages.map((stage) => (
                 <tr key={stage.id}>
-                  <td>{stage.title}</td>
+                  <th scope="row">{stage.title}</th>
                   <td>{stage.apiStatus}</td>
                   <td>{stage.persistedClaims}</td>
                   <td>{stage.storedAmount.toFixed(2)}</td>
@@ -226,14 +206,15 @@ npm run showcase:capture`}</pre>
             generated schema and cleans up its queue, object and schema. No real
             patient records or credentials are exported.
           </p>
-          <a
-            className="failure-inline-link"
-            href="/evidence/claim-redelivery.json"
-            download="eai-claim-redelivery.json"
-          >
-            Download the safe redelivery record ↗
-          </a>
         </details>
+        <a
+          className="case-download"
+          href="/evidence/claim-redelivery.json"
+          download="eai-claim-redelivery.json"
+        >
+          Download the safe redelivery record ↓
+          <small>Three stages of one synthetic claim · JSON · <time>{capture.capturedAt.slice(0,10)}</time></small>
+        </a>
       </section>
       <section
         className="failure-decisions"
@@ -399,13 +380,12 @@ npm run showcase:capture`}</pre>
           started by this page.
         </p>
       </section>
-      <div className="case-receipt-wrap"><EvidenceReceipt kind="Historical synthetic capture" performed="A bundled local PostgreSQL and Moto simulation capture with injected acknowledgement loss, tied to its public source commit." notPerformed="No real patient data, live AWS request, clinical decision or fresh service execution occurs on this page." source="/evidence/claim-redelivery.json" sourceLabel="Inspect the recorded scope and source" recordedAt={capture.capturedAt}/></div><CaseDiscussion name="claim-twice" />
+      <div className="case-receipt-wrap">
+        <p className="failure-kicker">WHAT THE RECORD SHOWS</p>
+        <p className="case-takeaway">The matching delivery kept one claim. Changing the contents under the same key produced a conflict.</p>
+        <p className="case-limit">The local capture verifies ingestion only. It says nothing about coverage, adjudication or payment.</p>
+        <EvidenceReceipt kind="Historical synthetic capture" performed="A bundled local PostgreSQL and Moto simulation capture with injected acknowledgement loss, tied to its public source commit." notPerformed="No real patient data, live AWS request, clinical decision or fresh service execution occurs on this page." source="/evidence/claim-redelivery.json" sourceLabel="Inspect the recorded scope and source" recordedAt={capture.capturedAt}/></div><CaseDiscussion name="claim-twice" />
       <div className="ri-related"><Link href="/engineering/release-intelligence#policy">Release Intelligence · How release checks handle missing evidence →</Link></div><NextProject current="healthcare" />
-      <footer className="failure-footer">
-        <Link href="/">eAI / Intelligence Engineered</Link>
-        <p>Built by Erdal Kilic · Quality engineering &amp; applied AI</p>
-        <a href="#story-top">Back to top ↑</a>
-      </footer>
     </main>
   );
 }

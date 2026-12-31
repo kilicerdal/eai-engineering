@@ -205,6 +205,7 @@ export default function ProjectTrustWorkbench() {
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event("evidence-project-change"));
     setWalkthroughStep(0);
+    setShareMessage("");
   }
 
   async function copyEvidenceLink() {
@@ -252,12 +253,17 @@ export default function ProjectTrustWorkbench() {
         <div>
           <p className="atlas-eyebrow">03 / EVIDENCE / DESIGN / LIMITS</p>
           <h3 id="trust-workbench-title">Follow the work behind each claim.</h3>
-          <p>Choose any project to see its evidence status, decision, limitations, and the next useful place to look.</p>
+          <p>Choose a project to inspect its records, design choices and limits.</p>
         </div>
-        <p className="trust-date-note">Release information is a dated repository observation, not a live status check.</p>
+        <p className="trust-date-note">Release checks reflect the date shown.</p>
       </div>
 
       <div className="trust-project-picker" role="group" aria-label="Choose a project to inspect">
+        <label>Project
+          <select value={selectedId} onChange={event=>selectProject(event.target.value)}>
+            {trustProjects.map(item=><option key={item.id} value={item.id}>{showcaseProjects.find(p=>p.id===item.id)!.title}</option>)}
+          </select>
+        </label>
         {trustProjects.map((item) => {
           const project = showcaseProjects.find((candidate) => candidate.id === item.id)!;
           return <button key={item.id} type="button" aria-pressed={selectedId === item.id} onClick={() => selectProject(item.id)}>{project.title}</button>;
@@ -268,7 +274,7 @@ export default function ProjectTrustWorkbench() {
       <article className="trust-project-detail" aria-live="polite" aria-labelledby="trust-project-title">
         <div className="trust-detail-top">
           <div>
-            <p className="trust-label">{selected.evidenceKind}</p>
+            <p className="trust-label"><StageIcon label={selectedProject.title}/>{selected.evidenceKind}</p>
             <h4 id="trust-project-title">{selectedProject.title}</h4>
           </div>
           <p>{releaseLabel(selected.id)}</p>
@@ -291,7 +297,7 @@ export default function ProjectTrustWorkbench() {
           </section>
           <section hidden={view!=="Evidence"} aria-labelledby="trust-evidence-title">
             <h5 id="trust-evidence-title">Evidence trail · what this supports</h5>
-            {selected.evidence.length ? <ul className="trust-evidence-list">{selected.evidence.map((entry) => <li key={entry.claim}><p>{entry.claim}</p><a href={entry.href}>{entry.label} ↗</a></li>)}</ul> : <p className="trust-evidence-empty">No recorded case artifact is attached to this project entry. Use the project links below to inspect its current source or tools.</p>}
+            {selected.evidence.length ? <ul className="trust-evidence-list">{selected.evidence.map((entry) => <li key={entry.claim}><p>{entry.claim}</p><a href={entry.href}>{entry.label}{entry.href.endsWith(".json") && " · JSON"} →</a></li>)}</ul> : <p className="trust-evidence-empty">No recorded case artifact is attached to this project entry. Use the project links below to inspect its current source or tools.</p>}
             {selectedLedger?.sourceCommit && <p className="trust-source-pin">Pinned source commit: <a href={`${selectedLedger.repository}/commit/${selectedLedger.sourceCommit}`} target="_blank" rel="noreferrer"><code>{selectedLedger.sourceCommit.slice(0, 10)}</code> ↗</a></p>}
           </section>
           <section hidden={view!=="Failure"} className="trust-failure" aria-labelledby="trust-failure-title">
@@ -299,7 +305,7 @@ export default function ProjectTrustWorkbench() {
             <h5 id="trust-failure-title">{selected.failureTitle}</h5>
             <p>{selected.failure}</p>
             <p><strong>Lesson:</strong> {selected.lesson}</p>
-            {selected.evidence[0] && <a href={selected.evidence[0].href} download>Download the supporting record ↓</a>}
+            {selected.evidence[0] && <a href={selected.evidence[0].href} download>Download the supporting record · JSON ↓</a>}
             <Link href={selectedProject.href}>Open the project walkthrough →</Link>
           </section>
         </div>
@@ -346,7 +352,7 @@ export default function ProjectTrustWorkbench() {
           <p className="trust-label">STEP {walkthroughStep + 1} OF {selected.guidedStops.length}</p>
           <h5>{activeStop.title}</h5>
           <p>{activeStop.body}</p>
-          {activeStop.href && <Link href={activeStop.href}>{activeStop.label ?? "Open supporting material"} →</Link>}
+          {activeStop.href && <Link href={activeStop.href}>{activeStop.label ?? "Open supporting material"}{activeStop.href.endsWith(".json") && " · JSON"} {activeStop.href.startsWith("https://") ? "↗" : "→"}</Link>}
         </div>
         <div className="trust-walkthrough-controls">
           <button type="button" disabled={walkthroughStep === 0} onClick={() => setWalkthroughStep((step) => Math.max(0, step - 1))}>← Previous</button>

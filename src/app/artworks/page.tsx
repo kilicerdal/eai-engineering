@@ -1,3 +1,4 @@
+import ProjectMasthead from "@/components/ProjectMasthead";
 import { engineeringArt } from "@/lib/engineering-art";
 import { publicPageMetadata } from "@/lib/public-metadata";
 import Image from "next/image";
@@ -22,18 +23,34 @@ const studies = {
   ...engineeringArt,
 };
 
+const scaleStudy = {
+  id: "balance", width: 950, height: 733, title: studies.balance.title,
+  caption: studies.balance.alt, inspiration: studies.balance.label, transformation: studies.balance.caption,
+};
+
 export default function ArtworksPage() {
   return (
     <main className="refinement-page study-gallery" id="gallery-top">
+      <ProjectMasthead />
       <Link href="/">← eAI home</Link>
-      <header>
-        <small>ART, IMAGINATION &amp; ENGINEERING</small>
-        <h1>A mark can become a world.</h1>
-        <p>Follow a line from a sketchbook into a dome, or a penny from a balance into a failed test. These AI-generated illustrations introduce the questions behind the work. Each project holds its own evidence.</p>
-        <nav aria-label="Artwork collections">
-          <a href="#engineering">Engineering studies · {Object.keys(studies).length} ↓</a>
-          <a href="#heritage">Heritage studies · {artworks.length} ↓</a>
-        </nav>
+      <header className="gallery-opening">
+        <div>
+          <small>ART, IMAGINATION &amp; ENGINEERING</small>
+          <h1>A mark can become a world.</h1>
+          <p>A copper penny tips a brass scale. A pencil line becomes a dome. These AI-generated illustrations introduce the questions behind the work. Each project holds its own evidence.</p>
+          <nav aria-label="Artwork collections">
+            <a href="#engineering">Engineering studies · {Object.keys(studies).length} ↓</a>
+            <a href="#heritage">Heritage studies · {artworks.length} ↓</a>
+          </nav>
+        </div>
+        <div>
+          <ArtworkViewer id="balance" study={scaleStudy} preview={
+            <>
+              <Image src="/collection/balance.webp" alt="" width={950} height={733} unoptimized loading="eager" />
+              <span>Inspect the complete artwork <span aria-hidden="true">⛶</span></span>
+            </>
+          } />
+        </div>
       </header>
       <h2 id="engineering">Engineering studies</h2>
       <div className="artwork-gallery">
@@ -49,7 +66,7 @@ export default function ArtworksPage() {
                 <nav aria-label={art.title}>
                   <ArtworkViewer id={key} study={{id:key, width, height, title:art.title, caption:art.alt, inspiration:art.label, transformation:art.caption}} />
                   <Link href={route}>{art.label} →</Link>
-                  <Link href={route + art.target}>{art.action} ↗</Link>
+                  <Link href={route + art.target}>{art.action} →</Link>
                 </nav>
               </div>
             </article>

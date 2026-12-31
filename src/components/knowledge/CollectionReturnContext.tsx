@@ -33,18 +33,20 @@ export function CollectionReturnContext() {
 export function CollectionReturnLink({ fallback, children }: { fallback: string; children: React.ReactNode }) {
   const [href, setHref] = useState(fallback);
   useEffect(() => {
-    try {
-      queueMicrotask(() => {
+    queueMicrotask(() => {
+      try {
         const saved = sessionStorage.getItem(key);
         if (!saved) return;
         const url = new URL(saved, location.origin);
-        if (url.origin === location.origin && collectionPath.test(url.pathname)) {
+        // A companion story belongs to the other collection. Keep its
+        // breadcrumb aligned with its label instead of leaking a stale filter.
+        if (url.origin === location.origin && url.pathname.replace(/\/$/, '') === fallback) {
           setHref(url.pathname + url.search + url.hash);
         }
-      });
-    } catch {
-      // Keep the collection's canonical URL as a safe fallback.
-    }
-  }, []);
+      } catch {
+        // Keep the collection's canonical URL as a safe fallback.
+      }
+    });
+  }, [fallback]);
   return <a href={href}>{children}</a>;
 }

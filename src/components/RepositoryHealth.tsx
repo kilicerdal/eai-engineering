@@ -150,7 +150,7 @@ export default function RepositoryHealth({
                 {successRate !== null && (
                   <div className="mt-6 h-2 overflow-hidden rounded-full bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400"
+                      className="h-full rounded-full health-progress"
                       style={{ width: `${successRate}%` }}
                     />
                   </div>

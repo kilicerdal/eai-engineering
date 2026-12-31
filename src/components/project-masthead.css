@@ -1,0 +1,29 @@
+main .project-mast{display:none}
+@media(max-width:760px){
+ main .project-mast{
+  display:flex;align-items:center;gap:22px;min-height:66px;
+  padding-inline:max(3.5vw,21px);color:#f6eada;background:#071117;border-bottom:1px solid #e9c28e38
+ }
+ main.signature-case .project-mast{margin:-24px -16px 24px}
+ main .project-mast+:is(.edition-head,.studio-page-header,a),
+ main .project-mast+.failure-header>:not(nav){display:none}
+ main .project-mast :is(button,a){
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0;min-width:44px;
+  color:#f5d39e;font:500 14px Inter,Arial,sans-serif;border:0;background:none;text-decoration:none
+ }
+ main .project-mast .project-sign{
+  margin-right:auto;gap:12px;color:#fbf5e9;font:500 35px Newsreader,Georgia,serif;letter-spacing:-.06em
+ }
+ .project-sign:before{content:"";width:35px;height:35px;background:url(/collection/aperture.svg) center/contain}
+ #project-menu{
+  margin:0;inset:66px 0 auto;max-height:calc(100dvh - 76px);width:100%;max-width:none;
+  border:0;background:linear-gradient(110deg,#071117,#092022eb),url(/collection/guilloche.svg) center/cover #0a1d20;
+  padding:6px 21px 18px;box-shadow:0 22px 34px #0006
+ }
+ #project-menu a{display:flex;border-bottom:1px solid #fff2;color:#fff2da;font:21px Newsreader,Georgia,serif;min-height:53px}
+ #project-menu a:after{margin-left:auto;content:"→" / "";color:#ffce8f}
+ main .project-mast+.failure-header{padding:0 4%;display:block}
+ main .project-mast+.failure-header nav{display:flex;justify-content:space-between;gap:0 8px;flex-wrap:wrap}
+ main .project-mast+.failure-header nav a{display:flex;align-items:center;min-height:44px;font-size:14px}
+}
+main .project-mast :focus-visible{outline:3px solid #ffcf87;outline-offset:2px}

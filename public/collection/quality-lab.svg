@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>The independent measure</title>
+  <desc>Illustration of a brass aneroid pressure gauge with engraved graduations, a folded fabric cuff and an inflation bulb on a laboratory bench.</desc>
+  <defs>
+    <radialGradient id="room" cx=".23" cy=".14" r=".84">
+      <stop stop-color="#d9cea0"/><stop offset=".22" stop-color="#6d8a79"/><stop offset=".54" stop-color="#213c3e"/><stop offset="1" stop-color="#07151b"/>
+    </radialGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#071c20"/><stop offset=".8" stop-color="#142729"/><stop offset="1" stop-color="#614d32"/>
+    </linearGradient>
+    <linearGradient id="brass" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#703810"/><stop offset=".1" stop-color="#ffce77"/><stop offset=".17" stop-color="#fff6cf"/>
+      <stop offset=".29" stop-color="#dba352"/><stop offset=".54" stop-color="#69421e"/><stop offset=".64" stop-color="#251710"/>
+      <stop offset=".81" stop-color="#d69c50"/><stop offset=".91" stop-color="#fff6b6"/><stop offset="1" stop-color="#764619"/>
+    </linearGradient>
+    <linearGradient id="bar">
+      <stop stop-color="#482912"/><stop offset=".15" stop-color="#d3953d"/><stop offset=".32" stop-color="#fff6bc"/>
+      <stop offset=".43" stop-color="#e4ab53"/><stop offset=".7" stop-color="#57381f"/><stop offset=".9" stop-color="#211f1b"/><stop offset="1" stop-color="#cc9552"/>
+    </linearGradient>
+    <linearGradient id="bench" x1=".15" x2=".84" y2=".72">
+      <stop stop-color="#5d4b32"/><stop offset=".15" stop-color="#d1ad73"/><stop offset=".39" stop-color="#433626"/><stop offset=".88" stop-color="#0e1b1d"/><stop offset="1" stop-color="#36291d"/>
+    </linearGradient>
+    <linearGradient id="page" x1=".09" x2=".92" y2=".32">
+      <stop stop-color="#afa983"/><stop offset=".27" stop-color="#fde8b1"/><stop offset=".77" stop-color="#806a48"/><stop offset="1" stop-color="#413326"/>
+    </linearGradient>
+    <linearGradient id="rubber" x1="0" y1="0" x2=".77" y2=".43">
+      <stop stop-color="#6f8c84"/><stop offset=".23" stop-color="#194546"/><stop offset=".41" stop-color="#102d32"/><stop offset=".78" stop-color="#050e13"/><stop offset="1" stop-color="#1d3332"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2=".7" y2="1">
+      <stop stop-color="#fff" stop-opacity=".78"/><stop offset=".4" stop-color="#ffe6bf" stop-opacity="0"/><stop offset=".7" stop-color="#a1bdb9" stop-opacity="0"/><stop offset="1" stop-color="#457774" stop-opacity=".5"/>
+    </linearGradient>
+    <radialGradient id="dial" cx=".48" cy=".53" r=".53">
+      <stop stop-color="#ffefcf"/><stop offset=".71" stop-color="#f4e1ae"/><stop offset=".9" stop-color="#d6b784"/><stop offset="1" stop-color="#463728"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop offset=".5" stop-color="#020e14" stop-opacity="0"/><stop offset="1" stop-color="#020e14" stop-opacity=".64"/>
+    </radialGradient>
+    <pattern id="paper" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M0 0H50V50H0ZM0 10H50M0 20H50M0 30H50M0 40H50M10 0V50M20 0V50M30 0V50M40 0V50" stroke-width=".8" stroke="#873d26" opacity=".55" fill="none"/>
+    </pattern>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 1H5M1 0V5" stroke="#cae0cb" opacity=".25"/>
+    </pattern>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/></filter>
+    <g id="phial">
+      <path d="M-23 0H23L19 8V50Q19 55 38 65V183Q37 197-38 183V65Q-19 55-19 50V8Z" stroke="#a8c1ae" stroke-width="2" fill="#244f4f"/>
+      <path d="M-36 103Q0 116 36 103V182Q8 191-36 182Z" fill="#0a292d"/>
+      <path d="M-30 72V171M-25 70V146M-13 5V50" stroke="#eee8b8" stroke-width="4" fill="none"/>
+      <rect x="-24" y="-15" width="48" height="19" fill="url(#bar)"/>
+    </g>
+    <path id="line" d="M465 427C483 566 124 495 113 344C103 197 332 166 328 313S430 401 512 383" fill="none"/>
+    <path id="hose" d="M737 322C974 244 964 503 831 457Q785 449 689 419" fill="none"/>
+    <g id="division" stroke="#312c25" fill="none">
+      <path d="M0-155V-132" stroke-width="3"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(2)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(4)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(6)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(8)"/>
+      <path d="M0-155V-138" stroke-width="2" transform="rotate(10)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(12)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(14)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(16)"/>
+      <path d="M0-155V-145" stroke-width="1.6" transform="rotate(18)"/>
+    </g>
+    <g id="sixty"><use href="#division"/><use href="#division" transform="rotate(20)"/><use href="#division" transform="rotate(40)"/></g>
+    <g id="screw">
+      <circle r="8" fill="url(#brass)" stroke="#342715" stroke-width="2"/>
+      <path d="M-5-3L5 3" stroke="#251c0e" stroke-width="2"/>
+    </g>
+  </defs>
+  <!-- Window, reagent cabinet, raking light -->
+  <rect width="960" height="540" fill="url(#room)"/>
+  <g filter="url(#soft)">
+    <path d="M65 0V320M127 0V290M212 0V290M0 47H300M0 179H290M0 233H380" fill="none" stroke="#122827" stroke-width="12"/>
+    <path d="M315 0H960V287H315Z" fill="url(#wall)"/>
+    <path d="M492 0V280M745 0V280M900 0V280M340 189H960" stroke="#080f10" stroke-width="18"/>
+    <use href="#phial" transform="translate(657 52) scale(.65)"/>
+    <use href="#phial" transform="translate(711 89) scale(.46)"/>
+    <use href="#phial" transform="translate(801 21) scale(.83)"/>
+    <use href="#phial" transform="translate(874 73) scale(.56)"/>
+  </g>
+  <path d="M39-30H157L694 353H516ZM168-24H222L753 276H676Z" fill="#fff3bc" opacity=".22" filter="url(#haze)"/>
+  <path d="M0 243L960 279V540H0Z" fill="url(#bench)"/>
+  <path d="M0 301L960 347M0 471L960 384M0 478L960 389M0 538L960 423" fill="none" stroke="#c2a26d" stroke-width="2" opacity=".4"/>
+  <path d="M-20 276L533 331L742 540H-20Z" fill="url(#page)"/>
+  <path d="M-20 276L533 331L742 540H-20Z" fill="url(#paper)"/>
+  <path d="M0 392L88 405L101 396L111 409L139 369L147 428L162 413L207 415L225 407L237 423L265 385L273 444L285 426L392 438" stroke="#692d23" stroke-width="3" fill="none"/>
+  <g fill="#02080c" opacity=".8" filter="url(#haze)">
+    <ellipse cx="544" cy="410" rx="302" ry="30"/><ellipse cx="671" cy="464" rx="174" ry="30"/>
+    <use href="#line" stroke="#011117" stroke-width="33" transform="translate(6 8)"/>
+  </g>
+  <use href="#line" stroke="#061219" stroke-width="24"/>
+  <use href="#line" stroke="#375154" stroke-width="5" transform="translate(-4 -4)"/>
+  <use href="#hose" stroke="#020e11" stroke-width="24"/>
+  <use href="#hose" stroke="#314948" stroke-width="6" transform="translate(-4 -4)"/>
+  <!-- Quilted cuff and buckle -->
+  <g transform="translate(617 131) rotate(13)">
+    <rect width="240" height="203" rx="24" fill="url(#rubber)" stroke="#789582" stroke-width="2"/>
+    <rect width="240" height="203" rx="24" fill="url(#weave)"/>
+    <rect x="10" y="10" width="220" height="182" rx="15" fill="none" stroke="#b6986c" stroke-width="1.75" stroke-dasharray="5 4"/>
+    <rect x="66" y="-14" width="89" height="227" rx="11" stroke="url(#brass)" stroke-width="12" fill="none"/>
+    <path d="M-8 0H118Q138 6 138 25V174Q134 197 118 201H-8" fill="url(#rubber)" stroke="#657969" stroke-width="3"/>
+    <path d="M-8 7H114Q130 10 130 26V173Q128 187 116 192H-8" stroke="#b6986c" fill="none" stroke-dasharray="4 4"/>
+    <path d="M-8 0H118Q138 6 138 25V174Q134 197 118 201H-8" fill="url(#weave)"/>
+  </g>
+  <!-- Brass case and the scale, 0–300 at two-unit intervals -->
+  <g transform="translate(432 222) rotate(-8)">
+    <rect x="-24" y="174" width="48" height="54" rx="6" fill="url(#bar)" stroke="#302115" stroke-width="2"/>
+    <path d="M-24 214H24M-24 219H24" stroke="#382719" stroke-width="3"/>
+    <circle cx="16" cy="4" r="195" fill="url(#brass)" stroke="#140f0c" stroke-width="3"/>
+    <circle r="196" fill="url(#brass)" stroke="#d19c54" stroke-width="2"/>
+    <circle r="191" fill="none" stroke="#52331d" stroke-width="3"/>
+    <circle r="187" fill="none" stroke="#3a2410" stroke-width="7" stroke-dasharray="1.4 3.2" opacity=".74"/>
+    <circle r="181" fill="#221d16" stroke="#f3bc63" stroke-width="3"/>
+    <circle r="176" fill="url(#dial)" stroke="url(#brass)" stroke-width="8"/>
+    <circle r="161" fill="none" stroke="#432f1a" stroke-width="1.7"/>
+    <circle r="156" fill="none" stroke="#432f1a"/>
+    <use href="#sixty" transform="rotate(-150)"/><use href="#sixty" transform="rotate(-90)"/>
+    <use href="#sixty" transform="rotate(-30)"/><use href="#sixty" transform="rotate(30)"/>
+    <use href="#sixty" transform="rotate(90)"/><path d="M0-155V-132" stroke="#312c25" stroke-width="3" transform="rotate(150)"/>
+    <g fill="#27221c" font-family="Georgia, serif" font-weight="bold" text-anchor="middle" transform="translate(0 7)" font-size="18">
+      <text x="-57" y="100">0</text><text x="-88" y="74">20</text><text x="-108" y="39">40</text>
+      <text x="-115">60</text><text x="-108" y="-39">80</text><text x="-88" y="-74">100</text>
+      <text x="-57" y="-100">120</text><text x="-20" y="-113">140</text><text x="20" y="-113">160</text>
+      <text x="57" y="-100">180</text><text x="88" y="-74">200</text><text x="108" y="-39">220</text>
+      <text x="115">240</text><text x="108" y="39">260</text><text x="88" y="74">280</text><text x="57" y="100">300</text>
+      <text y="65" font-weight="400" font-size="18" letter-spacing="2">mmHg</text>
+    </g>
+    <path d="M-40-64H-14L0-76L14-64H40M-30-58H-8L0-50L8-58H30M-22 86H22M-12 92H12" stroke="#93663d" stroke-width="2" fill="none"/>
+    <use href="#screw" x="-63" y="38"/><use href="#screw" x="63" y="38"/>
+    <g transform="rotate(-22)">
+      <path d="M0-148L7 17L12 45Q0 55-12 45L-7 17Z" transform="translate(5,4)" fill="#261f15" opacity=".31" filter="url(#soft)"/>
+      <path d="M0-148L6 14L10 45Q0 50-10 45L-6 14Z" fill="#132326" stroke="#101111" stroke-width="2"/>
+      <circle r="18" fill="url(#brass)" stroke="#523618" stroke-width="2"/>
+      <use href="#screw"/>
+    </g>
+    <circle r="171" fill="url(#reflection)"/>
+    <path d="M-162-31A166 166 0 0 1-41-159" stroke="#fff9d1" stroke-width="4" opacity=".8" fill="none"/>
+    <path d="M-135-89Q-96-150-17-156L-69-122Z" fill="#fffdf4" opacity=".65"/>
+  </g>
+  <!-- Inflation bulb and knurled valve -->
+  <g transform="translate(680 420) rotate(13)">
+    <path d="M-112-26C-51-62 22-77 65-36Q98 0 65 36C22 77-51 62-112 26Z" fill="url(#rubber)" stroke="#030e14" stroke-width="3"/>
+    <path d="M-78-32Q-13-61 32-43" fill="none" stroke="#c9d6be" stroke-width="5" opacity=".55" filter="url(#soft)"/>
+    <g transform="rotate(90)"><rect x="-19" y="94" width="38" height="82" rx="4" fill="url(#bar)"/><rect x="-14" y="-111" width="28" height="32" fill="url(#bar)"/></g>
+    <rect x="-156" y="-46" width="31" height="38" fill="url(#bar)"/>
+    <rect x="-162" y="-59" width="43" height="21" rx="3" fill="url(#bar)" stroke="#6f4825"/>
+    <path d="M-161-49H-119" stroke="#352111" stroke-width="15" stroke-dasharray="1 3"/>
+  </g>
+  <rect width="960" height="540" fill="url(#shade)"/>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".13" style="mix-blend-mode:soft-light"/>
+</svg>

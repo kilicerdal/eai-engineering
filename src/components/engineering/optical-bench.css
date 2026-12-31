@@ -62,3 +62,26 @@
   @keyframes separate{from{transform:translateX(var(--gather,66px))}to{transform:translateX(0)}}
  }
 }
+
+.price-jump,.price-jump label,.price-proof{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.price-jump{grid-column:1/-1;font:14px var(--ui)}
+.price-jump input,.rebate-bench .price-jump button{
+ min-height:48px;padding:0 8px;color:#fff3db;font:16px var(--ui);
+ background:#12242a;border:1px solid #ffd59166
+}
+.price-jump input{width:72px}
+.price-jump input::placeholder{color:#fff3db}
+.rebate-bench .price-jump button{min-width:44px;background:#ffdaa0;color:#132427}
+.price-jump strong{margin-left:auto;color:var(--signal);font:20px var(--mono)}
+.price-proof{border-block:1px solid #ffe3b733;margin:12px 0;padding:10px 0;justify-content:space-between;font:14px var(--ui)}
+.price-proof b{display:block;color:#fff3db;font:clamp(23px,2.4vw,48px)/1.35 var(--mono)}
+.price-proof span:last-child{text-align:right}
+.price-proof span:nth-child(2) b,.rebate-bench[data-fixed=true] .price-proof span:last-child b{color:#a4eed5}
+@media(max-width:410px){.price-proof{font-size:13px;gap:5px}}
+[data-fixed=true] .price-proof span:not(:first-child) b{color:#99efcf}
+.price-comparison [role=status]{min-height:3.6em}
+@media(max-width:460px){
+ .price-jump,.price-jump label{gap:6px}
+ .price-jump strong{font-size:16px}
+ .price-jump input{padding:0 5px;width:54px}
+}

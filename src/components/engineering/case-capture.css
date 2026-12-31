@@ -1,0 +1,6 @@
+.study-capture>div:first-child{display:flex;justify-content:space-between;gap:0 16px;flex-wrap:wrap;font-size:14px;padding:0 12px;color:#edd3a5}
+.study-capture :is(label,a){display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.study-capture input{width:18px;height:18px;accent-color:#edce9f;color-scheme:dark}
+.study-capture>div:last-child{max-height:min(54dvh,510px);overflow:auto}
+.study-capture :focus-visible{outline:2px solid #edce9f;outline-offset:-2px}
+figure .study-capture:has(:checked) img{max-width:none;width:1440px}

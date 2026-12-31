@@ -31,11 +31,14 @@ export default function StudyGlossary() {
   return <section className="study-glossary-page" id="study-glossary">
     <p className="study-glossary-kicker">LEARNING STUDIO / REFERENCE</p>
     <h1>Key terms, in context.</h1>
-    <p className="study-glossary-intro">A compact guide to recurring language across the Reading Room, Art Room, discoveries, awards, and study tools. Definitions describe how a term is used here; they do not replace the evidence in an individual study.</p>
-    <label className="study-glossary-search">Find a term<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try provenance, award year, or confidence" /></label>
+    <p className="study-glossary-intro">What makes a source primary? How does provenance differ from attribution? Look up the terms used across the Studio.</p>
+    <label className="study-glossary-search">Find a term<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try “provenance” or “award year”" /></label>
     <p className="study-glossary-count" aria-live="polite">Showing {results.length} of {entries.length} terms.</p>
+    {groups.length > 1 && <nav className="reference-links" aria-label="Glossary sections">
+      {groups.map(group => <a key={group} href={"#glossary-"+group}>{group} <span aria-hidden="true">↓</span></a>)}
+    </nav>}
     {groups.length ? groups.map(group => <section className="study-glossary-group" key={group} aria-labelledby={`glossary-${group}`}>
-      <h2 id={`glossary-${group}`}>{group}</h2>
+      <h2 tabIndex={-1} id={`glossary-${group}`}>{group}</h2>
       <dl>{results.filter(item => item.group === group).map(item => <div key={item.term}><dt>{item.term}</dt><dd>{item.text}</dd></div>)}</dl>
     </section>) : <section className="study-glossary-empty"><h2>No matching term</h2><p>Try a shorter word, or clear the search to browse the full glossary.</p><button type="button" onClick={() => setQuery('')}>Show all terms</button></section>}
   </section>;

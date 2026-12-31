@@ -12,9 +12,14 @@ import { summarizeOrderOnce, type OrderOnceCapture } from "@/lib/engineering-sto
 import recorded from "../../../public/evidence/order-once.json";
 import claim from "../../../public/evidence/claim-redelivery.json";
 import lab from "../../../public/evidence/agent-reliability-lab.json";
+import "./selected-work.css";
 
 const { control, faulty } = summarizeOrderOnce(recorded as OrderOnceCapture);
+function retryVerdict(sameOrder?: boolean) {
+  return sameOrder ? "Original order returned" : "A different order was created.";
+}
 const { restart, handoff } = lab.evidenceHandoff.arms;
+const { baseline, recovery } = lab.evaluation;
 const redelivery = claim.stages.find(stage => stage.id === "redelivery")!;
 const deliveries = {
   "ack-loss": ["First send", "The claim is stored before the acknowledgement fails."],
@@ -32,25 +37,28 @@ const investigations = {
     trace: "M0 175H123a78 78 0 1 1 78 78M48 175A153 153 0 0 1 201 22v265M105 79l171 171",
     capture: "Retry log",
     action: "Trace the checkout",
-    result: `Retry · ${control[1].actual.status} vs ${faulty[1].actual.status}`,
-    insight: "Both retries returned success. Only one preserved the original order.",
-    prompt: "Compare order IDs",
-    question: "Which retry returns the original order?",
+    measure: `Protected retry · HTTP ${control[1].actual.status}`,
+    preview: `Injected fault · HTTP ${faulty[1].actual.status}`,
+    result: retryVerdict(control[1].actual.sameOrder),
+    indexResult: "Control kept one order",
+    insight: "The control reused the order. The injected defect created another one.",
+    prompt: "Did the retry create another order?",
+    question: "Choose a retry path.",
     choices: [control, faulty].map(([first, retry], i) => ({
       label: i ? "Duplicate fault" : "Protected",
-      reference: ["First checkout", "New order"],
-      outcome: ["On retry", retry.actual.sameOrder ? "Same ID" : "New ID"],
+      reference: ["First checkout", "Confirmed"],
+      outcome: ["On retry", retry.actual.sameOrder ? "Original order" : "Different order"],
       reading: `HTTP ${first.actual.status} → ${retry.actual.status}`,
-      explanation: retry.actual.sameOrder
-        ? "The same order ID comes back. The customer still has one purchase."
-        : "A different order ID comes back. The second success created a second purchase."
+      explanation: `The capture records sameOrder = ${retry.actual.sameOrder}. It omits the order IDs.`
     }))
   },
   healthcare: {
     symbol: "M3 11h5l2-6 4 13 2-7h5M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z",
     trace: "M0 98H98l10-13 13 29 15-74 19 118 11-60h39q8 0 16-8l68-68H400",
     capture: "Claim log",
+    measure: "After redelivery",
     action: "Follow the claim",
+    preview: `${redelivery.persistedClaims} claim · ${redelivery.storedAmount.toFixed(2)}`,
     result: `2 deliveries · ${redelivery.persistedClaims} claim`,
     insight: "The message arrived again after a lost acknowledgement. The database kept one claim.",
     prompt: "Replay the claim",
@@ -70,7 +78,10 @@ const investigations = {
     symbol: "M12 3v17M4 6h16M8 21h8M5 6l-3 8q3 3 6 0Zm14 0-3 8q3 3 6 0Z",
     trace: "M0 50H400M0 165Q0 50 200 50T400 165M84 50v18m32-18v10m168-10v10m32-10v18M200 10v80m-27-40a27 27 0 1 0 54 0 27 27 0 1 0-54 0",
     capture: "Scorecard",
+    measure: "Agreed terms",
     action: "Audit the settlement",
+    preview: `${ledger.day.exact_totals.observer} trades verified`,
+    indexResult: `${ledger.day.exact_totals.observer} trades verified`,
     result: `${quantity} × ${money(price_cents)}`,
     insight: "The ledger matches the trade. Would it still balance if the buyer paid a cent too much?",
     prompt: "Check both cash entries",
@@ -89,8 +100,11 @@ const investigations = {
   "agent-reliability": {
     symbol: "M2 12Q12-3 22 12 12 27 2 12ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
     trace: "M0 62h70l140 76L300 44l100 20M70 62l57 150 83-74 102 82 88-130M127 212l185 8-12-176M170 138a40 40 0 1 1 80 0 40 40 0 1 1-80 0",
-    capture: "V2–V3",
+    capture: "V2–V3 report",
+    measure: "Citations · Fresh → Reuse",
+    indexResult: `${restart.supported}/${restart.runs} → ${handoff.supported}/${handoff.runs} with citations`,
     action: "Explore AI Agent Reliability Lab",
+    preview: `Strict passes · ${baseline.strict_pass} to ${recovery.strict_pass} of ${recovery.runs}`,
     result: `${restart.supported}/${restart.runs} → ${handoff.supported}/${handoff.runs} supported`,
     insight: "Both approaches found the cause every time. Reusing evidence left fewer answers with supporting citations.",
     prompt: "Compare the citations",
@@ -128,6 +142,9 @@ function RecordedCheck({ project }: { project: Investigation }) {
           {label}
         </label>
         <div id={`case-${project}-${i}`}>
+          {project === "playwright" && <b className="retry-verdict">
+            {retryVerdict((i ? faulty : control)[1].actual.sameOrder)}
+          </b>}
           <span className="case-delta">
             {[reference,outcome].map(([name, value])=><span key={name}>{name}<b>{value}</b></span>)}
           </span>
@@ -159,7 +176,7 @@ export function StartHere() {
           <Link href="/study"><span>02 / LEARN SOMETHING</span><h3>Follow your curiosity.</h3><p>Read a book, discover something surprising, or ask your AI tutor.</p><b>Enter the Learning Studio →</b></Link>
           <Link href="/study/certifications"><span>03 / PREPARE FOR CERTIFICATION</span><h3>Understand, then practice.</h3><p>AWS, ISTQB, Microsoft &amp; GitHub. Start with one manageable session.</p><b>Choose your path →</b></Link>
         </div>
-        <div className="main-tour-invite"><p>Find your own pace, or take a short introduction.</p><Link href="/start">Explore, read or practice ↗</Link><Link href="/engineering/tour">Take the five-minute project tour ↗</Link></div>
+        <div className="main-tour-invite"><p>Find your own pace, or take a short introduction.</p><Link href="/start">Explore, read or practice →</Link><Link href="/engineering/tour">Take the five-minute project tour →</Link></div>
         <details><summary>Looking for a specific engineering tool?</summary><div className="main-link-row"><Link href="/engineering#tools">Open the tools workspace →</Link><Link href="/engineering/projects">Browse all projects →</Link><Link href="/engineering/change-story">Follow one public change →</Link><Link href="/your-space">Return to saved work →</Link></div></details>
       </div>
     </section>
@@ -194,7 +211,8 @@ export function FlagshipProjects() {
         <div className="main-project-grid">
           {showcaseProjects.slice(0, 4).map((project) => {
             const id = project.id as Investigation;
-            const { action, prompt, result, insight, symbol } = investigations[id];
+            const study = investigations[id];
+            const { action, prompt, result, insight, symbol } = study;
             const story = projectStories[id];
             const [number, kind] = projectEdition(id).split(" · ");
             const lead = id === "playwright" || id === "agent-reliability";
@@ -213,23 +231,27 @@ export function FlagshipProjects() {
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d={symbol}/></svg>
                     {number} / {project.title}
                   </p>
-                  <h3><Link href={project.href}>{project.question}</Link></h3>
+                  <h3><Link href={project.href}><span className="gallery-label">{project.question}</span><span className="index-label">{project.title}</span></Link></h3>
                 </header>
                 <div className="main-project-copy">
                   <div className="project-result">
-                    <strong>{result}</strong>
+                    <span className="case-measure">{study.measure}</span>
+                    {"indexResult" in study ? <>
+                      <strong className="gallery-label">{result}</strong>
+                      <strong className="index-label">{study.indexResult}</strong>
+                    </> : <strong>{result}</strong>}
                     <span>Recorded · Synthetic</span>
                     <p>{insight}</p>
                   </div>
                   <div className="ek-card-actions">
                     <Link href={project.href}>{action} →<LinkProgress label={project.title}/></Link>
                     <ProjectScreenshot evidence={`${project.href}#evidence`} src={`/collection/${id}-case.webp`}
-                      title={project.title} caption={investigations[id].capture} demonstrates={captures[id]}
+                      title={project.title} caption={investigations[id].capture} preview={investigations[id].preview} demonstrates={captures[id]}
                       limitation="This snapshot cannot establish how a live system behaves. The project record explains which inputs were tested." />
                   </div>
                 </div>
-                <details className="main-project-story">
-                  <summary>{prompt}</summary>
+                <details className="main-project-story" name="selected-investigation">
+                  <summary><span className="gallery-label">{prompt}</span><span className="index-label">Evidence<span className="sr-only"> for {project.title}</span></span></summary>
                   <div className="case-record">
                     <RecordedCheck project={id}/>
                     <dl>
@@ -248,7 +270,7 @@ export function FlagshipProjects() {
             );
           })}
         </div>
-        <div className="main-link-row main-footer-links"><Link href="/engineering/projects">Browse the project directory ↗</Link><Link href="/engineering">Full Studio, walkthroughs &amp; tools ↗</Link></div>
+        <div className="main-link-row main-footer-links"><Link href="/engineering/projects">Browse the project directory →</Link><Link href="/engineering">Full Studio, walkthroughs &amp; tools →</Link></div>
       </div>
     </section>
   );
@@ -266,11 +288,11 @@ export function FieldNotes({ full = false }: { full?: boolean }) {
             <article id={note.id} key={note.id}>
               <span className="atlas-eyebrow">0{index + 1} / {index === 0 ? 'RETRIES' : index === 1 ? 'INDEPENDENT CHECKS' : 'REVIEW GATES'}</span>
               <h3>{note.title}</h3><p>{note.lead}</p>
-              {full ? <><h4>The problem</h4><p>{note.problem}</p><h4>The decision</h4><p>{note.decision}</p><h4>The trade-off</h4><p>{note.tradeoff}</p><Link href={note.href}>{note.link} ↗</Link></> : <Link href={`/engineering/field-notes#${note.id}`}>Read the note →</Link>}
+              {full ? <><h4>The problem</h4><p>{note.problem}</p><h4>The decision</h4><p>{note.decision}</p><h4>The trade-off</h4><p>{note.tradeoff}</p><Link href={note.href}>{note.link} →</Link></> : <Link href={`/engineering/field-notes#${note.id}`}>Read the note →</Link>}
             </article>
           ))}
         </div>
-        {!full && <Link href="/engineering/field-notes">Open all field notes ↗</Link>}
+        {!full && <Link href="/engineering/field-notes">Open all field notes →</Link>}
       </div>
     </section>
   );

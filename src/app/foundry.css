@@ -1,6 +1,26 @@
-.edition .atlas-hero{box-shadow:inset 0 -54px 62px -52px #e9913d4f}
-.edition .edition-teaser{box-shadow:inset 0 22px 30px -25px #844318a8}
+.edition .atlas-hero{box-shadow:inset 0 -88px 110px -68px #d98a3763}
+.edition .edition-teaser{box-shadow:inset 0 44px 64px -44px #71360bb8}
 .edition .atlas-dai-art,#atelier figure{overflow:clip;isolation:isolate}
+.edition .atlas-dai-copy{box-shadow:inset 0 56px 72px -60px #71360b94,inset 0 -60px 90px -68px #67380f99}
+.edition .edition-teaser .sweep{box-shadow:inset 0 10px 20px -17px #fecc7c;border-top:2px solid #b68b53}
+.edition .atlas-dai-art:before,#atelier figure:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse 48% 42% at 30% 65%,#f9be6829,transparent)
+}
+#atelier figure:before{background:radial-gradient(ellipse 37% 70% at 74% 57%,#ffaf431f,transparent)}
+@media(prefers-reduced-motion:no-preference) and (pointer:fine){
+ html:not([data-decorative-motion=reduced]) .edition :is(#atelier figure,.atlas-dai-art):before{
+  transition:translate 1s,opacity .6s
+ }
+ html:not([data-decorative-motion=reduced]) .edition :is(#atelier figure,.atlas-dai-art):hover:before{translate:2% -2%;opacity:.5}
+}
+@media(min-width:1900px){
+ .edition #engineering .main-project{--inset:5vw}
+ .edition .case-title h3{max-width:20ch}
+ .edition .project-result p{max-width:43ch}
+ .edition .atlas-footer{padding-inline:6vw}
+ .edition .rebate-bench{padding-inline:7vw}
+}
 .edition .atlas-dai-art:after,#atelier figure:after{
  content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(0deg,#34170570,transparent 22%),radial-gradient(ellipse at 50% 12%,#fff0c528,transparent 60%)
@@ -74,11 +94,11 @@ main.edition .atlas-header #atlas-nav.is-open{left:0;right:auto}
  }
 }
 @media(max-width:760px){
- .edition .atlas-dai-art,#atelier figure{height:clamp(220px,66vw,370px)}
+ .edition .atlas-dai-art,#atelier figure{height:clamp(236px,68vw,385px)}
  .edition .atlas-dai-art>img{object-position:50% 70%}
  #atelier figure>img{object-position:50% 66%}
  .edition .atlas-hero .edition-scroll{bottom:14px}
- .edition .foundry-kicker{font-size:clamp(10px,3vw,14px)}
+ .edition .foundry-kicker{font-size:clamp(11px,3vw,14px)}
  .edition .atlas-dai-copy h2{font-size:clamp(34px,9.6vw,48px)}
 }
 @media(max-height:540px) and (min-width:630px) and (orientation:landscape){

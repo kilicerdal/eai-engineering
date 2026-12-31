@@ -22,7 +22,7 @@
 .atlas-dai-copy .atlas-dai-note{font-size:14px;margin-top:8px}
 .edition .main-learning-links{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
 .edition .main-learning-links a{display:flex;align-items:center;gap:12px;color:inherit;border-bottom:1px solid #69401a3d;min-height:56px;line-height:1.4}
-.main-learning-links svg{flex:none;order:-1}
+.main-learning-links svg{flex:none;order:-1;width:24px;height:24px;color:#6a451f}
 .atlas-dai-copy .main-discovery summary{cursor:pointer;padding:12px 0}
 .main-discovery a{color:#763419}
 .main-discovery p{margin-block:12px}
@@ -92,8 +92,8 @@
 /* The header compacts once the page leaves the workbench. */
 main.edition .atlas-header[data-floating]{
  top:6px;left:1vw;width:98%;padding-inline:calc(var(--gutter) - 1vw);height:56px;
- background:#091419f5;backdrop-filter:blur(16px);border:1px solid #ffe0ae40;
- box-shadow:0 5px 24px #03080936;border-radius:4px
+ background:linear-gradient(110deg,#12252bee,#081116f5 70%,#29221bea);backdrop-filter:blur(18px);border:1px solid #ffe0ae55;
+ box-shadow:0 8px 32px #03080970,inset 0 1px #fff6de16;border-radius:4px
 }
 main.edition .atlas-header[data-floating] .atlas-brand{font-size:32px}
 main.edition .atlas-header[data-floating]:after{
@@ -101,17 +101,14 @@ main.edition .atlas-header[data-floating]:after{
  background:linear-gradient(90deg,#8a5a30,#ffcd90 97%,#ffebba)
 }
 .edition :is(a,button,input,summary,[id]):not(.atlas-header *){scroll-margin-top:76px}
-.edition #atlas-nav [aria-current],.atlas-header[data-floating] .current-stop{
+.edition #atlas-nav [aria-current]{
  color:#ffdfa8;text-shadow:0 0 14px #ffb85a91;
+ text-decoration:underline 2px #f1c784;text-underline-offset:6px;
  background:radial-gradient(ellipse at center bottom,#ffcc8633,transparent 70%) center bottom/100% 65% no-repeat
 }
-/* On phones Menu and the chapter indicator share a single touch target. */
-.atlas-menu .current-stop{display:none}
 main.edition .atlas-header:is([data-floating],:has(.is-open)) .atlas-menu{
  display:flex;gap:8px;color:#f4ce94;font:14px var(--ui)
 }
-.atlas-header[data-floating] .current-stop{display:block}
-.atlas-header[data-floating] .menu-label{display:none}
 main.edition .atlas-header .atlas-menu[aria-expanded=true] svg{rotate:180deg}
 main.edition .atlas-header:has(#atlas-nav.is-open){background:#09161b}
 main.edition .atlas-header #atlas-nav.is-open{
@@ -127,7 +124,7 @@ main.edition .atlas-header #atlas-nav.is-open a{
 #atlas-nav.is-open a:is(:hover,:focus-visible){color:#ffda9e}
 #atlas-nav img{object-fit:cover;flex:none;width:66px;height:46px}
 #atlas-nav small{display:block;color:#c2cfd0;font:13px/1.3 var(--ui);margin-top:4px}
-#atlas-nav.is-open a:after{margin-left:auto;content:"↗" / "";color:var(--honey);font:16px var(--ui)}
+#atlas-nav.is-open a:after{margin-left:auto;content:"→" / "";color:var(--honey);font:16px var(--ui)}
 #atlas-nav.is-open a[href^="#"]:after{content:"↓" / ""}
 @media(min-width:761px){
  main.edition .atlas-header[data-floating] .atlas-brand{margin-right:0}

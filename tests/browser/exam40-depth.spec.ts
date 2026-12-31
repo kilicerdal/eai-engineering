@@ -9,3 +9,27 @@ test('reading evidence points to exact sentences and comparisons remain optional
 test('last item cannot silently finish unanswered questions; snapshot retains immutable sequence and confidence',async({page})=>{await seed(page,['exam-linear-v1-0','exam-systems-v1-0']);const w=workspace(page);await w.getByRole('button',{name:/Question 2/}).click();await w.getByRole('radio',{name:/^Choice A:/}).check();await w.getByRole('button',{name:'Check answer',exact:true}).click();await w.getByRole('button',{name:'Next question →',exact:true}).click();await expect(w.getByText(/SKILL CHECK · 1 \/ 2/)).toBeVisible();await w.getByText('Scratch space and optional pre-check reflection',{exact:true}).click();await w.getByLabel('Confidence before checking',{exact:true}).selectOption('high');await w.getByRole('radio',{name:/^Choice A:/}).check();await w.getByRole('radio',{name:/^Choice B:/}).check();await w.getByRole('button',{name:'Flag to revisit',exact:true}).click();await w.getByRole('button',{name:'Check answer',exact:true}).click();await w.getByRole('button',{name:'See my snapshot',exact:true}).click();await expect(w.getByRole('heading',{name:'Your session debrief'})).toBeVisible();await expect(w.getByText(/1 flagged/)).toBeVisible();const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('eai-exam-prep-v1')!));expect(saved.attempts.find((a:{questionId:string;selections:{index:number|null}[]})=>a.questionId==='exam-linear-v1-0').selections.map((s:{index:number|null})=>s.index)).toEqual([0,1]);await w.getByRole('button',{name:/Question 1/}).click();await expect(w.getByRole('radio',{name:/^Choice B:/})).toBeDisabled();await noOverflow(page);});
 
 test('punctuation comparison shows both completed sentence structures',async({page})=>{await seed(page,['exam-boundaries-v1-0']);const w=workspace(page);await w.getByRole('radio',{name:/^Choice A:/}).check();await w.getByRole('button',{name:'Check answer',exact:true}).click();await w.getByText('Reading evidence and answer comparison',{exact:true}).click();await expect(w.getByRole('heading',{name:'How the punctuation changes the structure'})).toBeVisible();await expect(w.getByText(/Authored completion:/)).toBeVisible();await expect(w.getByText(/Competing completion:/)).toBeVisible();await noOverflow(page);});
+
+test('skill summaries expand for a deep link and empty filters offer a way back', async ({page}) => {
+  await page.goto('/study/exams?exam=psat#coverage-mainIdea');
+  const skills=page.locator('#skill-coverage');
+  await expect(skills.locator('#coverage-mainIdea')).toBeVisible();
+  await expect(skills.locator('details[open]')).toHaveCount(1);
+  const total = skills.getByRole('progressbar', {name:'Skills with checked answers'});
+  await expect(total).toHaveAttribute('value','0');
+  await expect(total).toHaveAttribute('max','16');
+  const domains = skills.getByRole('progressbar', {name:/skills checked$/i});
+  await expect(domains).toHaveCount(8);
+  const progress = await domains.evaluateAll(bars => bars.map(bar => ({
+    value: bar.getAttribute('value'), max: Number(bar.getAttribute('max'))
+  })));
+  expect(progress.every(bar => bar.value === '0' && bar.max > 0)).toBe(true);
+  expect(progress.reduce((sum, bar) => sum + bar.max, 0)).toBe(16);
+  const filter=skills.getByLabel('Show skills');
+  await filter.selectOption('review');
+  await skills.getByRole('button',{name:/Show all skills/}).click();
+  await expect(filter).toBeFocused();
+  await expect(filter).toHaveValue('all');
+  await expect(skills.locator('.exam-skill-row')).toHaveCount(16);
+  await noOverflow(page);
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import StudyGlyph from "@/components/StudyGlyph";
 import MaterialImportReview, {MaterialMetadataEditor} from "@/components/MaterialImportReview";
 import MaterialRetrievalReview from "@/components/MaterialRetrievalReview";
 import {materialCoverage,omittedMaterialPages,pageRanges} from "@/lib/material-editorial";
@@ -276,7 +277,7 @@ export default function CourseMaterials() {
     <div className="library-focused-shell" onKeyDown={event=>{if(event.key === "Escape" && panel){event.preventDefault();closePanel();}}}>
       <div className="library-toolbar">
         <button type="button" id="library-materials-trigger" disabled={!ready||busy} aria-expanded={panel==="materials"} aria-controls="library-materials-panel" onClick={event=>panel==="materials"?closePanel():showPanel("materials",event.currentTarget)}>Materials · {library.documents.length} <span aria-hidden="true">⌄</span></button>
-        <div className="library-focus-select"><label className="min-w-0 text-xs font-medium text-slate-300">Material focus<select aria-label="Material focus" value={focus} onChange={event=>{setFocus(event.target.value);setPassage(null);setActiveEntryId("");}} disabled={busy||!ready} className="mt-2 min-w-0 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-3 text-sm text-white">{(lessonContext || focus==="choose")&&<option value="choose">Choose materials…</option>}{lessonContext && lessonContext.documentIds.length>0&&<option value="lesson">Linked lesson materials · {lessonContext.documentIds.length}</option>}{focus==="answer"&&entry&&<option value="answer">Sources for this answer · {entry.documentIds.length}</option>}<option value="all">All materials</option>{library.documents.map(document=><option key={document.id} value={document.id}>{document.name}</option>)}</select></label></div>
+        {(library.documents.length > 0 || lessonContext || focus==="choose") && <div className="library-focus-select"><label className="min-w-0 text-xs font-medium text-slate-300">Material focus<select aria-label="Material focus" value={focus} onChange={event=>{setFocus(event.target.value);setPassage(null);setActiveEntryId("");}} disabled={busy||!ready} className="mt-2 min-w-0 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-3 text-sm text-white">{(lessonContext || focus==="choose")&&<option value="choose">Choose materials…</option>}{lessonContext && lessonContext.documentIds.length>0&&<option value="lesson">Linked lesson materials · {lessonContext.documentIds.length}</option>}{focus==="answer"&&entry&&<option value="answer">Sources for this answer · {entry.documentIds.length}</option>}<option value="all">All materials</option>{library.documents.map(document=><option key={document.id} value={document.id}>{document.name}</option>)}</select></label></div>}
         <button type="button" className="library-add-trigger" disabled={!ready||busy} aria-expanded={panel==="add"} aria-controls="library-materials-panel" onClick={event=>panel==="add"?closePanel():showPanel("add",event.currentTarget)}>+ Add materials</button>
       </div>
       {panel&&<>      <aside id="library-materials-panel" aria-label="Manage your materials" className={`library-material-panel library-panel-${panel}`}>
@@ -300,15 +301,29 @@ export default function CourseMaterials() {
       </aside></>}
       {!storageAvailable&&<p role="status" className="library-storage-warning">Saving is paused. The original saved library has been preserved. Keep this page open and copy new work before reloading.</p>}
       {passage&&<section id="selected-study-passage" tabIndex={-1} className="selected-study-passage" aria-label="Selected study passage"><div><strong>{passage.name} · {materialLocation(passage)}</strong><button disabled={busy} onClick={()=>{setPassage(null);setActiveEntryId("");}}>Use whole material</button></div><blockquote>{passage.text}</blockquote><button disabled={busy} onClick={()=>setSource({documentId:passage.documentId,page:passage.page,quote:passage.text})}>Open source and choose another passage ↗</button></section>}
-      {!passage&&!!library.documents.length&&<p className="library-passage-invitation">For focused learning, open Materials → Read → Choose a passage to study.</p>}
+      {!passage&&!!library.documents.length&&<p className="library-passage-invitation">For a specific passage, open Materials → Read → Choose a passage.</p>}
       {!!library.documents.length&&<div className="library-mode-bar" role="group" aria-label="Material learning mode">{Object.entries(materialTasks).map(([value,label])=><button key={value} type="button" aria-pressed={task===value} disabled={busy} onClick={()=>setTask(value as MaterialTask)}>{label}</button>)}</div>}
-      {!!library.documents.length&&task==="explain"&&<label className="material-explanation-style">How would you like it explained?<select aria-label="Explanation style" value={style} disabled={busy} onChange={event=>setStyle(event.target.value as MaterialExplanationStyle)}>{Object.entries(materialExplanationStyles).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>}
+      {!!library.documents.length&&task==="explain"&&<label className="material-explanation-style">Explanation style<select aria-label="Explanation style" value={style} disabled={busy} onChange={event=>setStyle(event.target.value as MaterialExplanationStyle)}>{Object.entries(materialExplanationStyles).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>}
       {passage&&task==="quiz"?<PassagePractice source={passage} openSource={setSource}/>:<>
       <div className="library-reading-area" aria-live="polite">
-          {entry?<MaterialResponse key={entry.id} entry={entry} openSource={setSource}/>:<div className="library-empty"><h2>What would you like to know?</h2><p>Add a source, choose how you want to learn, and follow a question.</p><p className="library-empty-note">Answers use selected excerpts. Scanned pages and images need OCR.</p>{!library.documents.length&&<><button type="button" disabled={busy||!ready} onClick={event=>showPanel("add",event.currentTarget)}>Add your first material ↗</button><a href="/study/sample">Try a short sample lesson →</a></>}</div>}
+          {entry ? <MaterialResponse key={entry.id} entry={entry} openSource={setSource}/> :
+            library.documents.length ? (
+              <p className="library-ready">You can review the excerpts before sending them to the AI provider.</p>
+            ) : (
+              <div className="library-empty">
+                <StudyGlyph kind="writing" />
+                <h2>Start with one source</h2>
+                <p>Paste notes or add a PDF, TXT or Markdown file. Review the text before saving.</p>
+                <p className="library-empty-note">For scans and images, extract the text first.</p>
+                <div className="library-start-actions">
+                  <button type="button" disabled={busy||!ready} onClick={event=>showPanel("add",event.currentTarget)}>Add your first material</button>
+                  <a href="/study/sample">Try a short sample lesson →</a>
+                </div>
+              </div>
+            )}
       </div>
       <div className="library-composer"><form onSubmit={ask}>
-            <label className="block text-xs font-medium text-slate-300">Your question<textarea aria-label="Question about your materials" disabled={busy} rows={2} maxLength={3000} value={question} onChange={event=>setQuestion(event.target.value)} placeholder={task==="explain"?"For example: how does this chapter explain cellular respiration?":"Add a topic or leave this blank to use the selected excerpts."} className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950 px-4 py-3 text-sm leading-7 text-white" /></label>
+            <label className="block text-xs font-medium text-slate-300">Question about your materials{task!=="explain" && " (optional)"}<textarea aria-label="Question about your materials" disabled={busy} rows={2} maxLength={3000} value={question} onChange={event=>setQuestion(event.target.value)} placeholder={task==="explain"?"For example: how does this chapter explain cellular respiration?":"Add a topic or leave this blank to use the selected excerpts."} className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950 px-4 py-3 text-sm leading-7 text-white" /></label>
             <div className="flex flex-wrap items-center gap-3"><button type="submit" disabled={!ready||busy||focus==="choose"||!library.documents.length||(task==="explain"&&!question.trim()&&!passage)} className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-40">{task==="guide"?"Create study guide":task==="quiz"?"Start or continue quiz":"Ask about materials"}</button>{loading&&<button type="button" onClick={()=>abort.current?.abort()} className="rounded-xl border border-white/20 px-4 py-3 text-sm text-slate-300">Stop request</button>}</div>
           </form>
           {loading&&<p role="status" className="mt-5 text-sm text-cyan-200">Reading the relevant excerpts and checking citation quotes…</p>}

@@ -1,8 +1,16 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
 const path = "/engineering/release-intelligence";
+
+async function chapterIndex(page: Page) {
+  const bar = page.locator(".chapter-bar");
+  const desktop = bar.locator(":scope > .ri-index");
+  if (await desktop.isVisible()) return desktop;
+  await bar.locator("summary").click();
+  return bar.locator("details .ri-index");
+}
 
 test("flagship leads to five decisions and an individual review report", async ({
   page,
@@ -19,6 +27,9 @@ test("flagship leads to five decisions and an individual review report", async (
   await hero.getByRole("link", { name: /Take the release challenge/ }).click();
   await expect(page).toHaveURL(/release-intelligence#decision$/);
   const panel = page.locator("#decision");
+  const prices = panel.locator("tbody th");
+  const question = panel.locator("h3[tabindex]");
+  await expect(prices).toHaveText(["$1.04", "$1.06"]);
   for (const [i, label] of [
     "Request another test",
     "Require an assertion",
@@ -28,8 +39,17 @@ test("flagship leads to five decisions and an individual review report", async (
   ].entries()) {
     await panel.getByRole("button", { name: label }).click();
     await expect(panel.getByRole("status")).not.toBeEmpty();
-    if (i < 4)
+    if (i === 0) {
+      await expect(prices).toHaveText(["$1.04", "$1.05", "$1.06"]);
+      await expect(panel.locator("tbody tr").nth(1).locator("td")).toHaveText(["11¢", "10¢", "Missed"]);
+    }
+    if (i < 4) {
       await panel.getByRole("button", { name: /Next decision/ }).click();
+      await expect(question).toBeFocused();
+      await expect(question).toBeInViewport({ratio: 1});
+      await page.keyboard.press("Tab");
+      await expect(panel.getByRole("button").first()).toBeFocused();
+    }
   }
   const [file] = await Promise.all([
     page.waitForEvent("download"),
@@ -40,7 +60,9 @@ test("flagship leads to five decisions and an individual review report", async (
   expect(report.match(/Your decision/g)).toHaveLength(5);
   expect(report).toContain("Request another test");
   await panel.getByRole("button", { name: "Start over" }).click();
+  await expect(question).toBeFocused();
   await expect(panel.getByRole("table")).toBeVisible();
+  await expect(prices).toHaveText(["$1.04", "$1.06"]);
   await expect(
     panel.getByRole("link", { name: /Download my decision/ }),
   ).toHaveCount(0);
@@ -56,6 +78,8 @@ test("homepage release choices reveal distinct rationales by keyboard", async ({
     await expect(decision).toHaveJSProperty("open", false);
     await toggle.press("Enter");
     await expect(decision).toHaveJSProperty("open", true);
+    await expect(feature.locator(".ri-study strong")).toHaveText(["10,001","500","0"]);
+    await expect(decision.locator("strong")).toHaveText("10¢ paid / 11¢ owed");
     for (const control of await feature.locator("summary").all()) {
       await expect(control).toBeInViewport({ratio: 0.99});
     }
@@ -73,6 +97,67 @@ test("homepage release choices reveal distinct rationales by keyboard", async ({
   expect(rationales.size).toBe(2);
 });
 
+test("the interview heading clears the chapter bar from both entry points", async ({page}) => {
+  const heading = page.locator("#interview");
+  for (const direct of [true, false]) {
+    await page.goto(direct ? path + "#interview" : path);
+    if (!direct) {
+      await page.locator(".chapter-bar summary").click();
+      await expect(page.getByText("Choose a reading path")).toBeVisible();
+      await page.getByRole("link", {name:/Hiring teams/}).click();
+    }
+    await expect(page.locator(".chapter-bar progress")).toHaveAttribute("value", "10");
+    await expect(heading).toBeInViewport({ratio: 1});
+    await expect.poll(() => page.evaluate(() => {
+      const bar = document.querySelector(".chapter-bar")!.getBoundingClientRect();
+      return Math.round(document.getElementById("interview")!.getBoundingClientRect().top - bar.bottom);
+    })).toBeGreaterThanOrEqual(16);
+  }
+});
+
+test("the same rebate figures share a baseline on both pages", async ({page}) => {
+  for (const route of ["/", path]) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const stats = page.getByRole("navigation", { name: "Synthetic rebate results" });
+    await expect(stats.locator("strong")).toHaveText(["2", "$1.05", "10%"]);
+    await stats.getByRole("button", {name:"See results now"}).click();
+    await expect(stats.locator("strong")).toHaveText(["10,001", "500", "0"]);
+    await expect(stats.getByRole("link")).toHaveText([/Prices tested$/, /Mismatches$/, /Left after fix$/]);
+    const prefix = route === "/" ? path : "";
+    await expect(stats.getByRole("link",{name:/Mismatches/})).toHaveAttribute("href",prefix+"#sweep");
+    await expect(stats.getByRole("link",{name:/Left after fix/})).toHaveAttribute("href",prefix+"#evidence");
+    if (route === path) {
+      await expect(page.locator("#sweep")).toContainText("500 mismatches");
+      await expect(page.locator("#evidence")).toContainText("zero after repair");
+    }
+    const tops = await stats.locator("strong").evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().top));
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
+  }
+});
+
+test("mismatch rates use the full price range and reset restores the failing sample", async ({ page }) => {
+  await page.goto(path + "#penny");
+  const panel = page.locator("#penny");
+  const chart = panel.locator(".ri-map");
+  await expect(chart.locator("strong")).toHaveText(["500 / 10,001 · ≈ 5.0%", "0 / 10,001 · 0%"]);
+  const [candidate, repair] = await chart.locator("i").evaluateAll(bars =>
+    bars.map(bar => bar.getBoundingClientRect().width / bar.parentElement!.getBoundingClientRect().width),
+  );
+  expect(candidate).toBeCloseTo(500 / 10_001, 3);
+  expect(repair).toBe(0);
+
+  const choose = (name: string) => panel.getByRole("button", { name, exact: true }).click();
+  await choose("Remove assertion");
+  await choose("$1.15");
+  await choose("Repair");
+  await expect(panel.locator("#sweep")).toHaveText("0 mismatches in 10,001 prices · Repair");
+  await choose("Reset simulation");
+  await expect(panel.getByRole("slider")).toHaveValue("105");
+  await expect(panel.locator("#sweep")).toHaveText("500 mismatches in 10,001 prices · Candidate");
+  await expect(panel.getByText(/2 of 3 passed/)).toBeVisible();
+});
+
 test("rebate, assertion, repair and accessible navigation", async ({
   page,
 }) => {
@@ -80,6 +165,7 @@ test("rebate, assertion, repair and accessible navigation", async ({
   const panel = page.locator("#penny");
   await expect(panel.getByText(/500 mismatches in/)).toBeVisible();
   await expect(panel.getByText(/Underpaid by/)).toBeVisible();
+  await expect(panel.locator("mark")).toHaveText("RoundingMode.HALF_EVEN");
   await panel.getByRole("button", { name: "Remove assertion" }).click();
   await expect(panel.getByText(/never checked/)).toBeVisible();
   await panel.getByRole("button", { name: "Restore assertion" }).click();
@@ -89,8 +175,14 @@ test("rebate, assertion, repair and accessible navigation", async ({
   for (const rev of ["Original", "Repair"]) {
     await panel.getByRole("button", { name: rev }).click();
     await expect(panel.getByText(/^0 mismatches in/)).toBeVisible();
+    await expect(panel.locator("mark")).toHaveText(rev === "Original" ? "(paid + 5L) / 10" : "RoundingMode.HALF_UP");
   }
   await expect(page.locator(".ri-chapter")).toHaveCount(10);
+  await expect(page.locator("#architecture summary small")).toHaveCount(6);
+  await expect(page.locator("#ai figure i")).toHaveCount(20);
+  await expect(page.locator("#evidence .ri-total b")).toHaveText("2,886");
+  await expect(page.locator("#evidence .ri-counts").first().locator("b")).toHaveText(["2,168", "14", "8", "232", "232", "232"]);
+  await expect(page.locator("#evidence .ri-counts").last().locator("b")).toHaveText(["61", "508", "294"]);
   await page.locator("#architecture summary").first().click();
   await page.locator("#cases summary").last().click();
   await page.locator("#evidence summary").first().click();
@@ -163,8 +255,8 @@ test("artwork dialogs, project-focused About and release chapters are keyboard a
     }
   }
   const bar = page.locator(".chapter-bar");
-  await bar.locator("summary").click();
-  await bar.locator('a[href="#architecture"]').click();
+  const index = await chapterIndex(page);
+  await index.locator('a[href="#architecture"]').press("Enter");
   await expect(page.locator("#architecture")).toBeInViewport();
   await expect(bar.locator("progress")).toHaveAttribute("value", "3");
   await bar.getByRole("link", {name:/Next/}).click();
@@ -200,12 +292,43 @@ test("engineering illustrations open independently of the project evidence", asy
     await page.keyboard.press("Escape");
     await expect(study).toBeHidden();
     await expect(trigger).toBeFocused();
-    const action = cover.locator('a[href^="#"]');
-    const anchor = await action.getAttribute("href");
-    await action.click();
-    await expect(page.locator(anchor!)).toBeInViewport();
+    const actions = cover.locator('a[href^="#"]');
+    await expect(actions).toHaveCount(route ? 1 : 2);
+    for (const action of await actions.all()) {
+      const anchor = await action.getAttribute("href");
+      await action.click();
+      await expect(page.locator(anchor!)).toBeInViewport();
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+test("wide screens keep the chapter index in view and phones combine it with reading paths", async ({ page }) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto(path + "#penny");
+  const bar = page.locator(".chapter-bar");
+  const index = bar.locator(":scope > .ri-index");
+  await expect(index.getByRole("link")).toHaveCount(10);
+  await expect(index.locator("[aria-current]")).toHaveAttribute("href", "#penny");
+  await index.locator('a[href="#review"]').click();
+  await expect(index.locator("[aria-current]")).toHaveAttribute("href", "#review");
+  await expect(index).toBeInViewport({ratio: 1});
+
+  await page.setViewportSize({width: 390, height: 844});
+  await expect(index).toBeHidden();
+  const trigger = bar.locator("summary");
+  await trigger.press("Enter");
+  const menu = bar.locator("details");
+  await expect(menu.locator(".ri-index").getByRole("link")).toHaveCount(10);
+  await expect(menu.getByRole("link", {name:/minutes?/})).toHaveCount(4);
+  await menu.getByRole("link", {name:/Hiring teams/}).press("Escape");
+  await expect(menu).toHaveJSProperty("open", false);
+  await expect(trigger).toBeFocused();
+  await trigger.press("Space");
+  await menu.locator('.ri-index a[href="#ai"]').press("Enter");
+  await expect(menu).toHaveJSProperty("open", false);
+  await expect(bar.locator("progress")).toHaveAttribute("value", "6");
+  await expect(page.locator("#ai")).toBeInViewport();
 });
 
 test("chapter navigation handles deep links, reverse travel and the last chapter", async ({page}) => {
@@ -215,8 +338,8 @@ test("chapter navigation handles deep links, reverse travel and the last chapter
   await bar.getByRole("link", { name: /Previous chapter/ }).click();
   await expect(page.locator("#decision")).toBeInViewport();
   await expect(bar.locator("progress")).toHaveAttribute("value", "1");
-  await bar.locator("summary").click();
-  await bar.locator('a[href="#explore"]').click();
+  const index = await chapterIndex(page);
+  await index.locator('a[href="#explore"]').click();
   await expect(bar.locator("progress")).toHaveAttribute("value", "10");
   await bar.getByRole("link", { name: "Back to top" }).click();
   await expect(page.locator("#release-heading")).toBeInViewport();
@@ -257,9 +380,12 @@ test("About gives visitors an evidence path without a personal timeline", async 
   await page.goto("/#evidence-method");
   const method = page.locator("#evidence-method");
   await expect(method.locator("ol a")).toHaveCount(3);
-  for (const [i, step] of ["penny", "cases", "evidence"].entries()) {
+  for (const [i, step] of ["penny", "sweep", "evidence"].entries()) {
     await expect(method.locator("ol a").nth(i)).toHaveAttribute("href", path + "#" + step);
   }
   await expect(method.getByRole("link", { name: /Source on GitHub/ })).toHaveAttribute("href", "https://github.com/kilicerdal/release-intelligence");
   await expect(method).not.toContainText(/résumé|employment history|linkedin|meet the engineer/i);
+  await method.getByRole("link", { name: /missed 500 prices/ }).click();
+  await expect(page.locator("#sweep")).toContainText("500 mismatches in 10,001 prices");
+  await expect(page.locator("#sweep")).toBeInViewport();
 });

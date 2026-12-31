@@ -1,12 +1,13 @@
 /* Contact and the closing index share the workbench lighting. */
-#atelier{background:radial-gradient(ellipse at 46% 38%,#462d1f 0%,#191c1d 31%,#09141a 67%)}
+#atelier{background:radial-gradient(ellipse at 45% 38%,#56321c,#201f1e 28%,#081319 63%,#050e15)}
 #atelier figure{align-self:stretch}
-#atelier figure:before{
- content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:0;
- background:radial-gradient(ellipse at 65% 68%,#ffb34d54,transparent 36%),radial-gradient(ellipse at 78% 34%,#ffa14444,transparent 27%)
-}
+#atelier figure:before{mix-blend-mode:screen;opacity:.28}
 #atelier:has(#contact :is(a,button):is(:focus-visible,:hover)) figure:before{opacity:1}
-#contact-desk-title em{color:#ffd398}
+#contact .atlas-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#contact-desk-title em{color:#ffd398;text-shadow:0 3px 28px #ffb55942}
+#contact .contact-desk-email{padding-block:18px;border-block:1px solid #e8c69b48;margin-block:20px}
+#contact .contact-desk-email a{font-size:clamp(23px,2.35vw,42px)}
+#contact .contact-desk-topics a{padding-block:clamp(16px,1.45vw,32px)}
 #contact .contact-desk-topics a:is(:hover,:focus-visible){background:linear-gradient(90deg,transparent,#f5c98a12,transparent);border-color:#e6be85}
 @media(prefers-reduced-motion:no-preference){
  #atelier figure:before{transition:opacity .65s}
@@ -25,7 +26,7 @@
 .contact-desk-email{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;border-top:1px solid #ceb79145;padding:22px 0 10px}
 .contact-desk-email a{font:450 clamp(23px,2vw,36px) var(--serif);color:var(--paper)}
 .contact-desk-email button{background:#f6d39d;color:#091625;padding:0 16px;min-height:44px;font-size:14px}
-.contact-desk-note,.contact-desk-status{font-size:14px}
+.contact-desk-status{font-size:14px}
 #contact .contact-desk-status{color:#c6e6da}
 .contact-desk-proof{gap:10px}
 #contact a:hover,.atlas-footer nav a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -33,10 +34,12 @@
 .edition .atlas-footer{
  display:grid;grid-template-columns:1.22fr .9fr .9fr 1fr;align-items:start;
  gap:0 3vw;padding:3vw var(--gutter) 2vw;
- overflow:clip;background:radial-gradient(ellipse at 15% 10%,#172521,#060d12 55%);border-top:1px solid #ceb79155
+ overflow:clip;background:
+ linear-gradient(90deg,#644725,#ffd593 17%,#573e26 42%,#233232 94%) top/100% 2px no-repeat,
+ radial-gradient(ellipse at 15% 65%,#372918,#101b1e 32%,#060d12 72%)
 }
-.atlas-footer .home-jump-nav,.atlas-footer .footer-destinations{display:grid;justify-items:start}
-.atlas-footer nav>span{font:12px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#d1b48b;margin:8px 0 14px}
+.atlas-footer :is(.home-jump-nav,.footer-destinations){display:grid;justify-items:start}
+.atlas-footer nav>span,.atlas-footer .companion-main>span{font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ebc797;margin:8px 0 14px;border-bottom:1px solid #efcd8740;padding:0 0 10px;width:100%}
 .casting{
  position:relative;isolation:isolate;width:min(85%,340px);text-align:center;cursor:ew-resize;touch-action:pan-y pinch-zoom;
  user-select:none;color:#e3c599;font:13px var(--mono);align-self:center
@@ -47,10 +50,9 @@
 .edition .atlas-footer>small{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;border-top:1px solid #efcd872e;padding-top:18px;margin-top:28px}
 .edition .atlas-footer .home-jump-nav a{font:420 clamp(19px,1.55vw,28px) var(--serif);color:#f9d59d}
 .edition .atlas-footer>small{grid-column:1/-1}
-.edition .atlas-footer>small a{color:var(--honey)}
+.edition .atlas-footer>small a{color:var(--honey);display:flex;align-items:center;min-height:44px}
 .edition .atlas-footer .site-companion{display:contents;font:14px/1.5 var(--ui)}
 .edition .atlas-footer .companion-main{display:grid;gap:0;justify-items:start}
-.atlas-footer .companion-main>span{font:12px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#d1b48b;margin:8px 0 14px}
 .edition .atlas-footer :is(.companion-main>a,summary,.companion-main>button){
  display:flex;align-items:center;min-height:44px;padding:0;color:var(--paper);border:0;background:none
 }
@@ -88,5 +90,9 @@
  #contact .contact-desk-email{padding:14px 0 8px;column-gap:8px}
  #contact .contact-desk-email a{font-size:clamp(19px,5.4vw,26px)}
  #contact .contact-desk-email button{padding-inline:10px}
- #contact .contact-desk-note{line-height:1.45}
+}
+.edition .atlas-footer .home-jump-nav a{white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+@media(max-width:420px){
+ .edition .atlas-footer .home-jump-nav a{font-size:17px}
+ .edition .atlas-footer .home-jump-nav{padding-right:10px}
 }

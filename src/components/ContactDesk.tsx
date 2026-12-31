@@ -35,9 +35,14 @@ export default function ContactDesk() {
   return <section className="contact-desk" id="contact" aria-labelledby="contact-desk-title">
     <div className="contact-desk-inner">
       <div className="contact-desk-invitation">
-        <p className="atlas-eyebrow">LET’S CONNECT</p>
+        <p className="atlas-eyebrow">LET’S CONNECT
+          <svg aria-hidden="true" width="122" height="36" viewBox="0 0 122 36" fill="none" stroke="currentColor" strokeLinecap="round">
+            <path d="M1 28h61c10 0 14-7 9-7-8 0-17 12-6 12 9 0 16-6 21-10"/>
+            <path d="M84 26C92 10 100 6 120 2l-9 9-4 1 2 1-9 7-5-1 2 2-12 4Zm-4 4 36-25M93 19l2-6m3 3 2-6m4 2 1-4M90 22l6-1"/>
+          </svg></p>
         <h2 id="contact-desk-title">A worthwhile question<br /> starts a <em>conversation.</em></h2>
-        <p>Choose a topic to open a draft in your email app.</p>
+        <ContactEmail email={email} />
+        <p>Choose a topic to review a draft in your email app.</p>
         <p className="contact-desk-prompt">
           <a href={draft("Release Intelligence", "The release decision I’m considering\n\nEvidence I’d like to discuss\n")}>Discuss Release Intelligence ↗</a>
         </p>
@@ -50,9 +55,7 @@ export default function ContactDesk() {
             <span aria-hidden="true">↗</span>
           </a>)}
         </div>
-        <ContactEmail email={email} />
-        <p className="contact-desk-note">Review the draft in your email app before sending.</p>
-        <Link className="contact-desk-proof" href="/engineering">Explore the engineering work <span aria-hidden="true">↗</span></Link>
+        <Link className="contact-desk-proof" href="/engineering/projects">Explore the engineering work <span aria-hidden="true">→</span></Link>
       </div>
     </div>
   </section>;

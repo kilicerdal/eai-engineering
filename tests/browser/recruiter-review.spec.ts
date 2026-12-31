@@ -1,13 +1,15 @@
 import {test,expect} from '@playwright/test';
 
 test('recruiter shortcut exposes the three project demos, evidence and source in one step',async({page})=>{
- await page.goto('/');const shortcut=page.locator('.home-professional-intro').getByRole('link',{name:'Take the five-minute project tour →',exact:true});await expect(shortcut).toBeVisible();await shortcut.click();await expect(page).toHaveURL(/\/engineering\/tour$/);await expect(page.getByRole('link',{name:'Try the Java release challenge ↗',exact:true})).toHaveAttribute('href','https://kilicerdal.github.io/release-intelligence/#case-review');const cards=page.locator('.tour-review-grid article');await expect(cards).toHaveCount(3);
+ await page.goto('/');const shortcut=page.locator('.home-professional-intro').getByRole('link',{name:'Take the five-minute project tour →',exact:true});await expect(shortcut).toBeVisible();await shortcut.click();await expect(page).toHaveURL(/\/engineering\/tour$/);await expect(page.getByRole('link',{name:'Try the Java release challenge ↗',exact:true})).toHaveAttribute('href','https://kilicerdal.github.io/release-intelligence/#case-review');await expect(page.locator('.tour-review-grid')).toBeHidden();
+ await page.getByText('Preview all three projects',{exact:true}).click();
+ const cards=page.locator('.tour-review-grid article');await expect(cards).toHaveCount(3);
  for(let i=0;i<3;i++){await expect(cards.nth(i).getByRole('link',{name:'Demo →',exact:true})).toHaveAttribute('href',/^\/engineering\//);await expect(cards.nth(i).getByRole('link',{name:'Source ↗',exact:true})).toHaveAttribute('href',/^https:\/\/github.com\/kilicerdal\//);await expect(cards.nth(i).getByRole('link',{name:'Evidence →',exact:true})).toHaveAttribute('href',/#evidence$/);}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 test('the settlement tour links the same dated V4.1 summary used by its case study',async({page,request})=>{
- await page.goto('/engineering/tour#settlement');const link=page.getByRole('link',{name:'Open the dated V4.1 summary ↗',exact:true});await expect(link).toHaveAttribute('href','/evidence/settlementlab-v41/summary.json');const response=await request.get((await link.getAttribute('href'))!);expect(response.status()).toBe(200);const capture=await response.json();expect(capture.version).toBe('4.1.0');expect(capture.controls.cases).toBe(145);expect(capture.day.planned_trades).toBe(240);await page.getByRole('link',{name:'Inspect the settlement case →',exact:true}).click();await expect(page.locator('#evidence')).toContainText('145');
+ await page.goto('/engineering/tour#settlement');const link=page.getByRole('link',{name:'Open the dated V4.1 summary · JSON →',exact:true});await expect(link).toHaveAttribute('href','/evidence/settlementlab-v41/summary.json');const response=await request.get((await link.getAttribute('href'))!);expect(response.status()).toBe(200);const capture=await response.json();expect(capture.version).toBe('4.1.0');expect(capture.controls.cases).toBe(145);expect(capture.day.planned_trades).toBe(240);await page.getByRole('link',{name:'Inspect the settlement case →',exact:true}).click();await expect(page.locator('#evidence')).toContainText('145');
 });
 
 test('claim review distinguishes website captures, older previews and repository releases',async({page})=>{

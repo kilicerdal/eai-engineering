@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -210 420 420" fill="none" stroke="#f2c485">
+ <defs>
+  <radialGradient id="orb" cx=".28" cy=".2" r=".8"><stop stop-color="#ffdfa0"/><stop offset=".48" stop-color="#bd7742"/><stop offset=".84" stop-color="#49322b"/><stop offset="1" stop-color="#182231"/></radialGradient>
+  <radialGradient id="halo"><stop stop-color="#eeba79" stop-opacity=".46"/><stop offset="1" stop-color="#ecbb80" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle r="206" fill="url(#halo)" stroke="none"/>
+ <g stroke-width=".7">
+ <circle r="178"/><circle r="188" stroke-dasharray=".8 4.12" stroke-width="8"/><circle r="186" stroke-dasharray="1 31.46" stroke-width="12"/>
+ <path d="M-204 0H204M0-204V204M-145 145L145-145M-145-145L145 145" opacity=".48"/>
+ <circle r="152" stroke-dasharray="1 5"/><circle r="100" opacity=".6"/>
+ <g transform="rotate(-32)">
+ <circle r="109" fill="#091c28" fill-opacity=".55"/>
+ <ellipse rx="8" ry="109" opacity=".62"/><ellipse rx="25" ry="109" opacity=".62"/><ellipse rx="42" ry="109" opacity=".62"/><ellipse rx="59" ry="109" opacity=".62"/><ellipse rx="76" ry="109" opacity=".62"/><ellipse rx="93" ry="109" opacity=".62"/>
+ <ellipse rx="109" ry="33"/><ellipse rx="109" ry="67"/>
+ <ellipse rx="199" ry="51"/><ellipse rx="208" ry="55" opacity=".65"/>
+ <circle cx="167" cy="28" r="11" fill="url(#orb)"/><circle cx="-74" cy="-47" r="5" fill="#ffeecc"/>
+ </g>
+ <circle r="65" stroke-dasharray="1 2" stroke-width="5"/>
+ <circle r="58"/><circle r="49" fill="url(#orb)"/>
+ <path d="M105-101h24m-12-12v24M-119 92h20m-10-10v20" stroke-width="2"/>
+ <circle cx="-121" cy="-84" r="6" fill="url(#orb)"/>
+ </g></svg>

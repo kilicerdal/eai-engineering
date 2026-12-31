@@ -34,9 +34,8 @@ export default function ClaimRedeliveryExplorer({
           Processing and acknowledgement are separate.
         </h2>
         <p>
-          Explore three observed stages from the local Moto, API and PostgreSQL
-          capture. These buttons reveal recorded results; they do not run a
-          queue or contact AWS.
+          A synthetic claim was stored before the queue acknowledgement failed.
+          Compare three recorded stages from PostgreSQL and Moto. No live AWS calls or patient data.
         </p>
       </div>
       <div

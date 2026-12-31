@@ -32,16 +32,16 @@ export default function SampleLesson() {
       if (index && !steps[index-1].checked) return null;
       function update(patch: Partial<Step>) { save(steps.map((item,i)=>i === index ? {...item,...patch} : item)); }
       const correct = step.answer === problem.choices[problem.answerIndex];
-      return <fieldset key={problem.id} disabled={!ready} className="rounded-xl border border-amber-200/40 p-5">
-        <legend className="px-2">{index ? "Try a fresh problem" : "First attempt"}</legend>
-        <p className="mb-3 font-serif text-xl">{problem.prompt}</p>
-        <div className="flex flex-wrap gap-4">{problem.choices.map((choice,choiceIndex)=><label key={choice} className="flex items-center gap-2 py-2"><input ref={index===0 && choiceIndex===0 ? firstChoice : undefined} disabled={step.checked} type="radio" name={problem.id} checked={step.answer===choice} onChange={()=>update({answer:choice})}/>{choice}</label>)}</div>
+      return <fieldset key={problem.id} disabled={!ready} className="sample-problem min-w-0 rounded-xl border border-amber-200/40 p-4 sm:p-6">
+        <legend className="px-2"><span aria-hidden="true">{index+1} / {problems.length} · </span>{index ? "Try a fresh problem" : "First attempt"}</legend>
+        <p className="sample-equation">{problem.prompt}</p>
+        <div className="sample-choices">{problem.choices.map((choice,choiceIndex)=><label key={choice} className="flex min-h-12 items-center justify-center gap-2"><input ref={index===0 && choiceIndex===0 ? firstChoice : undefined} disabled={step.checked} type="radio" name={problem.id} checked={step.answer===choice} onChange={()=>update({answer:choice})}/>{choice}</label>)}</div>
         {!step.checked && <div className="goal-actions"><button disabled={!step.answer} onClick={()=>{update({checked:true});requestAnimationFrame(()=>feedback.current[index]?.focus());}}>Check my choice</button><button disabled={step.hint} onClick={()=>update({hint:true})}>Show a hint</button></div>}
-        {step.hint && <p>Hint · {problem.hints[0]}</p>}
-        {step.checked && <p tabIndex={-1} ref={node=>{feedback.current[index]=node;}} role="status"><strong>{correct ? "Correct" : "Revisit this step"} · {step.hint ? "used a hint" : "answered without a hint"}</strong><br/>{problem.explanation}</p>}
+        {step.hint && <p className="mt-4"><strong>Hint</strong> · {problem.hints[0]}</p>}
+        {step.checked && <p className="mt-4" tabIndex={-1} ref={node=>{feedback.current[index]=node;}} role="status"><strong>{correct ? "Correct" : "Revisit this step"} · {step.hint ? "used a hint" : "answered without a hint"}</strong><br/>{problem.explanation}</p>}
       </fieldset>;
     })}
-    {completed && <div><h2 className="font-serif text-2xl">Your session</h2><p>You answered {steps.filter((s,i)=>s.answer===problems[i].choices[problems[i].answerIndex]&&!s.hint).length} of two questions correctly without a hint.</p><button className="underline" onClick={()=>{save(fresh());requestAnimationFrame(()=>firstChoice.current?.focus());}}>Restart this sample</button></div>}
+    {completed && <div className="sample-results"><h2>Your session</h2><p>You answered {steps.filter((s,i)=>s.answer===problems[i].choices[problems[i].answerIndex]&&!s.hint).length} of two questions correctly without a hint.</p><button className="min-h-11 underline underline-offset-4" onClick={()=>{save(fresh());requestAnimationFrame(()=>firstChoice.current?.focus());}}>Restart this sample</button></div>}
     <p role="status">{notice}</p>
   </div>;
 }

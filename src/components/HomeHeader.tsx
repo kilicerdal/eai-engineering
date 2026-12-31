@@ -13,7 +13,7 @@ export function LinkProgress({label="Engineering"}:{label?:string}) {
 
 // Source images are requested at thumbnail size only while the index is open.
 const chapters = [
-  ["project-work","Release","optics","Projects","Would you ship a rounding error?"],
+  ["project-work","Release","optics","Release Intelligence","Would you ship a rounding error?"],
   ["engineering","Cases","playwright","Selected work","Four investigations"],
   ["checkout-replay","Replay","/images/heritage/measure-of-time","Checkout replay","One order or two?"],
   ["artwork","Solve","/images/heritage/ephesus-ai","Solve & explore","Bring an engineering problem"],
@@ -66,7 +66,7 @@ export default function HomeHeader(){
     const action=hero.querySelector<HTMLElement>(".home-primary-actions .primary");
     let frame=0;
     function light(event:PointerEvent){
-      if(frame||!motion.matches||event.pointerType!=='mouse')return;
+      if(frame||!motion.matches||document.documentElement.dataset.decorativeMotion==='reduced'||event.pointerType!=='mouse')return;
       const el=event.currentTarget as HTMLElement;
       frame=requestAnimationFrame(()=>{
         frame=0;
@@ -89,10 +89,13 @@ export default function HomeHeader(){
       for(const key of ['--light-x','--light-y','--glint'])hero?.style.removeProperty(key);
       action?.style.removeProperty('--pull');
     }
+    const comfort=new MutationObserver(resetLight);
+    comfort.observe(document.documentElement,{attributes:true,attributeFilter:['data-decorative-motion']});
     motion.addEventListener('change',resetLight);
     hero.addEventListener('pointerleave',resetLight);
     hero.addEventListener('pointermove',light);
     return()=>{
+      comfort.disconnect();
       motion.removeEventListener('change',resetLight);
       hero.removeEventListener('pointermove',light);
       hero.removeEventListener('pointerleave',resetLight);
@@ -169,15 +172,14 @@ export default function HomeHeader(){
     if(e.key==='Escape' && menuOpen){setMenuOpen(false);menu.current?.focus();}
   }}>
     <Link className="atlas-brand" href="#top" onClick={()=>setMenuOpen(false)}><BrandWordmark/></Link>
-    <button ref={menu} className="atlas-menu" aria-expanded={menuOpen} aria-controls="atlas-nav" onKeyDown={e=>{
+    <button ref={menu} className="atlas-menu" aria-describedby="current-home-stop" aria-expanded={menuOpen} aria-controls="atlas-nav" onKeyDown={e=>{
       if(e.key==='ArrowDown'){
         e.preventDefault();setMenuOpen(true);
         requestAnimationFrame(()=>header.current?.querySelector<HTMLAnchorElement>('#atlas-nav a')?.focus());
       }
     }} onClick={()=>setMenuOpen(!menuOpen)}>
-      <span className="sr-only">Menu </span>
-      <span className="current-stop">{chapter<0 ? 'Foundry' : chapters[chapter][1]}</span>
-      <span className="menu-label" aria-hidden="true">Menu</span>
+      <span id="current-home-stop" hidden>Current section · {chapter<0 ? 'Foundry' : chapters[chapter][1]}</span>
+      <span className="menu-label">Menu</span>
       <svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="currentColor" strokeWidth="1.5" fill="none"/></svg>
     </button>
     <nav id="atlas-nav" className={menuOpen?'is-open':''} aria-label="Main navigation" onClick={focusHomeSection} onKeyDown={event=>{
@@ -189,13 +191,18 @@ export default function HomeHeader(){
       links[(next+links.length)%links.length].focus();
     }}>
       <Link href="/engineering">{menuOpen&&thumbnail('studio')}<span>Engineering{menuOpen&&<small>Tools, labs and walkthroughs</small>}</span><LinkProgress/></Link>
+      {!menuOpen&&<Link href="/engineering/projects">Projects</Link>}
       {chapters.map(([id,,image,title,preview],index)=>
         (menuOpen || index===0 || index>=5) &&
-        <Link href={'#'+id} key={id} aria-current={index===chapter||(!menuOpen&&index===0&&chapter>0&&chapter<3)?'location':undefined}>
+        <Link href={'#'+id} key={id} aria-current={index===chapter?'location':undefined}>
           {menuOpen&&thumbnail(image)}<span>{title}{menuOpen&&<small>{preview}</small>}</span>
         </Link>
       )}
+      {menuOpen&&<>
+        <Link href="/engineering/projects">Projects</Link>
+        <Link href="/start/two-minutes">Two-minute introduction</Link>
+      </>}
     </nav>
-    <a className="atlas-dai-entry" href="/study" aria-label="Explore dAI Learning Studio">dAI <span className="studio-label">Learning Studio</span><span aria-hidden="true">↗</span></a>
+    <a className="atlas-dai-entry" href="/study" aria-label="Explore dAI Learning Studio">dAI <span className="studio-label">Learning Studio</span><span aria-hidden="true">→</span></a>
   </header>;
 }

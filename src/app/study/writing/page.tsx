@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { readStudyStream, retryDelaySeconds } from "@/lib/study-stream";
 import { writeStudyCopy } from "@/lib/study-safe-storage";
 import StudyNavigation from "@/components/StudyNavigation";
+import "../workspaces.css";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -951,52 +952,54 @@ export default function WritingStudioPage() {
   return (
     <main className={`studio-writing min-h-screen bg-[#080d19] text-white${focusMode?" writing-focus-mode":""}`}>
       <StudyNavigation />
-      <section className="writing-hero mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-5 px-6 pt-10">
-        <div><p className="text-xs font-semibold tracking-widest text-cyan-300">THE WRITING ROOM</p><h1 className="mt-3 text-4xl">dAI Writing Studio</h1><p className="mt-3 text-sm text-slate-400">Write with confidence. Think critically. Improve your work.</p><StudyGuide section="Writing Studio">Start with a template or write in the editor. Ask for feedback on a specific issue, such as whether your evidence supports your argument. Revise your draft and download it when ready.</StudyGuide></div>
+      <section className="writing-hero mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-5 px-6 pt-7">
+        <div><p className="text-xs font-semibold tracking-widest text-cyan-300">THE WRITING ROOM</p><h1 className="mt-3 text-4xl">dAI Writing <em>Studio</em></h1><p className="mt-3 text-sm text-slate-400">Start a draft or open a template. Select a passage to ask for feedback.</p><StudyGuide section="Writing Studio">Start with a template or write in the editor. Ask for feedback on a specific issue, such as whether your evidence supports your argument. Revise your draft and download it when ready.</StudyGuide></div>
         {feedbackWarning && <p role="status">{feedbackWarning}</p>}
 
       </section>
 
-      <div className="writing-workspace mx-auto max-w-7xl px-6 py-8">
-        <details className="writing-templates mb-6 rounded-2xl border border-white/10 bg-[#111a2b] p-5" open={templatesOpen} onToggle={e=>setTemplatesOpen(e.currentTarget.open)}>
-          <summary className="mb-3 cursor-pointer text-sm font-semibold text-slate-200">Start with a Writing Template</summary>
+      <div className="writing-workspace mx-auto max-w-7xl px-6 pt-3 pb-8">
+        <div className="writing-tools">
+          <details className="writing-templates rounded-2xl border border-white/10 bg-[#111a2b] p-5" open={templatesOpen} onToggle={e=>setTemplatesOpen(e.currentTarget.open)}>
+            <summary className="mb-3 cursor-pointer text-sm font-semibold text-slate-200">Start with a Writing Template</summary>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {prompts.map((prompt) => (
-              <button
-                key={prompt.label}
-                type="button"
-                disabled={!ready}
-                onClick={() => applyTemplate(prompt.template)}
-                className="rounded-xl border border-white/10 bg-[#0c1424] p-4 text-left transition hover:border-cyan-400/50"
-              >
-                <span className="block font-semibold text-cyan-300">
-                  {prompt.label}
-                </span>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {prompts.map((prompt) => (
+                <button
+                  key={prompt.label}
+                  type="button"
+                  disabled={!ready}
+                  onClick={() => applyTemplate(prompt.template)}
+                  className="rounded-xl border border-white/10 bg-[#0c1424] p-4 text-left transition hover:border-cyan-400/50"
+                >
+                  <span className="block font-semibold text-cyan-300">
+                    {prompt.label}
+                  </span>
 
-                <span className="mt-2 block text-xs leading-5 text-slate-400">
-                  {prompt.description}
-                </span>
-              </button>
-            ))}
-          </div>
-        </details>
+                  <span className="mt-2 block text-xs leading-5 text-slate-400">
+                    {prompt.description}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </details>
 
-
-        <WritingWorkbench title={title} content={content} ready={ready} busy={aiLoading} brief={brief} onBrief={setBrief} onLoad={(t,c)=>{setTitle(t);setContent(c);}} onRecheck={handleRecheck}/>
+          <WritingWorkbench title={title} content={content} ready={ready} busy={aiLoading} brief={brief} onBrief={setBrief} onLoad={(t,c)=>{setTitle(t);setContent(c);}} onRecheck={handleRecheck}/>
+        </div>
         <div className="writing-columns grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(400px,1fr)]">
           <section className="writing-editor-panel overflow-hidden rounded-2xl border border-white/10 bg-[#111a2b]">
-            <div className="border-b border-white/10 p-5"><button id="writing-focus-toggle" type="button" aria-pressed={focusMode} onClick={()=>{setFocusMode(!focusMode);requestAnimationFrame(returnToEditor);}} className="mb-4 rounded-lg border border-white/20 px-3 py-2 text-sm">{focusMode?"Exit focus view":"Focus on writing"}</button>
+            <div className="draft-heading">
               <input
                 disabled={!ready}
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 aria-label="Essay title"
                 placeholder="Essay title"
-                className="w-full bg-transparent text-xl font-bold outline-none placeholder:text-slate-500"
+                title={title}
+                className="min-w-0 grow bg-transparent text-ellipsis"
               />
-
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+              <button id="writing-focus-toggle" type="button" aria-pressed={focusMode} onClick={()=>{setFocusMode(!focusMode);requestAnimationFrame(returnToEditor);}} className="min-h-11 rounded-lg border border-current px-3 py-2 text-sm">{focusMode?"Exit focus view":"Focus on writing"}</button>
+              <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                 <span>{wordCount} words</span>
                 <span>{characterCount} characters</span>
                 <span>
@@ -1015,24 +1018,23 @@ export default function WritingStudioPage() {
               aria-label="Essay content"
               placeholder="What do you want your reader to understand? Begin with one sentence."
               spellCheck
-              className="writing-editor min-h-[320px] w-full resize-y bg-transparent p-6 text-base leading-8 text-slate-100 outline-none placeholder:text-slate-500"
+              className="writing-editor min-h-[320px] w-full resize-y bg-transparent p-6 text-base leading-8"
             />
             {content.trim() && <div className="p-4"><button type="button" disabled={!ready} onClick={downloadEssay} className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950">Download Essay ↓</button></div>}
           </section>
 
-          <aside className="writing-coach rounded-2xl border border-white/10 bg-[#111a2b] p-6"><button type="button" onClick={returnToEditor} className="mb-5 rounded-lg border border-white/20 px-3 py-2 text-sm">Return to editor ↑</button>
+          <aside className="writing-coach rounded-2xl border border-white/10 bg-[#111a2b] p-6"><button type="button" onClick={returnToEditor} className="float-right mb-2 ml-3 min-h-11 rounded-lg border border-white/20 px-3 py-2 text-sm">Return to editor ↑</button>
             <div className="mb-6">
-              <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+              <span className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-300">
                 AI Writing Coach
               </span>
 
-              <h2 className="mt-4 text-xl font-bold">
-                Improve Your Writing
+              <h2 className="clear-both">
+                Choose a review
               </h2>
 
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Your AI writing coach will help you strengthen arguments,
-                improve clarity, and organize your ideas.
+                Review the opening or select a passage in your draft. For feedback on every section, use Analyze Full Essay.
               </p>
             </div>
 
@@ -1043,7 +1045,7 @@ export default function WritingStudioPage() {
               </p>
             )}
 
-            <div className="my-4 space-y-3"><label className="block text-sm">Review focus<select aria-label="Review focus" className="mt-2 block w-full rounded border border-white/20 bg-slate-950 p-3" value={specialistReview} onChange={e=>setSpecialistReview(e.target.value)}><optgroup label="General review">{["Evaluate My Essay","Review my thesis statement","Improve clarity and grammar","Evaluate my argument","Suggest stronger transitions","Identify areas needing evidence"].map(key=><option key={key}>{key}</option>)}</optgroup><optgroup label="Editorial review">{Object.keys(writingReviews).map(key=><option key={key}>{key}</option>)}</optgroup></select></label><button type="button" disabled={aiLoading||retrySeconds>0||!content.trim()} className="rounded-lg border border-cyan-300/30 px-3 py-3 text-sm text-cyan-200" onClick={()=>void requestFeedback(specialistReview)}>Review: {specialistReview}</button></div>
+            <div className="my-4 space-y-3"><label className="block text-sm">Review focus<select aria-label="Review focus" className="mt-2 block w-full rounded border border-white/20 bg-slate-950 p-3" value={specialistReview} onChange={e=>setSpecialistReview(e.target.value)}><optgroup label="General review">{["Evaluate My Essay","Review my thesis statement","Improve clarity and grammar","Evaluate my argument","Suggest stronger transitions","Identify areas needing evidence"].map(key=><option key={key}>{key}</option>)}</optgroup><optgroup label="Editorial review">{Object.keys(writingReviews).map(key=><option key={key}>{key}</option>)}</optgroup></select></label><button type="button" disabled={aiLoading||retrySeconds>0||!content.trim()} className="rounded-lg border border-cyan-300/30 bg-cyan-300 px-3 py-3 text-sm font-semibold disabled:opacity-50" onClick={()=>void requestFeedback(specialistReview)}>Review: {specialistReview}</button></div>
                 <button
                   type="button"
                   onClick={() => void analyzeFullEssay()}

@@ -64,7 +64,7 @@ export default function CIHealthOverview({
   ];
 
   return (
-    <div className="mt-6 rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#101e32] to-[#0d1423] p-6 md:p-8">
+    <div className="mt-6 rounded-3xl border border-cyan-400/20 health-surface p-6 md:p-8">
       <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-bold tracking-[0.2em] text-cyan-400">
@@ -133,7 +133,7 @@ export default function CIHealthOverview({
                 aria-valuemax={100}
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all"
+                  className="h-full rounded-full health-progress transition-all"
                   style={{ width: `${successRate}%` }}
                 />
               </div>

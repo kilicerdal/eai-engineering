@@ -186,18 +186,15 @@ export default function StudyAccount() {
       <p className="studio-eyebrow">YOUR LEARNING, YOUR CHOICE</p>
       <h1 id="account-heading">Keep your next step with you.</h1>
       <p className="studio-account-intro">
-        Learn in this browser, or sign in to save your plan, tutor
-        conversations, mistake notebook, lesson checks, and extracted materials
-        to an account.
+        {accountConfigured ? "Learn in this browser, or sign in to save your plan, tutor conversations, mistake notebook, lesson checks, and extracted materials to an account."
+          : "Your learning is saved in this browser. You can continue here or download a backup to keep a separate copy."}
       </p>
-      <StudyGuide section="Account saving">
-        You can study in this browser right away. To keep a copy in your
-        account, sign in and choose “Save this browser to my account.” On
-        another device, sign in and review the restore confirmation before
-        replacing its local work.
-      </StudyGuide>
+      {accountConfigured && <StudyGuide section="Account saving">
+        Sign in and choose “Save this browser to my account.” On another device,
+        review the restore confirmation before replacing its local work.
+      </StudyGuide>}
       <p className="studio-account-fine">
-        <Link href="/study/privacy">How your learning data is handled ↗</Link>
+        <Link href="/study/privacy">How your learning data is handled →</Link>
       </p>
       {message && (
         <p className="studio-account-notice" role="status">
@@ -208,60 +205,31 @@ export default function StudyAccount() {
         <p role="status">Checking your account…</p>
       ) : !user ? (
         <>
-          {!accountConfigured && (
-            <p className="studio-account-notice">
-              Account saving is being prepared. Your learning tools are
-              available now in browser-only mode.
-            </p>
-          )}
-          <div className="studio-account-providers">
-            <button
-              disabled={busy || !accountConfigured || !accountProviders.google}
-              onClick={() => social("google")}
-            >
-              Continue with Google
-              {!accountConfigured || !accountProviders.google
-                ? " · Not available yet"
-                : ""}
-            </button>
-            <button
-              disabled={busy || !accountConfigured || !accountProviders.apple}
-              onClick={() => social("apple")}
-            >
-              Continue with Apple
-              {!accountConfigured || !accountProviders.apple
-                ? " · Not available yet"
-                : ""}
-            </button>
-          </div>
-          <form
+          {accountConfigured && (accountProviders.google || accountProviders.apple) &&
+            <div className="studio-account-providers">
+              {accountProviders.google && <button disabled={busy} onClick={() => social("google")}>
+                Continue with Google
+              </button>}
+              {accountProviders.apple && <button disabled={busy} onClick={() => social("apple")}>
+                Continue with Apple
+              </button>}
+            </div>}
+          {accountConfigured && accountProviders.email && <form
             onSubmit={(event) => {
               event.preventDefault();
               void run(emailSignIn);
             }}
           >
-            <label htmlFor="account-email">Or continue with email</label>
-            <input
-              id="account-email"
-              type="email"
-              autoComplete="email"
-              maxLength={254}
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
-              disabled={busy || !accountConfigured || !accountProviders.email}
-            />
-            <button
-              className="goal-primary"
-              disabled={busy || !accountConfigured || !accountProviders.email}
-            >
-              Email me a sign-in link
-            </button>
-            {(!accountConfigured || !accountProviders.email) && (
-              <small>Email sign-in is not available yet.</small>
-            )}
-          </form>
+            <label htmlFor="account-email">Continue with email</label>
+            <input id="account-email" type="email" autoComplete="email" maxLength={254}
+              required value={email} disabled={busy}
+              onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com"/>
+            <button className="goal-primary" disabled={busy}>Email me a sign-in link</button>
+          </form>}
+          {(!accountConfigured || !Object.values(accountProviders).some(Boolean)) &&
+            <p className="studio-account-notice">
+              Account sign-in is unavailable here. <Link href="/your-space#saving">Backup and recovery options →</Link>
+            </p>}
           <Link className="studio-account-browser" href="/study#my-learning">
             Continue in this browser →
           </Link>

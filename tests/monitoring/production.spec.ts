@@ -70,9 +70,11 @@ test('tutor preserves a synthetic unsent draft across reload',async({page})=>{
  await page.reload();await expect(input).toHaveValue('Synthetic monitor draft: explain a test fixture.');
 });
 
-test('study navigation reaches the reading room',async({page},info)=>{
+test('study navigation reaches the reading room',async({page})=>{
  await page.goto('/study');
- if(info.project.name==='mobile')await page.locator('#study-menu-toggle').click();
+ const menu=page.locator('#study-menu-toggle');
+ await expect(menu).toBeAttached();
+ if(await menu.isVisible())await menu.click();
  await page.locator('#study-navigation-links').getByRole('link',{name:/^Reading room$/i}).click();
  await expect(page).toHaveURL(/\/study\/reading$/);
  await expect(page.getByRole('heading',{name:'A quiet place. A world of stories.'})).toBeVisible();
@@ -86,5 +88,5 @@ test('recruiter tour opens a shareable project stop and advances',async({page})=
  await expect(page.getByRole('heading',{name:'One checkout. Even when the request repeats.',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Next stop →',exact:true}).click();
  await expect(page.getByRole('heading',{name:'A claim can arrive twice without becoming two claims.',exact:true})).toBeVisible();
- await expect(page.getByRole('link',{name:'Open the dated redelivery record ↗',exact:true})).toHaveAttribute('href','/evidence/claim-redelivery.json');
+ await expect(page.getByRole('link',{name:'Open the dated redelivery record · JSON →',exact:true})).toHaveAttribute('href','/evidence/claim-redelivery.json');
 });

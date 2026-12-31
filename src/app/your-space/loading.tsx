@@ -1,1 +1,5 @@
-export {default} from '@/components/RoomLoading';
+import RoomLoading from "@/components/RoomLoading";
+
+export default function Loading() {
+  return <RoomLoading room="Learning Studio" title="Opening your saved work…" href="/study" />;
+}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { caseDiscussions } from "@/lib/case-discussion";
 import Link from "next/link";
+import StageIcon from "./StageIcon";
 import { projects } from "@/lib/portfolio-projects";
 import ProjectTrustWorkbench from "@/components/engineering/ProjectTrustWorkbench";
 import RetryComparison from "./RetryComparison";
@@ -45,7 +46,7 @@ const cases = [
     record: "/evidence/checkout-scenarios.json",
     recordLabel: "Scenario capture JSON",
     secondaryRecord: "/evidence/order-once.json",
-    secondaryRecordLabel: "Focused retry pair",
+    secondaryRecordLabel: "Focused retry pair JSON",
     label: "Checkout",
   },
   {
@@ -64,11 +65,7 @@ const cases = [
   },
 ];
 
-export default function EngineeringStudio({
-  fullPage = false,
-}: {
-  fullPage?: boolean;
-}) {
+export default function EngineeringStudio() {
   const [activeTool, setActiveTool] = useState("qa-dashboard");
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [visitedTools, setVisitedTools] = useState<string[]>([]);
@@ -119,7 +116,7 @@ export default function EngineeringStudio({
 
   return (
     <section
-      className={`engineering-studio${fullPage ? " studio-full" : ""}`}
+      className="engineering-studio studio-full"
       id="engineering"
       aria-labelledby="studio-title"
     >
@@ -127,32 +124,19 @@ export default function EngineeringStudio({
       <div className="studio-wrap">
         <div className="studio-intro">
           <div>
-            <p className="atlas-eyebrow">eAI ENGINEERING STUDIO</p>
-            {fullPage ? (
-              <h2>Would you ship it?</h2>
-            ) : (
-              <h2 id="studio-title">Engineering you can inspect.</h2>
-            )}
-            {fullPage ? <p>Flagship · <Link className="studio-text-link" href="/engineering/release-intelligence">Release Intelligence →</Link><br/>Both tests passed. A customer still lost a penny. See which case the tests missed.</p> : <p>Explore the work. Follow the evidence. Try the tools.</p>}
+            <p className="atlas-eyebrow">FLAGSHIP / RELEASE INTELLIGENCE</p>
+            <h2>Would you ship it?</h2>
+            <p>Two prices passed. What about the cent between them?</p>
+            <Link className="studio-text-link" href="/engineering/release-intelligence">Review the untested price →</Link>
           </div>
-          {fullPage ? <RetryComparison/> : <div className="studio-intro-aside">
-            <p>
-              From a repository to a recorded result. <br />
-              One place to understand how the work fits together.
-            </p>
-            {!fullPage && (
-              <Link className="studio-text-link" href="/engineering">
-                Open the full Studio <span aria-hidden="true">↗</span>
-              </Link>
-            )}
-          </div>}
+          <RetryComparison />
         </div>
         <nav className="studio-nav" aria-label="Engineering Studio navigation">
           <a href="#case-studies"><span>01</span> Investigations</a>
-          <a href="#projects"><span>02</span> Projects</a>
+          <a href="#projects"><span>02</span> Implementations</a>
           <a href="#trust-workbench"><span>03</span> Evidence</a>
           <a href="#tools"><span>04</span> Tools</a>
-          {fullPage && <a href="#start-here">Search &amp; glossary</a>}
+          <a href="#start-here">Search &amp; glossary ↓</a>
         </nav>
         <section
           id="case-studies"
@@ -190,14 +174,17 @@ export default function EngineeringStudio({
                   </Link>
                   <Link href={`${item.path}#${item.resultAnchor}`}>View test result →</Link>
                   <Link href={`${item.path}#decisions`}>Engineering decision →</Link>
-                  <a href={item.record} download>
-                    {item.recordLabel} <span aria-hidden="true">↓</span>
-                  </a>
-                  {"secondaryRecord" in item && item.secondaryRecord && (
-                    <a href={item.secondaryRecord} download>
-                      {item.secondaryRecordLabel} <span aria-hidden="true">↓</span>
+                  <details>
+                    <summary>Download records</summary>
+                    <a href={item.record} download>
+                      {item.recordLabel} <span aria-hidden="true">↓</span>
                     </a>
-                  )}
+                    {"secondaryRecord" in item && item.secondaryRecord && (
+                      <a href={item.secondaryRecord} download>
+                        {item.secondaryRecordLabel} <span aria-hidden="true">↓</span>
+                      </a>
+                    )}
+                  </details>
                 </div>
                 <div className="studio-case-project">
                   Built in{" "}
@@ -212,7 +199,7 @@ export default function EngineeringStudio({
             instructions, and its limitations.
           </p>
         </section>
-        {fullPage && <EngineeringLearningGuide />}
+        <EngineeringLearningGuide />
         <section
           id="projects"
           className="studio-section"
@@ -240,15 +227,15 @@ export default function EngineeringStudio({
                 className="studio-project"
                 key={project.name}
               >
-                <p className="atlas-eyebrow">{project.category}</p>
+                <p className="atlas-eyebrow"><StageIcon label={project.name}/>{project.category}</p>
                 <h3>{project.name}</h3>
-                {fullPage && <p>{project.description}</p>}
+                <p>{project.description}</p>
                 <p className="studio-stack">{project.stack.join(" · ")}</p>
                 <p className="studio-status">{project.status}</p>
                 <div className="studio-project-links">
                   {project.caseStudy && (
                     <Link href={project.caseStudy}>
-                      Case study <span aria-hidden="true">↗</span>
+                      Case study <span aria-hidden="true">→</span>
                     </Link>
                   )}
                   {project.repository && (
@@ -267,7 +254,7 @@ export default function EngineeringStudio({
                         openLinkedTool("ai-test-generator");
                       }
                     }}>
-                      Plan tests <span aria-hidden="true">→</span>
+                      Plan tests <span aria-hidden="true">↓</span>
                     </a>
                   )}
                   {project.viewer && <a href={project.viewer}>Live evidence viewer <span aria-hidden="true">↗</span></a>}
@@ -366,10 +353,10 @@ export default function EngineeringStudio({
         <div className="studio-closing">
           <p>Curious about the decisions behind the work?</p>
           <Link href="/#about">
-            About eAI <span aria-hidden="true">↗</span>
+            About eAI <span aria-hidden="true">→</span>
           </Link>
           <Link href="/study">
-            Explore dAI Learning Studio <span aria-hidden="true">↗</span>
+            Explore dAI Learning Studio <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
