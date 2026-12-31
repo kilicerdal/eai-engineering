@@ -1,6 +1,6 @@
 import ProjectCover from "@/components/engineering/ProjectCover";
 import { publicPageMetadata } from "@/lib/public-metadata";
-import {Walkthroughs} from "@/components/engineering/MainShowcase";
+import Walkthroughs from "@/components/engineering/Walkthroughs";
 import RecordedReplay from "@/components/engineering/RecordedReplay";
 import "./main-showcase.css";
 import type { Metadata } from "next";
@@ -23,7 +23,7 @@ export default function StudioPage() {
       </a>
       <header className="studio-page-header">
         <Link className="atlas-brand" href="/">
-          <span>✦ eAI</span>
+          <span>eAI</span>
 
         </Link>
         <nav aria-label="Site navigation">

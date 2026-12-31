@@ -1,0 +1,35 @@
+/* Keep the workshop styling inside the first expanded homepage chapter. */
+.quiet-chapter-body:has(>#artwork) {
+  .heritage-row { background:linear-gradient(120deg,#09151c,#0c2325) }
+  .heritage-row-content :is(.main-section,.explore-home-entry,.lab-signature-entry) { background:none }
+  figcaption>span { font:italic clamp(14px,1.1vw,20px)/1.2 var(--serif);padding-inline:6px }
+  .main-start-grid { gap:0;border-bottom:1px solid #e4bf835c;margin:24px 0 14px }
+  .main-start-grid>a { background:none;border:none;border-top:1px solid #e4bf835c;border-radius:0;padding:16px 0 }
+  .main-start-grid h3 { color:var(--paper);font:460 clamp(22px,1.9vw,36px)/1.12 var(--serif) }
+  .main-start-grid p { font-size:clamp(14px,1vw,19px);margin:0 }
+  .problem-home .main-start-grid>a { display:flex;align-items:center;gap:clamp(12px,1.5vw,30px) }
+  .problem-home svg { flex:none }
+  .problem-home b { margin-left:auto;font:24px var(--ui) }
+  .main-start-grid>a:is(:hover,:focus-visible) h3,em,.problem-home svg,.problem-home b { color:var(--honey) }
+  .problem-other-starts>summary { display:flex;gap:14px;text-wrap:balance;font:450 clamp(25px,2.55vw,50px)/1.15 var(--serif) }
+  .problem-other-starts>summary::-webkit-details-marker { display:none }
+  .problem-other-starts>summary:before { content:"+" }
+  .problem-other-starts[open]>summary:before { content:"−" }
+  .lab-entry-links { align-items:center }
+  .lab-entry-links .primary,.explore-home-entry>a { font:550 15px var(--ui);border-radius:2px }
+  .lab-entry-method { padding:0;background:none;border:0 }
+  @media(prefers-reduced-motion:no-preference) {
+    .problem-home b { transition:translate .25s }
+    .problem-home a:is(:hover,:focus-visible) b { translate:6px }
+  }
+  @media(min-width:1000px) {
+    .heritage-row:has(.problem-other-starts) figure>img { object-position:20% 10% }
+    #artwork figure>img { object-position:36% center }
+    .heritage-row-picture { align-self:stretch;min-height:29vw }
+    .heritage-row-picture>img { position:absolute;height:100%;object-fit:cover }
+    .heritage-row:has(.problem-other-starts:not([open])) figure { min-height:max(235px,18vw) }
+  }
+  @media(max-width:999px) {
+    .heritage-row { display:block }
+  }
+}

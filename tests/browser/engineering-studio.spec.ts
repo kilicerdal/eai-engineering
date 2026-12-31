@@ -7,11 +7,15 @@ test("homepage leads to the dedicated studio and keeps chat and learning distinc
   await page.goto("/");
   await expect(page.locator(".main-project")).toHaveCount(4);
   await expect(page.locator(".main-project").filter({ hasText: "AI Agent Reliability Lab" })).toHaveCount(1);
-  await expect(page.locator(".atlas-hero .primary")).toHaveAttribute("href", "/engineering");
   await expect(page.locator(".atlas-dai-invitation")).toBeVisible();
-  await page.getByRole("link", { name: "Explore the work", exact: true }).click();
+  const menu = page.locator(".atlas-menu");
+  if (await menu.isVisible()) await menu.click();
+  const studioLink = page.locator("#atlas-nav").getByRole("link", { name: /^Engineering/ });
+  await expect(studioLink).toHaveAttribute("href", "/engineering");
+  await studioLink.click();
   await expect(page).toHaveURL(/\/engineering$/);
   await expect(page.locator(".engineering-studio")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Engineering you can inspect." })).toBeVisible();
   await expect(page.locator(".studio-case")).toHaveCount(2);
   await expect(page.locator(".studio-project")).toHaveCount(5);
 

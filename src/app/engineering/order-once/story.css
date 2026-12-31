@@ -19,7 +19,6 @@
 .failure-story [hidden] {
   display: none !important;
 }
-.failure-story h1,
 .failure-story h2,
 .failure-story h3,
 .failure-story h4 {
@@ -27,16 +26,6 @@
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.14;
-}
-.failure-story h1 {
-  font-size: clamp(46px, 5.5vw, 78px);
-  margin: 18px 0 26px;
-  max-width: 740px;
-  text-wrap: balance;
-}
-.failure-story h1 em {
-  font-weight: 400;
-  color: var(--story-gold);
 }
 .failure-story h2 {
   font-size: clamp(32px, 3.4vw, 48px);
@@ -90,16 +79,15 @@
   line-height: 1.9;
 }
 .failure-kicker {
-  font-size: 10px !important;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font: 12px Plex, monospace;
+  letter-spacing: 0.12em;
   color: var(--story-gold) !important;
   line-height: 1.7 !important;
   text-transform: uppercase;
 }
 .failure-small {
-  font-size: 12px !important;
-  line-height: 1.8 !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
 }
 .failure-skip {
   position: fixed;
@@ -221,16 +209,15 @@
 }
 .failure-diagram {
   border: 1px solid #b18a5d77;
-  background: linear-gradient(150deg, #122130, #0a1520);
   padding: 28px;
-  border-radius: 5px;
   box-shadow: 0 30px 80px #0003;
 }
 .failure-diagram-top {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font: 12px/1.45 Plex, monospace;
+  gap: 12px;
+  letter-spacing: 0.08em;
   color: var(--story-gold);
   margin-bottom: 32px;
 }
@@ -257,7 +244,7 @@
 }
 .failure-diagram-row code {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--story-muted);
   margin-top: 3px;
 }
@@ -287,19 +274,17 @@
   color: var(--story-gold);
 }
 .failure-diagram-order strong {
-  font:
-    24px Georgia,
-    serif;
+  font: 26px Newsreader, serif;
   display: block;
 }
 .failure-diagram-order small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--story-muted);
   margin-top: 8px;
 }
 .failure-diagram > p {
-  font-size: 11px;
+  font-size: 13px;
   margin: 18px 0 0;
 }
 .failure-provenance {
@@ -588,15 +573,11 @@
 .failure-story table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
-  min-width: 550px;
+  font-size: 14px;
+  min-width: 480px;
 }
-.failure-story caption {
-  text-align: left;
-  color: var(--story-muted);
-  font-size: 11px;
-  margin-bottom: 16px;
-}
+.failure-story caption { text-align: left; }
+.failure-story td { font: 14px/1.6 Plex, monospace; }
 .failure-story th {
   text-align: left;
   font-weight: 500;
@@ -756,11 +737,6 @@
     gap: 35px;
     padding: 45px 6% 38px;
   }
-  .failure-story h1 {
-    font-size: 46px;
-    line-height: 1.07;
-    margin: 15px 0 23px;
-  }
   .failure-lead {
     font-size: 16px;
     line-height: 1.8 !important;
@@ -788,7 +764,7 @@
     gap: 10px;
   }
   .failure-diagram-row code {
-    font-size: 9px;
+    font-size: 12px;
   }
   .failure-diagram-order {
     margin-top: 25px;
@@ -1018,4 +994,20 @@
   .linked-outcome > p {
     font-size: 14px;
   }
+}
+
+.failure-section{width:min(89%,1120px);margin:32px auto}
+.failure-section a{display:inline-flex;align-items:center;color:var(--story-gold);min-height:44px;margin-right:24px}
+.failure-section a:hover{text-decoration:underline}
+.failure-story .claim-table table,.failure-story .v41-comparison table{min-width:0}
+@media(max-width:680px){
+  .failure-story table :is(td,th){padding:12px 4px;font-size:13px}
+  .failure-story table tr>:first-child{font-family:Inter,sans-serif}
+  .failure-story caption{position:sticky;left:0;max-width:86vw;white-space:normal}
+}
+@media(max-width:540px){
+  :is(.failure-record,.v41-detail) caption:after{
+    content:"Scroll for more columns →";display:block;color:var(--story-gold);margin-top:6px
+  }
+  .settlement-story .v41-detail th:first-child{white-space:normal;min-width:8em}
 }

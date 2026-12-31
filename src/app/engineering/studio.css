@@ -1,7 +1,7 @@
 .engineering-studio {
   position: relative;
-  background:
-    radial-gradient(ellipse at 92% 0, #263b4b55, transparent 40%), #0a121b;
+  background: #0a121b;
+  isolation: isolate;
   border-block: 1px solid #d9ac7940;
   color: #f0ece5;
   scroll-margin-top: 24px;
@@ -17,7 +17,6 @@
   gap: 60px;
   align-items: end;
 }
-.threshold .studio-intro h1,
 .threshold .studio-intro h2 {
   font-size: clamp(36px, 4.4vw, 62px);
   max-width: 680px;
@@ -95,7 +94,7 @@
   gap: 22px;
 }
 .studio-case {
-  background: linear-gradient(135deg, #142433, #0c1823);
+  background: linear-gradient(135deg, #142433e8, #0c1823e8);
   border: 1px solid #d9ac7955;
   padding: 28px;
   min-width: 0;
@@ -433,7 +432,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
-  .threshold .studio-intro h1,
   .threshold .studio-intro h2 {
     font-size: 39px;
   }
@@ -535,9 +533,6 @@
     gap: 18px;
     font-size: 11px;
   }
-  .studio-full .studio-wrap {
-    padding-top: 40px;
-  }
 }
 @media (max-width: 430px) {
   .studio-project-grid {
@@ -555,10 +550,6 @@
 }
 
 /* Distinct artwork for the introduction and each Studio destination. */
-.engineering-studio {
-  isolation: isolate;
-  background: #0a121b;
-}
 .engineering-studio:not(.studio-full)::before {
   content: "";
   position: absolute;
@@ -601,9 +592,6 @@
   background-position: center top;
   background-size: 100% auto;
   opacity: .8;
-}
-.studio-case {
-  background: linear-gradient(135deg, #142433e8, #0c1823e8);
 }
 .studio-project {
   background: #0a1722e0;
@@ -857,4 +845,4 @@
 .retry-choices button:is([aria-pressed=true],:hover){background:#edcc90;color:#0a1723}
 .retry-reveal{margin-top:18px;font-size:15px;line-height:1.6}
 .retry-reveal a{color:#f4c376}
-@media(max-width:760px){.studio-full .studio-wrap{padding-top:24px}.studio-full .studio-intro{grid-template-columns:minmax(0,1fr)}.studio-full .studio-intro h1{margin-bottom:10px}.studio-full .retry-comparison{padding:14px 0}}
+@media(max-width:760px){.studio-full .studio-wrap{padding-top:24px}.studio-full .studio-intro{grid-template-columns:minmax(0,1fr)}.studio-full .retry-comparison{padding:14px 0}}

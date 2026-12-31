@@ -1,79 +1,136 @@
-
-#about.ai-philosophy{--gold:#dfb584;--paper:#f0ece5;--muted:#bcc9d7;background:#08121e;color:var(--paper);font-family:Arial,Helvetica,sans-serif;position:relative;isolation:isolate;overflow:hidden}
-#about.ai-philosophy *{box-sizing:border-box}#about.ai-philosophy .backdrop{position:absolute;inset:0;z-index:-2;background:#071321}#about.ai-philosophy .backdrop>img{object-fit:cover;object-position:center top}#about.ai-philosophy .backdrop::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07132118,#071321d9 39%,#071321 95%)}#about.ai-philosophy .sheet{padding:36px 32px 25px}#about.ai-philosophy .masthead{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #f0ece540;gap:25px}#about.ai-philosophy .brand{font:30px Georgia,serif}#about.ai-philosophy .masthead small{font-size:10px;letter-spacing:.17em;margin-right:65px}#about.ai-philosophy .intro{padding:48px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end}#about.ai-philosophy .eyebrow{font-size:10px;letter-spacing:.19em;color:var(--gold);margin:0 0 18px}#about.ai-philosophy h2{font:400 clamp(35px,4.6vw,54px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:0;text-shadow:0 2px 25px #08121e}#about.ai-philosophy h2 em{color:var(--gold)}#about.ai-philosophy .intro p:not(.eyebrow){font-size:14px;line-height:1.85;margin:0;color:var(--paper);text-shadow:0 1px 10px #08121e}#about.ai-philosophy .atlas{background:linear-gradient(130deg,#091625f5,#0b1b2cf5);padding:25px 24px 20px;border-top:1px solid #dfb58488;position:relative}#about.ai-philosophy .atlas-head{display:flex;align-items:start;justify-content:space-between;gap:20px}#about.ai-philosophy h3{font:400 29px Georgia,serif;margin:0 0 8px}#about.ai-philosophy .atlas-head small{font:10px/1.7 monospace;color:var(--muted);text-align:right}#about.ai-philosophy .filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}#about.ai-philosophy .filters button{font:11px Arial,sans-serif;border:1px solid #b7c9da40;background:transparent;color:var(--muted);padding:9px 13px;cursor:pointer}#about.ai-philosophy .filters button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#101923}#about.ai-philosophy .map{position:relative;padding:16px 0 18px}#about.ai-philosophy .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#about.ai-philosophy .lane{position:relative;display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:22px;align-items:center;margin-bottom:30px}#about.ai-philosophy .lane-label{font:10px/1.8 monospace;color:var(--muted);letter-spacing:.04em}#about.ai-philosophy .lane-label span{color:var(--gold);display:block}#about.ai-philosophy .node{position:relative;z-index:1;text-align:left;border:1px solid #61788e88;background:#0e2031;padding:12px 13px;color:var(--paper);min-height:64px;cursor:pointer;transition:opacity .2s,border-color .2s}#about.ai-philosophy .node b{font-size:12px;font-weight:400;display:block;margin-bottom:6px}#about.ai-philosophy .node small{font:10px/1.5 monospace;color:var(--muted);display:block}#about.ai-philosophy .node:focus-visible,#about.ai-philosophy .filters button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}#about.ai-philosophy .node.selected{border-color:var(--gold);background:#1d3041}#about.ai-philosophy .node.dim{opacity:.32}#about.ai-philosophy .trace-detail{border-top:1px solid #b7c9da40;padding-top:16px;display:grid;grid-template-columns:110px 1fr;gap:22px;min-height:60px}#about.ai-philosophy .trace-detail strong{font:11px monospace;color:var(--gold);font-weight:400}#about.ai-philosophy .trace-detail p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}#about.ai-philosophy .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:11px;color:var(--muted)}#about.ai-philosophy .foot a{color:var(--gold);text-decoration:none}#about.ai-philosophy .caption{font-size:10px;color:var(--muted);margin:17px 0 0;line-height:1.6}
-@media(max-width:650px){#about.ai-philosophy .sheet{padding:25px 18px}#about.ai-philosophy .intro{grid-template-columns:1fr;gap:23px;padding:35px 0}#about.ai-philosophy h2{font-size:39px}#about.ai-philosophy .atlas{padding:22px 14px}#about.ai-philosophy .atlas-head{flex-direction:column;gap:8px}#about.ai-philosophy .atlas-head small{text-align:left}#about.ai-philosophy .lane{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:24px}#about.ai-philosophy .lane-label{grid-column:1/-1}#about.ai-philosophy .lane-label span{display:inline;margin-right:10px}#about.ai-philosophy .node{padding:10px 7px;min-height:83px;overflow-wrap:anywhere}#about.ai-philosophy .node b{font-size:11px}#about.ai-philosophy .node small{font-size:10px}#about.ai-philosophy .trace-detail{grid-template-columns:1fr;gap:8px}#about.ai-philosophy .masthead small{margin-right:0;font-size:9px}#about.ai-philosophy .backdrop{background-position:60% top;background-size:auto 650px}}
-@media(prefers-reduced-motion:reduce){#about.ai-philosophy .node{transition:none}}
-
-#about.ai-philosophy .sheet{max-width:1440px;margin:auto;padding:65px 5.5% 35px}#about.ai-philosophy .intro{padding:75px 0 55px;gap:8%}#about.ai-philosophy .intro h2{font-size:clamp(38px,4.3vw,65px)}#about.ai-philosophy .masthead small{margin-right:0}#about.ai-philosophy .node:hover{border-color:var(--gold)}#about.ai-philosophy .node[aria-pressed=true]{border-color:var(--gold);background:#1d3041}#about.ai-philosophy .trace-detail{scroll-margin-top:30px}#about.ai-philosophy .backdrop{background-repeat:no-repeat;background-size:100% auto;background-color:#08121e}#about.ai-philosophy .atlas{max-width:1180px;margin:auto}#about.ai-philosophy .foot,#about.ai-philosophy .caption{max-width:1180px;margin-inline:auto}#about.ai-philosophy .foot{margin-top:30px}#about.ai-philosophy .caption{margin-top:17px}#about.ai-philosophy .node.dim{opacity:.65}#about.ai-philosophy .lane-label,#about.ai-philosophy .node small,#about.ai-philosophy .atlas-head small{font-size:11px}#about.ai-philosophy .caption{font-size:11px}@media(max-width:650px){#about.ai-philosophy .sheet{padding:38px 6% 28px}#about.ai-philosophy .intro{padding:40px 0 32px;gap:25px}#about.ai-philosophy .intro h2{font-size:39px}#about.ai-philosophy .backdrop{background-size:auto 620px}#about.ai-philosophy .node{min-height:95px}}
-
-#about.ai-philosophy .intro div>p+p{margin-top:22px}
-
-#about.ai-philosophy .atlas { background: transparent; isolation: isolate; }
-/* Generated option 3: retain Barcelona above; blend the synthetic mind into the atlas. */
-#about.ai-philosophy .atlas::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: -1;
-  background-color: #091625;
-  background-image: linear-gradient(90deg, #091625eb 0%, #091625b8 48%, #09162575 100%), url('/images/engineering/quiet-synthetic-mind-v1.webp');
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
-}
-#about.ai-philosophy .node { background: #0c1c2bdc; }
-#about.ai-philosophy .node[aria-pressed=true] { background: #213447f2; }
-#about.ai-philosophy .trace-detail { background: #091625b8; padding-bottom: 12px; }
-@media(max-width:650px) {
-  #about.ai-philosophy .atlas::before {
-    background-image: linear-gradient(180deg, #09162570, #091625b8 45%, #091625eb 100%), url('/images/engineering/quiet-synthetic-mind-v1.webp');
-    background-size: auto 760px;
-    background-position: 82% top;
-    background-color: #091625;
+/* An illustrated opening followed by three field notes. */
+.edition .heritage-row:has(.main-notes) {
+  display:block;
+  background:linear-gradient(120deg,#0c2023,#081016);
+  .heritage-row-content,.main-notes { padding:0; background:none }
+  .main-notes .main-wrap { padding:0 var(--gutter) 24px }
+  .main-wrap>.atlas-eyebrow { padding-top:clamp(24px,6.8vw,150px) }
+  .main-notes-grid { clear:both; gap:2vw; padding-top:2vw }
+  article h3 { font:440 clamp(24px,2.1vw,46px)/1.09 var(--serif); letter-spacing:-.03em }
+  a { display:inline-flex; align-items:center; min-height:44px; color:var(--honey) }
+  @media(min-width:901px) {
+    figure { float:right; width:54%; margin-left:var(--gutter) }
+    article { display:flex; flex-direction:column; align-items:start }
+    article a { margin-top:auto }
+    .main-notes-grid { grid-template-columns:repeat(3,1fr) }
   }
 }
+.edition #about {
+  --line:1px solid #d9b78154;
+  --muted:#c1d0d0;
+  --gold:var(--honey);
+  isolation:isolate;
+  position:relative;
+  background:#061319;
+  color:var(--paper);
+  .backdrop { position:absolute; inset:auto 0 0; height:36vh; z-index:-1 }
+  .backdrop>img { object-fit:cover; object-position:center 76%; opacity:.24 }
+  .heritage-row { background:#09161b }
+  .eyebrow { color:var(--gold); font:clamp(12px,.95vw,18px)/1.5 var(--mono); letter-spacing:.13em; margin:0 0 18px }
+  h2,.bio-copy h3,.atlas-head h3 { font:460 clamp(34px,3.25vw,72px)/1.03 var(--serif); letter-spacing:-.04em; margin-bottom:18px }
+  em,.principle-number,.principle-arrow,.principle-destination,a:hover h3 { color:var(--gold) }
+  p { color:var(--muted); text-wrap:pretty }
+  .philosophy-statement em { display:inline-block; text-wrap:balance }
+  .philosophy-principles { display:grid; gap:18px; padding-top:24px }
+  .philosophy-principles a { display:flex; gap:14px; border-top:var(--line); padding-top:18px }
+  .philosophy-principles h3 { font:450 clamp(24px,2vw,42px)/1.1 var(--serif); letter-spacing:-.02em }
+  .philosophy-principles p,.principle-destination { font-size:clamp(14px,1vw,20px); line-height:1.5; margin:6px 0 }
+  .principle-number { font:14px/1.5 var(--mono) }
+  .principle-arrow { margin-left:auto }
+  @media(min-width:901px) {
+    .about-artwork-entry :is(.heritage-row-content,.intro) { display:contents }
+    .philosophy-statement { padding:2.8vw }
+    .about-artwork-entry figure { align-self:stretch }
+    .about-artwork-entry figure>img { height:100%; object-fit:cover }
+    .philosophy-principles { grid-column:1/-1; grid-template-columns:repeat(3,1fr); gap:3vw; padding:3vw var(--gutter) }
+    .philosophy-principles a div { display:flex; flex-direction:column }
+    .principle-destination { margin-top:auto }
+  }
+  .bio-copy h3 { color:var(--paper) }
+  .bio-copy p { margin-bottom:14px }
+  .bio-copy nav a,.bio-copy ol a,.engineer-drawing a { display:inline-block; color:var(--gold); padding:9px 0 }
+  a:hover { text-decoration:underline; text-underline-offset:5px }
+  .engineer-drawing {
+    display:grid; align-content:center; align-self:stretch;
+    background:radial-gradient(ellipse at 52% 42%,#1d4245,#0a2029);
+    margin:0;
+  }
+  .engineer-drawing svg { width:100% }
+  .engineer-drawing figcaption { padding:0 5.5% 16px; font-size:15px }
+  .engineer-drawing [stroke="#b1d2d5"] { stroke:#f4d4a1 }
+  .engineer-drawing [font-size="24"] { font-family:var(--serif) }
 
-/* Editorial philosophy: principles lead directly to inspectable work. */
-#about.ai-philosophy .sheet{padding-top:0}
-#about.ai-philosophy .intro.philosophy-editorial{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:9%;padding:84px 0 65px}
-#about.ai-philosophy .philosophy-editorial h2{font-size:clamp(36px,3.6vw,54px);line-height:1.12;max-width:650px;margin-bottom:27px}
-#about.ai-philosophy .philosophy-editorial h2 em{font-style:normal}
-#about.ai-philosophy .philosophy-summary{font-size:15px!important;line-height:1.85!important;max-width:500px;color:#d0d9e3!important}
-#about.ai-philosophy .philosophy-principles{border-top:1px solid #f0ece540;background:linear-gradient(90deg,#09162596,#091625c9);padding:0 22px}
-#about.ai-philosophy .philosophy-principles>a{display:grid;grid-template-columns:22px minmax(0,1fr) 20px;gap:16px;align-items:start;padding:23px 0;border-bottom:1px solid #f0ece530}
-#about.ai-philosophy .philosophy-principles h3{font-size:24px;line-height:1.25;margin:0 0 8px}
-#about.ai-philosophy .philosophy-principles p{font:12px/1.7 Arial,sans-serif;color:#c4cfdb;margin:0 0 11px}
-#about.ai-philosophy .principle-number{font:11px/1.8 monospace;color:#dfb584;padding-top:3px}
-#about.ai-philosophy .principle-destination{font-size:11px;color:#dfb584}
-#about.ai-philosophy .principle-arrow{font-size:20px;color:#dfb584}
-#about.ai-philosophy .philosophy-principles>a:hover h3{color:#dfb584}
-#about.ai-philosophy .philosophy-principles>a:focus-visible{outline:2px solid #dfb584;outline-offset:6px}
-#about.ai-philosophy .philosophy-bridge{padding:24px 0 28px;border-top:1px solid #dfb58455;max-width:1180px;margin:auto}
-#about.ai-philosophy .philosophy-bridge .eyebrow{margin-bottom:10px}
-#about.ai-philosophy .philosophy-bridge>p:not(.eyebrow){font:26px/1.3 Georgia,serif;color:#f0ece5;margin:0 0 8px}
-#about.ai-philosophy .philosophy-bridge>span{font-size:12px;color:#bcc9d7}
-#about.ai-philosophy .atlas-project-example{border-top:1px solid #ffffff26;margin-top:18px;padding:18px 0 0;max-width:850px}
-#about.ai-philosophy .atlas-project-example .eyebrow{margin-bottom:10px}
-#about.ai-philosophy .atlas-project-example a{color:#dfb584;font-size:14px;text-decoration:underline;text-underline-offset:5px}
-#about.ai-philosophy .atlas-project-example>p:last-child{font-size:12px;line-height:1.8;color:#bcc9d7;margin:12px 0 0}
-@media(max-width:760px){#about.ai-philosophy .intro.philosophy-editorial{grid-template-columns:minmax(0,1fr);padding:48px 0 32px;gap:30px}#about.ai-philosophy .philosophy-editorial h2{font-size:38px;max-width:580px}#about.ai-philosophy .philosophy-summary{font-size:14px!important}#about.ai-philosophy .philosophy-principles{padding:0 18px}#about.ai-philosophy .philosophy-principles>a{padding:20px 0;gap:12px}#about.ai-philosophy .philosophy-principles h3{font-size:22px}#about.ai-philosophy .philosophy-bridge>p:not(.eyebrow){font-size:24px}}
-/* Keep filter labels readable throughout selection; avoid interpolating dark text over a dark surface. */
-#about.ai-philosophy .filters button{transition:none;min-height:44px}
-
-.ai-philosophy .atlas-request{border-block:1px solid #e0c08d60;padding:14px 0;margin:12px 0}
-.ai-philosophy .atlas-request strong{display:block;font:21px/1.3 Georgia;color:#f3e4ce;margin:0 0 12px}
-.ai-philosophy .atlas-request ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
-.ai-philosophy .atlas-request button{border:1px solid #8c785e;padding:8px;background:#0c1d2c;color:#efcf9b;cursor:pointer}
-.ai-philosophy .atlas-request button[aria-pressed=true]{background:#efcf9b;color:#0c1d2c}
-.ai-philosophy .atlas-request p{font-size:16px;line-height:1.55}
-@media(max-width:760px){.ai-philosophy .atlas .map-tracing{max-height:260px;overflow:auto}.ai-philosophy .atlas-request button{min-height:44px}}
-
-
-.ai-philosophy .engineer-drawing{margin:0;width:100%;background:radial-gradient(ellipse at 50% 35%,#21465b,#0c2433 74%);padding-bottom:20px}
-.engineer-drawing svg{width:100%;display:block}
-.ai-philosophy .engineer-drawing figcaption{padding-inline:5.5%;font-size:15px}
+  /* Keep the map and the painting in a single uninterrupted spread. */
+  .atlas-artwork-entry .heritage-row { grid-template-columns:56% 44%; background:linear-gradient(125deg,#0b1f21,#060e14) }
+  .atlas-artwork-entry:has(.main-architecture-toggle:not([open])) .heritage-row { display:block }
+  .atlas-artwork-entry:has(.main-architecture-toggle:not([open])) figure { display:none }
+  @media(min-width:901px) {
+    .atlas-artwork-entry figure { align-self:stretch }
+    .atlas-artwork-entry figure>img { position:absolute; height:100%; object-fit:cover }
+  }
+  .main-architecture-toggle { padding:0; border:0; margin:0 }
+  .main-architecture-toggle>summary {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    color:var(--gold); font:clamp(13px,1vw,19px)/1.4 var(--mono); letter-spacing:.08em;
+    text-transform:uppercase; min-height:44px; list-style:none;
+  }
+  .main-architecture-toggle>summary::-webkit-details-marker { display:none }
+  .main-architecture-toggle>summary:after { content:"+"; font-size:24px }
+  .main-architecture-toggle[open]>summary:after { content:"−" }
+  .atlas-head,.foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+  .atlas-head { border-top:var(--line); padding:24px 0 16px }
+  .atlas-head h3 { margin:0 }
+  .atlas-head small,.lane-label { font:clamp(11px,.77vw,17px)/1.5 var(--mono); color:var(--muted) }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+  .atlas button { border:var(--line); color:var(--paper); min-height:44px; cursor:pointer; padding:6px; font:clamp(13px,1vw,18px)/1.35 var(--ui) }
+  .atlas button:hover { border-color:var(--gold) }
+  .atlas button[aria-pressed=true] { background:linear-gradient(115deg,#ebbf80,#ffe1ad,#f4cb90); color:#141913 }
+  .caption,.atlas-project-example p,.trace-detail p { font-size:clamp(14px,1vw,20px); line-height:1.55; margin:14px 0 }
+  .atlas-request,.trace-detail,.atlas-project-example { padding:16px 0; border-top:var(--line) }
+  .atlas-request strong { display:block; font:450 clamp(21px,1.8vw,36px)/1.15 var(--serif); margin-bottom:12px }
+  .atlas-request ol { display:flex; gap:6px; flex-wrap:wrap }
+  .atlas-request p { margin-top:12px }
+  .atlas-request button { padding-inline:12px; color:var(--gold) }
+  .map {
+    position:relative; padding:10px 15px 18px;
+    background:linear-gradient(#a5d6d110 1px,transparent 1px) 0 0/100% 22px,
+      linear-gradient(90deg,#a5d6d110 1px,transparent 1px) 0 0/22px 100%,
+      radial-gradient(ellipse at 70% 50%,#184245,#0b2128);
+    box-shadow:inset 0 0 0 1px #bed7d22e;
+  }
+  .wires { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+  .lane { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px 14px; padding-top:12px }
+  .lane-label { grid-column:1/-1; letter-spacing:.06em; width:fit-content; background:#0b2329; padding-inline-end:5px }
+  .lane-label span { color:var(--gold); margin-right:8px }
+  .map .node { position:relative; text-align:left; padding:10px; background:linear-gradient(125deg,#1c373c,#0b1b21); border-color:#9fc8c581; overflow-wrap:anywhere }
+  .node b,.node small { display:block; font-weight:500 }
+  .node small { font:clamp(11px,.83vw,16px)/1.4 var(--mono); margin-top:4px; opacity:.88 }
+  .node[aria-pressed=true] { box-shadow:0 0 21px #ffbc4c31 }
+  .node.dim:not(:hover,:focus-visible,[aria-pressed=true]) { background:#0a171b; border-color:#83a8ad44; color:#afc1c5 }
+  .trace-detail { display:grid; grid-template-columns:28% auto; align-items:start; gap:12px; margin-top:18px }
+  .trace-detail strong { color:var(--gold); font:clamp(13px,1vw,20px)/1.5 var(--mono) }
+  .trace-detail p { margin:0 }
+  .atlas-project-example a,.foot a { color:var(--gold) }
+  .foot { padding:32px var(--gutter) 0 }
+  .sheet>.caption { padding:0 var(--gutter) 32px; margin-bottom:0 }
+  @media(max-width:900px) {
+    .heritage-row { display:block }
+    .filters,.atlas-request ol { display:grid; grid-template-columns:1fr 1fr }
+    .atlas-request li button { width:100%; height:100%; padding-inline:4px }
+    .atlas-request li:last-child { grid-column:1/-1 }
+    .trace-detail { grid-template-columns:auto }
+    .map { padding-inline:8px }
+    .lane { gap:6px }
+    .map .node { padding:6px 3px; text-align:center; min-height:54px }
+    .node small { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  }
+  @media(max-width:360px) {
+    .map { margin-inline:-14px }
+    .map .node { font-size:12px; letter-spacing:-.02em }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .wires path[stroke-width="3"] { stroke-dasharray:5 4; animation:trace-wire 1.1s ease-out }
+    .node { transition:border-color .2s,box-shadow .2s }
+  }
+}
+@keyframes trace-wire { from { stroke-dashoffset:45 } }

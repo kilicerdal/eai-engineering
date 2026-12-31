@@ -1,3 +1,4 @@
+import NextProject from "../NextProject";
 import ProjectCover from "@/components/engineering/ProjectCover";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,7 +40,7 @@ export default function AgentReliabilityLab() {
           <Link href="/engineering/projects">Project directory</Link>
         </nav>
       </header>
-      <ProjectCover plate="agent-reliability"><h1 id="lab-heading">{title}</h1></ProjectCover>
+      <ProjectCover plate="agent-reliability"><h1 id="lab-heading">AI Agent <em>Reliability Lab</em></h1></ProjectCover>
       <nav className="lab-section-nav" aria-label="AI Reliability Lab sections">
         <a href="#five-minute-demo">Five-minute demo</a>
         <a href="#evidence">Recorded results</a>
@@ -197,7 +198,8 @@ export default function AgentReliabilityLab() {
           </div>
         </div>
       </section>
-      <div className="ri-related"><Link href="/engineering/release-intelligence#ai">Release Intelligence · When AI approves a shared error →</Link></div><footer className="atlas-footer">
+      <div className="ri-related"><Link href="/engineering/release-intelligence#ai">Release Intelligence · When AI approves a shared error →</Link></div><NextProject current="agent-reliability" />
+      <footer className="atlas-footer">
         <Link href="/engineering/projects">Browse projects</Link>
         <small>eAI Engineering · Erdal Kilic</small>
       </footer>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#fffce6"/><stop offset=".16" stop-color="#ffcf8c" stop-opacity=".65"/><stop offset="1" stop-color="#ffb057" stop-opacity="0"/></radialGradient>
+    <g id="drift" fill="#ffd399">
+      <path d="M10 45h1v1h-1zM104 109h2v1h-2zM61 48h1v2h-1zM75 93h1v1h-1zM57 75h1v1h-1zM70 84h1v1h-1zM81 57h1v1h-1zM15 56h1v1h-1zM135 50h2v1h-2zM133 149h1v2h-1zM170 83h1v1h-1zM192 87h1v1h-1zM123 70h1v1h-1zM161 144h1v1h-1zM156 132h1v1h-1zM148 162h1v1h-1zM146 156h2v1h-2zM203 168h1v1h-1zM232 106h1v1h-1zM248 175h2v1h-2zM202 107h1v1h-1zM161 120h1v1h-1zM258 168h1v1h-1z"/>
+      <circle fill="url(#halo)" cx="130" cy="95" r="5"/>
+      <circle fill="url(#halo)" cx="191" cy="133" r="3.5"/>
+      <circle fill="url(#halo)" cx="41" cy="55" r="2.5"/>
+      <circle cx="118" cy="75" r=".9"/><circle cx="210" cy="117" r=".9"/>
+      <circle cx="136" cy="96" r=".6"/><circle cx="47" cy="26" r=".7"/>
+    </g>
+  </defs>
+  <use href="#drift" transform="translate(90 -6)"/>
+  <use href="#drift" transform="translate(257 70) scale(.73)" opacity=".9"/>
+  <use href="#drift" transform="translate(250 -34) rotate(16) scale(1.4)" opacity=".58"/>
+  <use href="#drift" transform="translate(170 5) scale(.66)" opacity=".96"/>
+  <use href="#drift" transform="translate(150 102) scale(1.8)" opacity=".35"/>
+</svg>

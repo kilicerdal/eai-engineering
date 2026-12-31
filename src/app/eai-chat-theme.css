@@ -36,110 +36,83 @@
 .threshold #ai-assistant .atlas-chat-composer textarea{color:#222b35;background:#fff;border:1px solid #ab9c85;border-radius:8px;padding:12px;font-size:16px;resize:vertical;min-width:0;max-width:100%}
 .threshold #ai-assistant .atlas-chat-composer textarea::placeholder{color:#636b75}
 .threshold #ai-assistant textarea:focus-visible,.threshold #ai-assistant summary:focus-visible,.threshold #ai-assistant [role=log]:focus-visible{outline:2px solid #89672d;outline-offset:2px}
-.threshold #ai-assistant .atlas-chat-composer form{align-items:flex-end}
 
-.threshold #ai-assistant .atlas-chat-composer details p{color:#525b65}
-.threshold #ai-assistant .atlas-chat-composer button[type=submit]{color:#17212c}
+#ai-assistant .atlas-chat-composer details p{color:#525b65}
 
-/* Public assistant: a quiet, conversation-first interface. */
-.threshold #ai-assistant .atlas-chat-simple{background:#fff;border:1px solid #e5e5e5;border-radius:20px;box-shadow:0 18px 55px #0002;color:#202123;}
-.threshold #ai-assistant .atlas-chat-toolbar{background:#fff;border-color:#ececec;padding:14px 20px;gap:12px;}
-.threshold #ai-assistant .atlas-chat-toolbar>div>p:first-child{font:600 20px/1.4 Arial,sans-serif;color:#202123;}
-.threshold #ai-assistant .atlas-chat-controls{gap:6px;}
-.threshold #ai-assistant .atlas-history-toggle{border:0;background:transparent;border-radius:8px;padding:9px 10px;color:#555;font-size:12px;}
-.threshold #ai-assistant .atlas-history-toggle:hover{background:#f4f4f4;}
-.threshold #ai-assistant select{background:#fff;border:0;color:#555;padding:9px 6px;}
-.threshold #ai-assistant [role=log]{height:380px;background:#fff;padding:24px clamp(16px,4vw,48px);}
-.threshold #ai-assistant .atlas-chat-empty{height:100%;display:grid;place-items:center;text-align:center;}
-.threshold #ai-assistant .atlas-chat-empty h3{font:500 clamp(23px,3vw,30px)/1.3 Arial,sans-serif;letter-spacing:-.7px;color:#202123;}
-.threshold #ai-assistant .atlas-assistant-message{border:0;background:transparent;padding-left:0;}
-.threshold #ai-assistant .atlas-user-message{background:#f1f1f1;border:0;color:#202123;}
-.threshold #ai-assistant .atlas-chat-composer{position:relative;background:#fff;border:0;padding:12px 24px 16px;}
-.threshold #ai-assistant .atlas-chat-composer form{border:1px solid #dedede;background:#f5f5f5;border-radius:24px;padding:6px 8px 6px 14px;gap:8px;}
-.threshold #ai-assistant .atlas-chat-composer form:focus-within{border-color:#aaa;}
-.threshold #ai-assistant .atlas-chat-composer form textarea{border:0;background:transparent;border-radius:0;resize:none;padding:10px 0;font-size:16px;line-height:24px;min-height:44px;max-height:180px;outline:none;}
-.threshold #ai-assistant .atlas-chat-composer button[type=submit]{background:#222;color:white;width:36px;height:36px;min-width:36px;padding:0;margin-bottom:4px;border-radius:50%;font-size:25px;line-height:1;}
-.threshold #ai-assistant .atlas-chat-composer button[type=submit]:disabled{background:#ddd;color:#888;}
-.threshold #ai-assistant .atlas-chat-composer>p{font-size:11px;color:#777;margin-top:10px;}
-.threshold #ai-assistant .atlas-chat-tools{margin:0 0 8px;}
-.threshold #ai-assistant .atlas-chat-tools>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#666;cursor:pointer;padding:4px 6px;border-radius:6px;}
-.threshold #ai-assistant .atlas-chat-tools>summary::-webkit-details-marker{display:none;}
-.threshold #ai-assistant .atlas-chat-tools>summary:hover{background:#f4f4f4;}
-.threshold #ai-assistant .atlas-chat-tools-panel{padding:14px;margin:8px 0;border:1px solid #e5e5e5;background:#fafafa;border-radius:12px;font-size:13px;}
-.threshold #ai-assistant .atlas-chat-regenerate{border:0;padding:4px 0;font-size:12px;color:#666;}
-.threshold #ai-assistant .atlas-chat-shell aside{background:#f5f5f5;border-color:#e5e5e5;}
-.threshold #ai-assistant .atlas-chat-shell aside>button{background:#e7e7e7;}
-@media(max-width:600px){.threshold #ai-assistant .atlas-chat-toolbar{padding:12px;gap:6px}.threshold #ai-assistant .atlas-chat-controls{gap:2px}.threshold #ai-assistant .atlas-history-toggle{padding:7px 6px;font-size:11px}.threshold #ai-assistant select{font-size:11px;max-width:120px}.threshold #ai-assistant [role=log]{height:320px;padding:18px 16px}.threshold #ai-assistant .atlas-chat-composer{padding:8px 12px 12px}.threshold #ai-assistant .atlas-chat-simple{border-radius:16px}}
+/* The public chat and Learning Studio share an anchor. Keep generic selectors scoped to the public chat. */
+#ai-assistant .atlas-chat-controls{gap:6px}
+.threshold #ai-assistant select{background:#fff;border:0;color:#555;padding:9px 6px}
+#ai-assistant .atlas-assistant-message{border:0;background:transparent;padding-left:0}
+#ai-assistant .atlas-user-message{background:#f1f1f1;border:0;color:#202123}
+#ai-assistant .atlas-chat-composer form:focus-within{border-color:#aaa}
+#ai-assistant .atlas-chat-composer button[type=submit]:disabled{background:#ddd;color:#888}
+#ai-assistant .atlas-chat-tools>summary::-webkit-details-marker{display:none}
+#ai-assistant .atlas-chat-tools>summary:hover{background:#f4f4f4}
+#ai-assistant .atlas-chat-regenerate{border:0;padding:4px 0;font-size:12px;color:#666}
 
-/* A chat workspace: centered composer before the first turn, bottom composer thereafter. */
-.threshold .atlas-chat-feature:has(.atlas-chat-simple){background:#fff;border:0;}
-.threshold .atlas-chat-feature:has(.atlas-chat-simple)>.atlas-scene-art,.threshold .atlas-chat-feature:has(.atlas-chat-simple)>.atlas-scene-caption{display:none;}
-.threshold #ai-assistant.atlas-chat{padding:0;scroll-margin-top:0;}
-.threshold #ai-assistant>div{max-width:none;padding:0;}
-.threshold #ai-assistant .atlas-chat-intro{display:none;}
-.threshold #ai-assistant .atlas-chat-simple{height:calc(100dvh - 12px);min-height:580px;max-height:1000px;border:0;border-radius:0;box-shadow:none;background:#fff;}
-.threshold #ai-assistant .atlas-chat-main{display:flex;flex-direction:column;min-height:0;position:relative;}
-.threshold #ai-assistant .atlas-chat-toolbar{flex-shrink:0;border:0;padding:16px 24px;}
-.threshold #ai-assistant .atlas-chat-toolbar>div>p:first-child{font-size:18px;}
-.threshold #ai-assistant .atlas-chat-toolbar .atlas-history-toggle:nth-child(2){display:none;}
-.threshold #ai-assistant [role=log]{height:auto;min-height:0;flex:1;padding:24px max(24px,calc((100% - 760px)/2));}
-.threshold #ai-assistant .atlas-chat-fresh [role=log]{flex:0 0 auto;margin-top:auto;overflow:visible;padding:0 24px 26px;}
-.threshold #ai-assistant .atlas-chat-empty{height:auto;}
-.threshold #ai-assistant .atlas-chat-empty h3{font:400 clamp(25px,3vw,32px)/1.35 Arial,sans-serif;letter-spacing:-.5px;margin:0;}
-.threshold #ai-assistant .atlas-chat-composer{flex-shrink:0;width:100%;max-width:808px;margin:0 auto;padding:0 24px 18px;}
-.threshold #ai-assistant .atlas-chat-fresh .atlas-chat-composer{margin-bottom:auto;}
-.threshold #ai-assistant .atlas-chat-composer form{position:relative;display:block;border:1px solid #e5e5e5;background:#fff;border-radius:26px;box-shadow:0 3px 18px #00000007;padding:14px 20px 48px;}
-.threshold #ai-assistant .atlas-chat-composer form textarea{display:block;width:100%;min-height:64px;padding:0;font-size:16px;line-height:24px;}
-.threshold #ai-assistant .atlas-chat-composer button[type=submit]{position:absolute;right:12px;bottom:10px;margin:0;width:36px;height:36px;}
-.threshold #ai-assistant .atlas-chat-tools{position:absolute;bottom:53px;left:37px;z-index:5;margin:0;}
-.threshold #ai-assistant .atlas-chat-tools>summary{font-size:25px;line-height:32px;color:#444;padding:0;width:32px;height:32px;justify-content:center;}
-.threshold #ai-assistant .atlas-chat-tools>summary>span{display:none;}
-.threshold #ai-assistant .atlas-chat-tools-panel{position:absolute;bottom:34px;left:0;width:min(360px,calc(100vw - 66px));background:#fff;box-shadow:0 6px 24px #0002;margin:0;padding:16px;}
-.threshold #ai-assistant .atlas-chat-composer>p{margin:10px 0 0;line-height:16px;}
-.threshold #ai-assistant .atlas-chat-shell aside{display:flex;flex-direction:column;background:#f9f9f9;border:0;padding:18px 12px;min-height:0;}
-.threshold #ai-assistant .atlas-chat-shell aside[hidden]{display:none;}
-.threshold #ai-assistant .atlas-sidebar-brand{font:600 20px/1.5 Arial,sans-serif;color:#202123;padding:0 10px 24px;}
-.threshold #ai-assistant .atlas-chat-shell aside>button{background:#efefef;border:0;border-radius:10px;font-size:14px;text-align:left;padding:12px;color:#222;}
-.threshold #ai-assistant .atlas-chat-shell aside>p{font-size:12px;letter-spacing:0;font-weight:400;color:#888;text-transform:none;margin:28px 10px 12px;}
-.threshold #ai-assistant .atlas-chat-shell aside>div:not(.atlas-sidebar-brand):not(.atlas-sidebar-links){max-height:none;overflow:auto;flex:1;}
-.threshold #ai-assistant .atlas-chat-shell aside>div>div{border:0;background:transparent;padding:10px;border-radius:8px;}
-.threshold #ai-assistant .atlas-chat-shell aside>div>div:hover{background:#eee;}
-.threshold #ai-assistant .atlas-chat-shell aside button{text-align:left;}
-.threshold #ai-assistant .atlas-sidebar-links{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding:20px 10px 4px;font-size:12px;color:#666;}
-.threshold #ai-assistant .atlas-sidebar-links a:hover{color:#111;}
-@media(max-width:767px){.threshold #ai-assistant .atlas-chat-simple{height:calc(100dvh - 12px);min-height:480px;max-height:none}.threshold #ai-assistant .atlas-chat-toolbar{padding:12px 16px}.threshold #ai-assistant .atlas-chat-shell aside:not([hidden]){position:absolute;inset:0 auto 0 0;width:245px;z-index:12;border-right:1px solid #eee;box-shadow:6px 0 24px #0001}.threshold #ai-assistant .atlas-chat-simple{position:relative}.threshold #ai-assistant .atlas-chat-composer{padding:0 16px 14px}.threshold #ai-assistant .atlas-chat-tools{left:29px;bottom:49px}.threshold #ai-assistant [role=log]{padding:18px 20px}.threshold #ai-assistant .atlas-chat-fresh [role=log]{padding-bottom:24px}.threshold #ai-assistant .atlas-chat-empty h3{font-size:25px}}
+.threshold #ai-assistant.atlas-chat{padding:0;border:0;scroll-margin-top:0}
+.threshold #ai-assistant>div{max-width:none;padding:0}
+#ai-assistant .atlas-chat-intro{display:none}
+#ai-assistant .atlas-chat-simple{height:100dvh;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none;background:#fff;color:#202123}
+#ai-assistant .atlas-chat-main{display:flex;flex-direction:column;min-height:0;position:relative}
+#ai-assistant .atlas-chat-toolbar{background:#fff;gap:12px;flex-shrink:0;border:0;padding:16px 24px}
+.threshold #ai-assistant [role=log]{background:#fff;height:auto;min-height:0;flex:1;padding:24px max(24px,calc((100% - 760px)/2))}
+.threshold #ai-assistant .atlas-chat-fresh [role=log]{flex:0 0 auto;margin-top:auto;overflow:visible;padding:0 24px 26px}
+#ai-assistant .atlas-chat-empty{display:grid;place-items:center;text-align:center}
+#ai-assistant .atlas-chat-empty h3{font:400 clamp(25px,3vw,32px)/1.35 Arial,sans-serif;letter-spacing:-.5px;margin:0;color:#202123}
+#ai-assistant .atlas-chat-composer{position:relative;background:#fff;border:0;flex-shrink:0;width:100%;max-width:808px;margin:0 auto;padding:0 24px 18px}
+#ai-assistant .atlas-chat-fresh .atlas-chat-composer{margin-bottom:auto}
+#ai-assistant .atlas-chat-composer form{gap:8px;align-items:flex-end;position:relative;display:block;border:1px solid #e5e5e5;background:#fff;border-radius:26px;box-shadow:0 3px 18px #00000007;padding:14px 20px 48px}
+.threshold #ai-assistant .atlas-chat-composer form textarea{display:block;width:100%;border:0;background:transparent;border-radius:0;resize:none;padding:0;font-size:16px;line-height:24px;min-height:64px;max-height:180px;outline:none}
+#ai-assistant .atlas-chat-composer button[type=submit]{position:absolute;right:12px;bottom:10px;margin:0;width:36px;height:36px;min-width:36px;padding:0;background:#222;color:white;border-radius:50%;font-size:25px;line-height:1}
+#ai-assistant .atlas-chat-tools{position:absolute;bottom:53px;left:37px;z-index:5;margin:0}
+#ai-assistant .atlas-chat-tools>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;font-size:25px;line-height:32px;color:#444;padding:0;width:32px;height:32px;justify-content:center}
+#ai-assistant .atlas-chat-tools>summary>span{display:none}
+#ai-assistant .atlas-chat-tools-panel{position:absolute;bottom:34px;left:0;width:min(360px,calc(100vw - 66px));background:#fff;box-shadow:0 6px 24px #0002;margin:0;padding:16px;border:1px solid #e5e5e5;border-radius:12px;font-size:13px}
+#ai-assistant .atlas-chat-composer>p{font-size:11px;color:#777;margin:10px 0 0;line-height:16px}
+#ai-assistant .atlas-chat-shell aside{display:flex;flex-direction:column;background:#f9f9f9;border:0;padding:18px 12px;min-height:0}
+#ai-assistant .atlas-chat-shell aside[hidden]{display:none}
+#ai-assistant .atlas-sidebar-brand{display:flex;align-items:center;justify-content:space-between;font:600 20px/1.5 Arial,sans-serif;color:#202123;padding:0 10px 24px}
+#ai-assistant .atlas-chat-shell aside>button{background:#efefef;border:0;border-radius:10px;font-size:14px;text-align:left;padding:12px;color:#222}
+#ai-assistant .atlas-chat-shell aside>p{font-size:12px;letter-spacing:0;font-weight:400;color:#888;text-transform:none;margin:28px 10px 12px}
+#ai-assistant .atlas-chat-shell aside>div:not(.atlas-sidebar-brand):not(.atlas-sidebar-links){max-height:none;overflow:auto;flex:1}
+#ai-assistant .atlas-chat-shell aside>div>div{border:0;background:transparent;padding:10px;border-radius:8px}
+#ai-assistant .atlas-chat-shell aside>div>div:hover{background:#eee}
+#ai-assistant .atlas-chat-shell aside button{text-align:left}
+#ai-assistant .atlas-sidebar-links{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding:20px 10px 4px;font-size:12px;color:#666}
+#ai-assistant .atlas-sidebar-links a:hover{color:#111}
+@media(max-width:767px){.threshold #ai-assistant .atlas-chat-toolbar{padding:12px 16px}.threshold #ai-assistant .atlas-chat-shell aside:not([hidden]){position:absolute;inset:0 auto 0 0;width:245px;z-index:12;border-right:1px solid #eee;box-shadow:6px 0 24px #0001}.threshold #ai-assistant .atlas-chat-simple{position:relative}.threshold #ai-assistant .atlas-chat-composer{padding:0 16px 14px}.threshold #ai-assistant .atlas-chat-tools{left:29px;bottom:49px}.threshold #ai-assistant [role=log]{padding:18px 20px}.threshold #ai-assistant .atlas-chat-fresh [role=log]{padding-bottom:24px}.threshold #ai-assistant .atlas-chat-empty h3{font-size:25px}}
+@media(max-width:600px){#ai-assistant .atlas-chat-toolbar{gap:6px}#ai-assistant .atlas-chat-controls{gap:2px}.threshold #ai-assistant select{font-size:11px;max-width:120px}}
 
-.threshold #ai-assistant .atlas-sidebar-brand{display:flex;align-items:center;justify-content:space-between;}
-.threshold #ai-assistant .atlas-sidebar-brand button{font-size:22px;font-weight:400;color:#777;border:0;background:transparent;padding:0 6px;line-height:30px;}
+#ai-assistant .atlas-sidebar-brand button{font-size:22px;font-weight:400;color:#777;border:0;background:transparent;padding:0 6px;line-height:30px}
 
-.eai-dedicated-chat{background:#fff;min-height:100dvh;}
-.threshold.eai-dedicated-chat #ai-assistant .atlas-chat-simple{height:100dvh;min-height:0;max-height:none;}
-.threshold #ai-assistant .atlas-dictation{position:absolute;right:60px;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#333;display:grid;place-items:center;}
-.threshold #ai-assistant .atlas-dictation:hover{background:#eee;}
-.threshold #ai-assistant .atlas-dictation[aria-pressed=true]{background:#fee2e2;color:#b91c1c;}
-.threshold #ai-assistant .atlas-dictation:disabled{opacity:.4;cursor:default;}
-.threshold #ai-assistant .atlas-dictation-status{font-size:12px;color:#555;margin:8px 0;}
+.eai-dedicated-chat{background:#fff;min-height:100dvh}
+#ai-assistant .atlas-dictation{position:absolute;right:60px;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#333;display:grid;place-items:center}
+#ai-assistant .atlas-dictation:hover{background:#eee}
+#ai-assistant .atlas-dictation[aria-pressed=true]{background:#fee2e2;color:#b91c1c}
+#ai-assistant .atlas-dictation:disabled{opacity:.4;cursor:default}
+#ai-assistant .atlas-dictation-status{font-size:12px;color:#555;margin:8px 0}
 
-.threshold #ai-assistant .atlas-voice-button{position:absolute;right:105px;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:#222;color:white;display:grid;place-items:center;}
-.threshold #ai-assistant .atlas-voice-button:disabled{opacity:.4;cursor:default;}
-.threshold #ai-assistant .atlas-voice-panel{position:absolute;z-index:15;bottom:100%;right:0;width:min(380px,calc(100vw - 40px));padding:20px;background:#fff;border:1px solid #ddd;border-radius:20px;box-shadow:0 10px 40px #0002;color:#222;font-size:14px;}
-.threshold #ai-assistant .atlas-voice-heading{display:flex;justify-content:space-between;align-items:center;}
-.threshold #ai-assistant .atlas-voice-heading button{font-size:24px;}
-.threshold #ai-assistant .atlas-voice-panel p{color:#444;margin:12px 0;}
-.threshold #ai-assistant .atlas-voice-panel>button{border:1px solid #ddd;border-radius:20px;padding:8px 15px;margin:0 0 12px;}
-.threshold #ai-assistant .atlas-voice-panel small{display:block;color:#777;font-size:11px;line-height:1.5;}
+#ai-assistant .atlas-voice-button{position:absolute;right:105px;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:#222;color:white;display:grid;place-items:center}
+#ai-assistant .atlas-voice-button:disabled{opacity:.4;cursor:default}
+#ai-assistant .atlas-voice-panel{position:absolute;z-index:15;bottom:100%;right:0;width:min(380px,calc(100vw - 40px));padding:20px;background:#fff;border:1px solid #ddd;border-radius:20px;box-shadow:0 10px 40px #0002;color:#222;font-size:14px}
+#ai-assistant .atlas-voice-heading{display:flex;justify-content:space-between;align-items:center}
+#ai-assistant .atlas-voice-heading button{font-size:24px}
+#ai-assistant .atlas-voice-panel p{color:#444;margin:12px 0}
+#ai-assistant .atlas-voice-panel>button{border:1px solid #ddd;border-radius:20px;padding:8px 15px;margin:0 0 12px}
+#ai-assistant .atlas-voice-panel small{display:block;color:#777;font-size:11px;line-height:1.5}
 
-.threshold #ai-assistant .atlas-workspace-heading{display:flex;align-items:center;gap:14px;}
-.threshold #ai-assistant .atlas-workspace-heading p{font:600 18px/1.4 Arial,sans-serif;color:#222;margin:0;}
-.threshold #ai-assistant .atlas-sidebar-toggle{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:8px;color:#555;background:transparent;}
-.threshold #ai-assistant .atlas-sidebar-toggle:hover{background:#eee;}
+#ai-assistant .atlas-workspace-heading{display:flex;align-items:center;gap:14px}
+#ai-assistant .atlas-workspace-heading p{font:600 18px/1.4 Arial,sans-serif;color:#222;margin:0}
+#ai-assistant .atlas-sidebar-toggle{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:8px;color:#555;background:transparent}
+#ai-assistant .atlas-sidebar-toggle:hover{background:#eee}
 
-.threshold #ai-assistant .atlas-chat-search{display:block;margin:14px 8px 0;flex:none;}
-.threshold #ai-assistant .atlas-chat-search input{width:100%;border:1px solid #e5e5e5;background:#fff;color:#222;padding:9px 12px;border-radius:9px;font-size:13px;outline-offset:2px;}
-.threshold #ai-assistant .atlas-answer-actions{display:flex;gap:16px;margin-top:12px;font-size:12px;color:#777;}
-.threshold #ai-assistant .atlas-answer-actions button:hover{color:#111;}
-.threshold #ai-assistant .atlas-file-chip{display:inline-flex;align-items:center;gap:10px;padding:5px 10px;margin:0 6px 8px 0;border:1px solid #ddd;border-radius:10px;font-size:12px;color:#333;max-width:100%;overflow-wrap:anywhere;}
-.threshold #ai-assistant .atlas-file-chip button{font-size:18px;}
-.threshold #ai-assistant .atlas-file-status{font-size:12px;color:#666;margin:4px 0 10px;}
-.threshold #ai-assistant .atlas-attach-button{display:block;font-weight:600;padding:8px 0;}
-.threshold #ai-assistant .atlas-chat-tools-panel>p{font-size:11px;color:#777;margin:4px 0 16px;line-height:1.5;}
+#ai-assistant .atlas-chat-search{display:block;margin:14px 8px 0;flex:none}
+#ai-assistant .atlas-chat-search input{width:100%;border:1px solid #e5e5e5;background:#fff;color:#222;padding:9px 12px;border-radius:9px;font-size:13px;outline-offset:2px}
+#ai-assistant .atlas-answer-actions{display:flex;gap:16px;margin-top:12px;font-size:12px;color:#777}
+#ai-assistant .atlas-answer-actions button:hover{color:#111}
+#ai-assistant .atlas-file-chip{display:inline-flex;align-items:center;gap:10px;padding:5px 10px;margin:0 6px 8px 0;border:1px solid #ddd;border-radius:10px;font-size:12px;color:#333;max-width:100%;overflow-wrap:anywhere}
+#ai-assistant .atlas-file-chip button{font-size:18px}
+#ai-assistant .atlas-file-status{font-size:12px;color:#666;margin:4px 0 10px}
+#ai-assistant .atlas-attach-button{display:block;font-weight:600;padding:8px 0}
+#ai-assistant .atlas-chat-tools-panel>p{font-size:11px;color:#777;margin:4px 0 16px;line-height:1.5}

@@ -1,3 +1,4 @@
+import NextProject from "../NextProject";
 import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
 import CaseRouteMap from "@/components/engineering/CaseRouteMap";
@@ -61,7 +62,7 @@ export default function ClaimTwicePage() {
           </h1></ProjectCover>
       <section className="failure-hero">
         <div>
-          <p className="failure-kicker">FOLLOW A FAILURE / CASE 02</p>
+          <p className="failure-kicker">FOLLOW A FAILURE / CLAIMS</p>
 
           <p className="failure-lead">
             The claim was stored. The acknowledgement failed. Follow what
@@ -156,7 +157,7 @@ export default function ClaimTwicePage() {
           </p>
         </div>
         <div
-          className="failure-table-scroll"
+          className="failure-table-scroll claim-table"
           tabIndex={0}
           role="region"
           aria-label="Claim redelivery evidence"
@@ -399,7 +400,8 @@ npm run showcase:capture`}</pre>
         </p>
       </section>
       <div className="case-receipt-wrap"><EvidenceReceipt kind="Historical synthetic capture" performed="A bundled local PostgreSQL and Moto simulation capture with injected acknowledgement loss, tied to its public source commit." notPerformed="No real patient data, live AWS request, clinical decision or fresh service execution occurs on this page." source="/evidence/claim-redelivery.json" sourceLabel="Inspect the recorded scope and source" recordedAt={capture.capturedAt}/></div><CaseDiscussion name="claim-twice" />
-      <div className="ri-related"><Link href="/engineering/release-intelligence#policy">Release Intelligence · How release checks handle missing evidence →</Link></div><footer className="failure-footer">
+      <div className="ri-related"><Link href="/engineering/release-intelligence#policy">Release Intelligence · How release checks handle missing evidence →</Link></div><NextProject current="healthcare" />
+      <footer className="failure-footer">
         <Link href="/">eAI / Intelligence Engineered</Link>
         <p>Built by Erdal Kilic · Quality engineering &amp; applied AI</p>
         <a href="#story-top">Back to top ↑</a>

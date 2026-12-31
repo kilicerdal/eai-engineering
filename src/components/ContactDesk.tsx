@@ -1,34 +1,59 @@
-"use client";
-
-import { useState } from "react";
+import InstrumentIcon from "./InstrumentIcon";
+import ContactEmail from "./ContactEmail";
 import Link from "next/link";
-import Image from "next/image";
 
 const email = "hello@eai.engineering";
 const conversations = [
-  { title: "Engineering challenges", detail: "Software quality, automation, or an AI engineering question.", subject: "Engineering challenge | eAI", body: "What I’m exploring:\n\nWhat I need:\n\nConstraints or context:\n" },
-  { title: "Collaborations", detail: "An idea, shared experiment, or a potential collaboration.", subject: "Collaboration | eAI", body: "The idea:\n\nHow we might collaborate:\n\nUseful context:\n" },
-  { title: "Project questions", detail: "A question about the code, evidence, or engineering decisions.", subject: "Project question | eAI", body: "Project or case study:\n\nMy question:\n\nRelevant context or link:\n" },
-];
+  {
+    title: "Engineering challenges",
+    detail: "A test that misses a failure or an AI result you can’t explain.",
+    subject: "Engineering challenge | eAI",
+    body: "What I expected\n\nWhat happened instead\n\nWhat I’ve tried\n",
+    engraving: "dividers",
+  },
+  {
+    title: "Collaborations",
+    detail: "An experiment to design together or a result to reproduce.",
+    subject: "Collaboration | eAI",
+    body: "The question we could investigate\n\nWhat I can contribute\n\nHow we might test the idea\n",
+    engraving: "linkage",
+  },
+  {
+    title: "Project questions",
+    detail: "A decision, a line of code or a gap in the evidence.",
+    subject: "Project question | eAI",
+    body: "Project or case study\n\nMy question\n\nRelevant passage or link\n",
+    engraving: "folio",
+  },
+] as const;
+
+function draft(subject: string, body: string) {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactDesk() {
-  const [copied, setCopied] = useState(false);
-  const [message, setMessage] = useState("");
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setMessage("Email address copied.");
-    } catch {
-      setCopied(false);
-      setMessage("Copy is unavailable here. Select the email address to copy it, or open it in your email app.");
-    }
-  }
   return <section className="contact-desk" id="contact" aria-labelledby="contact-desk-title">
-    <div className="contact-desk-art" aria-hidden="true"><Image src="/images/threshold/civilizations-future.webp" alt="" fill sizes="(max-width: 760px) 100vw, 55vw" /></div>
     <div className="contact-desk-inner">
-      <div className="contact-desk-invitation"><p className="atlas-eyebrow">LET’S CONNECT</p><h2 id="contact-desk-title">A worthwhile question<br /> starts a conversation.</h2><p>Choose a topic to start an email. Include the behavior you expected and what you observed.</p><p className="contact-desk-prompt"><a href="mailto:hello@eai.engineering?subject=Release%20Intelligence">Discuss Release Intelligence ↗</a></p></div>
-      <div className="contact-desk-options"><div className="contact-desk-topics">{conversations.map(item => <a key={item.title} href={`mailto:${email}?subject=${encodeURIComponent(item.subject)}&body=${encodeURIComponent(item.body)}`}><div><h3>{item.title}</h3><p>{item.detail}</p></div><span aria-hidden="true">↗</span></a>)}</div><div className="contact-desk-email"><a href={`mailto:${email}`}>{email}</a><button type="button" onClick={copyEmail} aria-label="Copy email address">{copied ? "Copied" : "Copy email"}<span aria-hidden="true">{copied ? " ✓" : " +"}</span></button></div><p className="contact-desk-status" role="status" aria-live="polite">{message}</p><p className="contact-desk-note">Review the draft in your email app before sending.</p><Link className="contact-desk-proof" href="/engineering">Explore the engineering work <span aria-hidden="true">↗</span></Link></div>
+      <div className="contact-desk-invitation">
+        <p className="atlas-eyebrow">LET’S CONNECT</p>
+        <h2 id="contact-desk-title">A worthwhile question<br /> starts a <em>conversation.</em></h2>
+        <p>Choose a topic to open a draft in your email app.</p>
+        <p className="contact-desk-prompt">
+          <a href={draft("Release Intelligence", "The release decision I’m considering\n\nEvidence I’d like to discuss\n")}>Discuss Release Intelligence ↗</a>
+        </p>
+      </div>
+      <div className="contact-desk-options">
+        <div className="contact-desk-topics">
+          {conversations.map(item => <a key={item.title} href={draft(item.subject, item.body)}>
+            <InstrumentIcon mark={item.engraving}/>
+            <div><h3>{item.title}</h3><p>{item.detail}</p></div>
+            <span aria-hidden="true">↗</span>
+          </a>)}
+        </div>
+        <ContactEmail email={email} />
+        <p className="contact-desk-note">Review the draft in your email app before sending.</p>
+        <Link className="contact-desk-proof" href="/engineering">Explore the engineering work <span aria-hidden="true">↗</span></Link>
+      </div>
     </div>
   </section>;
 }

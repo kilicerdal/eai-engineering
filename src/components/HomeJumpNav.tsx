@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {useEffect,useState,type MouseEvent} from 'react';
 
 const sections=[['project-work','Projects'],['learning','Learning'],['artwork','Solve & explore'],['contact','Contact']];
@@ -17,6 +18,17 @@ export default function HomeJumpNav(){
   targets.forEach(target=>observer.observe(target));
   return()=>{window.removeEventListener('hashchange',sync);observer.disconnect();};
  },[]);
- function focusTarget(event:MouseEvent<HTMLElement>){const link=(event.target as HTMLElement).closest('a');const href=link?.getAttribute('href');if(href?.startsWith('#'))requestAnimationFrame(()=>{const target=document.getElementById(href==='#artwork'?'problem-entry':href.slice(1));if(target)target.closest('details.quiet-chapter')?.setAttribute('open','');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}});}
- return <nav className="home-jump-nav" aria-label="Homepage sections" onClick={focusTarget}><span>Jump to</span>{sections.map(([id,label])=><a key={id} href={`#${id}`} aria-current={active===id?'location':undefined}>{label}</a>)}</nav>;
+ function focusTarget(event:MouseEvent<HTMLElement>){
+  const href=(event.target as Element).closest('a')?.hash;
+  if(!href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  const target=document.getElementById(href==='#artwork'?'problem-entry':href.slice(1));
+  if(!target)return;
+  setActive(href.slice(1));
+  target.closest('details.quiet-chapter')?.setAttribute('open','');
+  requestAnimationFrame(()=>{
+   target.tabIndex=-1;
+   target.focus({preventScroll:true});
+  });
+ }
+ return <nav className="home-jump-nav" aria-label="Homepage sections" onClick={focusTarget}><span>Jump to</span>{sections.map(([id,label])=><Link key={id} href={`#${id}`} aria-current={active===id?'location':undefined}>{label}</Link>)}</nav>;
 }

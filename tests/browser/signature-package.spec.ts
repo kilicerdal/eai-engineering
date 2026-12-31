@@ -10,7 +10,7 @@ test('homepage leads with proof and features project illustrations and destinati
  await page.locator('.quiet-chapter').first().locator(':scope > summary').click();await page.locator('.problem-other-starts > summary').click();await expect(page.getByRole('heading',{name:'What brings you here?'})).toBeVisible();
  await expect(page.locator('.main-project')).toHaveCount(4);
  await expect(page.locator('.main-project').filter({hasText:'AI Agent Reliability Lab'})).toHaveCount(1);
- for(const article of await page.locator('.main-project').all()){await article.getByText('Problem, decision, evidence & limitation',{exact:true}).click();await expect(article.locator('dt')).toHaveText(['Problem','Decision','Evidence','Limitation']);}
+ for(const article of await page.locator('.main-project').all()){await article.locator('.main-project-story > summary').click();await expect(article.locator('dt')).toHaveText(['Problem','Decision','Evidence','Limitation']);}
 });
 test('two-minute introduction compares recorded outcomes without API calls',async({page})=>{
  const mutations:string[]=[];page.on('request',r=>{if(r.method()==='POST')mutations.push(r.url());});
@@ -30,8 +30,93 @@ test('path cards and books precede optional orientation',async({page})=>{
  expect(await page.locator('.cert-hub-body').evaluate(e=>{const cards=e.querySelector('a[href="/study/certifications/cloud-practitioner"]'),help=e.querySelector('.cert-provenance');return !!cards&&!!help&&!!(cards.compareDocumentPosition(help)&Node.DOCUMENT_POSITION_FOLLOWING);})).toBe(true);
  await page.goto('/study/reading');await expect(page.getByRole('navigation',{name:'Reading Room destinations'})).toBeVisible();expect(await page.locator('.rr-home-body').evaluate(e=>e.firstElementChild?.id)).toBe('books');
 });
-test('review package fits phone laptop and wide screens with accessible introduction',async({page})=>{
- for(const width of [390,1440,1920])for(const [id,path] of [['home','/'],['curiosity','/study/curiosity'],['reading','/study/reading'],['certification','/study/certifications'],['intro','/start/two-minutes']]){
- await page.setViewportSize({width,height:1000});await page.goto(path);await page.waitForTimeout(300);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' '+width).toBe(true);await page.screenshot({path:`artifacts/signature/${id}-${width}.png`,fullPage:true});}
- await page.goto('/start/two-minutes');expect((await new AxeBuilder({page}).include('.signature-case').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
+const reviewPages = [
+  ['home', '/'],
+  ['curiosity', '/study/curiosity'],
+  ['reading', '/study/reading'],
+  ['certification', '/study/certifications'],
+  ['intro', '/start/two-minutes'],
+] as const;
+
+// Isolate each viewport so fifteen full-page captures never share a single test deadline.
+for (const width of [390, 1440, 1920]) {
+  test(`review package fits ${width}px with accessible introduction`, async ({page}, testInfo) => {
+    await page.setViewportSize({width, height: 1000});
+    for (const [id, path] of reviewPages) {
+      await test.step(`Check and capture ${path}`, async () => {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), id).toBe(true);
+        await page.screenshot({
+          path: `artifacts/signature/${testInfo.project.name}/${id}-${width}.png`,
+          animations: 'disabled',
+          fullPage: true,
+        });
+      });
+    }
+    await expect(page.locator('.signature-case')).toBeVisible();
+    const audit = await new AxeBuilder({page}).include('.signature-case').withTags(['wcag2a','wcag2aa']).analyze();
+    expect(audit.violations).toEqual([]);
+  });
+}
+
+test('four gallery investigations show the chosen evidence and retain each selection in the index', async ({page})=>{
+  await page.goto('/#engineering');
+  const works = page.locator('.main-project');
+  const cases = [
+    ['Compare order IDs', 'HTTP 201 → 200', 'Duplicate fault', 'HTTP 201 → 201'],
+    ['Replay the claim', 'HTTP 201 · 1 stored', 'Edit & retry', 'HTTP 409 · 1 stored'],
+    ['Check both cash entries', '−$7736.04 / +$7736.04', 'Move 1¢ extra', '−$7736.05 / +$7736.05'],
+    ['Compare the citations', '11 of 12 supported', 'Reuse evidence', '10 of 12 supported'],
+  ];
+  const outcomes = [
+    ['Same ID','New ID'],
+    ['Lost','Withheld'],
+    ['$7736.04','$7736.05'],
+    ['11 of 12','10 of 12'],
+  ];
+  for (const [i,[summary, initial, selection, next]] of cases.entries()) {
+    const study = works.nth(i);
+    await study.getByText(summary, {exact:true}).click();
+    const reading = study.locator('.case-trial strong:visible');
+    const pair = study.locator('.case-delta:visible b');
+    await expect(pair).toHaveCount(2);
+    await expect(pair.last()).toHaveText(outcomes[i][0]);
+    await expect(reading).toHaveText(initial);
+    await study.getByText(selection, {exact:true}).click();
+    await expect(reading).toHaveText(next);
+    await expect(pair.last()).toHaveText(outcomes[i][1]);
+    await expect(study.getByRole('radio',{name:selection})).toBeChecked();
+    if (i === 2) await expect(study.locator('.case-trial div:visible')).toContainText('Illustration');
+  }
+  await page.getByRole('radio',{name:'Gallery',exact:true}).press('ArrowRight');
+  for (const [i,[,,,next]] of cases.entries()) {
+    await expect(works.nth(i).locator('.case-trial strong:visible')).toHaveText(next);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test('screenshot magnification supports keyboard panning and resets after closing', async ({page})=>{
+  await page.goto('/#engineering');
+  const windows = page.getByRole('button',{name:/Enlarge screenshot/});
+  await expect(windows).toHaveCount(4);
+  for (const window of await windows.all()) {
+    await expect(window).toHaveAccessibleName(/Enlarge screenshot/);
+    expect((await window.locator('img').boundingBox())!.width).toBeGreaterThan(90);
+  }
+  const trigger = windows.first();
+  await trigger.click();
+  const dialog = page.getByRole('dialog');
+  const zoom = dialog.getByRole('button',{name:'Zoom in'});
+  await zoom.click();
+  const view = dialog.getByRole('region',{name:/Enlarged screenshot/});
+  await expect.poll(()=>view.evaluate(e=>e.scrollWidth > e.clientWidth)).toBe(true);
+  await view.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(()=>view.evaluate(e=>e.scrollLeft)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await expect(zoom).toHaveAttribute('aria-pressed','false');
+  await expect(dialog.locator('.case-capture img')).toHaveCSS('object-fit','contain');
 });

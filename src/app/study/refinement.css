@@ -5,7 +5,7 @@
 .eai-study-studio .studio-hero-description,.eai-study-studio .goal-overview,.eai-study-studio .goal-lessons p,.eai-study-studio .learning-resource-copy>p:not(.studio-eyebrow),.eai-study-studio .daily-study-session p:not(.studio-eyebrow):not(.goal-helper){font-size:16px;line-height:1.75;}
 .eai-study-studio .goal-helper,.eai-study-studio .learning-home .learning-home-small{font-size:14px!important;line-height:1.7!important;}
 .eai-study-studio input:not([type=checkbox]):not([type=radio]),.eai-study-studio textarea,.eai-study-studio select{font-size:16px!important;line-height:1.6;}
-.eai-study-studio #ai-assistant .tutor-starter-prompts button,.eai-study-studio #ai-assistant .tutor-empty-steps,.eai-study-studio #ai-assistant .tutor-starter-caption{font-size:14px;line-height:1.6;}
+.eai-study-studio #ai-assistant .tutor-starter-prompts button,.eai-study-studio #ai-assistant .tutor-starter-caption{font-size:14px;line-height:1.6;}
 .eai-study-studio .studio-footer{font-size:14px;line-height:1.7;}
 .eai-study-studio .studio-menu-toggle,.eai-study-studio .studio-mobile-shortcuts{display:none;}
 @media(max-width:760px){

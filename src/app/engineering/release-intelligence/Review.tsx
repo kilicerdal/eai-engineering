@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { rebate, mismatches } from "@/lib/rebate";
 import { source } from "@/lib/release-intelligence";
 
 const rounds = [
@@ -208,16 +209,7 @@ const code = [
   "BigDecimal.valueOf(paid, 1)\n  .setScale(0, RoundingMode.HALF_EVEN)\n  .intValueExact()",
   "BigDecimal.valueOf(paid, 1)\n  .setScale(0, RoundingMode.HALF_UP)\n  .intValueExact()",
 ];
-function rebate(cents: number, revision: number) {
-  const whole = Math.floor(cents / 10);
-  if (revision === 1 && cents % 10 === 5 && whole % 2 === 0) return whole;
-  return Math.floor((cents + 5) / 10);
-}
-const sweep = revisions.map((_, i) =>
-  Array.from({ length: 10001 }, (_, c) => c).filter(
-    (c) => rebate(c, i) !== Math.round(c / 10),
-  ),
-);
+const sweep = revisions.map((_, i) => mismatches(i));
 export function Penny() {
   const [rev, setRev] = useState(1),
     [assert, setAssert] = useState(true),
