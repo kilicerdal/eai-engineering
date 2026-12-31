@@ -2,6 +2,16 @@ import {test,expect,type Page} from '@playwright/test';
 async function reviewMaterialImports(page:Page,count:number){for(let i=0;i<count;i++){const dialog=page.getByRole('dialog',{name:'Inspect extracted text'});await expect(dialog).toBeVisible();await dialog.getByRole('button',{name:'Add reviewed material',exact:true}).click();}}
 async function confirmMaterialExcerpts(page:Page){const dialog=page.getByRole('dialog',{name:'Review evidence before asking'});await expect(dialog).toBeVisible();await dialog.getByRole('button',{name:/Ask with .* included excerpts/}).click();}
 
+// These scenarios start with a new or completed session. Wait for both the
+// deep-linked chapter and the saved-session controls above the target to settle.
+async function openLearningChapter(page:Page, title:string){
+ await expect(page.locator('#daily-study-session').getByRole('group',{name:'Study time',exact:true})).toBeVisible();
+ await page.evaluate(()=>document.fonts.ready);
+ const chapter=page.locator('.quiet-chapter').filter({has:page.getByText(title,{exact:true})});
+ await chapter.locator(':scope > summary').click();
+ await expect(chapter).toHaveJSProperty('open',true);
+}
+
 test('one session decision preserves duration, progress and backup without calling AI',async({page})=>{
  let modelCalls=0;
  await page.route('**/api/**',route=>{if(route.request().method()==='POST')modelCalls++;return route.fulfill({status:503,body:'{}'});});
@@ -39,7 +49,7 @@ test('resources pair correctly and planner steps remain usable without generatio
  let posts=0;
  await page.route('**/api/**',route=>{if(route.request().method()==='POST')posts++;return route.fulfill({status:503,body:'{}'});});
  await page.goto('/study#my-learning');
- await page.locator('.quiet-chapter').filter({has:page.getByText('More ways to learn',{exact:true})}).locator(':scope > summary').click();
+ await openLearningChapter(page,'More ways to learn');
  const resources=page.locator('#learning-resources');
  await expect(resources.getByRole('link',{name:'Open your library'})).toHaveAttribute('href','/study/materials');
  await expect(resources.getByRole('link',{name:'Enter the Reading Room'})).toHaveAttribute('href','/study/reading');
@@ -96,7 +106,7 @@ test('tutor keeps examples as unsent drafts and finished sessions collapsed',asy
  localStorage.setItem('eai-daily-sessions-v1',JSON.stringify({version:1,activeId:'finished-sample',sessions:[{id:'finished-sample',minutes:20,target:{kind:'plan',title:'Choose a focus'},startedAt:time,updatedAt:time+1000,finishedAt:time+1000,stage:3,completed:[0,1,2,3],reflection:'A saved reflection survives the visual update.'}]}));
  });
  await page.goto('/study#my-learning');
- await page.locator('.quiet-chapter > summary').filter({hasText:'Ask your Tutor here'}).click();
+ await openLearningChapter(page,'Ask your Tutor here');
  const tutor=page.locator('#ai-assistant');
  await tutor.getByLabel("Your message").scrollIntoViewIfNeeded();
  await expect(tutor.getByLabel("Your message")).toBeInViewport();
