@@ -4,7 +4,9 @@
 
 The **Browser regression** workflow runs on pull requests targeting main, pushes to main, and manual dispatch. `npm run test:browser:ci` builds once, starts its own production-mode server on loopback port 3040, and runs the existing engineering and study suites together. The selected files and device projects are defined in [playwright.ci.config.ts](../playwright.ci.config.ts); use `npx playwright test --config=playwright.ci.config.ts --list` for current discovery. The [December 27 recorded run](https://github.com/kilicerdal/eai-engineering/actions/runs/52158298293) passed 772 suite executions and 30 separate recruiter executions; those are dated execution counts, not permanent coverage totals. It does not reuse an unrelated server. Retries are disabled; failure evidence is retained rather than retried away.
 
-GitHub installs the lockfile dependencies and Chromium, Firefox and WebKit with Linux system dependencies. No AI, mail, account, or production database credentials are supplied. Provider-dependent tests use synthetic fixtures and request mocks. The browser check appears alongside Node/build quality and the separate dependency-advisory checks. Branch protection is repository configuration, not implied by workflow presence; Vercel deployment is an independent integration.
+GitHub runs six parallel Playwright shards for engineering and study journeys. Each shard builds its own copy and uses Chromium. A seventh job runs the recruiter journeys in Chromium, Firefox and WebKit. A failure leaves the other jobs running so they can collect evidence. The **Desktop and mobile browsers** check requires all seven jobs to pass. GitHub can rerun failed jobs independently. To reproduce a single shard locally, use a command such as `npm run test:browser:ci -- --shard=2/6`.
+
+GitHub installs the lockfile dependencies and browser system dependencies. No AI, mail, account, or production database credentials are supplied. Provider-dependent tests use synthetic fixtures and request mocks. The browser check appears alongside Node/build quality and the separate dependency-advisory checks. Branch protection is repository configuration, not implied by workflow presence; Vercel deployment is an independent integration.
 
 Run locally:
 
@@ -15,7 +17,7 @@ npm run test:browser:ci
 npm run test:recruiter-browser
 ```
 
-Open the **browser-regression** run artifact for the HTML/JSON report, screenshots, and retained failure traces. Artifacts expire after seven days. At this December 29 documentation review, [the full-suite test limit](../playwright.ci.config.ts) is 20 minutes and [the browser job limit](../.github/workflows/browser.yml) is 30 minutes so failed builds cannot run indefinitely.
+Open the **browser-regression-{group}-{attempt}** artifact for the affected shard (1–6) or recruiter job. It contains the HTML/JSON report and any failure screenshots and traces. Artifacts expire after seven days. The [engineering and study test limit](../playwright.ci.config.ts) is 20 minutes per invocation and the [browser suite job limit](../.github/workflows/browser.yml) is 30 minutes.
 
 ## Live production checks
 

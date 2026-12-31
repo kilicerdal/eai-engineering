@@ -30,11 +30,35 @@ test('path cards and books precede optional orientation',async({page})=>{
  expect(await page.locator('.cert-hub-body').evaluate(e=>{const cards=e.querySelector('a[href="/study/certifications/cloud-practitioner"]'),help=e.querySelector('.cert-provenance');return !!cards&&!!help&&!!(cards.compareDocumentPosition(help)&Node.DOCUMENT_POSITION_FOLLOWING);})).toBe(true);
  await page.goto('/study/reading');await expect(page.getByRole('navigation',{name:'Reading Room destinations'})).toBeVisible();expect(await page.locator('.rr-home-body').evaluate(e=>e.firstElementChild?.id)).toBe('books');
 });
-test('review package fits phone laptop and wide screens with accessible introduction',async({page})=>{
- for(const width of [390,1440,1920])for(const [id,path] of [['home','/'],['curiosity','/study/curiosity'],['reading','/study/reading'],['certification','/study/certifications'],['intro','/start/two-minutes']]){
- await page.setViewportSize({width,height:1000});await page.goto(path);await page.waitForTimeout(300);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' '+width).toBe(true);await page.screenshot({path:`artifacts/signature/${id}-${width}.png`,fullPage:true});}
- await page.goto('/start/two-minutes');expect((await new AxeBuilder({page}).include('.signature-case').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
-});
+const reviewPages = [
+  ['home', '/'],
+  ['curiosity', '/study/curiosity'],
+  ['reading', '/study/reading'],
+  ['certification', '/study/certifications'],
+  ['intro', '/start/two-minutes'],
+] as const;
+
+// Isolate each viewport so fifteen full-page captures never share a single test deadline.
+for (const width of [390, 1440, 1920]) {
+  test(`review package fits ${width}px with accessible introduction`, async ({page}, testInfo) => {
+    await page.setViewportSize({width, height: 1000});
+    for (const [id, path] of reviewPages) {
+      await test.step(`Check and capture ${path}`, async () => {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), id).toBe(true);
+        await page.screenshot({
+          path: `artifacts/signature/${testInfo.project.name}/${id}-${width}.png`,
+          animations: 'disabled',
+          fullPage: true,
+        });
+      });
+    }
+    await expect(page.locator('.signature-case')).toBeVisible();
+    const audit = await new AxeBuilder({page}).include('.signature-case').withTags(['wcag2a','wcag2aa']).analyze();
+    expect(audit.violations).toEqual([]);
+  });
+}
 
 test('four gallery investigations show the chosen evidence and retain each selection in the index', async ({page})=>{
   await page.goto('/#engineering');
