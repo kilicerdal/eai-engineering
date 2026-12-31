@@ -30,8 +30,9 @@ export default function ProjectCover({ plate, children }: {
         </small>
         {children}
         <a href={art.target}>{art.action} ↓</a>
-        <Link href={plate === "studio" ? "/engineering/projects" : "/engineering"}>
-          {plate === "studio" ? "All projects" : "Engineering Studio"} →
+        {plate === "studio" && <a href="#studio-search">Find a project or tool ↓</a>}
+        <Link href={plate === "studio" ? "/engineering/projects" : "/engineering#projects"}>
+          {plate === "studio" ? "All projects" : "Engineering Studio"} <span aria-hidden="true">→</span>
         </Link>
       </div>
       <div className="engraved-rule" aria-hidden="true" />

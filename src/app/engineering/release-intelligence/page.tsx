@@ -1,6 +1,9 @@
+import {ReleaseSession} from "@/components/engineering/ReleaseSession";
+import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
 import StageIcon from "@/components/engineering/StageIcon";
 import Chapters from "./Chapters";
+import ChapterPlate from "./ChapterPlate";
 import Link from "next/link";
 import ReleaseFeature from "@/components/engineering/ReleaseFeature";
 import { publicPageMetadata } from "@/lib/public-metadata";
@@ -40,31 +43,37 @@ const chapters = [
 const stages = [
   [
     "Git change",
+    "Rebate.java changes how ties round.",
     "Read the changed paths against a trusted base. A change to Rebate.java affects how much the customer receives. Inspect the revision that actually ran.",
     "evaluation/v12.11/rebate/candidate/Rebate.java",
   ],
   [
     "Customer promise",
+    "REBATE-7 requires 11¢ on $1.05.",
     "REBATE-7 specifies a 10% rebate and half-up rounding. Derive the expected 11¢ from the written promise. Copying the candidate’s output would hide its defect.",
     "evaluation/v12.11/rebate/contract.json",
   ],
   [
     "Test policy",
+    "The change requires the roundHalfUp test.",
     "A mapping identifies the required roundHalfUp test. If the mapping misses a dependency, a green result can still leave that change unexamined.",
     "evaluation/v12.11/rebate/policy.json",
   ],
   [
     "Execution",
+    "JUnit compares the result with 11¢.",
     "The runner executes the selected suite. A method that prints the amount can appear in a report without verifying it. Inspect the actual Java assertion.",
     "evaluation/v15.0/rebate/RebateTest.java",
   ],
   [
     "Evidence check",
+    "A missing or failing test blocks the change.",
     "The Python CLI compares required test identities with reported outcomes. A missing or failed required check blocks this example. Browser and database experiments supply separate supporting evidence.",
     "evaluation/v12.11/rebate.json",
   ],
   [
     "Human review",
+    "The reviewer checks the revision and decides.",
     "Compare the report with the expected inventory, tested revision and source of the run. The reviewer decides whether the remaining uncertainty is acceptable.",
     "examples/consumer/README.md",
   ],
@@ -76,6 +85,7 @@ const cases = [
     "Two passing tests bracket a half-cent tie. Change the purchase by one cent and the candidate underpays. Examine the first failing input, then repeat the sweep after repair.",
     "docs/REGRESSION129.md",
     "#penny",
+    "Does the half-cent test fail on the candidate and pass on the repair?",
   ],
   [
     "Java · Pricing",
@@ -83,6 +93,7 @@ const cases = [
     "At exactly 500 grams the price jumped from $5 to $8. The changed test expected $8 too. Run the old suite against the new code to separate a policy change from an accidental overcharge.",
     "docs/JAVA14.md",
     demo + "#parcel",
+    "What did the unchanged test expect at the 500 g boundary?",
   ],
   [
     "PostgreSQL · Concurrency",
@@ -90,6 +101,7 @@ const cases = [
     "Two channels read the same $100. Both approve refunds of $60 and $50. Checking the balance inside the update lets the first $60 commit and rejects the second request, leaving $40.",
     "docs/RACE14.md",
     demo + "#race",
+    "Can the second refund spend funds the first already used?",
   ],
   [
     "WebKit · Input",
@@ -97,6 +109,7 @@ const cases = [
     "I typed $333.33, but focus moved and the simulator kept $25. Replaying four faulty debits left $900. After correcting input focus, the faulty provider left $0.01. The safe provider charged once and left $666.67. No money moved.",
     "docs/FOCUS15.md",
     demo + "#payment-focus",
+    "What amount reached the payment handler?",
   ],
   [
     "AI · Evaluation",
@@ -104,6 +117,7 @@ const cases = [
     "A model saw the same wrong amount in the program and its test. Why did that agreement make the error harder to catch? Inspect the receipts behind the aggregate score.",
     "docs/AI144.md",
     "#ai",
+    "Did an independent rule confirm the amount?",
   ],
   [
     "Project history · PR #9",
@@ -111,6 +125,7 @@ const cases = [
     "One missing warning interrupted publication. Follow the distinction between a real hosted timeout and a focus defect reproduced later under controlled conditions.",
     "docs/RELEASE_REVIEW.md",
     "#review",
+    "Which finding came from the hosted run, and which came from the replay?",
   ],
 ];
 const timeline = [
@@ -150,19 +165,13 @@ const timeline = [
     repository + "/actions/runs/52363411306",
   ],
 ];
-const counts = [
-  [
-    "2,886",
-    "Passing executions",
-    "The complete run counts each browser project separately. Overlapping quick runs are excluded.",
-    "comparison.md",
-  ],
-  [
-    "61",
-    "Verification stages",
-    "Stages organize the verification workflow. They do not count distinct defects.",
-    "verification.json",
-  ],
+const executionTotal = [
+  "2,886",
+  "Passing executions",
+  "The complete run counts each browser project separately. Overlapping quick runs are excluded.",
+  "comparison.md",
+];
+const executions = [
   [
     "2,168",
     "Python",
@@ -187,6 +196,14 @@ const counts = [
     "Executions in " + name + ". The same journey can run in several engines.",
     "comparison.md",
   ]),
+];
+const scope = [
+  [
+    "61",
+    "Verification stages",
+    "Stages organize the verification workflow. They do not count distinct defects.",
+    "verification.json",
+  ],
   [
     "508",
     "Dashboard accessibility views",
@@ -200,23 +217,35 @@ const counts = [
     "comparison.md",
   ],
 ];
+
+function Count({ record }: { record: string[] }) {
+  const [n, label, body, file] = record;
+  return (
+    <details>
+      <summary><b>{n}</b> {label}</summary>
+      <p>{body}</p>
+      <a href={source("evaluation/v16.0/" + file)}>View record ↗</a>
+    </details>
+  );
+}
+
 export default function ReleasePage() {
   return (
-    <main className="ri-page" id="ri-top">
+    <ReleaseSession><main className="ri-page" id="ri-top">
       <a className="ri-skip" href="#decision">
         Skip to the release challenge
       </a>
+      <ProjectMasthead />
       <header className="edition-head">
-        <Link href="/">eAI</Link><Link href="/engineering">Engineering</Link><Link href="/engineering/projects">Projects</Link><Link href="/#about">About</Link><Link href="/#contact">Contact</Link><Link href="/study">dAI ↗</Link>
+        <Link href="/">eAI</Link><Link href="/engineering">Engineering</Link><Link href="/engineering/projects">Projects</Link><Link href="/#about">About</Link><Link href="/#contact">Contact</Link><Link href="/study">dAI →</Link>
       </header>
       <ReleaseFeature cover />
-      <Chapters chapters={chapters}/>
-      <div className="ri-paths"><a href="#architecture">See the architecture ↓</a>
-        <a href={demo + "#one-minute"}>60-second tour ↗</a>
-        <a href="#interview">Hiring teams · 2 minutes</a>
-        <a href="#decision">Release challenge · 5 minutes</a>
-        <a href="#implementation">For engineers</a>
-      </div>
+      <Chapters chapters={chapters} paths={[
+        [demo + "#one-minute", "Project tour · 1 minute ↗"],
+        ["#interview", "Hiring teams · 2 minutes ↓"],
+        ["#architecture", "Trace the architecture · 3 minutes ↓"],
+        ["#implementation", "Engineering decisions · 3 minutes ↓"],
+      ]} />
       {chapters.map(([id, title], i) => (
         <section
           className="ri-chapter"
@@ -228,25 +257,30 @@ export default function ReleasePage() {
           <div className="ri-label">
             <span>Chapter {String(i + 1).padStart(2, "0")}</span>
             <h2 id={id + "-title"}>{title}</h2>
-            <a href="#ri-top">Back to top ↑</a>
+            {id === "decision" && <p>Make five decisions, then download your review. Allow about five minutes. Your choices stay here until you reset or leave.</p>}
+            {id === "architecture" && <p>Follow one Java change from the diff to the release decision. Open a stage to see its source.</p>}
+            {id === "policy" && <p>A JUnit report shows which tests ran and what they reported. To see whether a test can detect the underpayment, keep the code fixed and change only the assertion.</p>}
+            {id === "cases" && <p>Five controlled investigations and one account of shipping the project itself.</p>}
+            {id === "ai" && <p>I withheld the answers for 120 synthetic receipts. On 20, the application and the test agreed on the same wrong bill.</p>}
+            {id === "review" && <p>PR #9 · Release Intelligence v15. One WebKit timeout interrupted publication.</p>}
+            {id === "evidence" && <p>{version} · The <a href={source("evaluation/v13.3/strength.json")}>recorded sweep ↗</a> found 500 mismatches in 10,001 synthetic prices and zero after repair. The counts below measure separate checks on the candidate.</p>}
+            {id === "implementation" && <p>I built this independent SDET project, wrote the change-to-test policy checks, created controlled failures and investigated the review tool’s browser behavior.</p>}
+            {id === "penny" && (
+              <figure className="ri-tie">
+                <figcaption>10% of $1.05 <b>10.5¢</b></figcaption>
+                <div>Half even<b className="ri-fail">10¢</b>Candidate</div>
+                <div>Half up<b className="ri-pass">11¢</b>Required</div>
+              </figure>
+            )}
+            <ChapterPlate chapter={id}/>
           </div>
           <div className="ri-body">
-            {id === "decision" && (
-              <>
-                <p>
-                  Act as the release reviewer. Make five decisions about a
-                  synthetic customer case and download your reasoning. Your
-                  choices stay on this page until you leave or reset.
-                </p>
-                <Decision />
-              </>
-            )}
+            {id === "decision" && <Decision />}
             {id === "penny" && (
               <>
                 <p>
-                  The two passing examples sit on either side of the only price
-                  that tests a tie in that interval. Explore the same arithmetic
-                  locally, then check the recorded Java experiment.
+                  The tests skipped $1.05. Try $1.15 next. Both rules round
+                  11.5¢ to 12¢, so the defect disappears on alternating ties.
                 </p>
                 <Penny />
                 <p>
@@ -262,15 +296,12 @@ export default function ReleasePage() {
             )}
             {id === "architecture" && (
               <>
-                <p>
-                  Follow one change from a file in Git to the person making the
-                  release decision. Open each step to inspect its evidence.
-                </p>
                 <div className="ri-flow">
-                  {stages.map(([name, copy, file], n) => (
+                  {stages.map(([name, example, copy, file], n) => (
                     <details key={name}>
                       <summary>
-                        <StageIcon label={name}/><span>0{n + 1}</span> {name}
+                        <StageIcon label={name}/>
+                        <span>0{n + 1} · {name}<small>{example}</small></span>
                       </summary>
                       <p>{copy}</p>
                       <a href={source(file)}>Inspect the artifact ↗</a>
@@ -286,12 +317,6 @@ export default function ReleasePage() {
             )}
             {id === "policy" && (
               <>
-                <p>
-                  A JUnit report answers which tests ran and what they reported.
-                  To learn whether the tests could catch this particular
-                  underpayment, keep the code fixed and change just the
-                  assertion.
-                </p>
                 <h3>Missing or failing test</h3>
                 <p>
                   <code>BLOCK · exit 1</code> The reviewer can hold the change
@@ -311,19 +336,15 @@ export default function ReleasePage() {
             )}
             {id === "cases" && (
               <>
-                <p>
-                  Five controlled investigations and one account of shipping the
-                  project itself. Choose an investigation to see the mechanism
-                  and supporting record.
-                </p>
-                {cases.map(([tag, name, body, file, url]) => (
+                {cases.map(([tag, name, body, file, url, check], index) => (
                   <details key={name}>
                     <summary>
-                      <small>{tag}</small>
+                      <small>0{index+1}　/　{tag}</small>
                       {name}
                     </summary>
                     <p>{body}</p>
-                    <a href={url}>Explore this case →</a> ·{" "}
+                    <p className="ri-check">{check}</p>
+                    <a href={url}>Explore this case {url.startsWith("#") ? "↓" : "↗"}</a>{" "}
                     <a href={source(file)}>Read the evidence ↗</a>
                   </details>
                 ))}
@@ -331,36 +352,34 @@ export default function ReleasePage() {
             )}
             {id === "ai" && (
               <>
-                <p>
-                  When an application and a test agree on the wrong bill, a
-                  reviewer needs a third way to calculate the amount. I withheld
-                  the answers for 120 synthetic receipts and compared three
-                  approaches.
-                </p>
+                <div className="ri-accuracy">
                 <table>
                   <caption>Correct decisions · 120 receipts</caption>
                   <tbody>
                     {[
                       ["Accept matching amounts", "100"],
-                      ["Qwen 3.5 27B", "102"],
+                      ["Qwen 3.5 27B · 85%", "102"],
                       ["Independent implementation of the rules", "120"],
                     ].map(([k, v]) => (
                       <tr key={k}>
-                        <th>{k}</th>
-                        <td><meter min={0} max={120} value={Number(v)} aria-label={k}/>{v}</td>
+                        <th scope="row">{k}</th>
+                        <td><meter min={0} max={120} value={Number(v)} aria-label={k}/>{v} / 120</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <blockquote>
-                  Qwen approved 18 of 20 shared errors. It reported 100%
-                  confidence on each of those 18 approvals.
-                </blockquote>
+                <figure>
+                  <figcaption>Qwen accepted <b>18 of 20</b> shared errors</figcaption>
+                  <div aria-hidden="true">
+                    {Array.from({length: 20}, (_, i) => <i key={i}/>)}
+                  </div>
+                  18 accepted · 2 caught
+                </figure>
+                </div>
                 <p>
-                  The model caught all 40 cases where only one amount was wrong.
-                  Its overall accuracy of 85% concealed the weakness on shared
-                  errors. This finding concerns one exercise with a particular
-                  model and prompt. It cannot rank AI systems.
+                  Qwen reported 100% confidence on each of those 18 approvals.
+                  It caught all 40 cases where just one amount was wrong.
+                  These findings apply to this exercise, model and prompt.
                 </p>
                 <a href={source("docs/AI144.md")}>Inspect the study ↗</a> ·{" "}
                 <a href={demo + "#model-study"}>Replay a false pass ↗</a> ·{" "}
@@ -371,11 +390,6 @@ export default function ReleasePage() {
             )}
             {id === "review" && (
               <>
-                <p>
-                  PR #9 · Release Intelligence v15. This is the history of my
-                  own release. Select a step to follow the decisions I made from
-                  the first failure to publication.
-                </p>
                 <ol>
                   {timeline.map(([name, body, url]) => (
                     <li key={name}>
@@ -388,31 +402,21 @@ export default function ReleasePage() {
                   ))}
                 </ol>
                 <a href={downloads + "-publication.pdf"}>
-                  Download the two-page review ↓
+                  Download the two-page review · PDF ↓
                 </a>
               </>
             )}
             {id === "evidence" && (
               <>
-                <p>
-                  {version} · Recorded candidate snapshot. The project’s
-                  comparison counts executions across environments. These
-                  figures describe that run, independent of the current status
-                  of the repository.
-                </p>
+                <div className="ri-total"><Count record={executionTotal}/></div>
+                <h3>Execution breakdown</h3>
                 <div className="ri-counts">
-                  {counts.map(([n, k, body, file]) => (
-                    <details key={k}>
-                      <summary>
-                        <b>{n}</b>
-                        {k}
-                      </summary>
-                      <p>{body}</p>
-                      <a href={source("evaluation/v16.0/" + file)}>
-                        View record ↗
-                      </a>
-                    </details>
-                  ))}
+                  {executions.map(record => <Count key={record[1]} record={record}/>)}
+                </div>
+                <h3>Verification scope</h3>
+                <p>Read these counts separately. A stage can contain many executions. Accessibility views describe screens inspected.</p>
+                <div className="ri-counts">
+                  {scope.map(record => <Count key={record[1]} record={record}/>)}
                 </div>
                 <p>
                   <a href={source("evaluation/v16.0/comparison.md")}>
@@ -427,12 +431,6 @@ export default function ReleasePage() {
             )}
             {id === "implementation" && (
               <>
-                <p>
-                  I built Release Intelligence as an independent SDET project. I
-                  wrote the change-to-test policy checks, built controlled
-                  failure cases, and investigated the browser behavior of the
-                  review tool itself.
-                </p>
                 <h3>Keep expected results independent</h3>
                 <p>
                   Java and JUnit exercise the candidate. A separate calculation
@@ -441,7 +439,7 @@ export default function ReleasePage() {
                 </p>
                 <h3>Check affordability at the write</h3>
                 <p>
-                  The Python and FastAPI backend runs controlled PostgreSQL
+                  The FastAPI backend runs controlled PostgreSQL
                   experiments. A preliminary read can become stale while a
                   transaction waits. Recheck the balance in the update.{" "}
                   <Link href="/engineering/settlementlab">
@@ -481,7 +479,7 @@ export default function ReleasePage() {
             )}
             {id === "explore" && (
               <>
-                <h3 id="interview">The two-minute interview walkthrough</h3>
+                <h3 id="interview" tabIndex={-1}>The two-minute interview walkthrough</h3>
                 <p>
                   <strong>0–30 seconds · The risk.</strong> Start with the two
                   passing prices. Ask which input exercises the rounding
@@ -499,16 +497,16 @@ export default function ReleasePage() {
                 </p>
                 <div className="ri-links">
                   {[
-                    [brief, "One-page engineering brief ↓"],
+                    [brief, "One-page engineering brief · PDF ↓"],
                     [demo + "#case-review", "Full interactive workshop ↗"],
                     [repository, "Source code ↗"],
                     [release, version + " release and checksums ↗"],
-                    [downloads + ".html", "Offline demonstration ↓"],
-                    [downloads + "-launch.zip", "Offline kit ↓"],
+                    [downloads + ".html", "Offline demonstration · HTML ↓"],
+                    [downloads + "-launch.zip", "Offline kit · ZIP ↓"],
                     [repository + "/releases", "Release history ↗"],
                     [
                       "mailto:hello@eai.engineering?subject=Release%20Intelligence%20engineering%20discussion",
-                      "Discuss release engineering ↗",
+                      "Discuss release engineering",
                     ],
                   ].map(([href, label]) => (
                     <a key={href} href={href}>
@@ -521,13 +519,21 @@ export default function ReleasePage() {
           </div>
         </section>
       ))}
-      <aside className="ek-routes"><span>Continue investigating</span><Link href="/engineering/agent-reliability-lab">AI Agent Reliability Lab →</Link><a href={repository}>GitHub ↗</a></aside>
+      <section className="ri-conclusion" aria-label="Release conclusion">
+        <div>
+          <span className="ri-meta">Release judgment · REBATE-7</span>
+          <h2>Would I ship it?</h2>
+          <p>I would hold the candidate. The test for $1.05 caught the missing cent, and the repair passed that same test. Across 10,001 synthetic prices, the mismatches fell from 500 to zero.</p>
+          <p>Before shipping, I would verify that the evidence belongs to the exact revision under review.</p>
+          <a href="#evidence">Check the verification record ↑</a>
+        </div>
+        <div className="ri-verdict">
+          <ChapterPlate chapter="verdict"/>
+          <strong>11¢ owed　/　11¢ returned</strong>
+          Repair at $1.05 · simulated
+        </div>
+      </section>
       <NextProject current="release-intelligence" />
-      <footer>
-        <Link href="/engineering/projects">All projects</Link>
-        <Link href="/engineering/tour">Project tour</Link>
-        <a href="#ri-top">Back to top ↑</a>
-      </footer>
-    </main>
+    </main></ReleaseSession>
   );
 }

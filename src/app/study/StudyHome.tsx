@@ -1,5 +1,6 @@
 
 import type {ReactNode} from "react";
+import {TopicEntrance} from "@/components/StudioSearch";
 import QuietChapter from "@/components/QuietChapter";
 import StudyGuide from "@/components/StudyGuide";
 import { accountConfigured } from "@/lib/study-account";
@@ -10,6 +11,7 @@ import ExamPreparation from "@/components/ExamPreparation";
 import Link from "next/link";
 import Image from "next/image";
 import StudySubjectLink from "@/components/StudySubjectLink";
+import InstrumentIcon from "@/components/InstrumentIcon";
 import StudyGlyph from "@/components/StudyGlyph";
 import StudyResumeShortcut from "@/components/StudyResumeShortcut";
 import LearningResources from "@/components/LearningResources";
@@ -55,40 +57,49 @@ const subjects = [
 
 ];
 
-const firstVisitOutcomes: Record<string, string> = {
-  "Reading Room": "Find a book and settle in.",
-  "Art Room": "Look closely at one work and understand a choice the artist made.",
-  "Curiosity Room": "Follow one surprising claim back to its evidence.",
-  "Nobel Stories": "See what the award recognized and what its citation leaves out.",
-  "AI Tutor": "Leave with a clearer next step on your question.",
-  "Certification Studio": "Try an AWS Cloud Practitioner question and check your reasoning.",
-  "Your materials": "Connect a source to a question of your own.",
-  "Writing Studio": "Shape one idea into a clearer draft.",
-};
-
 export default function StudyPage({entrance}:{entrance:ReactNode}) {
   return (
     <main className="studio-home">
       <section className="studio-hero" aria-labelledby="studio-title">
-        <Image src="/images/study/library-horizon.webp" alt="" fill preload sizes="100vw" className="studio-hero-image" />
+        <div className="horizon">
+          <Image src="/images/study/library-horizon.webp" alt="" fill preload sizes="100vw" className="studio-hero-image" />
+          <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle r="188" strokeWidth=".45" />
+            <circle r="183" strokeWidth="5" pathLength="180" strokeDasharray=".09 .91"/>
+            <circle r="178" strokeWidth=".5" pathLength="360" strokeDasharray="63 27" />
+            <path d="M-198 0h28M170 0h28M0-198v28M0 170v28"/>
+            <g transform="rotate(-28)">
+              <ellipse rx="198" ry="67" strokeWidth=".5"/>
+              <circle cx="198" r="2" fill="currentColor"/><circle cx="-198" r="4" fill="#edd194"/>
+            </g>
+          </svg>
+        </div>
         <div className="studio-hero-shade" />
         <StudyNavigation overlay />
         <div className="studio-hero-copy">
-          <StudyResumeShortcut />
           <p className="studio-eyebrow">THE ART OF UNDERSTANDING</p>
-          <h1 id="studio-title">Explore what you<br className="studio-desktop-break" /> don’t yet know.</h1>
+          <h1 id="studio-title">Explore what you<br className="studio-desktop-break" /> <em>don’t yet know.</em></h1>
           <p className="studio-hero-subtitle">Ask questions. Study your sources. Put ideas into practice.</p>
+          <div className="studio-actions">
+            <StudyResumeShortcut />
+          </div>
           <details className="studio-intro-details"><summary>What can I do here?</summary><p className="studio-hero-description">Work through a question with your AI tutor, learn from your own materials, or build a focused study plan.</p></details>
-          <p className="studio-hero-note">No account needed · {accountConfigured ? <Link href="/study/account">Optional account saving ↗</Link> : "Your work stays in this browser"}</p>
+          <p className="studio-hero-note">No account needed · {accountConfigured ? <Link href="/study/account">Optional account saving →</Link> : "Your work stays in this browser"}</p>
         </div>
-        <a href="#learning-rooms" className="studio-hero-scroll">Choose a room <span aria-hidden="true">↓</span></a>
       </section>
       {entrance}
+      <TopicEntrance/>
       <nav id="learning-rooms" tabIndex={-1} className="quiet-rooms" aria-label="Choose a learning room">{[
-        {title:'Read, look and discover',rooms:[['Reading Room','Find a book and settle in.','/study/reading'],['Art Room','Look closely, meet the artist, follow the story.','/study/art'],['Curiosity Room','Quick discoveries and deeper investigations.','/study/curiosity'],['Nobel Stories','Meet the people and understand the achievement.','/study/nobel']]},
-        {title:'Understand and practice',rooms:[['AI Tutor','Work through one question.','/study/tutor'],['SAT & PSAT','Practice reading, writing or mathematics.','/study/exams'],['Certification Studio','Practice an engineering decision.','/study/certifications']]},
-        {title:'Work with your own ideas',rooms:[['Your materials','Study from your own sources.','/study/materials'],['Writing Studio','Give an idea your own words.','/study/writing']]}
-      ].map(group=><section key={group.title}><h2>{group.title}</h2><div>{group.rooms.map(([name,detail,href])=><Link key={href} href={href}><strong>{name} <span aria-hidden="true">↗</span></strong><span className="quiet-room-outcome">{firstVisitOutcomes[name]??detail}</span></Link>)}</div></section>)}</nav>
+        {title:'Read, look and discover',scene:'/images/heritage/face-outlived-paper',rooms:[['Reading Room','Find a book and settle in.','/study/reading'],['Art Room','Look closely at one work and understand a choice the artist made.','/study/art'],['Curiosity Room','Follow one surprising claim back to its evidence.','/study/curiosity'],['Nobel Stories','See what the award recognized and what its citation leaves out.','/study/nobel']]},
+        {title:'Understand and practice',scene:'/collection/armillary.svg',rooms:[['AI Tutor','Leave with a clearer next step on your question.','/study/tutor'],['SAT & PSAT','Work through a reading, writing or math question.','/study/exams'],['Certification Studio','Try an AWS Cloud Practitioner question and check your reasoning.','/study/certifications']]},
+        {title:'Work with your own ideas',scene:'/images/heritage/city-in-the-drips',rooms:[['Your materials','Start with a source. Mark the passage that matters and return to it as you work.','/study/materials'],['Writing Studio','Develop a first draft, review its structure and compare revisions.','/study/writing']]}
+      ].map(({title,scene,rooms},index)=><section key={title}>
+        <div className="shelf-scene">
+          <Image src={scene.endsWith(".svg") ? scene : scene+".webp"} fill alt="" sizes="(max-width:760px) 100vw, 33vw" />
+          <span aria-hidden="true">0{index+1}　/　{["Collections","Practice","Workshop"][index]}</span>
+        </div>
+        <h2>{title}</h2>
+        <div>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<InstrumentIcon mark={href==="/study/materials"?"folio":"dividers"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>
       <QuietChapter title="Your learning and plans" description="Sessions, plans and exam preparation"><LearningHome/><GoalLearning/><ExamPreparation/></QuietChapter>
       <QuietChapter title="Ask your Tutor here" description="The full embedded workspace, including your existing sessions"><SharedAIChat/></QuietChapter>
       <QuietChapter title="More ways to learn" description="Your library, reading resources and subject shortcuts"><p className="ri-related"><Link href="/engineering/release-intelligence#decision">Practice a release decision · Can two passing tests miss a defect? →</Link></p><LearningResources/>
@@ -101,7 +112,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
             <StudySubjectLink key={subject.name} mode={subject.mode} description={subject.description} label={subject.mode === "engineering" ? "Engineering" : subject.mode === "history" ? "History" : subject.mode === "writing" ? "Writing" : subject.name}>
               <span className="studio-subject-glyph"><StudyGlyph kind={subject.mode}/></span>
               <span className="studio-subject-label">{subject.mode === "engineering" ? "Engineering" : subject.mode === "history" ? "History" : subject.mode === "writing" ? "Writing" : subject.name}</span>
-              <span className="studio-subject-arrow" aria-hidden="true">↗</span>
+              <span className="studio-subject-arrow" aria-hidden="true">→</span>
             </StudySubjectLink>
           ))}
         </div>

@@ -17,6 +17,6 @@ export default function SettlementJourney() {
       <dl><div><dt>Broker quantity</dt><dd>{stage.quantity.toLocaleString("en-US")}</dd></div><div><dt>Allocated quantity</dt><dd>{stage.allocation_total.toLocaleString("en-US")}</dd></div><div><dt>Available cash</dt><dd>{new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(stage.cash_cents/100)}</dd></div><div><dt>Available securities</dt><dd>{stage.securities.toLocaleString("en-US")}</dd></div></dl>
     </div>
     <p className="failure-small">After settlement, a supplied synthetic statement reconciled as <strong>{capture.reconciliation.status}</strong>. This capture uses fictional records, a weekday-only calendar, and trade-scoped balances.</p>
-    <a className="failure-inline-link" href="/evidence/settlement-journey.json" download>Download the recorded lifecycle evidence ↗</a>
+    <a className="failure-inline-link" href="/evidence/settlement-journey.json" download>Download the recorded lifecycle evidence · JSON ⤓</a>
   </section>;
 }

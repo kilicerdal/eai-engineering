@@ -103,7 +103,7 @@ export default function AIPhilosophy({children}: {children: React.ReactNode}) {
               <text x="560" y="80">FIG. 01 / QA</text><text x="71" y="440">CHECKOUT RETRY   /   SYNTHETIC CASE</text><text x="566" y="440">TEST DESIGN</text>
             </g>
           </svg>
-          <figcaption><Link href="/engineering/order-once#evidence">Inspect the recorded test ↗</Link></figcaption>
+          <figcaption><Link href="/engineering/order-once#evidence">Inspect the recorded test →</Link></figcaption>
         </figure><div className="heritage-row-content"><div className="bio-copy"><p className="eyebrow">ABOUT eAI</p><h3>What counts as evidence?</h3><p>A passing checkout request can still create a duplicate order. Each case starts with a promise to a customer, then follows the records that show whether the system kept it.</p>{children}</div></div></div></div><div className="atlas-artwork-entry" id="explore-ai-atlas"><HeritageRow scene="city-in-the-drips" caption="The City in the Drips · Painted gestures become connected systems" imageWidth={1024} imageHeight={1536} reverse><details open className="main-architecture-toggle"><summary>Explore the AI Systems Atlas</summary>
       <section className="atlas" aria-labelledby="ai-atlas-title">
         <div className="atlas-head"><div><h3 id="ai-atlas-title">Intelligence, connected.</h3></div><small>CONCEPTUAL ARCHITECTURE<br />RETRIEVE / REASON / ACT / VERIFY</small></div>

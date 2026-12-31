@@ -1,0 +1,65 @@
+"use client";
+
+import {createContext, useContext, useState, type ReactNode} from "react";
+import Link from "next/link";
+import {releasePath} from "@/lib/release-intelligence";
+
+// Reveal only within this case. No decision is sent to the server or saved in storage.
+const Reveal = createContext<[boolean, (visible:boolean)=>void]>([false,()=>{}]);
+
+export function ReleaseSession({children}:{children:ReactNode}) {
+  const state = useState(false);
+  return <Reveal.Provider value={state}>{children}</Reveal.Provider>;
+}
+
+export const useReleaseReveal = () => useContext(Reveal)[1];
+
+const setup = [
+  ["2", "Tests passed", "decision"],
+  ["$1.05", "Untested price", "decision"],
+  ["10%", "Rebate", "decision"],
+];
+
+const metrics = [
+  ["10,001", "Prices tested", "penny"],
+  ["500", "Mismatches", "sweep"],
+  ["0", "Left after fix", "evidence"],
+];
+
+export function RebateStudy({ cover = false }: { cover?: boolean }) {
+  const [visible,reveal]=useContext(Reveal);
+  return (
+    <nav className={cover ? "edition-stats ri-study" : "sweep ri-study"} aria-label="Synthetic rebate results">
+      <span className="edition-label">Synthetic rebate study<br/>
+        <button type="button" aria-pressed={visible} onClick={()=>reveal(!visible)}>
+          {visible?"Review the inputs":"See results now"}
+        </button>
+      </span>
+      {(visible?metrics:setup).map(([value, label, id]) => {
+        const reading = <><strong>{value}</strong>{label}</>;
+        return cover
+          ? <a key={label} href={"#" + id}>{reading}</a>
+          : <Link key={label} href={releasePath + "#" + id}>{reading}</Link>;
+      })}
+    </nav>
+  );
+}
+
+const verdicts = [
+  ["Ship it", "The customer loses a penny. The same error affects 500 of 10,001 prices."],
+  ["Hold for review", "A test for 11¢ catches the error. The fix clears all 500 mismatches."],
+];
+
+
+export function Verdicts() {
+  const reveal=useReleaseReveal();
+  return <div className="release-call">
+    {verdicts.map(([choice,explanation])=>(
+      <details name="verdict" key={choice} onToggle={e=>{if(e.currentTarget.open) reveal(true);}}>
+        <summary>{choice}</summary>
+        <p><strong>10¢ paid　/　11¢ owed</strong>{explanation}</p>
+      </details>
+    ))}
+    <p><strong>Two tests passed</strong>They checked $1.04 and $1.06. Would you ship this change?</p>
+  </div>;
+}

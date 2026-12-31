@@ -135,7 +135,7 @@ test('homepage section links support keyboard jumps without legacy route redirec
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Homepage sections' });
-  for (const [name, id] of [['Projects', 'project-work'], ['Learning', 'learning'], ['Solve & explore', 'artwork'], ['Contact', 'contact']]) {
+  for (const [name, id] of [['Release Intelligence', 'project-work'], ['Selected work', 'engineering'], ['Learning', 'learning'], ['Solve & explore', 'artwork'], ['Contact', 'contact']]) {
     await navigation.getByRole('link', { name, exact: true }).focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`/#${id}$`));
@@ -215,6 +215,11 @@ test("project index preserves open studies, links and screenshot controls", asyn
   await expect(works.locator(".ek-plate:visible")).toHaveCount(0);
   await expect(works.locator(".case-title h3 a:visible")).toHaveCount(4);
   await expect(works.locator(".quiet-screenshot-trigger:visible")).toHaveCount(4);
+  await expect(works.locator(".capture-crop:visible")).toHaveCount(0);
+  await expect(works.locator(".project-result strong:visible")).toHaveCount(4);
+  const collapsedHeights = await works.filter({hasNot: page.locator('details[open]')}).evaluateAll(rows => rows.map(el => el.getBoundingClientRect().height));
+  expect(collapsedHeights.length).toBe(3);
+  expect(Math.max(...collapsedHeights)).toBeLessThan(145);
   await expect(works.first().locator("dl")).toBeVisible();
   await index.press("ArrowLeft");
   await expect(works.locator(".ek-plate:visible")).toHaveCount(4);
@@ -277,24 +282,38 @@ test("the replay compares both retries and announces the selected result", async
   await page.goto("/#recorded-replay");
   const replay = page.locator("#recorded-replay");
   await expect(replay.getByRole("row", { name: /Retry status/ }).getByRole("cell")).toHaveText(["200", "201"]);
-  await expect(replay.getByRole("row", { name: /Order ID/ }).getByRole("cell")).toHaveText(["Same", "Changed"]);
+  await expect(replay.getByRole("heading", {name: "What did the database keep?"})).toBeVisible();
+  await expect(replay.getByRole("row", { name: /sameOrder/ }).getByRole("cell")).toHaveText(["true", "false"]);
+  await expect(replay.getByRole("row", { name: /Orders saved/ }).getByRole("cell")).toHaveText(["1", "Not run"]);
+  await expect(replay.getByRole("row", { name: /Stock check/ }).getByRole("cell")).toHaveText(["Matched", "Not run"]);
+  await expect(replay.getByRole("row", { name: /Cart items/ }).getByRole("cell")).toHaveText(["0", "Not run"]);
+  await expect(replay.getByRole("link", {name: "Download JSON"})).toHaveAttribute("href", "/evidence/order-once.json");
+  const first = replay.getByRole("row", {name:/First status/});
   for (const [button, result] of [["Injected defect", "A second order was created."], ["Healthy control", "The original order was returned."]]) {
     const toggle = replay.getByRole("button", { name: button });
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await expect(replay.locator('[aria-live="polite"] h3')).toHaveText(result);
+    const selected = button === "Injected defect" ? 1 : 0;
+    await expect(first.getByRole("cell")).toHaveText(["201", "201"]);
+    await expect(first.getByRole("cell").nth(selected)).toHaveCSS("box-shadow", "none");
+    for (const row of await replay.locator(".retry-change").all()) {
+      await expect(row.getByRole("cell").nth(selected)).not.toHaveCSS("box-shadow", "none");
+      await expect(row.getByRole("cell").nth(1-selected)).toHaveCSS("box-shadow", "none");
+    }
   }
 });
 
 test("the homepage rebate demonstration can be repaired and replayed", async ({ page }) => {
   await page.goto("/#rebate-bench");
   const bench = page.getByRole("region", { name: "Simulate the rounding repair" });
-  const reading = bench.getByRole("status");
+  const reading = bench.locator(".price-comparison");
   await expect(reading).toContainText("10¢ paid on $1.05");
   await expect(reading).toContainText("500 prices");
   await bench.getByRole("button", { name: "Apply repair" }).click();
   await expect(reading).toContainText("11¢ paid on $1.05");
-  await expect(reading).toContainText("fixed all 500 underpayments");
+  await expect(bench.getByRole("status")).toContainText("fixed all 500 underpayments");
+  await expect(bench.locator(".price-proof b")).toHaveText(["10¢","11¢","0"]);
   const undo = bench.getByRole("button", { name: "Undo repair" });
   await undo.press("Enter");
   await expect(reading).toContainText("10¢ paid on $1.05");
@@ -323,9 +342,13 @@ test("inspect each affected price by pointer or keyboard without changing the re
   await page.goto("/#rebate-bench");
   const bench = page.locator("#rebate-bench");
   const grid = bench.getByRole("slider", { name: "Inspect affected price" });
-  const reading = bench.getByRole("status");
+  const reading = bench.locator(".price-comparison");
   await expect(grid).toHaveAttribute("aria-valuenow", "6");
   await expect(bench.locator(".beam-price text")).toHaveText("10.5¢");
+  await bench.getByRole("spinbutton", { name: "Go to price" }).fill("212");
+  await bench.getByRole("button", {name:"Go", exact:true}).click();
+  await expect(grid).toBeFocused();
+  await expect(grid).toHaveAttribute("aria-valuetext", /price 212 of 500, .* paid, .* owed/);
   await grid.press("Home");
   await expect(reading).toContainText("0¢ paid on $0.05");
   await expect(bench.getByRole("button", { name: "Previous affected price" })).toBeDisabled();
@@ -363,4 +386,72 @@ test("the sundial, slider and recorded checkout table share a single selection",
   await slide.press("ArrowRight");
   await expect(arc).toBeVisible();
   await expect(page.locator("#recorded-replay [aria-live]")).toContainText("Retry status 201");
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    const action = (await page.locator(".arc-switch").boundingBox())!;
+    const caption = (await page.locator("#checkout-replay figcaption").boundingBox())!;
+    const order = (await arc.boundingBox())!;
+    expect(action.y + action.height + 12).toBeLessThanOrEqual(caption.y);
+    expect(order.y + order.height).toBeLessThan(action.y);
+  }
+});
+
+test("project navigation exposes the same destinations and dismisses with Escape", async ({ page }) => {
+  await page.goto(route);
+  const mast = page.locator(".project-mast");
+  await expect(mast).toHaveCount(1);
+  if (page.viewportSize()!.width > 760) {
+    await expect(mast).toBeHidden();
+    return;
+  }
+  const menu = mast.getByRole("button", { name: "Menu" });
+  const links = mast.getByRole("navigation", { name: "Main navigation" });
+  await expect(mast.getByRole("link", { name: /dAI Learning Studio/ })).toHaveAttribute("href", "/study");
+  await menu.press("Enter");
+  await expect(links).toBeVisible();
+  await expect(links.getByRole("link", { name: "Projects", exact: true })).toHaveAttribute("href", "/engineering/projects");
+  await expect(links.getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(links).toBeHidden();
+});
+
+test("quiet artwork reclaims the foundry space and motion preferences stop the lighting", async ({ page }) => {
+  await page.goto("/");
+  const workshop = page.locator(".foundry-stage");
+  await expect(workshop).toBeVisible();
+  await page.locator("#settings-toggle").click();
+  await page.locator("#site-settings .learning-comfort > summary").click();
+  await page.getByLabel("Quiet artwork").check();
+  await page.getByLabel("Reduce decorative motion").check();
+  await expect(workshop).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("data-decorative-motion", "reduced");
+  await page.getByLabel("Quiet artwork").uncheck();
+  await expect(workshop).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-decorative-motion", "reduced");
+  await page.mouse.move(180, 220);
+  await expect.poll(() => page.locator(".atlas-hero").evaluate(hero => ({
+    active: hero.getAnimations({subtree:true}).filter(a => a.playState === "running").length,
+    light: (hero as HTMLElement).style.getPropertyValue("--light-x"),
+  }))).toEqual({ active: 0, light: "" });
+});
+test("recorded case screens expand at their native width within the page", async ({page}) => {
+  for (const [slug, selector] of [["settlementlab", "#console"], ["agent-reliability-lab", ".lab-preview"]]) {
+    await page.goto("/engineering/" + slug);
+    const screen = page.locator(selector + " .study-capture");
+    const actualSize = screen.getByRole("checkbox", {name:"Actual size"});
+    const image = screen.getByRole("img");
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((node:HTMLImageElement) => node.decode());
+    await expect(screen.getByRole("link")).toHaveAttribute("href", (await image.getAttribute("src"))!);
+    await actualSize.focus();
+    await page.keyboard.press("Space");
+    await expect(actualSize).toBeChecked();
+    expect(await image.evaluate((node:HTMLImageElement) => node.clientWidth === node.naturalWidth)).toBe(true);
+    expect(await screen.getByRole("region").evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await actualSize.uncheck();
+    expect(await screen.getByRole("region").evaluate(node => node.scrollWidth === node.clientWidth)).toBe(true);
+  }
 });

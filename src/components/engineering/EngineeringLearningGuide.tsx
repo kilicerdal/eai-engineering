@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import StageIcon from "./StageIcon";
 import { searchStudio } from "@/lib/engineering-search";
 
 type Route = {
@@ -223,20 +224,19 @@ export default function EngineeringLearningGuide() {
     <section className="studio-guide" id="start-here" aria-labelledby="studio-guide-title">
       <div className="studio-guide-heading">
         <div>
-          <p className="atlas-eyebrow">START HERE / LEARN THE WORK</p>
+          <p className="atlas-eyebrow">STUDIO GUIDE</p>
           <h2 id="studio-guide-title">Find a useful route through the Studio.</h2>
-          <p>Choose a goal, search projects and concepts, or follow a short project path. These routes use the existing cases and tools.</p>
+          <p>Search by topic or choose a route based on your work.</p>
         </div>
         <Link className="studio-guide-tour" href="/engineering/tour">Open the five-minute tour →</Link>
       </div>
 
       <div className="studio-guide-grid">
-        <section className="studio-guide-search" aria-labelledby="studio-search-title">
-          <h3 id="studio-search-title">Search projects, tools, and concepts</h3>
-          <label htmlFor="studio-search">Search the Engineering Studio</label>
+        <section className="studio-guide-search" aria-label="Project, tool and glossary search">
+          <h3 id="studio-search-title"><label htmlFor="studio-search">Search the Engineering Studio</label></h3>
           <input id="studio-search" type="search" maxLength={120} value={query} onChange={(event) => {setExpanded(false);setQuery(event.target.value);}} placeholder="Try “retry”, “approval”, or “AI”" aria-describedby="studio-search-help studio-search-status" />
-          <p id="studio-search-help">Search titles, project skills, and definitions. Words can appear in any order.</p>
-          <p className="studio-guide-status" id="studio-search-status" role="status" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length === 1 ? "result" : "results"}${filtered.length > 8 && !expanded ? " · showing the first eight" : ""}` : "Search when you have a question in mind."}</p>
+          <p id="studio-search-help">Find projects, tools and definitions. Words can appear in any order.</p>
+          <p className="studio-guide-status" id="studio-search-status" role="status" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length === 1 ? "result" : "results"}${filtered.length > 8 && !expanded ? " · showing the first eight" : ""}` : ""}</p>
           {query.trim() && filtered.length > 0 && <>{filtered.length > 8 && <button type="button" aria-expanded={expanded} aria-controls="studio-matches" onClick={()=>setExpanded(!expanded)}>{expanded ? "Show first eight" : `Show all ${filtered.length} results`}</button>}
           <ul id="studio-matches" className="studio-search-results">{(expanded ? filtered : filtered.slice(0, 8)).map((item) => <li key={`${item.type}-${item.title}`}><Link href={item.href} onClick={()=>{
             if(item.href.startsWith("#concept-")){
@@ -250,9 +250,11 @@ export default function EngineeringLearningGuide() {
         </section>
 
         <section className="studio-guide-roles" aria-labelledby="studio-role-title">
-          <h3 id="studio-role-title">Choose your starting point</h3>
-          <div className="studio-role-options" role="group" aria-label="Choose an Engineering Studio route">
-            {roles.map((item) => <button key={item.id} type="button" aria-pressed={activeRole === item.id} onClick={() => setActiveRole(item.id)}>{item.title}</button>)}
+          <div>
+            <h3 id="studio-role-title">Choose your starting point</h3>
+            <div className="studio-role-options" role="group" aria-label="Choose an Engineering Studio route">
+              {roles.map((item) => <button key={item.id} type="button" aria-pressed={activeRole === item.id} onClick={() => setActiveRole(item.id)}>{item.title}</button>)}
+            </div>
           </div>
           <div className="studio-role-result" aria-live="polite">
             <p>{role.description}</p>
@@ -268,13 +270,13 @@ export default function EngineeringLearningGuide() {
         <label>Choose a reading path <select value={path} onChange={event=>setPath(Number(event.target.value))}>{routes.map((route,index)=><option key={route.title} value={index}>{route.title}</option>)}</select></label>
         <div className="studio-route-grid" aria-live="polite">
           {routes.slice(path,path+1).map((route) => <article className="studio-route-card" key={route.title}>
-            <p className="studio-small-label">{route.group} · ABOUT {route.minutes} MINUTES</p>
+            <p className="studio-small-label"><StageIcon label={route.title}/>{route.group} · ABOUT {route.minutes} MINUTES</p>
             <h4><Link href={route.href}>{route.title}</Link></h4>
             <dl><div><dt>Learning outcome</dt><dd>{route.outcome}</dd></div><div><dt>Starting level</dt><dd>{route.level}</dd></div><div><dt>Before you begin</dt><dd>{route.prerequisites}</dd></div><div><dt>Skills in focus</dt><dd>{route.skills.join(" · ")}</dd></div></dl>
             <details><summary>Code-reading route</summary><ol>{route.codeMap.map((step) => <li key={step}>{step}</li>)}</ol>{route.sourceLinks?.length ? <ul className="studio-source-map">{route.sourceLinks.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a><span>{source.description}</span></li>)}</ul> : route.repo && <p><a href={route.repo} target="_blank" rel="noreferrer">Open public repository to follow the map ↗</a></p>}</details>
             <details><summary>Key terms · quick explanations</summary><ul className="studio-inline-glossary">{concepts.filter((concept) => route.skills.some((skill) => `${concept.term} ${concept.tags}`.toLowerCase().includes(skill.toLowerCase()) || skill.toLowerCase().includes(concept.term.toLowerCase().split(" ")[0]))).slice(0, 4).map((concept) => <li key={concept.id}><details><summary>{concept.term}</summary><p>{concept.text}</p><Link href={concept.href}>See the example in context →</Link></details></li>)}</ul><p>Open these definitions here; the example link is optional.</p></details>
             <details><summary>Try a short exercise</summary><p>{route.exercise}</p></details>
-            <div className="studio-route-actions"><Link href={route.href}>Open project →</Link>{route.exerciseHref && <Link href={route.exerciseHref}>Try a guided example →</Link>}<Link href="/engineering/problem">Start with your own question →</Link><button type="button" onClick={() => { downloadBrief(route); setMessage(`${route.title} practice brief downloaded.`); }}>Download practice brief ↓</button><button type="button" onClick={() => void copyExercise(route)}>Copy exercise prompt</button><button type="button" aria-label={`Copy a link to ${route.title}`} onClick={() => void copyLink(route.href)}>Copy project link</button></div>
+            <div className="studio-route-actions"><Link href={route.href}>Open project →</Link>{route.exerciseHref && <Link href={route.exerciseHref}>Try a guided example →</Link>}<Link href="/engineering/problem">Start with your own question →</Link><button type="button" onClick={() => { downloadBrief(route); setMessage(`${route.title} practice brief downloaded.`); }}>Download practice brief · MD ↓</button><button type="button" onClick={() => void copyExercise(route)}>Copy exercise prompt</button><button type="button" aria-label={`Copy a link to ${route.title}`} onClick={() => void copyLink(route.href)}>Copy project link</button></div>
           </article>)}
         </div>
         <p className="studio-guide-status" role="status" aria-live="polite">{message}</p>

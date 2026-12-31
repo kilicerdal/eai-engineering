@@ -64,13 +64,13 @@ test('four gallery investigations show the chosen evidence and retain each selec
   await page.goto('/#engineering');
   const works = page.locator('.main-project');
   const cases = [
-    ['Compare order IDs', 'HTTP 201 → 200', 'Duplicate fault', 'HTTP 201 → 201'],
+    ['Did the retry create another order?', 'HTTP 201 → 200', 'Duplicate fault', 'HTTP 201 → 201'],
     ['Replay the claim', 'HTTP 201 · 1 stored', 'Edit & retry', 'HTTP 409 · 1 stored'],
     ['Check both cash entries', '−$7736.04 / +$7736.04', 'Move 1¢ extra', '−$7736.05 / +$7736.05'],
     ['Compare the citations', '11 of 12 supported', 'Reuse evidence', '10 of 12 supported'],
   ];
   const outcomes = [
-    ['Same ID','New ID'],
+    ['Original order','Different order'],
     ['Lost','Withheld'],
     ['$7736.04','$7736.05'],
     ['11 of 12','10 of 12'],
@@ -83,15 +83,28 @@ test('four gallery investigations show the chosen evidence and retain each selec
     await expect(pair).toHaveCount(2);
     await expect(pair.last()).toHaveText(outcomes[i][0]);
     await expect(reading).toHaveText(initial);
+    if (!i) {
+      await expect(study.locator('.retry-verdict:visible')).toHaveText('Original order returned');
+      await expect(study.locator('.case-trial div:visible')).toContainText('sameOrder = true');
+    }
     await study.getByText(selection, {exact:true}).click();
     await expect(reading).toHaveText(next);
     await expect(pair.last()).toHaveText(outcomes[i][1]);
+    if (!i) {
+      await expect(study.locator('.retry-verdict:visible')).toHaveText('A different order was created.');
+      await expect(study.locator('.case-trial div:visible')).toContainText('sameOrder = false');
+    }
     await expect(study.getByRole('radio',{name:selection})).toBeChecked();
     if (i === 2) await expect(study.locator('.case-trial div:visible')).toContainText('Illustration');
   }
   await page.getByRole('radio',{name:'Gallery',exact:true}).press('ArrowRight');
-  for (const [i,[,,,next]] of cases.entries()) {
-    await expect(works.nth(i).locator('.case-trial strong:visible')).toHaveText(next);
+  await expect(works.last().locator('details')).toHaveAttribute('open','');
+  for (const [i,[,,choice,next]] of cases.entries()) {
+    const study = works.nth(i);
+    await study.locator('summary').press('Enter');
+    await expect(works.locator('details[open]')).toHaveCount(1);
+    await expect(study.locator('.case-trial strong:visible')).toHaveText(next);
+    await expect(study.getByRole('radio', {name:choice})).toBeChecked();
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
@@ -102,12 +115,17 @@ test('screenshot magnification supports keyboard panning and resets after closin
   await expect(windows).toHaveCount(4);
   for (const window of await windows.all()) {
     await expect(window).toHaveAccessibleName(/Enlarge screenshot/);
-    expect((await window.locator('img').boundingBox())!.width).toBeGreaterThan(90);
+    const crop = window.locator('.capture-crop');
+    const cropWidth = (await crop.boundingBox())!.width;
+    expect(cropWidth).toBeGreaterThan(90);
+    expect((await window.locator('img').boundingBox())!.width).toBeGreaterThan(cropWidth * 3);
+    await expect(window.locator('b')).toBeVisible();
   }
   const trigger = windows.first();
   await trigger.click();
   const dialog = page.getByRole('dialog');
   const zoom = dialog.getByRole('button',{name:'Zoom in'});
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/collection/playwright-case.webp');
   await zoom.click();
   const view = dialog.getByRole('region',{name:/Enlarged screenshot/});
   await expect.poll(()=>view.evaluate(e=>e.scrollWidth > e.clientWidth)).toBe(true);

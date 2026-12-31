@@ -1,0 +1,83 @@
+/* The two practice rooms share an entry, but keep separate plans and progress. */
+.dai .practice-opening{
+  --scene:url(/images/study/02-study-v1.webp);
+  padding:clamp(22px,3vw,48px) var(--edge);
+  background:linear-gradient(90deg,#061821f7,#061821be 48%,#06182111),var(--scene) right top/cover;
+  color:var(--cream);
+}
+.dai .practice-opening h1{
+  font:430 clamp(36px,4.2vw,66px)/1.04 var(--reading);
+  letter-spacing:-.035em;margin:16px 0;text-wrap:balance;
+}
+.practice-opening em,.practice-opening a{color:var(--brass)}
+.practice-opening p:not(.studio-eyebrow){max-width:52ch;font:16px/1.6 var(--interface)}
+.dai .practice-opening :is(div,nav){display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0}
+.practice-opening a{display:inline-flex;align-items:center;min-height:44px;font:500 15px var(--interface)}
+.practice-opening div a:first-child{background:var(--brass);color:var(--night);padding:0 16px;border-radius:4px}
+.dai .exam-practice-page{padding-top:0}
+.exam-practice-page .practice-opening{margin-inline:-5.555%;--scene:url(/images/study/04-observatory-v1.webp)}
+.exam-practice-page .exam-practice-scope{margin-top:16px}
+.exam-backup-import,.exam-practice-footer>*{max-width:100%;min-width:0}
+.dai #practice-lab{padding-top:0}
+#practice-lab :is(label,.text-xs){font-size:14px}
+#practice-lab ol h4{font:22px/1.25 var(--reading)}
+#practice-lab ol button{min-height:44px}
+#practice-lab h3,.exam-practice-page .exam-start-card h2{font:30px/1.15 var(--reading)}
+#practice-lab [aria-labelledby="learning-plan-heading"],.exam-practice-page .exam-start-card{
+  background:linear-gradient(125deg,#123638,#0a1b2a 76%);border-top:2px solid var(--brass);border-radius:2px;
+}
+@media(max-width:700px){.dai .practice-opening{background-image:linear-gradient(95deg,#041523f5,#0415239c),var(--scene)}}
+html[data-artwork-visibility=quiet] .dai .practice-opening{background-image:none}
+
+.dai #skill-coverage progress{margin-top:14px;display:block;width:100%;accent-color:var(--brass);height:10px}
+.dai #skill-coverage>div{align-items:start;gap:12px;margin-top:14px}
+.dai #skill-coverage article{padding:0 18px}
+#skill-coverage summary{padding:15px 0;cursor:pointer;color:var(--brass)}
+#skill-coverage summary strong{display:block;margin:6px 0;font:22px/1.2 var(--reading);color:var(--cream)}
+#skill-coverage summary span:last-child{font-size:14px;color:#bdcbd5}
+#skill-coverage p button{color:var(--brass);min-height:44px}
+
+.dai .study-pace{
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;
+ padding:12px 0;font:15px/1.45 var(--interface)
+}
+.study-pace>div{flex:1 1 180px}
+.study-pace a{color:var(--brass);align-content:center;min-height:44px}
+.dai .study-pace progress,#skill-coverage summary progress{display:block;width:100%;height:8px;margin:6px 0;accent-color:var(--brass)}
+.dai #practice-question,.practice-score{background:#0a1b2a;border:1px solid var(--rule);border-radius:2px}
+.practice-score{align-self:start;font:14px/1.45 var(--interface);padding:20px;color:#b8c7d2}
+.practice-score h3{margin-top:10px;color:var(--cream)}
+.practice-score dl{margin:18px 0}
+.practice-score dl div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:16px 0;border-block:1px solid var(--rule)}
+.practice-score dd{font:32px var(--reading);color:var(--brass)}
+.dai .exam-start-grid{margin:8px 0 18px}
+@media(max-width:700px){
+ .dai .study-pace{font-size:14px;gap:4px 12px}
+ .study-pace label,.exam-practice-page .study-pace>div{width:100%;flex-basis:100%}
+ #practice-lab .study-pace>div{flex-basis:110px}
+ #practice-lab #practice-question{padding:12px}
+ #practice-lab #practice-question-title{font:23px/1.3 var(--reading);margin-top:12px}
+ #practice-question select{min-height:44px}
+ #practice-question button{padding-inline:12px}
+ .dai .exam-start-card{padding:18px}
+ .dai .exam-start-card h2{margin:8px 0}
+ .study-pace label{display:flex;align-items:center;gap:8px}
+ .study-pace select{margin:0;width:0;flex:1;min-width:0}
+ .dai .practice-opening{padding-block:15px}
+ .dai .practice-opening h1{margin:8px 0}
+ .dai .practice-opening :is(div,nav){margin-top:10px}
+}
+
+.dai :is(.study-pace,#skill-coverage) progress{appearance:none;border:0;border-radius:4px;overflow:hidden;background:#425766}
+.dai :is(.study-pace,#skill-coverage) progress::-webkit-progress-bar{background:#425766}
+.dai :is(.study-pace,#skill-coverage) progress::-webkit-progress-value{background:var(--brass)}
+.dai :is(.study-pace,#skill-coverage) progress::-moz-progress-bar{background:var(--brass)}
+@media(max-width:600px){
+ .dai .exam-question-map{margin-top:0}
+ .dai .exam-question-map p{font-size:14px;line-height:1.45;margin:0 0 12px}
+ .dai .exam-question-map ol{grid-template-columns:repeat(auto-fit,minmax(89px,1fr));gap:6px}
+ .dai .exam-question-map button{font-size:14px;min-height:52px;padding:4px 2px;text-align:center;overflow-wrap:anywhere}
+}
+
+.study-pace .exam-resume{padding:10px 14px;color:var(--night);background:var(--brass);border-radius:4px}
+#practice-question fieldset[data-compact=true]{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -34,7 +34,9 @@ test('homepage canonical, profile data and route-specific sharing previews are s
 });
 
 test('recruiter overview offers three direct demos, source repositories and evidence anchors',async({page,request})=>{
- await page.goto('/engineering/tour');const cards=page.locator('.tour-review-grid article');await expect(cards).toHaveCount(3);
+ await page.goto('/engineering/tour');await expect(page.locator('.tour-review-grid')).toBeHidden();
+ await page.getByText('Preview all three projects',{exact:true}).click();
+ const cards=page.locator('.tour-review-grid article');await expect(cards).toHaveCount(3);
  for(let i=0;i<3;i++){
   const card=cards.nth(i);await expect(card.getByRole('link',{name:'Source ↗',exact:true})).toHaveAttribute('href',/^https:\/\/github.com\/kilicerdal\//);
   const evidence=await card.getByRole('link',{name:'Evidence →',exact:true}).getAttribute('href');expect(evidence).toMatch(/#evidence$/);
@@ -47,7 +49,15 @@ test('skip link stays on homepage and mobile menu returns focus on Escape',async
  await page.goto('/');const skip=page.getByRole('link',{name:'Skip to main content',exact:true});await skip.focus();await skip.press('Enter');await expect(page.locator('#hero-title')).toBeFocused();await expect(page).toHaveURL(/\/#hero-title$/);
  if(info.project.name==='mobile'){
   const menu=page.getByRole('button',{name:/^Menu/});await menu.focus();await menu.press('ArrowDown');await expect(menu).toHaveAttribute('aria-expanded','true');await expect(page.locator('#atlas-nav a').first()).toBeFocused();await page.keyboard.press('Escape');await expect(menu).toBeFocused();await expect(menu).toHaveAttribute('aria-expanded','false');
-  await menu.click();await page.locator('.home-jump-nav').click({position:{x:5,y:20}});await expect(menu).toHaveAttribute('aria-expanded','false');
+  await menu.click();
+  const nav=page.locator('#atlas-nav');
+  await expect(nav).toBeVisible();
+  // Tap the exposed page below the open index. Its links can now cover the jump navigation.
+  const bottom=await nav.evaluate(el=>el.getBoundingClientRect().bottom);
+  expect(bottom+8).toBeLessThan(page.viewportSize()!.height);
+  await page.touchscreen.tap(5,bottom+8);
+  await expect(menu).toHaveAttribute('aria-expanded','false');
+  await expect(page).toHaveURL(/\/#hero-title$/);
  }
 });
 
@@ -128,6 +138,7 @@ test('the directory and guided tour use the same artwork for each project', asyn
   await expect(gallery.locator('h2')).toHaveText('SettlementLab');
 
   await page.goto('/engineering/tour');
+  await page.getByText('Preview all three projects',{exact:true}).click();
   const cards = page.locator('.tour-review-grid article');
   await expect(cards).toHaveCount(3);
   for (const card of await cards.all()) {
@@ -157,7 +168,8 @@ test('the chapter picker keeps focus and scroll targets clear of the floating he
   await page.keyboard.press('Enter');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#engineering')).toBeFocused();
-  await expect(menu).toHaveAccessibleName(/Menu Cases/);
+  await expect(menu).toHaveAccessibleName('Menu');
+  await expect(menu).toHaveAccessibleDescription('Current section · Cases');
   expect(await page.evaluate(() => document.querySelector('#engineering')!.getBoundingClientRect().top >=
     document.querySelector('.atlas-header')!.getBoundingClientRect().bottom)).toBe(true);
 
@@ -206,14 +218,16 @@ test('the foundry and chapter previews fit portrait, landscape, tablet and wide 
   }
 });
 
-test('bronze masks track the image crop and respect the motion preference', async ({page, isMobile}) => {
+test('bronze masks track the image crop and respect the motion preference', async ({page, isMobile, hasTouch}) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
   const hero=page.locator('.atlas-hero');
   const glints=hero.locator('.foundry-light rect');
   await expect(glints).toHaveCount(3);
   await expect(glints.first()).toHaveCSS('animation-name','polish');
-  const sizes=isMobile ? [[390,844],[667,375]] : [[1440,900],[820,1180]];
+  // Firefox emulates touch and a narrow viewport without WebKit's isMobile flag.
+  const touch = isMobile || hasTouch;
+  const sizes=touch ? [[390,844],[667,375]] : [[1440,900],[820,1180]];
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height});
     await page.evaluate(()=>document.fonts.ready);
@@ -230,7 +244,11 @@ test('bronze masks track the image crop and respect the motion preference', asyn
     });
     expect(offset, 'letter highlight registration at '+width).toBeLessThan(1);
   }
-  if(!isMobile){
+  if(touch){
+    await hero.dispatchEvent("pointermove", {pointerType:"touch", clientX:515, clientY:160});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+    expect(await hero.evaluate(el=>getComputedStyle(el).getPropertyValue("--glint"))).toBe("");
+  }else{
     await hero.hover({position:{x:580,y:240}});
     await expect.poll(()=>hero.evaluate(el=>Number(getComputedStyle(el).getPropertyValue('--glint')))).toBeGreaterThan(0);
   }
@@ -255,4 +273,132 @@ test('the release decision, evidence and controls are legible on narrow screens'
   expect(Math.abs(plate!.y+plate!.height-(await page.locator('.sweep').boundingBox())!.y)).toBeLessThan(1);
   await expect(page.locator('.ek-routes svg')).toHaveCount(3);
   await expect(page.locator('#contact .contact-desk-topics svg')).toHaveCount(3);
+});
+
+test('clearing project filters restores every result and focuses search', async ({ page }) => {
+  await page.goto('/engineering/projects');
+  const search = page.getByRole('searchbox', { name: 'Search projects' });
+  const results = page.locator('.main-directory article');
+  const categories = page.getByRole('group', { name: 'Project category' });
+  const all = categories.getByRole('button', { name: 'All', exact: true });
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  const total = await results.count();
+  await categories.getByRole('button', { name: 'Healthcare' }).click();
+  await search.fill('health');
+  await expect(all).toHaveAttribute('aria-pressed', 'false');
+  const reset = page.getByRole('button', { name: 'Clear filters', exact: true });
+  await reset.focus();
+  await page.keyboard.press('Enter');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('');
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(results).toHaveCount(total);
+  await expect(reset).toBeHidden();
+});
+
+test('each tour stop shows its own artwork and Back restores the prior image', async ({ page }) => {
+  await page.goto('/engineering/tour');
+  const stop = page.locator('#tour-current-stop');
+  const plate = stop.locator('.tour-plate img');
+  const images = new Set<string>();
+  for (let i = 1; i <= 5; i++) {
+    if (i > 1) await stop.getByRole('button', { name: /Next stop/ }).click();
+    await expect(stop.getByRole('status')).toContainText('Stop ' + i + ' of 5');
+    await expect(plate).toBeVisible();
+    images.add(await plate.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return image.currentSrc;
+    }));
+  }
+  expect(images.size).toBe(5);
+  await page.goBack();
+  await expect(stop.getByRole('status')).toContainText('Stop 4 of 5');
+  await expect(plate).toHaveJSProperty('currentSrc', [...images][3]);
+});
+
+test('project search matches card text and survives a visit to a project', async ({page}) => {
+  await page.goto('/engineering/projects');
+  await page.getByRole('button',{name:'Healthcare',exact:true}).click();
+  const search = page.getByRole('searchbox',{name:'Search projects'});
+  await search.fill('payment rule');
+  const result = page.locator('.main-directory article');
+  await expect(result).toHaveCount(1);
+  await result.getByRole('link',{name:'Healthcare Quality Lab'}).click();
+  await expect(page).toHaveURL(/private-lab/);
+  await page.goBack();
+  await expect(search).toHaveValue('payment rule');
+  await page.reload();
+  await expect(page.getByRole('button',{name:'Healthcare',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(result).toHaveCount(1);
+  await expect(result).toContainText('payment rule');
+});
+
+test('a cross-room topic links public collections and closes by keyboard', async ({page}) => {
+  const requests:string[]=[];
+  page.on('request',request=>requests.push(request.url()));
+  await page.goto('/study');
+  const open = page.getByRole('button',{name:/Search across rooms/});
+  await open.click();
+  const dialog=page.getByRole('dialog',{name:'Across the Studio'});
+  await dialog.getByRole('button',{name:'Light',exact:true}).click();
+  for(const href of ['/study/art/painting/monet-01','/study/reading/5230','/study/curiosity/discoveries/photoelectric-effect','/study/nobel/1921-einstein']){
+    await expect(dialog.locator('a[href="'+href+'"]')).toBeVisible();
+  }
+  const search=dialog.getByRole('searchbox');
+  await expect(search).toBeFocused();
+  const paintings=dialog.locator("section").filter({hasText:"Impression, Sunrise"});
+  const more=paintings.getByRole("button",{name:/Show more/});
+  await more.press("Enter");
+  await expect(paintings.getByRole("link").nth(3)).toBeFocused();
+  await search.fill('draft-private-test-7318');
+  await expect(dialog.getByRole('status')).toContainText('No matches');
+  await search.fill('cEzanne');
+  await expect(dialog.getByRole('link',{name:/Paul Cézanne/}).first()).toBeVisible();
+  expect(requests.some(url=>url.includes('draft-private-test-7318'))).toBe(false);
+  await search.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+test('changing studio focus view keeps a keyboard route back to the menu',async ({page})=>{
+  await page.goto('/study');
+  const menu=page.locator('#study-menu-toggle');
+  const more=page.locator('#study-more-toggle');
+  if(await menu.isVisible()) await menu.click();
+  await more.click();
+  const focus=page.getByRole('button',{name:'Focus view',exact:true});
+  await expect(focus).toBeEnabled();
+  await focus.press('Enter');
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute('aria-expanded','false');
+  await menu.press('Enter');
+  await expect(more).toBeVisible();
+});
+
+test('a browser history write limit leaves project filtering usable',async ({page})=>{
+  await page.goto('/engineering/projects');
+  const search=page.getByRole('searchbox',{name:'Search projects'});
+  // First establish a working filter before simulating a browser write limit.
+  // This also allows WebKit to finish installing the app router's history hooks.
+  const healthcare=page.getByRole('button',{name:'Healthcare',exact:true});
+  await healthcare.click();
+  await expect(healthcare).toHaveAttribute('aria-pressed','true');
+  await expect(page).toHaveURL(/#category=Healthcare/);
+  await page.evaluate(()=>{
+    const original=history.replaceState.bind(history);
+    history.replaceState=(state,title,url)=>{
+      if(state===null && String(url).startsWith('/engineering/projects')){
+        document.documentElement.dataset.filterBlocked='yes';
+        throw new DOMException('Too many writes','SecurityError');
+      }
+      original(state,title,url);
+    };
+  });
+  await search.fill('payment rule');
+  await expect(page.locator('html')).toHaveAttribute('data-filter-blocked','yes');
+  await expect(search).toHaveValue('payment rule');
+  await expect(page.locator('.main-directory article')).toHaveCount(1);
+  await page.getByRole('button',{name:'Clear filters',exact:true}).click();
+  await expect(search).toHaveValue('');
+  await expect(page.locator('.main-directory article')).toHaveCount(7);
 });

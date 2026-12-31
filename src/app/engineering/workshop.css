@@ -9,17 +9,20 @@ main .project-cover a:first-of-type{
 }
 main .cover-type a+a{text-decoration:underline;text-underline-offset:5px}
 .project-cover .edition-art>button{border:1px solid #efcd904f}
-.design-cover{
- position:relative;margin-bottom:2rem;padding:6vw 4vw;background:linear-gradient(90deg,#05121bfd,#05121bb8 48%,transparent),
- url(/images/engineering/studio-computational-landscape-v1.webp) center/cover
-}
-.design-cover h1{max-width:13ch}
+.design-cover{margin-bottom:2rem}
+.design-cover h1{max-width:17ch}
+.design-cover img,.lab-hero-grid img{width:100%;height:auto;box-shadow:0 20px 50px #01091166}
 .design-cover .atlas-eyebrow{text-transform:uppercase;font-family:Plex,monospace;letter-spacing:.06em;text-wrap:balance}
 .design-cover~.evidence-receipt{padding:1rem;margin-block:1rem}
 .engineering-collection .studio-page-header{max-width:none}
 .engineering-collection .studio-page-header .atlas-brand{gap:10px}
 .engineering-collection .studio-page-header .atlas-brand:before{font-size:30px}
 .design-cover em{color:#a5ded9}
+.design-cover~p a{text-decoration:underline}
+.design-cover~.main-private-example{margin-block:1.25rem}
+.main-section .design-cover~h2{margin-top:2.5rem}
+.design-cover~a,.design-cover~p a:only-child{display:inline-block;padding-block:.65rem}
+.lab-hero .lab-hero-grid .lab-small{margin-top:12px;font-size:14px}
 .investigation-page .lab-hero h1 em{font-style:italic}
 .investigation-page .lab-hero .lab-kicker{font:13px Plex,monospace}
 main a.project-turn{
@@ -33,7 +36,7 @@ main a.project-turn{
 main .project-turn:is(:focus-visible,:hover){color:#ffcf8c;outline-offset:-6px}
 @media(max-width:700px){
  .project-turn img{aspect-ratio:1;object-position:80% center}
- .design-cover{background-position:70% center}
+
 }
 
 /* Laboratory notebooks and instrument panels. */
@@ -61,3 +64,19 @@ main.ri-page .edition-cover{
 .edition-stats a:last-child strong{color:#aff1d5}
 .ri-page .ri-body tr:has(.ri-fail){background:#843e2d66}
 .ri-body .ri-fail{font-weight:600}
+
+/* One project exit with shared tools kept below the reading path. */
+main footer.project-end{display:block;margin:0;padding:0;border:0;background:#071317;color:#e9d7bf}
+main .project-end>nav{
+ display:flex;gap:2px 24px;flex-wrap:wrap;padding:12px 5%;align-items:center;
+ border-bottom:1px solid #fae0b62e
+}
+main .project-end>nav a{display:flex;align-items:center;color:#ffdaaa;min-height:44px;font:15px Inter,Arial,sans-serif}
+.project-end>nav a:last-child{margin-left:auto}
+main .project-end .site-companion{padding:16px 5% 24px;background:transparent;border:0}
+main .project-end .companion-main{gap:4px 24px;max-width:none;margin:0}
+main .project-end .companion-main :is(a,button,summary){font:14px/1.4 Inter,Arial,sans-serif;min-height:44px}
+.retry-notes{margin-inline:auto;width:min(89%,1400px);border-block:1px solid #f0ce8c40}
+.retry-notes summary{cursor:pointer;color:#ffcf87;padding:20px 0}
+.retry-notes :is(.failure-provenance,.failure-brief){margin:0;max-width:none;width:100%}
+#predict .failure-diagram{margin-top:20px}

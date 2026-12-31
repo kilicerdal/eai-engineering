@@ -648,12 +648,19 @@ test('tutor keeps the reading position when another part of a long reply arrives
   await expect.poll(readingPosition).toBeLessThan(40);
 });
 
-test('study shortcuts close the expanded menu and retain keyboard focus', async ({page}) => {
+test('phone navigation has a single link per destination, closes and retains keyboard focus', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/study#my-learning');
   const menu=page.locator('#study-menu-toggle');
   await menu.click();
-  await page.locator('.studio-mobile-shortcuts').getByRole('link',{name:'Read',exact:true}).click();
+  const nav=page.getByRole('navigation',{name:'Study navigation',exact:true});
+  await nav.locator('summary').click();
+  const hrefs=await nav.locator('a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+  expect(hrefs).toEqual(expect.arrayContaining(['/start','/study/reading','/study/certifications']));
+  await page.keyboard.press('Escape');
+  await expect(nav.locator('summary')).toBeFocused();
+  await nav.getByRole('link',{name:'Reading Room',exact:true}).click();
   await expect(page).toHaveURL(/\/study\/reading$/);
   const currentMenu=page.locator('#study-menu-toggle:visible');
   await expect(currentMenu).toHaveAttribute('aria-expanded','false');
@@ -1361,4 +1368,49 @@ test('sample lesson moves keyboard focus to checked feedback and back to the fir
   const first=page.getByRole('group',{name:'First attempt'}).getByRole('radio').first();
   await expect(first).toBeFocused();
   await expect(first).not.toBeChecked();
+});
+
+test('room orientation fits narrow phones and keeps a direct path home',async({page})=>{
+ if(page.viewportSize()!.width<=390)await page.setViewportSize({width:320,height:690});
+ await page.goto('/study/certifications');
+ const orientation=page.getByRole('complementary',{name:'Room orientation'});
+ await expect(orientation).toHaveCount(1);
+ await expect(orientation.getByRole('link',{name:'Saved work'})).toHaveAttribute('href','/your-space');
+ const guide=orientation.locator('summary');
+ await guide.press('Enter');
+ await expect(orientation.locator('.room-guide-start')).toBeVisible();
+ await page.evaluate(()=>document.fonts.ready);
+ const overflow=await orientation.evaluate(el=>[el,...el.querySelectorAll('nav,details,.room-wayfinding-guide')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className));
+ expect(overflow).toEqual([]);
+ await guide.press('Enter');
+ await orientation.getByRole('link',{name:/Learning Studio/}).click();
+ await expect(page).toHaveURL(/\/study$/);
+ await expect(page.getByRole('heading',{level:1})).toBeVisible();
+});
+
+test('Studio skip bypasses both navigation rows and More lists distinct destinations',async({page})=>{
+ await page.goto('/study/glossary');
+ const menu=page.locator('#study-menu-toggle');
+ const primary=page.locator('#study-navigation-links');
+ const narrow=page.viewportSize()!.width<=1130;
+ if(narrow){
+  await expect(menu).toBeVisible();
+  await expect(primary).toBeHidden();
+ }else{
+  await expect(menu).toBeHidden();
+  await expect(primary).toBeVisible();
+  await primary.locator('summary').click();
+  const links=primary.locator('.studio-more-links a');
+  await expect(links.first()).toBeVisible();
+  const rows=await links.evaluateAll(items=>items.map(a=>a.getBoundingClientRect().top));
+  expect(new Set(rows).size).toBeGreaterThan(5);
+  expect(new Set(rows).size).toBe(rows.length);
+  await page.keyboard.press('Escape');
+  await expect(links.first()).toBeHidden();
+ }
+ const skip=page.locator('.studio-skip-link');
+ await skip.press('Enter');
+ await expect(page.locator('#study-main-content')).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(page.locator('.study-glossary-page :focus')).toHaveCount(1);
 });

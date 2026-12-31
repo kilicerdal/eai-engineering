@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, type ReactNode, type PointerEvent } from "react";
+import { useReleaseReveal } from "./ReleaseSession";
 import { rebate } from "@/lib/rebate";
 
 type BenchProps = {
@@ -11,6 +12,7 @@ type BenchProps = {
 };
 
 export default function RebateBench({ children, coin, prices, remaining }: BenchProps) {
+  const reveal = useReleaseReveal();
   const bench = useRef<HTMLElement>(null);
   useEffect(() => {
     const section = bench.current;
@@ -32,7 +34,11 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
   const paid = rebate(cents, repaired ? 2 : 1);
   const owed = Math.round(cents / 10);
   const last = prices.length - 1;
-  const select = (n:number) => setIndex(Math.min(last, Math.max(0, n)));
+  const [target, setTarget] = useState("");
+  const select = (n:number) => {
+    setIndex(Math.min(last, Math.max(0, n)));
+    setTarget("");
+  };
 
   // Column-major order. Five rows per column, with a gutter every 20 columns.
   function pick(e: PointerEvent<HTMLDivElement>) {
@@ -49,7 +55,7 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
   };
 
   return (
-    <section ref={bench} id="rebate-bench" className="rebate-bench" aria-label="Simulate the rounding repair" data-fixed={repaired}>
+    <section onClickCapture={()=>reveal(true)} onKeyDownCapture={e=>{if(e.key.startsWith("Arrow")) reveal(true);}} ref={bench} id="rebate-bench" className="rebate-bench" aria-label="Simulate the rounding repair" data-fixed={repaired}>
       <figure>
         <svg viewBox="0 0 600 245" aria-hidden="true" fill="none" strokeWidth=".8">
           {children}
@@ -71,7 +77,7 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
           <button type="button" aria-label="Previous affected price" disabled={index === 0} onClick={() => select(index - 1)}>−</button>
           <div className="price-grid" tabIndex={0} role="slider" aria-label="Inspect affected price"
             aria-valuemin={1} aria-valuemax={prices.length} aria-valuenow={index+1}
-            aria-valuetext={`${price}, price ${index+1} of ${prices.length}`}
+            aria-valuetext={`${price}, price ${index+1} of ${prices.length}, ${paid} cents paid, ${owed} owed`}
             onKeyDown={e => { if(Object.hasOwn(keys,e.key)) {e.preventDefault(); select(keys[e.key]);} }}
             onPointerDown={e => {
               if (!e.isPrimary || e.button !== 0) return;
@@ -96,14 +102,29 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
             <i style={{left:(Math.floor(index/5)+Math.floor(index/100)+.3)*100/104+'%',top:(index%5*20+9)+'%'}}/>
           </div>
           <button type="button" aria-label="Next affected price" disabled={index === last} onClick={() => select(index + 1)}>+</button>
-          <span>Drag to inspect · {index+1} of {prices.length} prices</span>
+          <form className="price-jump" onSubmit={event=>{
+            event.preventDefault();
+            select(Number(target)-1);
+            event.currentTarget.parentElement?.querySelector<HTMLElement>('[role=slider]')?.focus({preventScroll:true});
+          }}>
+            <label>Go to price <input type="number" inputMode="numeric" required min="1" max={prices.length}
+              value={target} placeholder={String(index+1)} onChange={e=>setTarget(e.target.value)}/></label>
+            <span>of {prices.length}</span>
+            <button type="submit">Go</button>
+            <strong>{price}</strong>
+          </form>
         </figcaption>
       </figure>
       <div className="bench-reading">
         <h3>The missing <em>cent.</em></h3>
-        <div role="status" aria-atomic="true">
+        <div className="price-comparison">
           <p><strong>{paid}¢</strong> paid on {price} <span>·</span> {owed}¢ owed</p>
-          <p>{repaired && remaining === 0 ? `Rounding half cents up fixed all ${prices.length} underpayments in this sample.` :
+          <div className="price-proof">
+            <span>Before <b>{rebate(cents,1)}¢</b></span>
+            <span>After repair <b>{rebate(cents,2)}¢</b></span>
+            <span>Underpaid prices <b>{repaired ? remaining : prices.length}</b></span>
+          </div>
+          <p role="status">{repaired && remaining === 0 ? `Rounding half cents up fixed all ${prices.length} underpayments in this sample.` :
             `Rounding ties to the nearest even cent paid too little at ${prices.length} prices.`}</p>
         </div>
         <div className="bench-controls">

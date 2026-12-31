@@ -1,21 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { studyAccountClient } from "@/lib/study-account";
+import { accountConfigured, studyAccountClient } from "@/lib/study-account";
 import { bindCloud, captureStudy, cloudBinding, pauseCloud, writeCloud } from "@/lib/study-cloud";
 import { snapshotSignature } from "@/lib/study-cloud-snapshot";
 export default function StudyCloudBridge() {
   const [message,setMessage]=useState("");
-  const [browserMessage,setBrowserMessage]=useState("Browser mode · Saving happens on this device. Account saving is optional.");
-  const [saveIssues,setSaveIssues]=useState<Record<string,boolean>>({});
   useEffect(()=>{
-    function saved(event:Event){const detail=(event as CustomEvent<{key:string;ok:boolean}>).detail;
-      if(!detail||typeof detail.key!=="string"||typeof detail.ok!=="boolean")return;
-      setSaveIssues(previous=>({...previous,[detail.key]:!detail.ok}));
-      setBrowserMessage(detail.ok?"Latest browser save confirmed.":"Browser saving needs attention. Copy your open answer before reloading.");
+    if(!accountConfigured)return;
+    function saved(){
       if(cloudBinding())setMessage("Account copy may have newer changes waiting to save.");
     }
-    function bindingChanged(){setMessage(cloudBinding()?"Account saving enabled · checking for changes every 30 seconds.":"Account saving is not active in this tab.");}
+    function bindingChanged(){setMessage(cloudBinding()?"Account saving enabled · checking for changes every 30 seconds.":"");}
     window.addEventListener("dai-browser-save",saved);window.addEventListener("dai-cloud-change",bindingChanged);
     queueMicrotask(bindingChanged);
     return()=>{window.removeEventListener("dai-browser-save",saved);window.removeEventListener("dai-cloud-change",bindingChanged);};
@@ -45,11 +41,9 @@ export default function StudyCloudBridge() {
     });
     return()=>{stopped=true;clearInterval(timer);subscription.unsubscribe();};
   },[]);
-  const needsAttention=Object.values(saveIssues).some(Boolean);
-  return <aside id="study-saving-status" className="studio-saving-panel" aria-label="Saving and recovery"><details open={needsAttention || undefined}>
-    <summary>{needsAttention?"Saving needs attention":"Saving and recovery"}</summary>
-    <div role="status"><p>{needsAttention?"Some browser changes could not be saved. Copy the affected open work before reloading; a later save in another section does not recover it.":browserMessage}</p><p>{message}</p></div>
-    <p>Account copies can lag behind your latest work. Local saving does not mean every open activity has an account copy.</p>
+  if(!message)return null;
+  return <aside className="studio-saving-panel" aria-label="Account copy">
+    <p role="status">{message}</p>
     <Link href="/study/account">Manage account copies and download a saved backup →</Link>
-  </details></aside>;
+  </aside>;
 }

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import {useEffect,useState,type MouseEvent} from 'react';
 
-const sections=[['project-work','Projects'],['learning','Learning'],['artwork','Solve & explore'],['contact','Contact']];
+const sections=[['project-work','Release Intelligence'],['engineering','Selected work'],['learning','Learning'],['artwork','Solve & explore'],['contact','Contact']];
 
 export default function HomeJumpNav(){
  const [active,setActive]=useState('');
@@ -30,5 +30,5 @@ export default function HomeJumpNav(){
    target.focus({preventScroll:true});
   });
  }
- return <nav className="home-jump-nav" aria-label="Homepage sections" onClick={focusTarget}><span>Jump to</span>{sections.map(([id,label])=><Link key={id} href={`#${id}`} aria-current={active===id?'location':undefined}>{label}</Link>)}</nav>;
+ return <nav className="home-jump-nav" aria-label="Homepage sections" onClick={focusTarget}><span>Jump to</span>{sections.map(([id,label])=><Link key={id} href={`#${id}`} aria-current={active===id?'location':undefined}>{label}</Link>)}<Link href="/engineering/projects">Projects</Link></nav>;
 }

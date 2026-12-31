@@ -1,4 +1,14 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../") theme(inline);
+
+/* These standalone words occur in lesson content. Only the large shadow is used,
+   and it needs no composable ring or filter variables. */
+@source not inline("transform blur filter sepia shadow ring shadow-2xl container");
+@layer utilities {
+  .plan-surface { background-image: linear-gradient(to bottom right in oklab, #53eafd0d, #0f172b); }
+  .health-progress { background-image: linear-gradient(to right in oklab, #00d2ef, #00d294); }
+  .health-surface { background-image: linear-gradient(to bottom right in oklab, #101e32, #0d1423); }
+  .shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 25%); }
+}
 
 :root {
   --background: #ffffff;
@@ -37,13 +47,12 @@ html[data-comfort-focus=on] main :is(p,blockquote,pre){max-width:72ch}html[data-
 .tutor-return {display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
 .tutor-return small {color:#b8c4ce}
 .rr-inline-orientation {font-size:.9em;line-height:1.6;color:var(--rr-muted,#b8c4ce);margin-block:1rem}
-.curiosity-pause {margin-block:1rem;border-top:1px solid #c6a76b55;padding-top:1rem}
-.curiosity-pause label,.curiosity-pause small {display:block;margin-block:.65rem}
-.curiosity-pause textarea {display:block;width:100%;max-width:42rem;background:#102737;color:#f5eedf;border:1px solid #b9985d;border-radius:.4rem;padding:.7rem}
-.curiosity-pause button,.curiosity-pause a {display:inline-block;margin:.5rem .8rem .5rem 0}
-.project-decision-identity {font-weight:600;line-height:1.6}
-.learning-depth :is(button,a,input,textarea,select):focus-visible,.curiosity-pause :is(button,a,textarea):focus-visible {outline:3px solid #e0bb75;outline-offset:4px}
-@media(max-width:600px){.tutor-tool-grid {flex-wrap:wrap}.learning-depth {overflow-wrap:anywhere}.curiosity-pause button {min-height:44px}}
+.cq-pause {margin-block:1rem;border-top:1px solid #c6a76b55;padding-top:1rem}
+.cq-pause label,.cq-pause small {display:block;margin-block:.65rem}
+.cq-pause textarea {display:block;width:100%;max-width:42rem;background:#102737;color:#f5eedf;border:1px solid #b9985d;border-radius:.4rem;padding:.7rem}
+.cq-pause button,.cq-pause a {display:inline-block;margin:.5rem .8rem .5rem 0}
+.learning-depth :is(button,a,input,textarea,select):focus-visible,.cq-pause :is(button,a,textarea):focus-visible {outline:3px solid #e0bb75;outline-offset:4px}
+@media(max-width:600px){.tutor-tool-grid {flex-wrap:wrap}.learning-depth {overflow-wrap:anywhere}.cq-pause button {min-height:44px}}
 
 .learning-depth h2 {font-size:1.35rem;line-height:1.4}.learning-depth h3 {font-size:1.1rem;line-height:1.5}
 
@@ -116,3 +125,35 @@ html[data-comfort-focus=on] main :is(p,blockquote,pre){max-width:72ch}html[data-
 .ri-related{padding:28px 5%;background:#0b1b29;color:#cfdae2;font:16px/1.6 Arial,sans-serif}
 .ri-related a{color:#f4ca8d;text-decoration:underline;text-underline-offset:4px}
 .ri-related p{max-width:68ch;margin:16px 0}
+
+/* The same leading rule marks a wait, a confirmation, or a recovery action. */
+/* Common measure for controls, status panels and printed section labels. */
+:root{--target:44px;--caption:clamp(14px,1vw,17px);--notice-inset:clamp(16px,2.3vw,36px);--metal:#f4cd8d;--turn:.24s ease-out}
+[data-notice=waiting]{--rule:#91c6ec}
+.waiting-page{
+ width:min(100%,42rem);min-height:clamp(11rem,32vh,20rem);margin-top:var(--notice-inset);opacity:.14;
+ background:linear-gradient(currentColor,currentColor) top/100% 68% no-repeat,
+ repeating-linear-gradient(currentColor 0 8px,transparent 8px 24px) bottom left/78% 25% no-repeat
+}
+.your-space[data-notice] .space-wrap header{
+ padding:var(--notice-inset);background:linear-gradient(110deg,#17313d90,transparent);max-width:58rem
+}
+.your-space[data-notice] .companion-actions button{color:#091623;background:var(--metal);font-weight:600}
+.your-space[data-notice] .companion-actions{gap:10px 24px}
+:is(.art-save,.main-project-story,.knowledge-room,.rr-library,.certification-review) button[aria-pressed=true],
+.your-space[data-notice=done] header{box-shadow:inset 0 -3px var(--rule,#84d7b5)}
+:is(.edition,.dai,.art-room,.rr-library,.your-space[data-notice]) :is(button:enabled,summary):active{filter:brightness(.9)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) :is(.edition,.dai,.art-room,.rr-library,.your-space[data-notice]) :is(button,summary){transition:border-color var(--turn),box-shadow var(--turn)}
+}
+[data-notice=done]{--rule:#84d7b5}
+[data-notice=interrupted]{--rule:#f8b37a}
+.your-space[data-notice] .space-wrap header,.contact-desk-status[data-notice]{border-inline-start:3px solid var(--rule);padding-inline-start:1rem}
+.your-space[data-notice] header :is(h1,p){text-wrap:pretty}
+.your-space[data-notice] .companion-actions :is(a,button){min-height:var(--target);display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) :is(.studio-start-choices,.rr-library .rr-book-tiles,.art-collection .art-grid,.project-cover>div,.edition-cover>div:first-child,.your-space[data-notice] header){
+  animation:open-leaf .34s ease-out
+ }
+ @keyframes open-leaf{from{translate:0 5px}}
+}

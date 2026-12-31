@@ -12,11 +12,10 @@ type Props = {
   track: PracticeTrack;
   attempts: PracticeAttempt[];
   ready: boolean;
-  onTrackChange: (track: PracticeTrack) => void;
   onPractice: (questionId: string) => void;
 };
 
-export default function StudyLearningPlan({ track, attempts, ready, onTrackChange, onPractice }: Props) {
+export default function StudyLearningPlan({ track, attempts, ready, onPractice }: Props) {
   const [settings, setSettings] = useState<PlanSettings>(defaultPlanSettings);
   const [loaded, setLoaded] = useState(false);
   const [now, setNow] = useState(0);
@@ -66,26 +65,22 @@ export default function StudyLearningPlan({ track, attempts, ready, onTrackChang
 
   const plan = ready && loaded ? buildLearningPlan(track, attempts, settings, now) : null;
   const lessonQuestion = practiceQuestions.find(question => question.id === lessonQuestionId);
+  if (lessonQuestion && lessonQuestion.track !== track) setLessonQuestionId(null);
   const lesson = lessonQuestion ? miniLessons[lessonQuestion.skill] : null;
   const reviewDate = plan?.nextReviewAt ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(plan.nextReviewAt) : null;
 
   return (
-    <div className="mb-6 rounded-2xl border border-cyan-300/20 bg-gradient-to-br from-cyan-300/5 to-slate-900 p-5 md:p-7" aria-labelledby="learning-plan-heading">
+    <div id="guided-plan" className="mt-6 rounded-2xl border border-cyan-300/20 plan-surface p-5 md:p-7" aria-labelledby="learning-plan-heading">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">YOUR NEXT STEPS</p>
+          <p className="text-sm font-medium text-cyan-300">{practiceQuestions.length} questions · {Object.keys(practiceTracks).length} learning tracks</p>
           <h3 id="learning-plan-heading" className="mt-2 text-2xl font-semibold text-white">Your guided practice session</h3>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Choose from the skills in this practice bank. Your attempts shape the next exercise and suggested reviews.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Your answers guide which exercises to try next and when to review them.</p>
         </div>
         <span className="rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 text-xs text-cyan-200">Estimated session · {settings.minutes} min</span>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-3">
-        <label className="text-xs font-medium text-slate-300">Practice track
-          <select aria-label="Practice track" value={track} disabled={!ready || !loaded} onChange={event => { setLessonQuestionId(null); onTrackChange(event.target.value as PracticeTrack); }} className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-3 text-sm text-white">
-            {Object.entries(practiceTracks).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        </label>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="text-xs font-medium text-slate-300">Learning goal
           <select aria-label="Plan learning goal" value={settings.goal} disabled={!ready || !loaded} onChange={event => changeSettings({ ...settings, goal: event.target.value as PlanSettings["goal"] })} className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-3 text-sm text-white">
             {Object.entries(learningGoals).map(([value,label]) => <option key={value} value={value}>{label}</option>)}

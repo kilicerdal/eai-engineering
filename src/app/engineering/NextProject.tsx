@@ -1,3 +1,4 @@
+import SiteCompanion from "@/components/SiteCompanion";
 import Image from "next/image";
 import Link from "next/link";
 import { showcaseProjects } from "@/lib/main-showcase";
@@ -14,6 +15,7 @@ export default function NextProject({ current }: { current: (typeof projects)[nu
     : `/collection/${next.id}.webp`;
 
   return (
+    <footer className="project-end">
     <Link className="project-turn" href={next.href} prefetch={false}>
       <Image src={image} width={480} height={240} alt="" sizes="(max-width: 700px) 25vw, 18vw" />
       <span>
@@ -21,5 +23,12 @@ export default function NextProject({ current }: { current: (typeof projects)[nu
         {next.title}&nbsp;→
       </span>
     </Link>
+    <nav aria-label="Continue exploring">
+      <Link href="/engineering/projects">All projects</Link>
+      <Link href="/engineering/tour">Project tour</Link>
+      <a href={current === "release-intelligence" ? "#ri-top" : ["playwright","healthcare","settlement"].includes(current) ? "#story-top" : "#top"}>Back to top ↑</a>
+    </nav>
+    <SiteCompanion project />
+    </footer>
   );
 }

@@ -1,12 +1,20 @@
-const editions: Record<string, string> = {
-  "release-intelligence": "01 · Released tool · Synthetic cases",
-  playwright: "02 · Released framework · Recorded checkout",
-  healthcare: "03 · Local study · Recorded claim",
-  settlement: "04 · Released simulator · Synthetic ledger",
-  "agent-reliability": "05 · Released lab · Controlled evaluation",
-  "quality-lab": "06 · Public lab · Design illustration",
-  "ai-lab": "07 · Exploratory tools · No recorded run",
+const editions: Record<string, { number: string; stage: string; evidence: string }> = {
+  "release-intelligence": { number: "01", stage: "Released tool", evidence: "Synthetic cases" },
+  playwright: { number: "02", stage: "Released framework", evidence: "Recorded checkout" },
+  healthcare: { number: "03", stage: "Local study", evidence: "Recorded claim" },
+  settlement: { number: "04", stage: "Released simulator", evidence: "Synthetic ledger" },
+  "agent-reliability": { number: "05", stage: "Released lab", evidence: "Controlled evaluation" },
+  "quality-lab": { number: "06", stage: "Public lab", evidence: "Design illustration" },
+  "ai-lab": { number: "07", stage: "Exploratory tools", evidence: "No recorded run" },
 };
-export function projectEdition(id:string) {
-  return editions[id] ?? "Evidence status pending";
+
+export function editionDetails(id: string) {
+  return editions[id];
+}
+
+export function projectEdition(id: string) {
+  const edition = editionDetails(id);
+  return edition
+    ? [edition.number, edition.stage, edition.evidence].join(" · ")
+    : "Evidence status pending";
 }

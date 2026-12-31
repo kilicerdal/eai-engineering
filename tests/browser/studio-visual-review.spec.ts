@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("header and footer Projects links reveal the same keyboard destination", async ({ page }) => {
+test("header and footer Projects links open the same project directory", async ({ page }) => {
   for (const header of [true, false]) {
     await page.goto("/");
     const menu = page.locator(".atlas-menu");
     if (header && await menu.isVisible()) await menu.click();
-    const link = page.locator(header ? '#atlas-nav a[href="#project-work"]' : '.home-jump-nav a[href="#project-work"]').first();
+    const link = page.locator(header ? '#atlas-nav a[href="/engineering/projects"]' : '.home-jump-nav a[href="/engineering/projects"]').first();
     await link.click();
-    await expect(page.locator("#project-work")).toBeFocused();
-    await expect(page.locator("#project-work")).toBeInViewport();
+    await expect(page).toHaveURL(/\/engineering\/projects$/);
+    await expect(page.locator("#directory-title")).toBeVisible();
   }
 });
 
@@ -56,6 +56,7 @@ test("the shortcut stays clear of Back and Austen opens on the original text", a
   await skip.focus();
   await expect(skip).toBeInViewport();
   await page.goto("/study/reading/1342?focus=1");
+  await expect(page.getByRole("heading", {level: 1, name: /Pride and Prejudice/i})).toHaveCount(1);
   await expect(page.locator(".rr-inline-orientation")).toContainText("Chapter I.");
   await expect(page.locator(".rr-inline-orientation")).not.toContainText("I.]");
   await expect(page.getByText(/^It is a truth universally acknowledged/).first()).toBeVisible();
@@ -70,4 +71,52 @@ test("a discovery can be revealed, saved and followed by another", async ({ page
   await expect(save).toHaveAttribute("aria-pressed", "true");
   await page.locator(".curiosity-next").first().click();
   await expect(reveal).toBeVisible();
+});
+
+test("catalogue keeps one cover per title and aligns the reading links in each row", async ({ page }, testInfo) => {
+  await page.goto("/study/reading");
+  const grid = page.locator(".rr-book-tiles-grid");
+  await expect(grid).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const books = await grid.locator("article").evaluateAll(nodes => nodes.map(node => ({
+    title: node.getAttribute("aria-label"),
+    covers: node.querySelectorAll(".rr-binding").length,
+    top: Math.round(node.getBoundingClientRect().top),
+    action: Math.round(node.querySelector(".rr-tile-read")!.getBoundingClientRect().top)
+  })));
+  expect(books.length).toBeGreaterThan(1);
+  expect(new Set(books.map(book => book.title)).size).toBe(books.length);
+  const rows = new Map<number, number>();
+  for (const book of books) {
+    expect(book.covers).toBe(1);
+    expect(Math.abs((rows.get(book.top) ?? book.action) - book.action), book.title ?? "").toBeLessThanOrEqual(1);
+    rows.set(book.top, book.action);
+  }
+  await testInfo.attach("catalogue", { body: await grid.screenshot({ animations: "disabled" }), contentType: "image/png" });
+  await grid.locator(".rr-binding button").first().click();
+  await expect(page.getByRole("dialog").first()).toBeVisible();
+});
+
+test("an era essay returns to its painting on the Art Room timeline", async ({page}) => {
+  await page.goto("/study/art/era/baroque");
+  await page.getByRole("navigation", {name:"Adjacent eras"}).getByRole("link", {name:"All eras"}).click();
+  const period = page.locator("#era-baroque");
+  await expect(period).toBeInViewport();
+  await expect(period).toBeFocused();
+  await expect(period.getByRole("heading")).toContainText("Baroque");
+  await expect(period.locator("img").first()).toBeInViewport();
+});
+
+test("a missing page offers recovery without a broken sharing link", async ({page}) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const response = await page.goto("/study/unavailable-room");
+  expect(response?.status()).toBe(404);
+  const recovery = page.getByRole("navigation", {name:"Continue exploring"});
+  await expect(recovery.getByRole("link")).toHaveCount(3);
+  await expect(page.getByRole("button", {name:"Copy public page link"})).toHaveCount(0);
+  await recovery.getByRole("link", {name:/Learning Studio/}).click();
+  await expect(page).toHaveURL(/\/study$/);
+  await expect(page.locator("#learning-rooms")).toBeVisible();
+  expect(errors).toEqual([]);
 });

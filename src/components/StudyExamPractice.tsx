@@ -40,16 +40,24 @@ export default function StudyExamPractice(){
  useEffect(()=>{
   if(!ready)return;
   const allowed=["#exam-review","#exam-practice-workspace","#skill-coverage",...Object.keys(examSkillLessons).map(s=>"#coverage-"+s)];
-  if(!allowed.includes(window.location.hash))return;
-  const target=window.location.hash.slice(1);
-  const frame=requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:"start"}));
-  return()=>cancelAnimationFrame(frame);
+  function reveal(){
+   if(!allowed.includes(window.location.hash))return;
+   const target=document.getElementById(window.location.hash.slice(1));
+   const domain=target?.closest("details");
+   if(domain)domain.open=true;
+   target?.scrollIntoView({block:"start"});
+  }
+  const frame=requestAnimationFrame(reveal);
+  window.addEventListener("hashchange",reveal);
+  return()=>{cancelAnimationFrame(frame);window.removeEventListener("hashchange",reveal);};
  },[ready,requested,requestedSkill]);
  const exam=record.activeExam,session=record.sessions[exam],question=session?examBank.find(q=>q.id===session.questionIds[session.index]):null;
  const answers=sessionAnswers(record,exam,now),attempt=question?answers.find(a=>a.questionId===question.id):undefined;
  const work=session?examWork(session):null;
  const reviews=examReviewProgress(exam,record.attempts,now),pendingReviews=reviews.filter(r=>!r.resolvedBy),finishedReviews=reviews.filter(r=>r.resolvedBy);
  const skills=examSkillEvidence(exam,record.attempts,now),suggestion=recommendedExamDomain(exam,record.attempts,now);
+ const covered=skills.filter(s=>s.checked>0).length;
+ const reviewCount=pendingReviews.filter(r=>r.dueAt<=now).length;
  const coverageGroups=[
   {id:"all",name:"All skills",items:skills},
   {id:"new",name:"Not checked",items:skills.filter(s=>!s.checked)},
@@ -69,7 +77,7 @@ export default function StudyExamPractice(){
    window.dispatchEvent(new Event("eai-study-progress-change"));
   }catch{writable.current=false;setWarning("Your latest work could not be saved in this browser. Download a practice backup before leaving.");}
  }
- function focusWorkspace(){requestAnimationFrame(()=>{workspace.current?.focus({preventScroll:true});workspace.current?.scrollIntoView({behavior:"smooth",block:"start"});});}
+ function focusWorkspace(){requestAnimationFrame(()=>{workspace.current?.focus({preventScroll:true});workspace.current?.scrollIntoView({block:"start"});});}
  function start(mode:"diagnostic"|"practice",focus:ExamDomain,at:number,skill?:ExamSkill){
   const active=current.current.sessions[exam];
   if(active&&!active.finished&&!window.confirm("Start a new session? Checked answers stay in your history; the current unsubmitted answer will be replaced."))return;
@@ -111,7 +119,7 @@ export default function StudyExamPractice(){
   if(!attempt&&session)draft({hintsUsed:Math.max(session.hintsUsed,1)},at);
   const message=`${examName(exam)} foundational practice. Skill: ${examSkillLessons[question.skill].name}.\n${question.passage?`Passage / notes:\n${question.passage}\n`:""}Question: ${question.prompt}\nChoices: ${question.choices.join(" | ")}\n${attempt?`My selected answer: ${attempt.selectedIndex===null?"Skipped":question.choices[attempt.selectedIndex]}. My reasoning: ${attempt.reasoning||"Not supplied"}. Authored explanation: ${question.explanation}. Help me understand the first gap, then ask a different question.`:"I have not checked an answer yet. Give one guiding question or a small hint, without revealing the answer."}\nThis is original dAI practice, not an official exam item.`;
   window.dispatchEvent(new CustomEvent("eai-study-prompt",{detail:{subject:"exam",message:message.slice(0,3000),title:examSkillLessons[question.skill].name,goal:`Strengthen ${examSkillLessons[question.skill].name}`,level:"highSchool",approach:attempt?"review":"guide"}}));
-  document.getElementById("ai-assistant")?.scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("ai-assistant")?.scrollIntoView({block:"start"});
  }
  function download(raw:string,name:string){const url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  function backup(){
@@ -141,14 +149,32 @@ export default function StudyExamPractice(){
   }catch(e){setBackupError(e instanceof Error?e.message:"The backup could not be restored. Keep this page open and download your current work.");}
  }
  return <div className="exam-practice-page">
-  <header className="exam-practice-intro"><p className="studio-eyebrow">PREPARE WITH PURPOSE</p><h1>Your next breakthrough starts with a clear picture.</h1><p>Find a starting point, practice a specific skill, and learn from the reasoning behind each answer.</p><StudyGuide section="Exam skill practice">Choose a short skill check to find a starting point, or practice one skill. Select an answer and check it, then read the explanation. Use the suggested reviews to return to skills that need another attempt.</StudyGuide><Link href="/study#exam-preparation">← Return to exam preparation</Link></header>
-  <div className="exam-profile-nav" aria-label="Practice exam profile">{(["sat","psat"] as const).map(value=><Link key={value} href={`/study/exams?exam=${value}`} aria-current={exam===value?"page":undefined} scroll={false}>{examName(value)}</Link>)}</div>
-  <p className="exam-practice-scope">{examBank.length} original dAI questions · 16 sampled skills · 8 content domains. Shared foundational skills, separate profile histories. This is a small learning snapshot—not a full test, an official score, or a complete exam course. <a href={examDomainSource.url} target="_blank" rel="noopener noreferrer">Official domain outline ↗</a></p>
+  <header className="practice-opening">
+    <p className="studio-eyebrow">SAT &amp; PSAT/NMSQT</p>
+    <h1>Which skill needs <em>practice?</em></h1>
+    <p>Choose a profile. SAT and PSAT keep separate histories.</p>
+    <nav className="exam-profile-nav" aria-label="Practice exam profile">
+      {(["sat","psat"] as const).map(value=><Link key={value} href={`/study/exams?exam=${value}`} aria-current={exam===value?"page":undefined} scroll={false}>{examName(value)}</Link>)}
+    </nav>
+  </header>
   {!ready?<p role="status">Opening your saved practice…</p>:<>
    {warning&&<div className="goal-notice" role="status">{warning} {damagedCopy!==null&&<button onClick={()=>download(damagedCopy,"dai-exam-practice-original.json")}>Download original saved copy</button>} <button onClick={backup}>Download practice backup</button></div>}
    {error&&<p className="goal-error" role="alert">{error}</p>}
-   <div className="exam-start-grid"><section className="exam-start-card"><p className="studio-eyebrow">FIND YOUR STARTING POINT</p><h2>A short skill check.</h2><p>Eight questions, one per domain. Use a hint or skip when needed—we keep that separate from an independent answer. Untimed; pause and return.</p><button className="goal-primary" onClick={event=>start("diagnostic",domain,eventTime(event))}>{session&&!session.finished?"Start a new skill check":"Start skill check"}</button></section><section className="exam-start-card"><p className="studio-eyebrow">FOCUSED PRACTICE</p><h2>Work on one area.</h2><label className="goal-label">Practice focus<select value={domain} onChange={e=>setDomain(e.target.value as ExamDomain)}>{(Object.keys(examDomains) as ExamDomain[]).map(d=><option key={d} value={d}>{examDomains[d].name}</option>)}</select></label><p className="goal-helper">Suggested from your latest checked items: {examDomains[suggestion].name}. A small sample cannot establish mastery.</p><div className="goal-actions"><button className="goal-primary" onClick={event=>start("practice",domain,eventTime(event))}>Start targeted practice</button><button onClick={()=>setDomain(suggestion)}>Use suggested focus</button><a href="#skill-coverage">Browse skills ↓</a></div></section></div>
-   <section id="exam-review" className="exam-review-panel" aria-labelledby="exam-review-heading"><div className="exam-review-heading"><div><p className="studio-eyebrow">BUILD UNDERSTANDING THAT LASTS</p><h2 id="exam-review-heading">Return to the idea. Try it differently.</h2></div><span>{pendingReviews.filter(r=>r.dueAt<=now).length} ready · {pendingReviews.filter(r=>r.dueAt>now).length} upcoming</span></div><p>Missed and helped answers suggest a review 24 hours later. Review sooner if you like. A different question answered without hints completes this follow-up; it does not prove mastery. Dates are suggestions, with no automatic notifications.</p>
+   <div className="study-pace">
+     <div>
+       <p>{examName(exam)} · {covered} of {skills.length} skills checked</p>
+       <progress aria-label="Profile skill coverage" value={covered} max={skills.length}/>
+     </div>
+     {session && <a className="exam-resume" href="#exam-practice-workspace">
+       {session.finished ? "Review your session" : `Continue practice · Question ${session.index+1} of ${session.questionIds.length}`} ↓
+     </a>}
+     {reviewCount>0 && <a href="#exam-review">{reviewCount} ready to review ↓</a>}
+     <a href="#skill-coverage">Browse skills ↓</a>
+   </div>
+   <div className="exam-start-grid"><section className="exam-start-card"><p className="studio-eyebrow">{session?"NEW SESSION":"START HERE"}</p><h2>A short skill check.</h2><p>Eight questions, one per domain. Work at your own pace.</p><button className="goal-primary" onClick={event=>start("diagnostic",domain,eventTime(event))}>{session&&!session.finished?"Start a new skill check":"Start skill check"}</button></section><section className="exam-start-card"><p className="studio-eyebrow">FOCUSED PRACTICE</p><h2>Work on one area.</h2><label className="goal-label">Practice focus<select value={domain} onChange={e=>setDomain(e.target.value as ExamDomain)}>{(Object.keys(examDomains) as ExamDomain[]).map(d=><option key={d} value={d}>{examDomains[d].name}</option>)}</select></label>{domain!==suggestion&&<p className="goal-helper">Suggested focus · {examDomains[suggestion].name}</p>}<div className="goal-actions"><button className="goal-primary" onClick={event=>start("practice",domain,eventTime(event))}>Start targeted practice</button>{domain!==suggestion&&<button onClick={()=>setDomain(suggestion)}>Use suggested focus</button>}</div></section></div>
+  <p className="exam-practice-scope">{examBank.length} original questions · 16 sampled skills. Practice results do not predict an official score. <a href={examDomainSource.url} target="_blank" rel="noopener noreferrer">Official domain outline ↗</a></p>
+
+   <section id="exam-review" className="exam-review-panel" aria-labelledby="exam-review-heading"><div className="exam-review-heading"><div><p className="studio-eyebrow">BUILD UNDERSTANDING THAT LASTS</p><h2 id="exam-review-heading">Return to the idea. Try it differently.</h2></div><span>{reviewCount} ready · {pendingReviews.length-reviewCount} upcoming</span></div><p>Missed and helped answers suggest a review 24 hours later. Review sooner if you like. A different question answered without hints completes this follow-up; it does not prove mastery. Dates are suggestions, with no automatic notifications.</p>
     {!pendingReviews.length&&<p className="exam-review-empty">{finishedReviews.length?"Your current follow-ups have a different example answered without hints. Keep exploring, or choose another practice area.":"Your review list will grow from checked answers. Skipping a question is not counted as a mistake."}</p>}
     {requestedSkill&&Object.hasOwn(examSkillLessons,requestedSkill)&&!pendingReviews.some(r=>r.skill===requestedSkill)&&<p className="goal-notice">There is no pending review for {examSkillLessons[requestedSkill as ExamSkill].name} in this profile. Your latest evidence may have changed.</p>}
     <div className="exam-review-list">{pendingReviews.slice(0,3).map(reviewCard)}</div>{pendingReviews.length>3&&<details><summary>View {pendingReviews.length-3} more suggested reviews</summary><div className="exam-review-list">{pendingReviews.slice(3).map(reviewCard)}</div></details>}
@@ -175,23 +201,34 @@ export default function StudyExamPractice(){
    </section>}
    <section id="skill-coverage" className="exam-evidence-grid" aria-labelledby="exam-evidence-title">
     <h2 id="exam-evidence-title">{examName(exam)} skill coverage</h2>
-    <p>{skills.filter(s=>s.checked>0).length} of {skills.length} skills have a checked answer. Counts use the latest attempt on each question in this profile. A skill can appear in several groups.</p>
+    <progress aria-label="Skills with checked answers" value={covered} max={skills.length}/>
+    <p>{covered} of {skills.length} skills have a checked answer. Counts use the latest attempt on each question in this profile. A skill can appear in several groups.</p>
     <label className="goal-label">Show skills
       <select value={coverageFilter} onChange={e=>setCoverageFilter(e.target.value)}>{coverageGroups.map(g=><option key={g.id} value={g.id}>{g.name} ({g.items.length})</option>)}</select>
     </label>
-    {!visibleSkills.length && <p role="status">No skills match this group for {examName(exam)} yet. Choose All skills to start practicing.</p>}
+    {!visibleSkills.length && <p role="status">No skills match this group for {examName(exam)} yet. <button type="button" onClick={()=>{setCoverageFilter("all");document.querySelector<HTMLSelectElement>("#skill-coverage select")?.focus();}}>Show all skills →</button></p>}
     <div>{(Object.keys(examDomains) as ExamDomain[]).map(d=>{
       const rows=visibleSkills.filter(s=>s.domain===d);
-      return rows.length>0 && <article key={d}><p className="studio-eyebrow">{examDomains[d].section}</p><h3>{examDomains[d].name}</h3>
+      const checked=rows.filter(s=>s.checked).length;
+      const reviews=rows.filter(s=>s.needsPractice).length;
+      return rows.length>0 && <article key={exam+d+coverageFilter}>
+        <details open={coverageFilter!=="all"||rows.some(s=>s.skill===requestedSkill)}>
+         <summary><span className="studio-eyebrow">{examDomains[d].section}</span>
+           <strong>{examDomains[d].name}</strong>
+           <progress aria-label={examDomains[d].name+' skills checked'} value={checked} max={rows.length}/>
+           <span>{checked} of {rows.length} skills checked{reviews>0&&" · "+reviews+" to review"}</span>
+         </summary>
         {rows.map(s=><div className="exam-skill-row" id={`coverage-${s.skill}`} key={s.skill}>
           <strong>{examSkillLessons[s.skill].name}</strong>
           <span>{s.checked} of {s.total} questions checked · {s.independent} correct without hints · {s.helped} correct with help · {s.needsPractice} need review{s.unanswered>0 && ` · ${s.unanswered} skipped`}</span>
-          <button type="button" className="goal-primary self-start" aria-label={`Practice ${examSkillLessons[s.skill].name}`} onClick={event=>start("practice",d,eventTime(event),s.skill)}>Practice this skill →</button>
+          <button type="button" className="goal-primary self-start" aria-label={`Practice this skill · ${examSkillLessons[s.skill].name}`} onClick={event=>start("practice",d,eventTime(event),s.skill)}>Practice this skill →</button>
         </div>)}
+        </details>
       </article>;
     })}</div>
    </section>
-   <footer className="exam-practice-footer"><p>Saved in this browser{accountConfigured&&<> · <Link href="/study/account">Optional account saving</Link></>}. {examName(exam)} profile results stay separate. Original dAI exercises; not affiliated with or endorsed by College Board. No official score or readiness prediction.</p><button onClick={backup}>Download practice backup</button><label className="exam-backup-import">Open a practice backup<input type="file" accept="application/json,.json" aria-label="Open exam practice backup" onChange={event=>{void importBackup(event.target.files?.[0]);event.target.value="";}}/></label><Link href="/study#mistake-notebook">Open my mistake notebook ↗</Link>{backupError&&<p className="goal-error" role="alert">{backupError}</p>}{pendingBackup&&<div className="exam-backup-preview"><h3>Review this backup before restoring.</h3><p>{pendingBackup.record.attempts.length} checked or skipped attempts, with separate SAT and PSAT sessions. Restoring replaces exam practice on this device. Your other learning tools stay unchanged. We download the existing exam-practice copy first.</p><button onClick={event=>restoreBackup(eventTime(event))}>Restore this exam-practice backup</button><button onClick={()=>{setPendingBackup(null);setBackupError("");}}>Cancel restore</button></div>}</footer>
+   <StudyGuide section="Exam skill practice">Choose a short skill check to find a starting point, or practice one skill. Select an answer and check it, then read the explanation. Use the suggested reviews to return to skills that need another attempt.</StudyGuide>
+   <footer className="exam-practice-footer"><Link href="/study#exam-preparation">Exam preparation →</Link><p>Saved in this browser{accountConfigured&&<> · <Link href="/study/account">Optional account saving</Link></>}. {examName(exam)} profile results stay separate. Original dAI exercises; not affiliated with or endorsed by College Board. No official score or readiness prediction.</p><button onClick={backup}>Download practice backup</button><label className="exam-backup-import">Open a practice backup<input type="file" accept="application/json,.json" aria-label="Open exam practice backup" onChange={event=>{void importBackup(event.target.files?.[0]);event.target.value="";}}/></label><Link href="/study#mistake-notebook">Open my mistake notebook →</Link>{backupError&&<p className="goal-error" role="alert">{backupError}</p>}{pendingBackup&&<div className="exam-backup-preview"><h3>Review this backup before restoring.</h3><p>{pendingBackup.record.attempts.length} checked or skipped attempts, with separate SAT and PSAT sessions. Restoring replaces exam practice on this device. Your other learning tools stay unchanged. We download the existing exam-practice copy first.</p><button onClick={event=>restoreBackup(eventTime(event))}>Restore this exam-practice backup</button><button onClick={()=>{setPendingBackup(null);setBackupError("");}}>Cancel restore</button></div>}</footer>
   </>}
  </div>;
 }

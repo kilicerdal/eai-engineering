@@ -19,7 +19,8 @@ test("contact desk offers distinct email drafts and a working copy action", asyn
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("hello@eai.engineering");
   await expect(page.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/kilicerdal");
   await desk.getByRole("link", { name: "Explore the engineering work" }).click();
-  await expect(page).toHaveURL(/\/engineering$/);
+  await expect(page).toHaveURL(/\/engineering\/projects$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Explore the projects." })).toBeVisible();
 });
 
 test("contact desk handles unavailable clipboard and fits with selected accessibility checks", async ({ page }, info) => {

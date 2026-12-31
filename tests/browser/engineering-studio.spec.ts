@@ -28,7 +28,9 @@ test("homepage leads to the dedicated studio and keeps chat and learning distinc
   const studio = page.getByRole("navigation", {
     name: "Engineering Studio navigation",
   });
-  await studio.getByRole("link", { name: /Projects/ }).click();
+  const implementations = studio.getByRole("link", { name: /Implementations/ });
+  await expect(implementations).toHaveAttribute("href", "#projects");
+  await implementations.click();
   await expect(page).toHaveURL(/#projects$/);
   await page
     .locator("#project-0")
@@ -147,10 +149,25 @@ test("project trust workbench switches evidence, compares records, and guides a 
   const workbench = page.locator(".trust-workbench");
   await expect(workbench).toBeVisible();
   const picker = page.getByRole("group", { name: "Choose a project to inspect" });
-  for (const name of ["Playwright AI Automation", "AI Healthcare Quality Platform", "SettlementLab", "AI Agent Reliability Lab"]) {
+  const compact=page.viewportSize()!.width<=760;
+  const select=picker.getByRole("combobox",{name:"Project",exact:true});
+  if(compact){
+    await expect(select).toBeVisible();
+    await expect(select.locator("option")).toHaveCount(6);
+    await expect(picker.getByRole("button")).toHaveCount(0);
+  }
+  async function choose(name:string) {
+    if(compact){
+      await select.selectOption({label:name});
+      await expect(select.locator("option:checked")).toHaveText(name);
+      return;
+    }
     const button = picker.getByRole("button", { name, exact: true });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
+  }
+  for (const name of ["Playwright AI Automation", "AI Healthcare Quality Platform", "SettlementLab", "AI Agent Reliability Lab"]) {
+    await choose(name);
     await expect(workbench.getByRole("heading", { name, level: 4 })).toBeVisible();
     await expect(workbench.getByRole("heading", { name: "Check or rerun the record" })).toBeVisible();
   }
@@ -160,7 +177,7 @@ test("project trust workbench switches evidence, compares records, and guides a 
   await workbench.getByText(/Guided walkthrough/).click();
   await workbench.getByRole("button", { name: "Next step →" }).click();
   await expect(workbench.getByText("STEP 2 OF 4")).toBeVisible();
-  await picker.getByRole("button", { name: "Playwright AI Automation" }).click();
+  await choose("Playwright AI Automation");
   await expect(workbench.getByText("STEP 1 OF 4")).toBeVisible();
   expect((await new AxeBuilder({ page }).include(".trust-workbench").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

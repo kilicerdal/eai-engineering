@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useReleaseReveal } from "@/components/engineering/ReleaseSession";
 import { rebate, mismatches } from "@/lib/rebate";
 import { source } from "@/lib/release-intelligence";
 
@@ -19,7 +20,7 @@ const rounds = [
       "Ask for a purchase of $1.05. It lands exactly halfway between 10¢ and 11¢.",
     ],
     finding:
-      "At $1.05 the candidate returns 10¢. The contract requires 11¢. The CLI blocks the missing required test.",
+      "At $1.05 the candidate returns 10¢. The contract requires 11¢. The CLI blocks the missing required test. Across 10,001 synthetic prices, 500 rebates fell a penny short.",
   },
   {
     title: "The third green test",
@@ -74,8 +75,18 @@ const rounds = [
   },
 ];
 export function Decision() {
+  const reveal = useReleaseReveal();
   const [answers, setAnswers] = useState<number[]>([]);
   const [step, setStep] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    // Wait for the question and its choices to replace the previous round.
+    if (!restoreFocus.current) return;
+    restoreFocus.current = false;
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [step, answers]);
   const r = rounds[step],
     answer = answers[step];
   const report = [
@@ -96,7 +107,7 @@ export function Decision() {
       <div className="ri-meta">
         Simulated pull request · REBATE-7 · Decision {step + 1} of 5
       </div>
-      <h3>{r.title}</h3>
+      <h3 ref={heading} tabIndex={-1} aria-describedby="ri-prompt">{r.title}</h3>
       {step === 0 && (
         <>
           <p>
@@ -113,33 +124,37 @@ export function Decision() {
               </tr>
             </thead>
             <tbody>
-              {["$1.04", "$1.06"].map((p, i) => (
-                <tr key={p}>
-                  <th>{p}</th>
-                  <td>{10 + i}¢</td>
-                  <td>{10 + i}¢</td>
-                  <td className="ri-pass">Pass</td>
-                </tr>
-              ))}
+              <tr>
+                <th scope="row">$1.04</th>
+                <td>10¢</td>
+                <td>10¢</td>
+                <td className="ri-pass">Pass</td>
+              </tr>
               {answer !== undefined && (
                 <tr>
-                  <th>$1.05</th>
-                  <td>11¢</td>
-                  <td>10¢</td>
+                  <th scope="row">$1.05</th>
+                  <td className="ri-pass">11¢</td>
+                  <td className="ri-fail">10¢</td>
                   <td className="ri-fail">Missed</td>
                 </tr>
               )}
+              <tr>
+                <th scope="row">$1.06</th>
+                <td>11¢</td>
+                <td>11¢</td>
+                <td className="ri-pass">Pass</td>
+              </tr>
             </tbody>
           </table>
         </>
       )}
-      <p>{r.prompt}</p>
+      <p id="ri-prompt">{r.prompt}</p>
       <div className="ri-buttons">
         {r.choices.map((choice, i) => (
           <button
             key={choice}
             aria-pressed={answer === i}
-            onClick={() => setAnswers([...answers.slice(0, step), i])}
+            onClick={() => { reveal(true); setAnswers([...answers.slice(0, step), i]); }}
           >
             {choice}
           </button>
@@ -161,8 +176,8 @@ export function Decision() {
             <button
               className="ri-primary"
               onClick={() => {
+                restoreFocus.current = true;
                 setStep(step + 1);
-                document.getElementById("decision")?.focus();
               }}
             >
               Next decision →
@@ -180,9 +195,9 @@ export function Decision() {
                   "data:text/plain;charset=utf-8," + encodeURIComponent(report)
                 }
               >
-                Download my decision report ↓
+                Download my decision report · TXT ↓
               </a>
-              <a href="#penny">Inspect the code →</a>
+              <a href="#penny">Inspect the code ↓</a>
             </>
           )}
         </div>
@@ -191,9 +206,10 @@ export function Decision() {
         <button
           className="ri-reset"
           onClick={() => {
+            restoreFocus.current = true;
             setStep(0);
             setAnswers([]);
-            document.getElementById("decision")?.focus();
+            reveal(false);
           }}
         >
           Start over
@@ -204,12 +220,31 @@ export function Decision() {
 }
 
 const revisions = ["Original", "Candidate", "Repair"];
-const code = [
-  "(int) ((paid + 5L) / 10)",
-  "BigDecimal.valueOf(paid, 1)\n  .setScale(0, RoundingMode.HALF_EVEN)\n  .intValueExact()",
-  "BigDecimal.valueOf(paid, 1)\n  .setScale(0, RoundingMode.HALF_UP)\n  .intValueExact()",
+const rounding = [
+  "Adding five before integer division rounds every half cent up.",
+  "HALF_EVEN rounds ties to the nearest even cent, so 10.5¢ becomes 10¢.",
+  "HALF_UP rounds every tie up, so 10.5¢ becomes 11¢.",
 ];
 const sweep = revisions.map((_, i) => mismatches(i));
+const total = 10_001; // Every integer price in cents, including both endpoints.
+function PriceSweep({revision}: {revision:number}) {
+  return (
+    <figure className="ri-map">
+      <figcaption>Mismatch rate · $0.00 to $100.00 in one-cent steps</figcaption>
+      {[1,2].map(i=>{
+        const count = sweep[i].length;
+        const percent = 100 * count / total;
+        return <div key={i} data-active={i===revision}>
+          <span>{revisions[i]}</span>
+          <strong className={count?"ri-fail":"ri-pass"}>
+            {count} / {total.toLocaleString("en-US")} · {count ? "≈ "+percent.toFixed(1) : "0"}%
+          </strong>
+          <div aria-hidden="true"><i style={{width:percent+"%"}}/></div>
+        </div>;
+      })}
+    </figure>
+  );
+}
 export function Penny() {
   const [rev, setRev] = useState(1),
     [assert, setAssert] = useState(true),
@@ -231,9 +266,14 @@ export function Penny() {
           </button>
         ))}
       </div>
-      <pre>
-        <code>return {code[rev]};</code>
+      <pre className="ri-revision">
+        <code>{rev === 0 ? (
+          <>return (int) (<mark>(paid + 5L) / 10</mark>);</>
+        ) : (
+          <>{"return BigDecimal.valueOf(paid, 1)\n  .setScale(0, "}<mark>RoundingMode.{rev === 1 ? "HALF_EVEN" : "HALF_UP"}</mark>{")\n  .intValueExact();"}</>
+        )}</code>
       </pre>
+      <p>{rounding[rev]}</p>
       <a
         href={source(
           "evaluation/v12.11/rebate/" +
@@ -243,17 +283,12 @@ export function Penny() {
       >
         Read this Java revision ↗
       </a>
-      <p>
-        The candidate chooses the nearest even cent at a tie. At 10.5¢ that
-        means 10¢. At 11.5¢ it means 12¢, so the defect disappears on
-        alternating ties.
-      </p>
       <label>
         Purchase <strong>${(price / 100).toFixed(2)}</strong>
         <input
           type="range"
           min="0"
-          max="10000"
+          max={total - 1}
           value={price}
           aria-valuetext={"$" + (price / 100).toFixed(2)}
           onChange={(e) => setPrice(Number(e.target.value))}
@@ -281,17 +316,15 @@ export function Penny() {
           {expected === result ? "Match" : "Underpaid by 1¢"}
         </strong>
       </p>
-      <h3>{misses.length} mismatches in 10,001 prices</h3>
-      <div className="ri-map" aria-hidden="true">
-        {Array.from({ length: 100 }, (_, i) => (
-          <span
-            key={i}
-            className={misses[i * 5] !== undefined ? "ri-dot" : ""}
-          />
-        ))}
-      </div>
+      <button className="ri-reset" type="button" onClick={() => {
+        setPrice(105);
+        setRev(1);
+        setAssert(true);
+      }}>Reset simulation</button>
+      <h3 id="sweep" tabIndex={-1} aria-live="polite">{misses.length} mismatches in 10,001 prices · {revisions[rev]}</h3>
+      <PriceSweep revision={rev}/>
       <p>
-        Each copper mark represents five mismatches. The candidate misses prices
+        The candidate misses prices
         from $0.05 to $99.85 at 20¢ intervals. The original and repair agree
         with the rule throughout this range.
       </p>
@@ -307,10 +340,10 @@ export function Penny() {
             {
               'int actual = Rebate.cents(105);\nSystem.out.println("RI_OBSERVED=" + actual);'
             }
-            {assert && "\nassertEquals(11, actual);"}
+            {assert ? "\nassertEquals(11, actual);" : "\n// No assertion"}
           </code>
         </pre>
-        <button onClick={() => setAssert(!assert)}>
+        <button className="assertion-toggle" onClick={() => setAssert(!assert)}>
           {assert ? "Remove" : "Restore"} assertion
         </button>
         <p role="status">

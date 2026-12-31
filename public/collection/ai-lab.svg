@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>The open workbench</title>
+  <desc>Illustrated cutaway of a walnut and brass test bench. An inspection lamp illuminates three suspended circuit plates, with coils and gear trains exposed in the cabinet below.</desc>
+  <defs>
+    <radialGradient id="bg" cx=".4" cy=".27" r=".7">
+      <stop stop-color="#7c8466"/><stop offset=".42" stop-color="#1d4547"/><stop offset="1" stop-color="#05121a"/>
+    </radialGradient>
+    <linearGradient id="brass" x1=".05" y1=".12" x2=".89" y2=".92">
+      <stop stop-color="#d08330"/><stop offset=".18" stop-color="#fff8c1"/><stop offset=".28" stop-color="#ebae59"/><stop offset=".53" stop-color="#66371c"/><stop offset=".72" stop-color="#231510"/><stop offset=".87" stop-color="#d38c37"/><stop offset="1" stop-color="#fff4b7"/>
+    </linearGradient>
+    <linearGradient id="pole">
+      <stop stop-color="#6f461f"/><stop offset=".19" stop-color="#ffde8a"/><stop offset=".28" stop-color="#ffeeaf"/><stop offset=".47" stop-color="#b77f3d"/><stop offset=".89" stop-color="#392315"/><stop offset="1" stop-color="#b57f45"/>
+    </linearGradient>
+    <linearGradient id="teal" x2=".74" y2=".32">
+      <stop stop-color="#0e2226"/><stop offset=".22" stop-color="#518077"/><stop offset=".35" stop-color="#326361"/><stop offset=".87" stop-color="#071f27"/><stop offset="1" stop-color="#142d30"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".87" y2=".52">
+      <stop stop-color="#8ff9ed" stop-opacity=".88"/><stop offset=".21" stop-color="#80ae8d" stop-opacity=".6"/><stop offset=".55" stop-color="#0c363f" stop-opacity=".75"/><stop offset="1" stop-color="#30888a" stop-opacity=".98"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2=".42" y2=".9">
+      <stop stop-color="#fff6bc"/><stop offset=".53" stop-color="#ffd687" stop-opacity=".38"/><stop offset="1" stop-color="#ffe6b5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#b5783f"/><stop offset=".11" stop-color="#593322"/><stop offset=".5" stop-color="#321c16"/><stop offset=".82" stop-color="#764221"/><stop offset="1" stop-color="#251810"/>
+    </linearGradient>
+    <radialGradient id="table" cx=".43" cy=".42" r=".55">
+      <stop stop-color="#f8d288"/><stop offset=".5" stop-color="#b77638"/><stop offset="1" stop-color="#4b2e25"/>
+    </radialGradient>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#eec67a" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="grainwood" width="460" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 2Q65 8 178 4T460 2M0 9Q130 14 200 11T460 9M0 17Q216 21 315 17T460 17" fill="none" stroke="#371f0c" stroke-width="1.4"/>
+    </pattern>
+    <g id="bolt">
+      <circle r="11" fill="url(#brass)" stroke="#302116" stroke-width="2"/>
+      <circle r="6" fill="url(#pole)" stroke="#573014"/>
+      <path d="M-3-3L3 3" stroke="#2c1909" stroke-width="2"/>
+    </g>
+    <g id="wheel">
+      <circle r="50" fill="none" stroke="url(#brass)" stroke-width="15" stroke-dasharray="7.14 7.14"/>
+      <circle r="42" fill="none" stroke="url(#brass)" stroke-width="12"/>
+      <circle r="37" fill="none" stroke="#ffdc93" stroke-width="2"/>
+      <path d="M-40 0H40M0-40V40M-28-28L28 28M-28 28L28-28" stroke="url(#pole)" stroke-width="9"/>
+      <circle r="17" fill="url(#brass)" stroke="#a47230" stroke-width="2"/>
+      <use href="#bolt"/>
+    </g>
+    <g id="node"><circle r="6" fill="#eaae58" stroke="#fff7ca" stroke-width="2"/><circle r="2.5" fill="#783f13"/></g>
+    <g id="traces" fill="none" stroke="#ffdb8d" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M-24-11H-73L-100-32H-149M-32 0H-160M-29 12H-83L-123 40H-146M-26 25H-66L-113 58"/>
+      <use href="#node" x="-149" y="-32"/><use href="#node" x="-160"/><use href="#node" x="-146" y="40"/><use href="#node" x="-113" y="58"/>
+    </g>
+    <g id="board">
+      <rect x="-185" y="-82" width="370" height="164" rx="10" fill="url(#glass)" stroke="#c6f0d6" stroke-width="4"/>
+      <rect x="-178" y="-75" width="356" height="150" rx="6" fill="none" stroke="#ffdda2" stroke-width="1.1"/>
+      <use href="#traces"/><use href="#traces" transform="rotate(180)"/>
+      <path d="M-13 52V-52M0 53V-57M13 52V-52M-48-24V24M48-24V24" stroke="#fee7af" stroke-width="4"/>
+      <path d="M-40-46H40M-40 46H40" stroke="#ffd277" stroke-width="18" stroke-dasharray="5 6"/>
+      <rect x="-46" y="-38" width="92" height="76" rx="6" fill="#0a2026" stroke="#c8893c" stroke-width="6"/>
+      <rect x="-30" y="-24" width="60" height="48" rx="4" fill="url(#brass)" stroke="#fffab3" stroke-width="3"/>
+      <use href="#bolt" x="163" y="-59"/><use href="#bolt" x="-163" y="-59"/><use href="#bolt" x="163" y="59"/><use href="#bolt" x="-163" y="59"/>
+    </g>
+    <g id="layer">
+      <path d="M-218-11L130 57L218 8V17L130 66L-218-2Z" stroke="#69bdb1" stroke-width="2" fill="#0c393f"/>
+      <use href="#board" transform="matrix(.94 .184 -.54 .394 0 -7)"/>
+    </g>
+    <g id="coil">
+      <rect width="58" height="77" fill="url(#pole)" stroke="#402c22" stroke-width="3"/>
+      <path d="M-6 10H64M-6 66H64" stroke="#10181b" stroke-width="10"/>
+      <path d="M0 17H58V60H0Z" fill="#692e13"/>
+      <path d="M29 16V63" stroke="url(#pole)" stroke-dasharray="4 2" stroke-width="58"/>
+    </g>
+    <g id="drawer">
+      <rect width="135" height="52" rx="4" fill="url(#wood)" stroke="#aa7241" stroke-width="2"/>
+      <rect x="6" y="6" width="123" height="40" rx="2" stroke="#d79653" fill="#321d16" stroke-width="1"/>
+      <path d="M40 29Q68 44 96 29" fill="none" stroke="url(#brass)" stroke-width="7"/>
+      <use href="#bolt" x="39" y="24"/><use href="#bolt" x="97" y="24"/>
+    </g>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="390" fill="url(#grid)" opacity=".17"/>
+  <!-- Construction lines, section through the mechanism -->
+  <g transform="translate(742 134)" fill="none" stroke="#ddb470" opacity=".61">
+    <circle r="162"/><circle r="136" stroke-dasharray="4 6"/><circle r="106"/><circle r="98"/><circle r="54"/><circle r="51"/>
+    <path d="M-318 0H210M0-134V248M-130-130L185 185M-156 156L130-130M-98-127V141M-119-98H104V114H-103M-189-115H138V114H-220"/>
+    <path d="M-170-91H-123L-106-106H106L140-58V28L100 71H33L22 86H-170" stroke-width="2"/>
+    <circle cx="99" cy="71" r="6"/><circle cx="-99" cy="-98" r="6"/>
+  </g>
+  <g transform="translate(115 170) scale(2.1)" opacity=".35" filter="url(#soft)"><use href="#wheel"/></g>
+  <!-- Worktop and open cabinet -->
+  <path d="M0 320L233 212H830L960 282V540H0Z" fill="url(#table)"/>
+  <path d="M0 320L230 212H830L960 278V382L0 363Z" fill="url(#grainwood)" opacity=".55"/>
+  <g transform="matrix(1 .055 0 1 0 310)">
+    <path d="M0 0H960V260H0Z" fill="url(#wood)"/>
+    <path d="M0 0H960M0 15H960M0 28H960" stroke="url(#brass)" stroke-width="6"/>
+    <path d="M240 33H759V190H240Z" fill="#091118" stroke="#17150f" stroke-width="10"/>
+    <path d="M248 179V62H371V130H443L524 78H690V143H753M248 68H365V137H452L528 86H682V153H754" fill="none" stroke="#ae6330" stroke-width="4"/>
+    <use href="#coil" x="275" y="51"/><use href="#coil" x="357" y="51"/>
+    <use href="#wheel" transform="translate(511 103) scale(1.15) rotate(21)"/>
+    <use href="#wheel" transform="translate(615 122) scale(.8) rotate(8)"/>
+    <use href="#wheel" transform="translate(675 80) scale(.55) rotate(10)"/>
+    <use href="#wheel" transform="translate(717 130) scale(.66) rotate(8)"/>
+    <path d="M0 187H960M238 32V188M764 32V186" fill="none" stroke="url(#brass)" stroke-width="11"/>
+    <use href="#drawer" x="81" y="36"/><use href="#drawer" x="81" y="94"/><use href="#drawer" x="81" y="152"/>
+    <use href="#drawer" x="782" y="36"/><use href="#drawer" x="782" y="94"/><use href="#drawer" x="782" y="152"/>
+  </g>
+  <!-- Swing-arm lamp -->
+  <path d="M178 264L121 87L281 36" stroke="#191f1e" stroke-width="28" stroke-linejoin="round" fill="none"/>
+  <path d="M169 264L110 80L281 26M188 261L132 94L282 46" fill="none" stroke="url(#brass)" stroke-width="8"/>
+  <use href="#bolt" transform="translate(121 87) scale(2)"/>
+  <ellipse cx="179" cy="281" rx="88" ry="21" fill="#151719"/>
+  <ellipse cx="179" cy="274" rx="84" ry="19" fill="url(#teal)" stroke="url(#brass)" stroke-width="6"/>
+  <rect x="153" y="229" width="52" height="43" rx="7" fill="url(#pole)"/>
+  <g transform="translate(309 66) rotate(-33)">
+    <rect x="-19" y="-56" width="38" height="43" rx="8" fill="url(#pole)"/>
+    <path d="M-76 30Q-50-40 0-33T76 30Z" fill="url(#teal)" stroke="#e2a454" stroke-width="3"/>
+    <ellipse cy="30" rx="76" ry="17" fill="#fff6b7" stroke="url(#brass)" stroke-width="7"/>
+    <path d="M-68 30L-214 355H282L68 30Z" fill="url(#light)" filter="url(#haze)"/>
+    <ellipse cy="31" rx="52" ry="13" fill="#ffffe1" filter="url(#soft)"/>
+  </g>
+  <!-- Exploded circuit stack on threaded spacers -->
+  <ellipse cx="527" cy="277" rx="204" ry="47" transform="rotate(6 527 277)" fill="#162227" opacity=".8" filter="url(#haze)"/>
+  <g transform="translate(514 104)">
+    <path d="M-218 138L-130 74L218 143V157L130 223L-218 156Z" fill="url(#wood)" stroke="url(#brass)" stroke-width="5"/>
+    <use href="#layer" y="144"/>
+    <path d="M-121 87V-60M185 143V-3M-185 130V-14M121 190V46" stroke="url(#brass)" stroke-width="10" fill="none"/>
+    <use href="#layer" y="72"/><use href="#layer"/>
+    <path d="M-185 130V-14M121 190V46" stroke="url(#brass)" stroke-width="9" fill="none"/>
+    <use href="#bolt" x="-185" y="-14"/><use href="#bolt" x="121" y="46"/>
+  </g>
+  <path d="M721 263L779 278L857 253L790 241Z" fill="url(#light)" stroke="#c69559"/>
+  <g transform="translate(817 286) rotate(8) scale(1 .47)">
+    <use href="#wheel"/><use href="#wheel" transform="translate(81 25) scale(.55)"/>
+  </g>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".17" style="mix-blend-mode:soft-light"/>
+</svg>

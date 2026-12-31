@@ -10,12 +10,14 @@ test('five-minute tour is reachable, shareable and keyboard navigable',async({pa
  await page.getByRole('button',{name:'Next stop →',exact:true}).click();
  const checkout=page.getByRole('heading',{name:'One checkout. Even when the request repeats.',exact:true});
  await expect(checkout).toBeFocused();await expect(page).toHaveURL(/#checkout$/);
- await expect(page.getByRole('link',{name:'Open the dated checkout record ↗',exact:true})).toHaveAttribute('href','/evidence/order-once.json');
+ await expect(page.getByRole('link',{name:'Open the dated checkout record · JSON →',exact:true})).toHaveAttribute('href','/evidence/order-once.json');
  await page.getByRole('button',{name:'Next stop →',exact:true}).click();
  await expect(page).toHaveURL(/#claims$/);
  await page.goBack();await expect(checkout).toBeVisible();
  await page.reload();await expect(checkout).toBeVisible();
- await page.getByRole('button',{name:'Settlement controls →',exact:true}).click();
+ const compactStops=page.getByRole('combobox',{name:'Choose a tour stop'});
+ if(await compactStops.isVisible()) await compactStops.selectOption({label:'Settlement'});
+ else await page.getByRole('button',{name:/04\s*Settlement/}).click();
  await expect(page.getByRole('heading',{name:'Check the terms before value moves.',exact:true})).toBeFocused();
  await page.getByRole('button',{name:'Next stop →',exact:true}).click();
  await expect(page.getByRole('link',{name:'Discuss an engineering role or project →',exact:true})).toHaveAttribute('href','/#contact');
@@ -25,6 +27,25 @@ test('five-minute tour is reachable, shareable and keyboard navigable',async({pa
  await page.screenshot({path:`artifacts/engineering-story/recruiter-tour-${info.project.name}.png`,fullPage:true});
  await page.getByRole('button',{name:'Start again ↻',exact:true}).click();await expect(page).toHaveURL(/#overview$/);
  await expect(page.getByRole('button',{name:'← Previous',exact:true})).toBeDisabled();
+});
+
+test('directory art loads and both healthcare projects stay discoverable',async({page})=>{
+ await page.goto('/engineering/projects');
+ const entries=page.locator('.main-directory article');
+ await expect(entries).toHaveCount(7);
+ const drawings=entries.locator('img[src$=".svg"]');
+ await expect(drawings).toHaveCount(2);
+ for(const drawing of await drawings.all()){
+  await drawing.scrollIntoViewIfNeeded();
+  await drawing.evaluate((image:HTMLImageElement)=>image.decode());
+ }
+ await page.getByRole('button',{name:'Healthcare',exact:true}).click();
+ await expect(entries).toHaveCount(2);
+ await expect(entries.first()).toContainText('Claim redelivery');
+ await expect(entries.last()).toContainText('Independent expectations');
+ await page.getByRole('searchbox',{name:'Search projects'}).fill('independent expectations');
+ await expect(entries).toHaveCount(1);
+ await expect(entries.getByRole('heading')).toHaveText('Healthcare Quality Lab');
 });
 
 test('project ownership links real work and keeps the lab illustration separate',async({page})=>{
