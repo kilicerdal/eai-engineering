@@ -1,3 +1,4 @@
+import NextProject from "../NextProject";
 import StageIcon from "@/components/engineering/StageIcon";
 import Chapters from "./Chapters";
 import Link from "next/link";
@@ -206,7 +207,7 @@ export default function ReleasePage() {
         Skip to the release challenge
       </a>
       <header className="edition-head">
-        <Link href="/">✦ eAI</Link><Link href="/engineering">Engineering</Link><Link href="/engineering/projects">Projects</Link><Link href="/#about">About</Link><Link href="/#contact">Contact</Link><Link href="/study">dAI ↗</Link>
+        <Link href="/">eAI</Link><Link href="/engineering">Engineering</Link><Link href="/engineering/projects">Projects</Link><Link href="/#about">About</Link><Link href="/#contact">Contact</Link><Link href="/study">dAI ↗</Link>
       </header>
       <ReleaseFeature cover />
       <Chapters chapters={chapters}/>
@@ -520,7 +521,8 @@ export default function ReleasePage() {
           </div>
         </section>
       ))}
-      <aside className="ek-routes"><span>Continue investigating</span><Link href="/engineering/order-once">Duplicate orders →</Link><Link href="/engineering/agent-reliability-lab">AI Agent Reliability Lab →</Link><a href={repository}>GitHub ↗</a></aside>
+      <aside className="ek-routes"><span>Continue investigating</span><Link href="/engineering/agent-reliability-lab">AI Agent Reliability Lab →</Link><a href={repository}>GitHub ↗</a></aside>
+      <NextProject current="release-intelligence" />
       <footer>
         <Link href="/engineering/projects">All projects</Link>
         <Link href="/engineering/tour">Project tour</Link>

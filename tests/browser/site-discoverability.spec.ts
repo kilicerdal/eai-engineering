@@ -109,3 +109,150 @@ test('performance samples distinguish reports after app navigation without sendi
  await expect.poll(()=>events.some(event=>event.context==='after-navigation')).toBe(true);
  for(const event of events){expect(Object.keys(event).sort()).toEqual(['context','device','metric','value']);expect(['home-so-far','after-navigation']).toContain(event.context);expect(JSON.stringify(event)).not.toContain('/privacy');}
 });
+
+test('the directory and guided tour use the same artwork for each project', async ({ page }) => {
+  await page.goto('/engineering/projects');
+  const gallery = page.locator('.main-directory article');
+  const projects = await gallery.evaluateAll(rows => rows.map(row => ({
+    title: row.querySelector('h2')?.textContent,
+    src: row.querySelector<HTMLImageElement>('.project-art img')?.src
+  })));
+  expect(projects.length).toBeGreaterThanOrEqual(7);
+  expect(new Set(projects.map(project => project.src)).size).toBe(projects.length);
+  await gallery.locator('img').evaluateAll((images: HTMLImageElement[]) => Promise.all(images.map(image => {
+    image.loading = 'eager';
+    return image.decode();
+  })));
+  await page.getByRole('searchbox', {name: 'Search projects'}).fill('synthetic ledger');
+  await expect(gallery).toHaveCount(1);
+  await expect(gallery.locator('h2')).toHaveText('SettlementLab');
+
+  await page.goto('/engineering/tour');
+  const cards = page.locator('.tour-review-grid article');
+  await expect(cards).toHaveCount(3);
+  for (const card of await cards.all()) {
+    const title = await card.locator('h2').textContent();
+    const image = card.locator('.project-art img');
+    await expect(image).toBeVisible();
+    expect(await image.evaluate(img => (img as HTMLImageElement).src))
+      .toBe(projects.find(project => project.title === title)?.src);
+  }
+});
+
+test('the chapter picker keeps focus and scroll targets clear of the floating header', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/#rebate-bench');
+  await page.evaluate(()=>document.fonts.ready);
+  const header = page.locator('.atlas-header[data-floating]');
+  const menu = header.locator('.atlas-menu');
+  await menu.press('ArrowDown');
+  const links = header.locator('#atlas-nav a');
+  await expect(links.first()).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(links.last()).toBeFocused();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await expect(header.locator('a[href="#engineering"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#engineering')).toBeFocused();
+  await expect(menu).toHaveAccessibleName(/Menu Cases/);
+  expect(await page.evaluate(() => document.querySelector('#engineering')!.getBoundingClientRect().top >=
+    document.querySelector('.atlas-header')!.getBoundingClientRect().bottom)).toBe(true);
+
+  const link = page.locator('.main-project .ek-plate').first();
+  await link.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await expect(link).toBeInViewport();
+  const y = await page.evaluate(()=>scrollY);
+  await link.click();
+  await expect(page).toHaveURL(/\/engineering\//);
+  await expect(page.locator('.engineering-collection main').first()).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#engineering$/);
+  await expect(link).toBeInViewport();
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeCloseTo(y,0);
+});
+
+test('the foundry and chapter previews fit portrait, landscape, tablet and wide screens', async ({page}, info) => {
+  const sizes = info.project.name==='mobile' ? [[320,568],[390,844],[667,375],[844,390]] : [[820,1180],[1440,900],[1920,1080]];
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  for (const [width,height] of sizes) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>scrollTo(0,0));
+    const hero = page.locator('.atlas-hero');
+    await expect(hero.locator('.primary')).toBeInViewport({ratio:1});
+    expect(await hero.evaluate(el=>{
+      const title=el.querySelector('h1')!.getBoundingClientRect();
+      const action=el.querySelector('.primary')!.getBoundingClientRect();
+      return title.top>=document.querySelector('.atlas-header')!.getBoundingClientRect().bottom &&
+        title.bottom<=action.top && document.documentElement.scrollWidth<=innerWidth;
+    }), 'foundry layout at '+width).toBe(true);
+    await hero.locator('img.atlas-landscape').evaluate((e:HTMLImageElement)=>e.decode());
+    await page.screenshot({path:'artifacts/engineering-story/foundry-'+width+'.png'});
+    await page.locator('#rebate-bench').evaluate(el=>el.scrollIntoView());
+    const menu = page.locator('.atlas-header[data-floating] .atlas-menu');
+    await menu.click();
+    const picker = page.locator('#atlas-nav.is-open');
+    await expect(picker).toBeVisible();
+    await expect(picker.locator('img')).toHaveCount(8);
+    await picker.locator('img').evaluateAll((images: HTMLImageElement[])=>Promise.all(images.map(img=>img.decode())));
+    expect(await picker.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().bottom<=innerHeight+1),
+      'chapter menu at '+width).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
+  }
+});
+
+test('bronze masks track the image crop and respect the motion preference', async ({page, isMobile}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  const hero=page.locator('.atlas-hero');
+  const glints=hero.locator('.foundry-light rect');
+  await expect(glints).toHaveCount(3);
+  await expect(glints.first()).toHaveCSS('animation-name','polish');
+  const sizes=isMobile ? [[390,844],[667,375]] : [[1440,900],[820,1180]];
+  for(const [width,height] of sizes){
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>document.fonts.ready);
+    const offset=await hero.evaluate(el=>{
+      const image=el.querySelector('.atlas-landscape')!;
+      const style=getComputedStyle(image);
+      const frame=image.getBoundingClientRect();
+      const light=el.querySelector('.foundry-light')!.getBoundingClientRect();
+      const fit=style.objectFit==='contain'?Math.min:Math.max;
+      const width=fit(frame.width,frame.height*1860/846);
+      const x=frame.left+(frame.width-width)*parseFloat(style.objectPosition)/100;
+      return Math.max(Math.abs(x-light.left),Math.abs(light.width-width),
+        Math.abs(frame.top+frame.height/2-light.top-light.height/2));
+    });
+    expect(offset, 'letter highlight registration at '+width).toBeLessThan(1);
+  }
+  if(!isMobile){
+    await hero.hover({position:{x:580,y:240}});
+    await expect.poll(()=>hero.evaluate(el=>Number(getComputedStyle(el).getPropertyValue('--glint')))).toBeGreaterThan(0);
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(glints.first()).toHaveCSS('opacity','0');
+  await expect.poll(()=>hero.evaluate(el=>getComputedStyle(el).getPropertyValue('--glint'))).toBe('');
+});
+
+test('the release decision, evidence and controls are legible on narrow screens', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.getByText('Hold for review',{exact:true}).first()).toBeInViewport({ratio:1});
+  const labels=page.locator('.sweep span,.sweep a,.bench-controls span,.rebate-bench figcaption,.retry-compare,.main-replay-panel .main-result-label');
+  expect(await labels.evaluateAll(els=>els.map(el=>parseFloat(getComputedStyle(el).fontSize)).every(n=>n>=13))).toBe(true);
+  for (const control of await page.locator('.rebate-bench figcaption :is(button,[role=slider])').all()) {
+    expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  }
+  await page.setViewportSize({width:667,height:375});
+  const plate=await page.locator('#project-work > img').boundingBox();
+  expect(Math.abs(plate!.y+plate!.height-(await page.locator('.sweep').boundingBox())!.y)).toBeLessThan(1);
+  await expect(page.locator('.ek-routes svg')).toHaveCount(3);
+  await expect(page.locator('#contact .contact-desk-topics svg')).toHaveCount(3);
+});

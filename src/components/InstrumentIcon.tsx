@@ -1,0 +1,35 @@
+// Two weights echo the inked outlines and scribed detail of the optical bench.
+const marks = {
+  stopwatch: [
+    "M28 18a12 12 0 1 1-24 0 12 12 0 0 1 24 0ZM13 2h6v2h-6zM16 4v2m9 4 3-3m-2-2 4 4M16 18l6-6",
+    "M16 9v2m0 14v2m-7-9H7m18 0h-2M10 12l1 1m10 10 1 1M10 24l1-1m7-5a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+  ],
+  voice: [
+    "M3 5h26v19H14l-7 5v-5H3z",
+    "M7 13v3m3-6v9m3-7v5m3-9v13m3-10v7m3-8v9m3-6v3",
+  ],
+  prism: [
+    "M16 3 30 24H2zM2 24l14 5 14-5M16 3v26",
+    "M5 23 16 8l10 15m-18 0 8-10 7 10m-12 0 5-5 4 5",
+  ],
+  dividers: [
+    "M19 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM16 2v2m-2 5L5 29 16 13l11 16-9-20M2 14Q16 26 30 14",
+    "M3 17Q16 28 29 17M16 18v6M4 29h24",
+  ],
+  linkage: [
+    "M21 16a9.5 9.5 0 1 0-19 0 9.5 9.5 0 1 0 19 0ZM30 16a9.5 9.5 0 1 0-19 0 9.5 9.5 0 1 0 19 0Z",
+    "M12 13l4-4m-5 9 8-8m-7 12 9-9m-6 10 5-5M4 16h4m16 0h4",
+  ],
+  folio: [
+    "M6 3h14l6 6v20H6zM20 3v7h6M3 6v20M10 14h12m-12 4h12m-12 4h7",
+    "M10 7h6m-6 2h4m8 17 2-2m-6 2 6-6",
+  ],
+};
+
+export default function InstrumentIcon({mark}: {mark: keyof typeof marks}) {
+  const [outline,detail] = marks[mark];
+  return <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" strokeLinejoin="round" strokeLinecap="round">
+    <path d={outline} strokeWidth="1.55"/>
+    <path d={detail} strokeWidth="1.1"/>
+  </svg>;
+}

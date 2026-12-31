@@ -1,22 +1,150 @@
+import { Fragment } from "react";
+import ledger from "../../../public/evidence/settlementlab-v41/summary.json";
 import { projectEdition } from "@/lib/project-editions";
 import Image from "next/image";
 import Link from 'next/link';
+import { LinkProgress } from '../HomeHeader';
 import ProjectScreenshot from '../ProjectScreenshot';
 import { projectStories } from '@/lib/signature-experience';
 import { fieldNotes, showcaseProjects } from '@/lib/main-showcase';
 
-const highlights: Record<string, [string, string]> = {
-  playwright: ["200 → 201", "Under the injected fault the retry returned a new order ID."],
-  healthcare: ["2 deliveries · 1 claim", "After a lost acknowledgement, the same claim came back with HTTP 201."],
-  settlement: ["Balanced · rejected", "Both cash legs changed together. The ledger balanced, but the amount disagreed with the accepted trade."],
-  "agent-reliability": ["11/12 → 10/12", "Citation support fell with evidence handoff. The default stayed unchanged."],
+import { summarizeOrderOnce, type OrderOnceCapture } from "@/lib/engineering-story";
+import recorded from "../../../public/evidence/order-once.json";
+import claim from "../../../public/evidence/claim-redelivery.json";
+import lab from "../../../public/evidence/agent-reliability-lab.json";
+
+const { control, faulty } = summarizeOrderOnce(recorded as OrderOnceCapture);
+const { restart, handoff } = lab.evidenceHandoff.arms;
+const redelivery = claim.stages.find(stage => stage.id === "redelivery")!;
+const deliveries = {
+  "ack-loss": ["First send", "The claim is stored before the acknowledgement fails."],
+  redelivery: ["Retry", "The API finds the original claim. This time the acknowledgement succeeds."],
+  "changed-object": ["Edit & retry", "Changed content under the same key causes a conflict. The original amount stays intact."],
+} as const;
+
+const { quantity, price_cents } = ledger.oracle_sample.accepted_terms;
+const due = quantity * price_cents;
+const money = (cents: number) => "$" + (cents / 100).toFixed(2);
+
+const investigations = {
+  playwright: {
+    symbol: "M6 7h15l-4-4m4 4-4 4M18 17H3l4-4m-4 4 4 4",
+    trace: "M0 175H123a78 78 0 1 1 78 78M48 175A153 153 0 0 1 201 22v265M105 79l171 171",
+    capture: "Retry log",
+    action: "Trace the checkout",
+    result: `Retry · ${control[1].actual.status} vs ${faulty[1].actual.status}`,
+    insight: "Both retries returned success. Only one preserved the original order.",
+    prompt: "Compare order IDs",
+    question: "Which retry returns the original order?",
+    choices: [control, faulty].map(([first, retry], i) => ({
+      label: i ? "Duplicate fault" : "Protected",
+      reference: ["First checkout", "New order"],
+      outcome: ["On retry", retry.actual.sameOrder ? "Same ID" : "New ID"],
+      reading: `HTTP ${first.actual.status} → ${retry.actual.status}`,
+      explanation: retry.actual.sameOrder
+        ? "The same order ID comes back. The customer still has one purchase."
+        : "A different order ID comes back. The second success created a second purchase."
+    }))
+  },
+  healthcare: {
+    symbol: "M3 11h5l2-6 4 13 2-7h5M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z",
+    trace: "M0 98H98l10-13 13 29 15-74 19 118 11-60h39q8 0 16-8l68-68H400",
+    capture: "Claim log",
+    action: "Follow the claim",
+    result: `2 deliveries · ${redelivery.persistedClaims} claim`,
+    insight: "The message arrived again after a lost acknowledgement. The database kept one claim.",
+    prompt: "Replay the claim",
+    question: "What survives a lost acknowledgement?",
+    choices: claim.stages.map(stage => {
+      const [label, detail] = deliveries[stage.id as keyof typeof deliveries];
+      return {
+        label,
+        reference: ["Stored amount", stage.storedAmount.toFixed(2)],
+        outcome: ["Acknowledgement", stage.acknowledgement === "succeeded" ? "Sent" : stage.apiStatus === 409 ? "Withheld" : "Lost"],
+        reading: `HTTP ${stage.apiStatus} · ${stage.persistedClaims} stored`,
+        explanation: `${detail} Stored amount ${stage.storedAmount.toFixed(2)}.`
+      };
+    })
+  },
+  settlement: {
+    symbol: "M12 3v17M4 6h16M8 21h8M5 6l-3 8q3 3 6 0Zm14 0-3 8q3 3 6 0Z",
+    trace: "M0 50H400M0 165Q0 50 200 50T400 165M84 50v18m32-18v10m168-10v10m32-10v18M200 10v80m-27-40a27 27 0 1 0 54 0 27 27 0 1 0-54 0",
+    capture: "Scorecard",
+    action: "Audit the settlement",
+    result: `${quantity} × ${money(price_cents)}`,
+    insight: "The ledger matches the trade. Would it still balance if the buyer paid a cent too much?",
+    prompt: "Check both cash entries",
+    question: `Trade terms · ${quantity} shares × ${money(price_cents)}`,
+    // The matched terms are recorded. The one-cent offset is an illustration.
+    choices: [0, 1].map(offset => ({
+      label: offset ? "Move 1¢ extra" : "Agreed price",
+      reference: ["Agreed", money(due)],
+      outcome: [offset ? "Illustration" : "Recorded", money(due + offset)],
+      reading: `−${money(due + offset)} / +${money(due + offset)}`,
+      explanation: offset
+        ? `Illustration · The entries still cancel out, but the buyer owes only ${money(due)}. The transfer fails the trade check.`
+        : "Recorded sample · Both entries balance and the transfer matches the agreed price."
+    }))
+  },
+  "agent-reliability": {
+    symbol: "M2 12Q12-3 22 12 12 27 2 12ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
+    trace: "M0 62h70l140 76L300 44l100 20M70 62l57 150 83-74 102 82 88-130M127 212l185 8-12-176M170 138a40 40 0 1 1 80 0 40 40 0 1 1-80 0",
+    capture: "V2–V3",
+    action: "Explore AI Agent Reliability Lab",
+    result: `${restart.supported}/${restart.runs} → ${handoff.supported}/${handoff.runs} supported`,
+    insight: "Both approaches found the cause every time. Reusing evidence left fewer answers with supporting citations.",
+    prompt: "Compare the citations",
+    question: "How many diagnoses had supporting evidence?",
+    choices: [restart, handoff].map((arm, i) => ({
+      label: i ? "Reuse evidence" : "Start fresh",
+      reference: ["Cause identified", `${arm.cause_correct} of ${arm.runs}`],
+      outcome: ["Supported", `${arm.supported} of ${arm.runs}`],
+      reading: `${arm.supported} of ${arm.runs} supported`,
+      explanation: `The investigator identified the cause in ${arm.cause_correct} runs. Answers without supporting evidence · ${arm.runs - arm.supported}.`
+    }))
+  }
 };
+
+type Investigation = keyof typeof investigations;
+
+function CitationMarks({ arm }: { arm: typeof restart }) {
+  return <svg viewBox={`0 0 ${arm.runs * 20} 8`} width="240" aria-hidden="true">
+    {Array.from({ length: arm.runs }, (_, index) =>
+      <rect key={index} x={index * 20 + 1} y={1} width={15} height={6} stroke="#ace0d3"
+        fill={index < arm.supported ? "#ace0d3" : "none"} />)}
+  </svg>;
+}
+
+// Native radio groups work before hydration and retain each selection across layout changes.
+function RecordedCheck({ project }: { project: Investigation }) {
+  const {question, choices} = investigations[project];
+  return <fieldset className="case-trial">
+    <legend>{question}</legend>
+    {choices.map(({label,reading,reference,outcome,explanation}, i) => (
+      <Fragment key={label}>
+        <label>
+          <input className="sr-only" type="radio" name={project} defaultChecked={i === 0}
+            aria-describedby={`case-${project}-${i}`} />
+          {label}
+        </label>
+        <div id={`case-${project}-${i}`}>
+          <span className="case-delta">
+            {[reference,outcome].map(([name, value])=><span key={name}>{name}<b>{value}</b></span>)}
+          </span>
+          <strong>{reading}</strong>
+          {project === "agent-reliability" && <CitationMarks arm={i === 0 ? restart : handoff}/>}
+          {explanation}
+        </div>
+      </Fragment>
+    ))}
+  </fieldset>;
+}
 
 const captures: Record<string,string> = {
   playwright: "A retry returns the original order in the control. The injected defect creates another order.",
   healthcare: "The claim table compares delivery status, stored amount and the number of surviving claim records.",
   settlement: "The recorded exercise summarizes scenario coverage, detected mutations and measured branch coverage.",
-  "agent-reliability": "The evaluation compares diagnoses and recovery outcomes for recorded lab incidents."
+  "agent-reliability": "This earlier V2–V3 report covers diagnosis and operator approval. The evidence link includes the later handoff comparison."
 };
 
 export function StartHere() {
@@ -42,38 +170,83 @@ export function FlagshipProjects() {
   return (
     <section id="engineering" className="main-section main-flagships" aria-labelledby="flagship-title">
       <div className="main-wrap">
-        <p className="atlas-eyebrow">eAI ENGINEERING STUDIO / SELECTED WORK</p>
-        <div className="main-heading"><h2 id="flagship-title">Engineering you can inspect.</h2><p>Four systems. Four promises worth testing. Each story opens the implementation, evidence and trade-offs.</p></div>
-        <div className="home-professional-intro">
-
-          <p>Explore API, database and browser testing, controlled faults, and reproducible engineering evidence.</p>
-          <div><Link href="/engineering/tour">Take the five-minute project tour →</Link><a href="#contact">Contact Erdal →</a><Link href="/engineering/agent-reliability-lab">Explore AI Agent Reliability Lab →</Link></div>
-        </div>
+        <header className="home-professional-intro">
+          <p className="atlas-eyebrow">02–05　/　Selected work</p>
+          <h2 id="flagship-title">Engineering you can <em>inspect.</em></h2>
+          <p>Four investigations, from the first sign of trouble to the recorded result.</p>
+          <div>
+            <Link href="/engineering/tour">Take the five-minute project tour →</Link>
+            <fieldset className="project-layout">
+              <legend className="sr-only">Project layout</legend>
+              <label>
+                <input className="sr-only" type="radio" name="layout" defaultChecked/>
+                <svg width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>
+                Gallery
+              </label>
+              <label>
+                <input className="sr-only" type="radio" name="layout" id="project-index"/>
+                <svg width="16" height="16" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg>
+                Index
+              </label>
+            </fieldset>
+          </div>
+        </header>
         <div className="main-project-grid">
-          {showcaseProjects.slice(0, 4).map((project) => (
-            <article className={`main-project${project.id === 'agent-reliability' ? ' main-project-featured' : ''}`} key={project.id}>
-              <Link className="ek-plate" href={project.href} aria-label={`Open ${project.title}`}><Image src={`/collection/${project.id}.webp`} alt="" width={1774} height={887} unoptimized/></Link>
-              <div className="main-project-copy">
-                <p className="atlas-eyebrow">{project.title}</p>
-                <h3><Link href={project.href}>{project.question}</Link></h3>
-                <div className="project-result">
-                  <span>{projectEdition(project.id)}</span>
-                  <strong>{highlights[project.id][0]}</strong>
-                  <p>{highlights[project.id][1]}</p>
+          {showcaseProjects.slice(0, 4).map((project) => {
+            const id = project.id as Investigation;
+            const { action, prompt, result, insight, symbol } = investigations[id];
+            const story = projectStories[id];
+            const [number, kind] = projectEdition(id).split(" · ");
+            const lead = id === "playwright" || id === "agent-reliability";
+            return (
+              <article className="main-project" key={id} data-case={id}>
+                <Link className="ek-plate" href={project.href} aria-label={`Open ${project.title}`}>
+                  <Image src={`/collection/${id === "agent-reliability" ? "chamber" : id}.webp`}
+                    alt="" width={1774} height={887} sizes={lead ? "(max-width: 760px) 100vw, 55vw" : "(max-width: 760px) 100vw, 50vw"}/>
+                  <svg viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" strokeWidth=".8" vectorEffect="non-scaling-stroke"
+                      d={investigations[id].trace} pathLength="1"/>
+                  </svg>
+                </Link>
+                <header className="case-title">
+                  <p className="atlas-eyebrow">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d={symbol}/></svg>
+                    {number} / {project.title}
+                  </p>
+                  <h3><Link href={project.href}>{project.question}</Link></h3>
+                </header>
+                <div className="main-project-copy">
+                  <div className="project-result">
+                    <strong>{result}</strong>
+                    <span>Recorded · Synthetic</span>
+                    <p>{insight}</p>
+                  </div>
+                  <div className="ek-card-actions">
+                    <Link href={project.href}>{action} →<LinkProgress label={project.title}/></Link>
+                    <ProjectScreenshot evidence={`${project.href}#evidence`} src={`/collection/${id}-case.webp`}
+                      title={project.title} caption={investigations[id].capture} demonstrates={captures[id]}
+                      limitation="This snapshot cannot establish how a live system behaves. The project record explains which inputs were tested." />
+                  </div>
                 </div>
-
-                <ProjectScreenshot evidence={`${project.href}#evidence`} src={`/collection/${project.id}-case.webp`} title={project.title} demonstrates={captures[project.id]} limitation="This snapshot cannot establish how a live system behaves. The project record explains which inputs were tested." />
-                <div className="ek-card-actions"><Link href={project.href}>Follow the story →</Link></div>
-                <details className="main-project-story"><summary>Problem, decision, evidence &amp; limitation</summary>
-                  {projectStories[project.id as keyof typeof projectStories] && <dl><dt>Problem</dt><dd>{projectStories[project.id as keyof typeof projectStories].problem}</dd><dt>Decision</dt><dd>{projectStories[project.id as keyof typeof projectStories].decision}</dd><dt>Evidence</dt><dd>{projectStories[project.id as keyof typeof projectStories].evidence}</dd><dt>Limitation</dt><dd>{projectStories[project.id as keyof typeof projectStories].limit}</dd></dl>}
-                <Link className="quiet-evidence-link" href={`${project.href}#evidence`}>Inspect tested result →</Link>
-                <span className="main-small">{project.title} · {project.version}</span>
-                {'reviewedOn' in project && project.reviewedOn && <p className="main-small">Release record reviewed {project.reviewedOn} · Synthetic evidence</p>}
-                <p className="main-small main-project-context">Recorded synthetic case · Developed with AI assistance</p>
-                <Link className="main-project-scope" href={`${project.href}#ownership`}>Evidence, scope &amp; ownership →</Link></details>
-              </div>
-            </article>
-          ))}
+                <details className="main-project-story">
+                  <summary>{prompt}</summary>
+                  <div className="case-record">
+                    <RecordedCheck project={id}/>
+                    <dl>
+                      <dt>Problem</dt><dd>{story.problem}</dd>
+                      <dt>Decision</dt><dd>{story.decision}</dd>
+                      <dt>Evidence</dt><dd>{story.evidence}</dd>
+                      <dt>Limitation</dt><dd>{story.limit}</dd>
+                    </dl>
+                  </div>
+                  <p className="main-small">{kind} · {project.version} · Developed with AI assistance</p>
+                  {"reviewedOn" in project && project.reviewedOn && <p className="main-small">Release record reviewed {project.reviewedOn}</p>}
+                  <Link className="quiet-evidence-link" href={`${project.href}#evidence`}>Inspect tested result →</Link>
+                  <Link className="main-project-scope" href={`${project.href}#ownership`}>Evidence, scope &amp; ownership →</Link>
+                </details>
+              </article>
+            );
+          })}
         </div>
         <div className="main-link-row main-footer-links"><Link href="/engineering/projects">Browse the project directory ↗</Link><Link href="/engineering">Full Studio, walkthroughs &amp; tools ↗</Link></div>
       </div>

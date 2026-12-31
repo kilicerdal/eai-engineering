@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./studio.css";
+import StudySurface from "./StudySurface";
 import "./refinement.css";
 import "./scenery.css";
 import "./tutor-workspace.css";
@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function StudyLayout({ children }: { children: React.ReactNode }) {
-  return <div className="eai-study-studio">{children}<DailySessionReturn/><StudyCloudBridge/></div>;
+  return <StudySurface>{children}<DailySessionReturn/><StudyCloudBridge/></StudySurface>;
 }

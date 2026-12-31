@@ -1,3 +1,4 @@
+import NextProject from "../NextProject";
 import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
 import ProjectOwnership from "@/components/engineering/ProjectOwnership";
@@ -134,6 +135,7 @@ python -m scripts.showcase --verify`}</pre><p className="failure-small">Run thes
     <SettlementJourney />
     </details>
     <div className="case-receipt-wrap"><EvidenceReceipt kind="Recorded V4.1 synthetic execution" performed="145 deterministic cases, a 240-trade campaign, independent economic comparisons, worker measurements, backup recovery, and separately recorded browser execution." notPerformed="No real financial transaction or fresh model inference occurs by viewing this page. Local live-model sampling was not run for this capture." source="/evidence/settlementlab-v41/scorecard/scorecard.json" sourceLabel="Inspect the full V4.1 record" recordedAt={release.generated_at}/></div>
-    <div className="ri-related"><Link href="/engineering/release-intelligence#cases">Release Intelligence · Compare concurrent refunds →</Link></div><footer className="failure-footer"><Link href="/engineering">eAI / Engineering Studio</Link><p>Independent simulation · Inspectable evidence · Public source</p><a href="#story-top">Back to top ↑</a></footer>
+    <div className="ri-related"><Link href="/engineering/release-intelligence#cases">Release Intelligence · Compare concurrent refunds →</Link></div><NextProject current="settlement" />
+      <footer className="failure-footer"><Link href="/engineering">eAI / Engineering Studio</Link><p>Independent simulation · Inspectable evidence · Public source</p><a href="#story-top">Back to top ↑</a></footer>
   </main>;
 }

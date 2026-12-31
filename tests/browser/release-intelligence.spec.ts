@@ -10,6 +10,7 @@ test("flagship leads to five decisions and an individual review report", async (
   await page.goto("/");
   const hero = page.locator(".ri-feature");
   await hero.scrollIntoViewIfNeeded();
+  await expect(hero.locator("img")).toHaveAttribute("src", /optics\.webp/);
   await expect
     .poll(() =>
       hero.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth),
@@ -44,6 +45,34 @@ test("flagship leads to five decisions and an individual review report", async (
     panel.getByRole("link", { name: /Download my decision/ }),
   ).toHaveCount(0);
 });
+test("homepage release choices reveal distinct rationales by keyboard", async ({ page }) => {
+  await page.goto("/");
+  const feature = page.locator(".ri-feature");
+  await feature.evaluate(el => el.scrollIntoView({behavior: "instant"}));
+  const rationales = new Set<string>();
+  for (const choice of ["Ship it", "Hold for review"]) {
+    const decision = feature.locator("details").filter({ has: page.getByText(choice, { exact: true }) });
+    const toggle = decision.locator("summary");
+    await expect(decision).toHaveJSProperty("open", false);
+    await toggle.press("Enter");
+    await expect(decision).toHaveJSProperty("open", true);
+    for (const control of await feature.locator("summary").all()) {
+      await expect(control).toBeInViewport({ratio: 0.99});
+    }
+    const fits = await decision.locator("p").evaluate(p => {
+      const box = p.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth && p.scrollWidth <= p.clientWidth + 1;
+    });
+    expect(fits).toBe(true);
+    const explanation = (await decision.innerText()).replace(await toggle.innerText(), "").trim();
+    expect(explanation).toMatch(/\w+\s+\w+/);
+    rationales.add(explanation);
+    await toggle.press("Space");
+    await expect(decision).toHaveJSProperty("open", false);
+  }
+  expect(rationales.size).toBe(2);
+});
+
 test("rebate, assertion, repair and accessible navigation", async ({
   page,
 }) => {
@@ -110,16 +139,21 @@ test("directory filtering and project comparison include the flagship", async ({
 test("artwork dialogs, project-focused About and release chapters are keyboard accessible", async ({page}) => {
   for (const route of ["/", path]) {
     await page.goto(route);
-    const open = page.getByRole("button", {name:/View artwork ·/});
+    const open = page.getByRole("button", {
+      name: route === "/" ? "View artwork · The Foundry" : /View artwork ·/,
+    });
     await open.focus();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect.poll(() => dialog.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    if (route === "/") await expect(dialog.locator("img")).toHaveAttribute("src", /foundry\.webp/);
     await page.keyboard.press("Escape");
     await expect(open).toBeFocused();
     if (route === "/") {
-      await page.locator('.home-primary-actions a[href="#about"]').click();
+      const menu = page.locator(".atlas-menu");
+      if (await menu.isVisible()) await menu.click();
+      await page.locator('#atlas-nav a[href="#about"]').click();
       await expect(page.locator("#about")).toBeInViewport();
       await expect(page.locator("#evidence-method")).toContainText("What counts as evidence?");
       await expect(page.locator("body")).not.toContainText(/Meet the engineer|employment history/i);

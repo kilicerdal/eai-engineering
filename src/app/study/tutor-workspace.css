@@ -6,7 +6,7 @@
 .eai-study-studio .tutor-workspace-link{display:inline-block;margin:12px 0;color:#e2c182;text-decoration:underline;text-underline-offset:5px;font-size:15px;}
 .eai-study-studio .tutor-v11 .tutor-comfort-bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:13px 24px;border-bottom:1px solid #d7b87930;background:#0b1b2a;}
 .eai-study-studio .tutor-v11 button:focus-visible,.eai-study-studio .tutor-v11 a:focus-visible,.eai-study-studio .tutor-v11 summary:focus-visible{outline:2px solid #edcc8c;outline-offset:4px;}
-.eai-study-studio .tutor-v11 .tutor-comfort-bar button,.eai-study-studio .tutor-learning-tools button,.eai-study-studio .tutor-start-paths button,.eai-study-studio .tutor-selection button,.eai-study-studio .tutor-source-panel button,.eai-study-studio .tutor-return-card button,.eai-study-studio .tutor-mobile-panel-tabs button{padding:10px 13px;border:1px solid #b5a47a65;border-radius:5px;background:#102435;color:#eee6d7;font-size:14px;min-height:42px;}
+.eai-study-studio .tutor-v11 .tutor-comfort-bar button,.eai-study-studio .tutor-learning-tools button,.eai-study-studio .tutor-selection button,.eai-study-studio .tutor-source-panel button,.eai-study-studio .tutor-return-card button,.eai-study-studio .tutor-mobile-panel-tabs button{padding:10px 13px;border:1px solid #b5a47a65;border-radius:5px;background:#102435;color:#eee6d7;font-size:14px;min-height:42px;}
 .eai-study-studio .tutor-v11 button:disabled{opacity:.45;cursor:not-allowed;}
 .eai-study-studio .tutor-v11 button[aria-pressed=true]{border-color:#dbbb7c;background:#2b3340;color:#f3d59c;}
 .eai-study-studio .tutor-comfort-bar label{display:flex;align-items:center;gap:8px;font-size:14px;margin-left:auto;}
@@ -31,8 +31,6 @@
 .eai-study-studio .tutor-paragraph-picker{max-height:250px;overflow:auto;display:grid;gap:8px;}
 .eai-study-studio .tutor-paragraph-picker button{text-align:left;line-height:1.6;}
 .eai-study-studio .tutor-v11 .tutor-empty-state{max-width:640px;margin:28px auto;}
-.eai-study-studio .tutor-start-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;}
-.eai-study-studio .tutor-start-paths button{text-align:left;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .eai-study-studio .tutor-v11 .tutor-dialogue{height:clamp(340px,48svh,650px);}
 .eai-study-studio .tutor-v11 .tutor-message>div,.eai-study-studio .tutor-v11 .tutor-message>p{font-size:var(--tutor-font-size);line-height:1.8;}
 .eai-study-studio .tutor-v11 .tutor-message{max-width:min(90%,760px);}
@@ -81,8 +79,6 @@
  .eai-study-studio .tutor-work-area[data-mobile-panel=conversation]>.tutor-source-panel{display:none;}
  .eai-study-studio .tutor-work-area[data-mobile-panel=source]>.tutor-focus-main{display:none;}
  .eai-study-studio .tutor-source-panel{max-height:65svh;border:0;}
- .eai-study-studio .tutor-start-paths{grid-template-columns:1fr;}
- .eai-study-studio .tutor-start-paths button{min-height:48px;}
  .eai-study-studio .tutor-v11 .tutor-empty-state{margin:12px auto;}
  .eai-study-studio .tutor-v11 .tutor-dialogue{height:430px;}
  .eai-study-studio .tutor-learning-tools{padding:12px 16px;}

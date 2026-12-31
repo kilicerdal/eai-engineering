@@ -1,0 +1,102 @@
+/* Only the homepage pairs this replay with the clock illustration. */
+.edition #recorded-replay {
+  padding-block: 0;
+  em, a { color: var(--honey); }
+  .main-small { margin: 8px 0; font-size: .875rem; }
+  details {
+    padding: 0;
+    margin: 10px 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid #cba57655;
+    border-radius: 0;
+    font: 14px/1.6 var(--ui);
+  }
+  summary { padding: 11px 0; }
+  .main-replay-panel[data-result] {
+    padding: clamp(12px,1.6vw,32px);
+    background: linear-gradient(140deg,#162d30,#07131a);
+    border: 1px solid #dfbd805e;
+  }
+  .main-segments { margin: 0 0 14px; gap: 0; }
+  button {
+    flex: 1;
+    border-radius: 0;
+    padding: 6px;
+    font: 550 clamp(14px,1.1vw,18px)/1.35 var(--ui);
+    transform: none;
+  }
+  table { font: clamp(14px,1vw,18px)/1.35 var(--ui); }
+  th { font-weight: 500; }
+  td { color: #c4cfd0; background: none; font-weight: 400; }
+  tr > :nth-child(n+2) { width: 30%; text-align: center; }
+  [data-result=healthy] tr > :nth-child(2),
+  [data-result=fault] tr > :last-child {
+    color: var(--selected);
+    background: #ffffff0b;
+  }
+  [data-result=healthy] { --selected: #99e0ce; }
+  [data-result=fault] { --selected: #ffb098; }
+  .main-result-label { font-size: max(13px, .95vw); color: var(--selected) !important; }
+  h3 { font: 460 clamp(23px,2vw,38px)/1.12 var(--serif); margin: 8px 0; }
+}
+.edition .heritage-row:has(#recorded-replay) figure>img{object-position:right center}
+.retry-arc{
+  pointer-events:none;position:absolute;inset:0;width:100%;height:100%;
+  color:#ffdfa4;stroke:currentColor;stroke-width:2.5;filter:drop-shadow(0 1px 4px #542005)
+}
+.retry-arc circle{fill:#132321}
+.retry-arc text{fill:currentColor;stroke:none;font:bold 17px Georgia;text-anchor:middle}
+.heritage-row:has([data-result=healthy]) .retry-arc :is(path,g):last-of-type{display:none}
+.retry-arc :is(path,g):last-of-type{color:#ffb098}
+.arc-switch{
+ position:absolute;inset:auto 0 21%;width:fit-content;margin:auto;z-index:1;
+ color:#ffe6b5;background:#091418ed;border:1px solid #e9bd75aa;
+ font:500 14px var(--ui);min-height:46px;padding:0 15px;white-space:nowrap
+}
+.arc-switch span{margin-left:.9em}
+#recorded-replay .main-segments{margin:0}
+#recorded-replay label.retry-compare{
+ display:flex;align-items:center;gap:14px;font:13px var(--ui);color:#ccdedc
+}
+.retry-compare input{accent-color:var(--selected,#e1bb80);height:44px;flex:1;min-width:0;cursor:ew-resize}
+#recorded-replay .main-replay-panel h3{margin-bottom:12px}
+#recorded-replay [data-result=healthy] tr:nth-child(n+2)>:nth-child(2),
+#recorded-replay [data-result=fault] tr:nth-child(n+2)>:last-child{
+ font-weight:650;box-shadow:inset 2px 0 var(--selected)
+}
+@media(prefers-reduced-motion:no-preference){
+ .retry-arc path{stroke-dasharray:1;animation:draw-arc .94s ease-out}
+ @keyframes draw-arc{from{stroke-dashoffset:1}}
+}
+@media(forced-colors:none){
+ .retry-compare input{
+   appearance:none;--brass:linear-gradient(115deg,#cf9859,#ffefb8 48%,#c18548);
+   background:linear-gradient(var(--selected,#e6ce9a),var(--selected,#e6ce9a)) center/100% 2px no-repeat,
+     repeating-linear-gradient(90deg,#e7d09f75 1px,transparent 1px 8px) center/100% 9px no-repeat
+ }
+ .retry-compare input::-webkit-slider-thumb{
+   appearance:none;width:22px;height:28px;border:2px solid #071722;border-radius:5px;background:var(--brass)
+ }
+ .retry-compare input::-moz-range-thumb{
+   width:18px;height:24px;border:2px solid #071722;border-radius:5px;background:var(--brass)
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ #recorded-replay [data-result=healthy] tbody td:nth-child(2),
+ #recorded-replay [data-result=fault] tbody td:last-child{
+   animation:trace-retry .65s ease-out
+ }
+ #recorded-replay tr:nth-child(2) td{animation-delay:.12s}
+ #recorded-replay tr:nth-child(3) td{animation-delay:.24s}
+ #recorded-replay tr:nth-child(4) td{animation-delay:.36s}
+ @keyframes trace-retry{30%{background-color:#eac78536}}
+}
+
+@media(max-width:760px){
+ .edition #checkout-replay figure>img{height:max(306px,82vw);object-fit:cover}
+ .edition #checkout-replay .arc-switch{bottom:max(76px,20%)}
+ .edition #recorded-replay .main-replay-panel{margin-inline:-2vw}
+ .edition #recorded-replay .main-split{gap:18px}
+ .edition #recorded-replay :is(th,td){padding-block:10px}
+}

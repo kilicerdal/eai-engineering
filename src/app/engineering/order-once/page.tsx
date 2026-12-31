@@ -1,3 +1,4 @@
+import NextProject from "../NextProject";
 import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
 import CaseRouteMap from "@/components/engineering/CaseRouteMap";
@@ -110,7 +111,7 @@ export default function OrderOncePage() {
           </h1></ProjectCover>
       <section className="failure-hero">
         <div>
-          <p className="failure-kicker">FOLLOW A FAILURE / CASE 01</p>
+          <p className="failure-kicker">FOLLOW A FAILURE / CHECKOUT</p>
 
           <p className="failure-lead">
             A checkout retry tests more than a button. Follow the request,
@@ -478,6 +479,7 @@ ${capture.reproduction}`}</pre>
         </p>
       </section>
       <div className="case-receipt-wrap"><EvidenceReceipt kind="Historical checkout record" performed="Bundled healthy and seeded-fault observations. The record labels its origin authored-offline-example; inspect the full record and pinned source." notPerformed="Viewing this page does not rerun checkout, PostgreSQL, tests or an AI model." source="/evidence/order-once.json" sourceLabel="Inspect the original record" recordedAt={capture.generatedAt}/><Link href="/engineering/change-story">Follow one public capture change →</Link></div><CaseDiscussion name="order-once" />
+      <NextProject current="playwright" />
       <footer className="failure-footer">
         <Link href="/">eAI / Intelligence Engineered</Link>
         <p>Built by Erdal Kilic · Quality engineering &amp; applied AI</p>

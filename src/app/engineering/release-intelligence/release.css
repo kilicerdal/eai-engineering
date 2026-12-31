@@ -1,11 +1,6 @@
 .ri-page {
   --line: #31404c;
   --gold: #f2c285;
-  background: #081521;
-  color: #c7d2dc;
-  font:
-    17px/1.65 Arial,
-    sans-serif;
   overflow-wrap: anywhere;
 }
 .ri-page :is(a, button, input, summary):focus-visible {
@@ -23,29 +18,14 @@
 .ri-page summary:hover {
   text-decoration: underline;
 }
-.ri-page > header,
 .ri-page > footer,
+.ri-page .ek-routes,
 .ri-paths {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   padding: 18px 5vw;
   gap: 10px 3vw;
-  font-size: 15px;
-}
-.ri-page > header > a:first-child {
-  font:
-    32px Georgia,
-    serif;
-  color: #fcf2dc;
-  margin-right: auto;
-}
-.ri-page > nav {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 22px 5vw;
-  gap: 4px 18px;
-  background: #102333;
   font-size: 15px;
 }
 .ri-page > nav a,
@@ -72,7 +52,7 @@
 }
 .ri-page .ri-skip:focus {
   top: 0;
-  z-index: 5;
+  z-index: 7;
 }
 .ri-chapter {
   display: grid;
@@ -89,16 +69,13 @@
 .ri-body small {
   display: block;
   color: var(--gold);
-  font:
-    600 12px/1.6 Arial,
-    sans-serif;
+  font: 13px/1.6 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .ri-page :is(h2, h3, blockquote) {
   font:
-    normal clamp(34px, 3.6vw, 60px)/1.09 Georgia,
-    serif;
+    normal clamp(34px, 3.6vw, 60px)/1.09 var(--serif);
   letter-spacing: -0.03em;
   color: #faf0df;
   margin: 14px 0 22px;
@@ -125,8 +102,6 @@
 }
 .ri-panel {
   padding: clamp(18px, 2.6vw, 42px);
-  background: #102536;
-  border-top: 2px solid #ca975a;
 }
 .ri-body table {
   width: 100%;
@@ -161,9 +136,7 @@
   border-radius: 4px;
   padding: 10px 14px;
   min-height: 44px;
-  font:
-    600 15px/1.4 Arial,
-    sans-serif;
+  font: 550 15px/1.4 var(--ui);
 }
 .ri-body button:hover {
   border-color: #ffe1ac;
@@ -178,7 +151,7 @@
   text-decoration: underline;
 }
 .ri-page :is(code, pre) {
-  font: 15px/1.6 monospace;
+  font: 15px/1.6 var(--mono);
   color: #abe9d8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -235,7 +208,6 @@
 .ri-flow details {
   border: 1px solid #405669;
   padding: 10px 20px;
-  background: #102536;
   position: relative;
 }
 .ri-flow details + details {
@@ -261,8 +233,7 @@
 .ri-counts b {
   display: inline-block;
   font:
-    32px Georgia,
-    serif;
+    32px var(--serif);
   color: white;
   margin-right: 14px;
 }
@@ -270,20 +241,7 @@
   border-top: 1px solid var(--line);
   justify-content: space-between;
 }
-@media (max-width: 1050px) {
-  .ri-page > nav {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 @media (max-width: 780px) {
-  .ri-page {
-    font-size: 16px;
-  }
-  .ri-page > nav {
-    grid-template-columns: repeat(2, 1fr);
-    font-size: 14px;
-    gap: 6px 12px;
-  }
   .ri-chapter {
     display: block;
   }
@@ -351,8 +309,7 @@
 }
 .ri-page #cases summary {
   font:
-    26px/1.25 Georgia,
-    serif;
+    26px/1.25 var(--serif);
   color: #f9ebd8;
 }
 .ri-page #cases details {

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-400 -400 800 800" fill="none" stroke="#d6a363" stroke-width=".8">
+  <defs>
+    <ellipse id="rib" rx="119" ry="283" cx="48" cy="-40"/>
+    <g id="fan">
+      <use xlink:href="#rib"/>
+      <use xlink:href="#rib" transform="rotate(4)"/>
+      <use xlink:href="#rib" transform="rotate(8)"/>
+      <use xlink:href="#rib" transform="rotate(12)"/>
+      <use xlink:href="#rib" transform="rotate(16)"/>
+    </g>
+    <g id="arc">
+      <use xlink:href="#fan"/>
+      <use xlink:href="#fan" transform="rotate(20)"/>
+      <use xlink:href="#fan" transform="rotate(40)"/>
+    </g>
+    <g id="index">
+      <path d="M0-397v60M0 72v-24M0 110v210" stroke-width="1"/>
+      <circle cy="-357" r="4" fill="#edc383"/>
+    </g>
+    <g id="half">
+      <use xlink:href="#arc"/>
+      <use xlink:href="#arc" transform="rotate(60)"/>
+      <use xlink:href="#arc" transform="rotate(120)"/>
+    </g>
+  </defs>
+  <circle r="385" stroke-dasharray="1 29.24" stroke-width="14"/>
+  <circle r="371" stroke-dasharray="1 6.285" stroke-width="7"/>
+  <circle r="357"/>
+  <circle r="342"/>
+  <circle r="245"/>
+  <g opacity=".76">
+    <use xlink:href="#half"/>
+    <use xlink:href="#half" transform="rotate(180)"/>
+  </g>
+  <circle r="83"/>
+  <circle r="67" stroke-dasharray="2 6.77" stroke-width="7"/>
+  <circle r="54"/>
+  <use xlink:href="#index"/>
+  <use xlink:href="#index" transform="rotate(90)"/>
+  <use xlink:href="#index" transform="rotate(180)"/>
+  <use xlink:href="#index" transform="rotate(270)"/>
+  <path stroke="#ffdfaa" d="M0-43Q2-2 43 0Q2 2 0 43Q-2 2-43 0Q-2-2 0-43Z"/>
+  <circle r="7" fill="#edc383"/>
+</svg>

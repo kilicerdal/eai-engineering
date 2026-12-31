@@ -22,6 +22,10 @@ test('homepage showcases four featured projects without horizontal overflow',asy
   const project=page.locator('.main-project').filter({has:page.locator(`h3 a[href="/engineering/${path}"]`)});
   await expect(project.locator('h3 a')).toBeVisible();
   await expect(project.locator('.project-result')).toContainText('Recorded · Synthetic');
+  const story = project.locator('.main-project-story');
+  if (await story.count() && !await story.evaluate((node:HTMLDetailsElement) => node.open)) {
+   await story.locator(':scope > summary').click();
+  }
   await expect(project.getByRole('link',{name:'Inspect tested result →'})).toHaveAttribute('href',`/engineering/${path}#evidence`);
  }
  await expect(page.locator('#contact').getByRole('link',{name:/Engineering challenges/})).toHaveAttribute('href',/^mailto:/);

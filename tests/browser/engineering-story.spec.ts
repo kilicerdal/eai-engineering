@@ -116,24 +116,19 @@ test("the revealed story and expanded evidence fit the viewport and selected acc
     fullPage: true,
   });
 });
-test("homepage offers clear engineering and learning entries with chat available", async ({
-  page,
-}) => {
+test("homepage opens the flagship and keeps project, learning and chat routes distinct", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.locator(".atlas-hero .atlas-button.primary"),
-  ).toHaveAttribute("href", "/engineering");
+  const hero = page.locator(".atlas-hero");
+  await expect(hero.getByRole("heading", { level: 1, name: "Would you ship it?", exact: true })).toBeVisible();
+  const flagship = hero.locator(".atlas-button.primary");
+  await expect(flagship).toHaveAccessibleName(/^Explore Release Intelligence/);
+  await expect(flagship).toHaveAttribute("href", "/engineering/release-intelligence");
+  await expect(hero.getByRole("link", { name: /^All projects/ })).toHaveAttribute("href", "/engineering/projects");
   await expect(page.locator('.atlas-header .atlas-dai-entry')).toHaveAttribute('href','/study');
   await expect(page.locator('.ek-routes a[href="/chat"]')).toHaveAttribute('href','/chat');
-  await expect(
-    page.getByRole("link", { name: "Explore the work", exact: true }),
-  ).toHaveAttribute("href", "/engineering");
-  await page.getByRole("link", { name: "Explore the work", exact: true }).click();
-  await expect(
-    page.getByRole("heading", {
-      name: "Engineering you can inspect.",
-    }),
-  ).toBeVisible();
+  await flagship.click();
+  await expect(page).toHaveURL(/\/engineering\/release-intelligence$/);
+  await expect(page.locator(".ri-page #release-heading")).toContainText("Release Intelligence");
 });
 
 test('homepage section links support keyboard jumps without legacy route redirects', async ({ page }) => {
@@ -171,13 +166,13 @@ test('the original About background loads near its section rather than at first 
   await expect.poll(() => original.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
 });
 
-test("hero preserves original artwork and starts one high-priority image request", async ({ page, context }) => {
+test("hero starts exactly one high-priority request for The Foundry", async ({ page, context }) => {
   const session = await context.newCDPSession(page);
   await session.send("Network.enable");
   await session.send("Network.setCacheDisabled", { cacheDisabled: true });
   const requests: { url: string; priority: string }[] = [];
   session.on("Network.requestWillBeSent", event => {
-    if (event.request.url.includes("stones.webp")) {
+    if (event.request.url.includes("foundry.webp")) {
       requests.push({ url: event.request.url, priority: event.request.initialPriority });
     }
   });
@@ -189,6 +184,183 @@ test("hero preserves original artwork and starts one high-priority image request
   expect(requests).toHaveLength(1);
   expect(requests[0].priority).toBe("High");
   const imageUrl = new URL(requests[0].url);
-  expect(imageUrl.searchParams.get("url")).toBe("/collection/stones.webp");
+  expect(imageUrl.searchParams.get("url")).toBe("/collection/foundry.webp");
   expect(imageUrl.searchParams.get("q")).toBe("75");
+});
+
+test("the foundry light respects changes to reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const light = () => page.locator(".atlas-hero").evaluate(el =>
+    getComputedStyle(el, "::after").animationName);
+  await expect.poll(light).toBe("cast");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(light).toBe("none");
+  await page.locator(".bench-controls button").click();
+  await expect(page.locator(".bench-penny")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".rebate-bench .objective")).toHaveCSS("transform", "none");
+  await expect(page.locator(".atlas-landscape")).toBeVisible();
+});
+
+test("project index preserves open studies, links and screenshot controls", async ({ page }) => {
+  await page.goto("/#engineering");
+  const works = page.locator("#engineering .main-project");
+  const gallery = page.getByRole("radio", { name: "Gallery", exact: true });
+  const index = page.getByRole("radio", { name: "Index", exact: true });
+  await expect(gallery).toBeChecked();
+  await expect(works.locator(".ek-plate:visible")).toHaveCount(4);
+  await works.first().locator("summary").click();
+  await gallery.press("ArrowRight");
+  await expect(index).toBeChecked();
+  await expect(works.locator(".ek-plate:visible")).toHaveCount(0);
+  await expect(works.locator(".case-title h3 a:visible")).toHaveCount(4);
+  await expect(works.locator(".quiet-screenshot-trigger:visible")).toHaveCount(4);
+  await expect(works.first().locator("dl")).toBeVisible();
+  await index.press("ArrowLeft");
+  await expect(works.locator(".ek-plate:visible")).toHaveCount(4);
+  await expect(works.first().locator("dl")).toBeVisible();
+});
+
+test("the artwork lens responds to arrow keys and touch, then resets on close", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const open = page.getByRole("button", { name: "View artwork · The Foundry" });
+  await open.press("Enter");
+  const viewer = page.getByRole("dialog", { name: "The Foundry" });
+  const magnify = viewer.getByRole("button", { name: "Magnify" });
+  await magnify.click();
+  const lens = viewer.locator(".art-lens");
+  await expect(lens).toBeVisible();
+  const start = (await lens.boundingBox())!;
+  expect(start.width).toBeGreaterThan(70);
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(async () => (await lens.boundingBox())!.x).toBeGreaterThan(start.x);
+  if (isMobile) {
+    const detail = await lens.evaluate(el => {
+      const style = getComputedStyle(el, "::before");
+      return { width: parseFloat(style.width), image: style.backgroundImage, height: parseFloat(style.height) };
+    });
+    expect(detail.width).toBe(page.viewportSize()!.width);
+    expect(detail.height).toBeGreaterThan(start.height);
+    expect(detail.image).toContain("foundry.webp");
+    await viewer.locator(".art-print").tap({ position: { x: 12, y: 12 } });
+    await expect.poll(async () => (await lens.boundingBox())!.x).toBeLessThan(start.x);
+  }
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await open.press("Enter");
+  await expect(magnify).toHaveAttribute("aria-pressed", "false");
+  await expect(lens).toHaveCount(0);
+});
+
+test("artwork control stays clear of the recorded figures for either verdict", async ({ page }) => {
+  await page.goto("/#project-work");
+  const section = page.locator("#project-work");
+  const title = section.getByRole("button", { name: /Under the Lens/ });
+  const figures = section.getByRole("navigation", { name: "Synthetic rebate results" });
+  const width = page.viewportSize()!.width;
+  for (const w of [width, 768]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const verdict of ["Ship it", "Hold for review"]) {
+      await section.getByText(verdict, { exact: true }).click();
+      await expect(section.locator("details[open] p")).toContainText("11¢");
+      const button = (await title.boundingBox())!;
+      const image = (await section.locator(":scope > img").boundingBox())!;
+      const figuresTop = (await figures.boundingBox())!.y;
+      expect(button.y + button.height).toBeLessThanOrEqual(figuresTop);
+      // A grid image spanning the demo rows will crop out the penny.
+      expect(Math.abs(image.y + image.height - figuresTop)).toBeLessThan(1);
+    }
+  }
+});
+
+test("the replay compares both retries and announces the selected result", async ({ page }) => {
+  await page.goto("/#recorded-replay");
+  const replay = page.locator("#recorded-replay");
+  await expect(replay.getByRole("row", { name: /Retry status/ }).getByRole("cell")).toHaveText(["200", "201"]);
+  await expect(replay.getByRole("row", { name: /Order ID/ }).getByRole("cell")).toHaveText(["Same", "Changed"]);
+  for (const [button, result] of [["Injected defect", "A second order was created."], ["Healthy control", "The original order was returned."]]) {
+    const toggle = replay.getByRole("button", { name: button });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(replay.locator('[aria-live="polite"] h3')).toHaveText(result);
+  }
+});
+
+test("the homepage rebate demonstration can be repaired and replayed", async ({ page }) => {
+  await page.goto("/#rebate-bench");
+  const bench = page.getByRole("region", { name: "Simulate the rounding repair" });
+  const reading = bench.getByRole("status");
+  await expect(reading).toContainText("10¢ paid on $1.05");
+  await expect(reading).toContainText("500 prices");
+  await bench.getByRole("button", { name: "Apply repair" }).click();
+  await expect(reading).toContainText("11¢ paid on $1.05");
+  await expect(reading).toContainText("fixed all 500 underpayments");
+  const undo = bench.getByRole("button", { name: "Undo repair" });
+  await undo.press("Enter");
+  await expect(reading).toContainText("10¢ paid on $1.05");
+  await expect(bench.getByRole("button", { name: "Apply repair" })).toBeFocused();
+  await expect(page.locator(".atlas-header[data-floating]")).toBeInViewport();
+});
+
+test("the brass lettering supports bounded keyboard and pointer rotation", async ({ page }) => {
+  await page.goto("/#casting");
+  const mark = page.getByRole("slider", { name: /Rotate the eAI lettering/ });
+  await mark.press("End");
+  await mark.press("ArrowRight");
+  await expect(mark).toHaveAttribute("aria-valuenow", "46");
+  await mark.press("Home");
+  await expect(mark).toHaveAttribute("aria-valuetext", "46 degrees left");
+  const box = await mark.boundingBox();
+  if (!box) throw new Error("The lettering is missing");
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(mark).toHaveAttribute("aria-valuetext", /degrees right/);
+});
+
+test("inspect each affected price by pointer or keyboard without changing the recorded study", async ({ page }) => {
+  await page.goto("/#rebate-bench");
+  const bench = page.locator("#rebate-bench");
+  const grid = bench.getByRole("slider", { name: "Inspect affected price" });
+  const reading = bench.getByRole("status");
+  await expect(grid).toHaveAttribute("aria-valuenow", "6");
+  await expect(bench.locator(".beam-price text")).toHaveText("10.5¢");
+  await grid.press("Home");
+  await expect(reading).toContainText("0¢ paid on $0.05");
+  await expect(bench.getByRole("button", { name: "Previous affected price" })).toBeDisabled();
+  await grid.press("ArrowRight");
+  await expect(reading).toContainText("2¢ paid on $0.25");
+  await grid.press("End");
+  await expect(reading).toContainText("998¢ paid on $99.85");
+  await expect(bench.getByRole("button", { name: "Next affected price" })).toBeDisabled();
+  await bench.getByRole("button", { name: "Apply repair" }).click();
+  await expect(reading).toContainText("999¢ paid on $99.85");
+  const box = (await grid.boundingBox())!;
+  // First row, first price in the central bank.
+  const point = { x: box.width * 42.5 / 104, y: 4 };
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await grid.tap({ position: point });
+  else await grid.click({ position: point });
+  await expect(grid).toHaveAttribute("aria-valuenow", "201");
+  await expect(reading).toContainText("401¢ paid on $40.05");
+  await bench.getByRole("button", { name: "Previous affected price" }).click();
+  await expect(reading).toContainText("399¢ paid on $39.85");
+  await expect(page.locator("#project-work .sweep strong")).toHaveText(["10,001", "500", "0"]);
+});
+
+test("the sundial, slider and recorded checkout table share a single selection", async ({ page }) => {
+  await page.goto("/#checkout-replay");
+  const arc = page.locator(".retry-arc g:last-of-type");
+  const slide = page.getByRole("slider", { name: "Slide to compare" });
+  await expect(arc).toBeHidden();
+  await page.locator(".arc-switch").click();
+  await expect(arc).toBeVisible();
+  await expect(slide).toHaveValue("1");
+  await expect(page.locator("#recorded-replay [aria-live]")).toContainText("A second order was created.");
+  await slide.press("Home");
+  await expect(arc).toBeHidden();
+  await expect(page.getByRole("button", { name: "Healthy control" })).toHaveAttribute("aria-pressed", "true");
+  await slide.press("ArrowRight");
+  await expect(arc).toBeVisible();
+  await expect(page.locator("#recorded-replay [aria-live]")).toContainText("Retry status 201");
 });

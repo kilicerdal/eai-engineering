@@ -1,0 +1,157 @@
+main button.art-trigger[aria-haspopup] {
+  gap: 10px;
+  color: #ffefd7;
+  border: 1px solid #f7dbab5c;
+  border-radius: 2px;
+  background: #0e1519df;
+  backdrop-filter: blur(12px);
+  font: italic 17px/1.15 var(--serif);
+}
+
+main button.art-trigger[aria-haspopup]:hover,
+main button.art-trigger[aria-haspopup]:focus-visible {
+  border-color: #efd19e;
+  background: #111b20;
+}
+
+.art-trigger svg { color: #f1c88c; }
+
+main .edition-art dialog.art-viewer[open] {
+  inset: 0;
+  border: 0;
+  grid-template-columns: minmax(0, 1fr);
+  color: #fff1dc;
+  background: #080f14;
+  overscroll-behavior: contain;
+}
+
+.art-tools {
+  display: flex;
+  align-items: center;
+  padding: env(safe-area-inset-top) max(6px, 2vw) 0 max(16px, 3vw);
+  border-bottom: 1px solid #ebc28c38;
+}
+
+.art-title {
+  margin-inline-end: auto;
+  font: italic 440 clamp(20px, 2vw, 34px)/1.08 var(--serif);
+  letter-spacing: -.025em;
+}
+
+main .art-viewer .art-tools button {
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  padding-inline: 12px;
+}
+
+main .art-viewer .art-tools button[aria-pressed] { border: 1px solid #eec78d80; }
+main .art-viewer .art-tools button[disabled] { opacity: .6; }
+main .art-viewer .art-tools button:hover { background: #1d2a33; }
+main .art-viewer .art-tools button[aria-pressed=true] {
+  background: #f0cf9e;
+  color: #07141f;
+}
+
+.art-stage {
+  display: grid;
+  place-items: center;
+  container: art-stage / size;
+  background: radial-gradient(ellipse, #182327, #04080c);
+}
+
+/* The print fits the image exactly. The lens uses this second container
+   so rotation and viewport resizing need no measurement listeners. */
+.art-print {
+  position: relative;
+  container-type: size;
+  width: min(100cqw, 100cqh * var(--ratio));
+  height: min(100cqh, 100cqw / var(--ratio));
+  user-select: none;
+}
+.art-print:has(.art-lens) {
+  touch-action: none;
+  cursor: crosshair;
+}
+.art-lens {
+  --x: 50;
+  --y: 50;
+  --radius: min(155px, 30cqmin);
+  position: absolute;
+  pointer-events: none;
+  width: calc(2 * var(--radius));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: clamp(var(--radius), var(--x) * 1%, 100% - var(--radius));
+  top: clamp(var(--radius), var(--y) * 1%, 100% - var(--radius));
+  translate: -50% -50%;
+  background-image: var(--art);
+  background-size: 200cqw 200cqh;
+  /* Continue scanning to the very edge even after the rim stops moving. */
+  background-position:
+    clamp(2 * var(--radius) - 200cqw, var(--radius) - var(--x) * 2cqw, 0px)
+    clamp(2 * var(--radius) - 200cqh, var(--radius) - var(--y) * 2cqh, 0px);
+  box-shadow: inset 0 0 18px #0005, 0 0 0 2px #ffdfad, 0 0 0 5px #251c13,
+              0 0 0 6px #cca672, 0 12px 40px #000a;
+}
+
+.art-caption {
+  display: grid;
+  place-items: center;
+  padding: 16px 5vw max(16px, env(safe-area-inset-bottom));
+  font: 400 clamp(14px, 1.1vw, 18px)/1.55 var(--ui);
+  text-align: center;
+  text-wrap: balance;
+  color: #decfbb;
+  border-top: 1px solid #ebc28c38;
+}
+
+@media (max-width: 580px) {
+  .art-tools button span { display: none; }
+  main .art-viewer .art-tools button { padding-inline: 8px; min-width: 44px; justify-content: center; }
+  .art-lens { --radius: min(39cqmin, 30cqw); }
+}
+
+@media (max-height: 480px) {
+  .art-caption { padding-block: 6px; }
+}
+
+/* A portrait screen has room for the enlargement above the hand. The brass
+   frame on the original tracks the exact source area shown at double size. */
+@container art-stage (max-aspect-ratio: 4/5) {
+  .art-print[data-wide]:has(.art-lens) {
+    container-type: normal;
+    --print-h: calc(100cqw / var(--ratio));
+    --detail-h: min(2 * var(--print-h), 100cqh - var(--print-h) - 32px);
+    translate: 0 calc(var(--detail-h) / 2 + 8px);
+  }
+  .art-print[data-wide] .art-lens {
+    --left: clamp(0px, (var(--x) - 25) * 1cqw, 50cqw);
+    --top: clamp(0px, var(--y) * var(--print-h) / 100 - var(--detail-h) / 4,
+                       var(--print-h) - var(--detail-h) / 2);
+    left: var(--left);
+    top: var(--top);
+    translate: none;
+    width: 50cqw;
+    height: calc(var(--detail-h) / 2);
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 0 0 2px #ffe1aa, inset 0 0 0 3px #372210;
+  }
+  .art-print[data-wide] .art-lens::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--left));
+    bottom: calc(100% + 16px + var(--top));
+    width: 100cqw;
+    height: var(--detail-h);
+    background: var(--art) no-repeat calc(-2 * var(--left)) calc(-2 * var(--top))
+                / 200cqw calc(2 * var(--print-h));
+    border-block: 1px solid #f4c88d88;
+  }
+}
+
+.art-caption small{
+ font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:#edc188;margin-bottom:5px
+}
+@media(max-height:480px){.art-caption small{display:none}}
