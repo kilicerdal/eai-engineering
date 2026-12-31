@@ -14,23 +14,23 @@ export default function CollectionEntrance({collection}:{collection:Collection})
     <div className="knowledge-card-copy"><p className="kn-kicker">{String(i+1).padStart(2,'0')} / {s.topic}</p>
       <h3><Link href={storyHref(s)}>{s.name} <span aria-hidden="true">→</span></Link></h3>
       <p className="story-subtitle">{s.title}</p><p>{s.dek}</p><div className="kn-card-question"><span>QUESTION TO CARRY</span><p>{s.question}</p></div><div className="kn-card-meta"><span>{s.period}</span><span>About {readingMinutes(s)} min</span></div>
-      <Link className="kn-text-link" href={storyHref(s)}>Explore this question →</Link>
+      <Link className="kn-text-link" href={storyHref(s)+'#visual-journey'}>Explore the diagram →</Link>
     </div>
   </article>;
   return <>
     <header className="knowledge-entrance"><div className="kn-entrance-heading">
-      <p className="kn-kicker">{discovery?'THE CURIOSITY ROOM / GREAT DISCOVERIES':'THE LEARNING STUDIO / NOBEL STORIES'}</p>
-      <h1>{discovery?<>The moment<br/>the world <em>changes.</em></>:<>Behind the prize,<br/><em>an extraordinary story.</em></>}</h1>
+      <p className="kn-kicker">{discovery?'THE CURIOSITY ROOM / GREAT DISCOVERIES':'NOBEL STORIES / 1911 – 2024'}</p>
+      <h1>{discovery?<>How a clue<br/>becomes <em>evidence.</em></>:<>The work<br/><em>behind the prize.</em></>}</h1>
       <p className="kn-dek">{discovery
-        ? 'What can a shipwreck tell us about ancient astronomy? What can a flash of light tell us about matter?'
-        : 'Follow the work behind each award and meet the people whose names the citation leaves out.'}</p>
+        ? 'Look inside a bronze fragment or trace the stripes on the ocean floor. Change the diagram in each story to see how a discovery took shape.'
+        : 'From Marie Curie’s laboratory to the pages of Toni Morrison, explore the people, instruments and ideas behind these awards.'}</p>
       <a className="kn-primary" href="#opening-stories">Explore the stories <span aria-hidden="true">↓</span></a>
-      <p className="kn-small">{selected.length} {discovery?'investigations across science and history':'award histories across five Nobel categories and Economic Sciences'}</p>
+      <p className="kn-small">{selected.length} {discovery?'investigations across science and history':'illustrated histories across five Nobel categories and Economic Sciences'}</p>
     </div>
     <Link className="knowledge-entrance-art" href={storyHref(featured)}>
-      <NobelPlate story={featured} compact feature/>
+      <NobelPlate story={featured} compact/>
       <div>
-        <span>Featured story · {readingMinutes(featured)} min</span>
+        <span>{discovery?'Interactive diagram':'Featured award'} · {readingMinutes(featured)} min</span>
         <strong>{featured.name} →</strong>
         <p>{featured.question}</p>
       </div>
@@ -47,7 +47,7 @@ export default function CollectionEntrance({collection}:{collection:Collection})
           </Link>
         ))}
       </nav>}
-      {discovery?<><KnowledgeCollectionResume collection="discoveries"/><div className="kn-story-grid">{selected.map(card)}</div></>:<NobelCollectionTools stories={selected.map(story=>({...story,sourceTitles:storyReferences(story).map(id=>references[id]?.title||'')}))} processLinks={{selection:references['nobel-selection-process'].url,statutes:references['nobel-foundation-statutes'].url}}/>}
+      {discovery?<><KnowledgeCollectionResume collection="discoveries"/><div className="kn-story-grid">{selected.map(card)}</div></>:<NobelCollectionTools stories={selected.map(story=>({...story,plate:<NobelPlate story={story} compact/>,sourceTitles:storyReferences(story).map(id=>references[id]?.title||'')}))} processLinks={{selection:references['nobel-selection-process'].url,statutes:references['nobel-foundation-statutes'].url}}/>}
     </section>
     {discovery?<section className="kn-approach"><p className="kn-kicker">A WAY OF READING</p><h2>Begin with wonder. Stay for the explanation.</h2>
       <div className="kn-approach-grid"><article><span>01</span><h3>{discovery?'The question':'The official record'}</h3><p>{discovery?'What seemed surprising, and which earlier assumptions made it difficult to explain?':'Identify the recipients, award year and motivation before interpreting their significance.'}</p></article><article><span>02</span><h3>{discovery?'The investigation':'The wider achievement'}</h3><p>{discovery?'Follow the people, methods, measurements and practical obstacles that shaped the answer.':'Trace the work across collaborators, institutions and the ideas that made the recognized advance possible.'}</p></article><article><span>03</span><h3>The evidence and its limits</h3><p>Which observations support the explanation, and which parts of it remain open to debate?</p></article></div>

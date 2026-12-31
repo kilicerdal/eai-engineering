@@ -402,3 +402,46 @@ test('a browser history write limit leaves project filtering usable',async ({pag
   await expect(search).toHaveValue('');
   await expect(page.locator('.main-directory article')).toHaveCount(7);
 });
+
+test('a room preview follows the selected doorway and returns focus on close', async ({page})=>{
+  await page.goto('/study');
+  const trigger=page.getByRole('button',{name:'Room map',exact:true});
+  await trigger.click();
+  const plan=page.getByRole('dialog',{name:'Learning Studio map'});
+  for (const [name,path] of [['Art Room','art'],['Reading Room','reading'],['Nobel Stories','nobel'],['Writing Studio','writing']]) {
+    const room=plan.getByRole('button',{name,exact:true});
+    await room.click();
+    await expect(room).toHaveAttribute('aria-pressed','true');
+    await expect(plan.getByRole('link')).toHaveAttribute('href','/study/'+path);
+    await expect.poll(()=>plan.locator('img').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+    expect(await plan.evaluate(element=>element.scrollWidth<=element.clientWidth+1)).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await page.getByRole('button',{name:/Search across rooms/}).click();
+  const dialog=page.getByRole('dialog',{name:'Across the Studio'});
+  await dialog.getByRole('button',{name:'Light',exact:true}).click();
+  await dialog.getByRole('link',{name:'Jump to Paintings'}).click();
+  await expect(dialog.getByRole('link',{name:/Impression, Sunrise/})).toBeFocused();
+});
+
+test('the ruler, optics, receipt and price map preserve the selected price through a repair', async ({page})=>{
+  await page.goto('/');
+  const ruler=page.getByRole('group',{name:'Inspect three consecutive prices'});
+  for(const price of ['$1.04','$1.06','$1.05']){
+    await ruler.getByRole('button',{name:price}).click();
+    await expect(ruler.locator('output')).toHaveText(price==='$1.05'?'Missing test':'Passing test');
+  }
+  const bench=page.locator('#rebate-bench');
+  await bench.getByRole('button',{name:/Rounding/}).click();
+  await expect(bench.locator('.bench-explanation')).toContainText('Half even');
+  await expect(bench.locator('.price-map')).toHaveAccessibleName(/500 mismatches/);
+  await expect(bench.locator('.price-map svg:visible')).toHaveCount(1);
+  await bench.getByRole('slider').press('End');
+  await expect(bench.locator('.slip')).toContainText('$99.85');
+  await bench.getByRole('button',{name:/Apply repair/}).click();
+  await expect(bench.locator('.price-map')).toHaveAccessibleName(/0 mismatches.*99\.85/);
+  await expect(bench.locator('.slip .whole').last()).toHaveText('0¢');
+  await bench.getByRole('button',{name:/Undo repair/}).click();
+  await expect(bench.locator('.slip .whole').last()).toHaveText('1¢');
+});

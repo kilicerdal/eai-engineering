@@ -63,3 +63,13 @@ export function Verdicts() {
     <p><strong>Two tests passed</strong>They checked $1.04 and $1.06. Would you ship this change?</p>
   </div>;
 }
+
+// Three adjacent prices on the foundry scale. The tick shows the status of each original test.
+export function PriceRule(){
+ const [price,setPrice]=useState(105);
+ return <div className="brass-scale" role="group" aria-label="Inspect three consecutive prices">
+   <output>{price===105?'Missing test':'Passing test'}</output>
+   <div>{[104,105,106].map(n=><button key={n} aria-pressed={n===price}
+     onClick={()=>setPrice(n)} type="button">${(n/100).toFixed(2)}</button>)}</div>
+ </div>;
+}

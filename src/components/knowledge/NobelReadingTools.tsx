@@ -25,9 +25,10 @@ export function KnowledgeCollectionResume({collection='nobel'}:{collection?:Coll
 
 export function NobelCollectionResume(){return <KnowledgeCollectionResume collection="nobel"/>}
 
-export function StoryContents({children}:{children:React.ReactNode}) {
+export function StoryContents({children,year}:{children:React.ReactNode;year?:string}) {
   return (
     <aside className="knowledge-contents">
+      {year&&<time dateTime={year} aria-hidden="true">{year}</time>}
       <details
         onKeyDown={e => {
           if (e.key !== "Escape") return;

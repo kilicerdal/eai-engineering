@@ -27,6 +27,7 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
     return () => observer.disconnect();
   }, []);
 
+  const [lens,inspect] = useState(0);
   const [repaired, setRepaired] = useState(false);
   const [index, setIndex] = useState(() => Math.max(0, prices.indexOf(105)));
   const cents = prices[index];
@@ -56,7 +57,10 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
 
   return (
     <section onClickCapture={()=>reveal(true)} onKeyDownCapture={e=>{if(e.key.startsWith("Arrow")) reveal(true);}} ref={bench} id="rebate-bench" className="rebate-bench" aria-label="Simulate the rounding repair" data-fixed={repaired}>
-      <figure>
+      <figure data-lens={lens}>
+        <div className="bench-lenses" role="group" aria-label="Examine each lens">
+          {['Price','Rounding','Check'].map((name,i)=><button key={name} aria-pressed={lens===i} onClick={()=>inspect(i)}>0{i+1}　{name}</button>)}
+        </div>
         <svg viewBox="0 0 600 245" aria-hidden="true" fill="none" strokeWidth=".8">
           {children}
           <g key={String(repaired)} transform="translate(480 120)">
@@ -73,6 +77,11 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
             </g>
           </g>
         </svg>
+        <p className="bench-explanation">{[
+          `${price} × 10% gives an exact rebate of ${cents/10}¢.`,
+          repaired?`Half up takes ${cents/10}¢ to ${paid}¢.`:`Half even takes ${cents/10}¢ down to the even cent, ${paid}¢.`,
+          `The promise is ${owed}¢. The customer receives ${paid}¢. ${paid===owed?'The amounts match.':'One cent is missing.'}`
+        ][lens]}</p>
         <figcaption>
           <button type="button" aria-label="Previous affected price" disabled={index === 0} onClick={() => select(index - 1)}>−</button>
           <div className="price-grid" tabIndex={0} role="slider" aria-label="Inspect affected price"
@@ -118,6 +127,13 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
       <div className="bench-reading">
         <h3>The missing <em>cent.</em></h3>
         <div className="price-comparison">
+          <div className="slip">
+            <div>Rebate receipt <span>{repaired?'Repair':'Candidate'}</span></div>
+            <div>{price} × 10% <span>{cents/10}¢</span></div>
+            <div>Half up <span className="whole">{owed}¢</span></div>
+            <div>Paid <span className="whole">{paid}¢</span></div>
+            <div>Difference <span className="whole">{owed-paid}¢</span></div>
+          </div>
           <p><strong>{paid}¢</strong> paid on {price} <span>·</span> {owed}¢ owed</p>
           <div className="price-proof">
             <span>Before <b>{rebate(cents,1)}¢</b></span>
@@ -134,6 +150,29 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
           </button>
           <span>Browser simulation</span>
         </div>
+      </div>
+      <div className="price-field">
+       <div>
+        <h4>Every cent from $0 to $100</h4>
+        <p>{repaired?'After the repair, all 10,001 prices match.':'The 500 missed prices form a pattern, exactly 20¢ apart.'}</p>
+       </div>
+       <div className="price-map" role="img" aria-label={`10,001 prices from zero through $100, read left to right. ${repaired?remaining:prices.length} mismatches. Selected price ${price}.`}>
+        {[200,100].map(cols=>{
+          const height=50000/cols;
+          const width=cols*5;
+          return <svg key={cols} aria-hidden="true" viewBox={`-7 -7 ${width+27} ${height+14}`}>
+            <defs>
+              <pattern id={`field-cent-${cols}`} patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2.5" cy="2.5" r="1.45" fill="#72c2ad"/></pattern>
+              <pattern id={`field-miss-${cols}`} patternUnits="userSpaceOnUse" width="100" height="5"><path d="M27.5 0L30 2.5 27.5 5 25 2.5Z" fill="#ffbd65"/></pattern>
+            </defs>
+            <rect fill={`url(#field-cent-${cols})`} width={width} height={height}/>
+            <circle cx={width+10} cy={height-2.5} r="2" fill="#72c2ad"/>
+            <rect className="mismatches" fill={`url(#field-miss-${cols})`} width={width} height={height}/>
+            <circle fill="none" stroke="white" strokeWidth="2.5" r="8" cx={(cents%cols)*5+2.5} cy={Math.floor(cents/cols)*5+2.5}/>
+          </svg>
+        })}
+       </div>
+       <small>● Match　{!repaired&&<>◆ Underpaid　</>}◎ {price}</small>
       </div>
     </section>
   );

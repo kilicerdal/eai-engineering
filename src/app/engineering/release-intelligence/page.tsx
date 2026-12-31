@@ -1,7 +1,8 @@
 import {ReleaseSession} from "@/components/engineering/ReleaseSession";
 import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
-import StageIcon from "@/components/engineering/StageIcon";
+import Balance from "./Balance";
+import ArchitectureTrace from "./ArchitectureTrace";
 import Chapters from "./Chapters";
 import ChapterPlate from "./ChapterPlate";
 import Link from "next/link";
@@ -255,7 +256,7 @@ export default function ReleasePage() {
           aria-labelledby={id + "-title"}
         >
           <div className="ri-label">
-            <span>Chapter {String(i + 1).padStart(2, "0")}</span>
+            <span>Chapter <b>{String(i + 1).padStart(2, "0")}</b></span>
             <h2 id={id + "-title"}>{title}</h2>
             {id === "decision" && <p>Make five decisions, then download your review. Allow about five minutes. Your choices stay here until you reset or leave.</p>}
             {id === "architecture" && <p>Follow one Java change from the diff to the release decision. Open a stage to see its source.</p>}
@@ -296,18 +297,7 @@ export default function ReleasePage() {
             )}
             {id === "architecture" && (
               <>
-                <div className="ri-flow">
-                  {stages.map(([name, example, copy, file], n) => (
-                    <details key={name}>
-                      <summary>
-                        <StageIcon label={name}/>
-                        <span>0{n + 1} · {name}<small>{example}</small></span>
-                      </summary>
-                      <p>{copy}</p>
-                      <a href={source(file)}>Inspect the artifact ↗</a>
-                    </details>
-                  ))}
-                </div>
+                <ArchitectureTrace stages={stages}/>
                 <p>
                   <a href={source("showcase/release-architecture.svg")}>
                     View the complete system diagram ↗
@@ -523,12 +513,12 @@ export default function ReleasePage() {
         <div>
           <span className="ri-meta">Release judgment · REBATE-7</span>
           <h2>Would I ship it?</h2>
-          <p>I would hold the candidate. The test for $1.05 caught the missing cent, and the repair passed that same test. Across 10,001 synthetic prices, the mismatches fell from 500 to zero.</p>
-          <p>Before shipping, I would verify that the evidence belongs to the exact revision under review.</p>
+          <p>I would hold the candidate. At $1.05, two passing tests left a customer one penny short. The repaired code returns the full 11¢. Across 10,001 synthetic prices, the mismatches fell from 500 to zero.</p>
+          <p>That puts the scale back in balance for this experiment. Before shipping, I would verify that the evidence belongs to the exact revision under review.</p>
           <a href="#evidence">Check the verification record ↑</a>
         </div>
         <div className="ri-verdict">
-          <ChapterPlate chapter="verdict"/>
+          <Balance restored/>
           <strong>11¢ owed　/　11¢ returned</strong>
           Repair at $1.05 · simulated
         </div>

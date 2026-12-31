@@ -445,7 +445,7 @@ main .project-cover .edition-art{right:2vw}
 main.edition{--ink:#080e13;--paper:#fff4df;--gutter:max(4vw,22px)}
 main.edition .atlas-header{
  position:fixed;top:0;z-index:20;border:none;height:clamp(70px,6vw,110px);
- background:linear-gradient(#05090fe6,transparent)
+ background:linear-gradient(#05090fce,#070d1354);backdrop-filter:blur(9px) saturate(.8)
 }
 main.edition .atlas-header :is(a,button){font:490 clamp(14px,1.1vw,22px) var(--ui);text-shadow:0 1px 6px #000}
 .edition .atlas-brand .brand-lockup::before{content:"";border:0;width:1em;height:1em;background:url(/collection/aperture.svg) center/contain no-repeat;font-size:1em}
@@ -460,7 +460,7 @@ main.edition .atlas-header .atlas-dai-entry{color:#ffdaa1}
  width:max(100cqw,219.858cqh);max-width:none;pointer-events:none
 }
 [data-artwork-visibility=quiet] .foundry-light{display:none}
-.edition .atlas-hero-shade{z-index:-1;background:linear-gradient(90deg,#03070cc9,#03070c69 34%,transparent 49%),linear-gradient(0deg,#03070c93,transparent 24%)}
+.edition .atlas-hero-shade{z-index:-1;background:linear-gradient(90deg,#03070ce3,#03070c99 33%,transparent 48%),linear-gradient(0deg,#03070c93,transparent 24%)}
 .atlas-hero-copy{width:43%;padding:max(112px,10vw) 0 max(80px,7vw) var(--gutter)}
 .edition .foundry-kicker:before{content:"";display:inline-block;width:2.6em;height:1px;vertical-align:.32em;margin-right:1em;background:linear-gradient(90deg,#efb469,transparent)}
 .edition .foundry-kicker{font:clamp(11px,.92vw,19px)/1.4 var(--mono);color:#ffdaa3;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1.9vw}

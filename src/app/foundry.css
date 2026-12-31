@@ -160,10 +160,57 @@ main.edition{
 .edition :is(.contact-desk-email button,.bench-controls button):hover{filter:brightness(1.09)}
 .edition .atlas-hero .engraved-rule{
  height:17px;background-color:transparent;
- background-image:repeating-linear-gradient(90deg,#f0cc86 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#ecbf7e85 0 1px,transparent 1px 8px),linear-gradient(#0000,#c4782847);
- background-size:100% 11px,100% 5px,100% 100%;background-position:center bottom;background-repeat:no-repeat
+ background-image:repeating-linear-gradient(90deg,#f0cc86 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,#ecbf7e85 0 1px,transparent 1px 5px),linear-gradient(#0000,#c4782847);
+ background-size:30px 11px,5px 5px,100% 100%;background-position:50% 100%;background-repeat:repeat-x
 }
-.atlas-hero .engraved-rule:before{
- content:"";position:absolute;bottom:-7px;left:50%;translate:-50%;rotate:45deg;width:13px;height:13px;
- border:1px solid #ffd796;background:#422612;box-shadow:inset 0 0 0 3px #f4c685,0 0 18px #ffae55
+/* Reflected window, bench and suspended dust occupy separate planes. The artwork and
+   mask remain registered to the same crop even at ultrawide and tablet sizes. */
+.foundry-light .specular,.window-beams,.brass-dust{opacity:0}
+.edition .atlas-hero-copy h1{font-kerning:normal;font-optical-sizing:auto;letter-spacing:-.055em}
+#hero-title em{padding-right:.08em;letter-spacing:-.045em}
+.edition .foundry-stage:after,.after-hours-light{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 86%,#ffb45621,transparent 29%)}
+.after-hours-light{background:radial-gradient(ellipse 34% 33% at 73% 65%,#f6aa5d5c,transparent 86%),linear-gradient(118deg,transparent 45%,#ffb56017 61%,transparent 78%);mix-blend-mode:screen}
+#atlas-nav:not(.is-open) a{position:relative}
+#atlas-nav:not(.is-open) a:after{content:"";position:absolute;inset:auto 0 3px;height:3px;background:linear-gradient(90deg,transparent,#f7be68 29%,#fff3ce 54%,#f7be68 65%,transparent) center/100% 1px no-repeat,radial-gradient(circle 2px,#f9da9f,transparent);scale:0 1}
+#atlas-nav:not(.is-open) a:is(:hover,:focus-visible,[aria-current]):after{scale:1}
+.brass-scale{
+ display:grid;justify-items:center;position:absolute;bottom:10px;left:50%;translate:-50%;font:13px/1 var(--mono);
+ color:#ffdfb3;background:radial-gradient(ellipse at bottom,#261406bf,transparent 74%)
 }
+.brass-scale output{color:#fff2cf;text-transform:uppercase;letter-spacing:.14em;font-size:11px;text-shadow:0 1px 3px black;background:#100b08ac;padding:4px 8px}
+.brass-scale button{position:relative;min-width:74px;min-height:44px;color:inherit;background:linear-gradient(transparent,#120d09e6 44%,#130e09bc 72%,transparent)}
+.brass-scale button[aria-pressed=true]{color:#fff7d9;text-shadow:0 0 8px #ffc971}
+.brass-scale button:after{content:"";position:absolute;bottom:0;left:50%;height:8px;border-left:1px solid currentColor}
+.brass-scale button[aria-pressed=true]:after{width:7px;height:7px;translate:-50%;rotate:45deg;background:#fff2ce;box-shadow:0 0 8px #feaf56}
+.makers-mark{position:absolute;inset:auto auto 6% 9%;color:#271207cc;text-shadow:0 1px #ffd99888,0 -1px #140705;transform:skewX(-23deg) scaleY(.68);font:600 clamp(28px,3vw,58px) var(--serif);letter-spacing:-.05em;pointer-events:none}
+html[data-artwork-visibility=quiet] :is(.after-hours-light,.makers-mark,.brass-scale,.coin-edge){display:none}
+.edition .atlas-hero{background:linear-gradient(#03070c 88%,#382314)}
+.edition .atlas-hero-shade{box-shadow:inset 0 -65px 62px -48px #2c160c}
+@media(max-width:760px){
+ .brass-scale{bottom:6px;background:linear-gradient(#19120ee8,#100c09f5);box-shadow:inset 0 1px #d69a5b76,0 0 17px #1a0f09a6}
+ .brass-scale output{padding-block:5px 0;background:none}
+ .brass-scale button{min-width:clamp(50px,16vw,76px)}
+ .edition .atlas-hero{background:radial-gradient(ellipse at top right,#362415,transparent 45%),linear-gradient(#04080d 80%,#36200e)}
+ .edition .atlas-hero .foundry-stage{height:clamp(239px,74vw,438px);--origin:100%;mask-image:linear-gradient(transparent,#000 20%,#000 78%,#0003)}
+ .edition .atlas-hero .foundry-stage img{object-position:var(--origin) center}
+ .edition .atlas-hero .atlas-hero-copy{padding-bottom:0}
+ @media (orientation:portrait){
+  .edition .atlas-hero .foundry-stage{margin-top:-26px}
+  .edition .atlas-hero .foundry-kicker{margin-block:2px 10px}
+  .edition .rebate-question{padding-top:17px}
+ }
+ #atelier figure{min-height:60vw}
+ .edition #atelier figure>img{object-position:70% center}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) #atlas-nav a:after{transition:scale .35s}
+ html:not([data-decorative-motion=reduced]) .foundry-light .specular{opacity:.49;translate:calc(var(--glint,0)*-300px) calc(var(--lift,0)*55px);transition:translate .43s ease-out}
+ html:not([data-decorative-motion=reduced]) .window-beams{opacity:.46;translate:calc(var(--glint,0)*-12px) 0;animation:worklight 4.8s ease-out;transition:translate 1.1s}
+ html:not([data-decorative-motion=reduced]) .brass-dust{opacity:.53;translate:calc(var(--glint,0)*42px) calc(var(--lift,0)*24px);animation:motes 4.9s ease-out;transition:translate .85s}
+ html:not([data-decorative-motion=reduced]) .foundry-stage:after{translate:calc(var(--glint,0)*-30px) 0;transition:translate .65s}
+ html:not([data-decorative-motion=reduced]) .after-hours-light{transition:scale 1s}
+ #atelier:focus-within .after-hours-light,#atelier:hover .after-hours-light{scale:1.14}
+ @keyframes worklight{from{opacity:.05}60%{opacity:.85}}
+ @keyframes motes{from{opacity:0;transform:translate(-28px,27px)}55%{opacity:.8}}
+}
+html[data-artwork-visibility=quiet] :is(.after-hours-light,.foundry-stage:after){display:none}

@@ -81,12 +81,13 @@ export default function HomeHeader(){
         const dx=(event.clientX-rect.left)/rect.width-.5;
         const dy=(event.clientY-rect.top)/rect.height-.5;
         el.style.setProperty('--glint', String(dx - .18*dy));
+        el.style.setProperty('--lift', String(dy));
       });
     }
     function resetLight(){
       cancelAnimationFrame(frame);
       frame=0;
-      for(const key of ['--light-x','--light-y','--glint'])hero?.style.removeProperty(key);
+      for(const key of ['--light-x','--light-y','--glint','--lift'])hero?.style.removeProperty(key);
       action?.style.removeProperty('--pull');
     }
     const comfort=new MutationObserver(resetLight);

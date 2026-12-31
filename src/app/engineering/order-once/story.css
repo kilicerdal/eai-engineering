@@ -72,11 +72,16 @@
   white-space: pre-wrap;
   margin: 20px 0;
   padding: 22px;
-  background: #070d14;
-  color: #d4e0ef;
-  border: 1px solid var(--story-line);
-  border-radius: 5px;
+  background: #191c1f;
+  color: #d3d5d6;
+  border: 0;
   line-height: 1.9;
+}
+.failure-story pre mark {
+  background: color-mix(in srgb, var(--record,#b9dfd3) 13%, transparent);
+  color: var(--record,#b9dfd3);
+  font-weight: 600;
+  box-decoration-break: clone;
 }
 .failure-kicker {
   font: 12px Plex, monospace;
@@ -230,40 +235,6 @@
 .failure-diagram-top span:last-child {
   text-transform: uppercase;
   color: var(--story-muted);
-}
-.failure-diagram-row {
-  display: grid;
-  grid-template-columns: 25px minmax(0, 1fr) 20px 42px;
-  gap: 14px;
-  align-items: center;
-}
-.failure-diagram-number {
-  color: var(--story-gold);
-  font:
-    12px var(--font-geist-mono),
-    monospace;
-}
-.failure-diagram-row strong {
-  display: block;
-  font:22px/1.2 Newsreader,serif;
-}
-.failure-diagram-row code {
-  display: block;
-  font-size: 14px;
-  color: var(--story-muted);
-  margin-top: 3px;
-}
-.failure-diagram-row b {
-  font:
-    16px var(--font-geist-mono, Consolas),
-    monospace;
-  color: #bbdbc8;
-}
-.failure-diagram-line {
-  height: 35px;
-  width: 1px;
-  background: #8e765b;
-  margin: 10px 0 10px 12px;
 }
 .failure-diagram-order {
   border-top: 1px solid #ffffff25;
@@ -505,16 +476,11 @@
   margin-top: 32px;
 }
 .failure-evidence-card {
-  border: 1px solid #425349;
-  padding: 28px;
+  padding: 24px 0;
   min-width: 0;
-  background: #101e23;
 }
 .failure-evidence-card p:last-child,.failure-decision-list p:last-child{margin-bottom:0}
-.failure-evidence-card.is-fault {
-  border-color: #755447;
-  background: #211b1b;
-}
+.failure-evidence-card.is-fault { --record:#ffb296 }
 .failure-card-heading {
   display: flex;
   justify-content: space-between;
@@ -722,10 +688,6 @@
   .failure-diagram-top {
     margin-bottom: 20px;
   }
-  .failure-diagram-row {
-    grid-template-columns: 22px minmax(0, 1fr) 14px 34px;
-    gap: 10px;
-  }
   .failure-diagram-order {
     margin-top: 25px;
     padding: 20px 0;
@@ -790,7 +752,7 @@
     padding: 22px;
   }
   .failure-evidence-card {
-    padding: 18px;
+    padding: 18px 0;
   }
   .failure-evidence-card h3 {
     font-size: 24px;
@@ -965,8 +927,7 @@
 .claim-summary dd{color:var(--story-gold);text-align:right}
 #claim-flow .failure-hero{padding-block:22px}
 #claim-flow .failure-provenance{margin-bottom:8px}
-#predict .failure-diagram{border-inline:0;border-radius:0}
-#predict .failure-diagram-row b{font:20px Plex,monospace;text-align:center}
+#predict figure{margin:0}
 .failure-record+.case-download{display:block;text-wrap:balance;padding:16px 0;color:var(--story-gold);font-size:17px;line-height:1.5}
 .case-download time{white-space:nowrap}
 .case-download:hover{text-decoration:underline}

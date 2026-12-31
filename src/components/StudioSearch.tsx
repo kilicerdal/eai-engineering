@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {topics, type CatalogueItem} from '@/lib/studio-topics';
+import StudyMark from './StudyMark';
 import {useComfort} from './useComfort';
 
 function find(topic='') {
@@ -101,12 +102,24 @@ export default function StudioSearch(){
         {failed?<p role="alert">The catalogue couldn’t load. <button onClick={()=>setFailed(false)}>Try again</button></p>
           :!data?<p role="status">Opening the catalogue…</p>
           :<><p role="status">{text.trim()?(count?count+' '+(count===1?'result':'results')+' across '+matches.size+' '+(matches.size===1?'collection':'collections'):'No matches. Try a shorter title or a topic below.'):'Search public collections. Your notes and drafts stay private.'}</p>
+          {!count&&text.trim()&&<StudyMark/>}
           {!count&&topics.map(t=><button key={t.name} onClick={()=>{change(t.name);modal.current?.querySelector("input")?.focus();}}>{t.name}</button>)}
-          {theme&&<p>{theme.question}</p>}
-          {Array.from(matches,([room,rows])=><section key={room}>
+          {theme&&<nav className="subject-path" aria-label={theme.name+' through different disciplines'}><p>{theme.question}</p>
+            {theme.items.slice(0,4).map(href=>{
+              const item=data.find(r=>r.href===href);
+              const position=item&&Array.from(matches.keys()).indexOf(item.room);
+              return item&&position!==undefined&&position>=0&&<a key={href} href={'#result-group-'+position} onClick={e=>{
+                e.preventDefault();
+                const first=modal.current?.querySelector<HTMLAnchorElement>('#result-group-'+position+' a');
+                first?.focus({preventScroll:true});
+                first?.scrollIntoView({block:'center'});
+              }} aria-label={'Jump to '+item.room}><StudyMark href={href} image={item.image}/>{item.room}</a>
+            })}
+          </nav>}
+          {Array.from(matches,([room,rows],position)=><section key={room} id={'result-group-'+position}>
             <h3>{room} · {rows.length}</h3>
             {rows.slice(0,expanded[room]||3).map(r=><a key={r.href} href={r.href} onClick={()=>modal.current?.close()}>
-              {r.title}<small>{r.by}{r.href===path?' · This page':''}</small>
+              <StudyMark href={r.href} image={r.image}/>{r.title}<small>{r.by}{r.href===path?' · This page':''}</small>
             </a>)}
             {rows.length>3&&<button aria-expanded={!!expanded[room]} onClick={event=>{
               const section=event.currentTarget.closest('section');

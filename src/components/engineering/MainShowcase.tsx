@@ -29,7 +29,7 @@ function ProjectArt({ id, featured }: { id: Project["id"]; featured?: boolean })
   const drawing = id === "quality-lab" || id === "ai-lab";
   return (
     <picture className="project-art">
-      <Image src={`/collection/${plate}.${drawing ? "svg" : "webp"}`} unoptimized={drawing} sizes="(max-width: 899px) 100vw, (max-width: 1440px) 49vw, 660px"
+      <Image src={`/collection/${plate}.${drawing ? "svg" : "webp"}`} unoptimized={drawing} sizes={id === "settlement" ? "(max-width: 1500px) 100vw, 1480px" : "(max-width: 899px) 100vw, (max-width: 1440px) 52vw, 760px"}
         width={960} height={540} alt="" loading={featured?"eager":"lazy"} />
     </picture>
   );
@@ -55,7 +55,7 @@ function DirectoryEntry({ project }: { project: Project }) {
   const { id, href, title } = project;
   const { number, stage, evidence, version, detail } = directoryText(project);
   return (
-    <article data-featured={id===releaseProject.id||undefined}>
+    <article data-project={id} data-featured={id===releaseProject.id||undefined}>
       <ProjectArt id={id} featured={id===releaseProject.id} />
       <div>
         <p className="project-edition">
@@ -164,7 +164,7 @@ export function ProjectDirectory() {
           }}>{items.length ? "Clear filters" : "Clear search and show all projects"}</button>}
         </div>
         {!items.length&&<p>Try a subject such as “rebate” or “checkout”, or search all categories.</p>}
-        <div className="main-directory">
+        <div className="main-directory" data-gallery={!filtered||undefined}>
           {items.map(project => <DirectoryEntry key={project.id} project={project} />)}
         </div>
         <p>For Java/JUnit release evidence, <a href="https://kilicerdal.github.io/release-intelligence/#case-review">try the Release Intelligence challenge ↗</a>.</p>

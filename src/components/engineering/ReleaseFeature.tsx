@@ -1,3 +1,4 @@
+import Balance from "@/app/engineering/release-intelligence/Balance";
 import LensGlints from "./LensGlints";
 import Link from "next/link";
 import Image from "next/image";
@@ -21,6 +22,7 @@ export default function ReleaseFeature({cover=false}:{cover?:boolean}){
  <CollectionArt src="/collection/optics.webp" title="Under the Lens" caption="A penny between the lenses of an imaginary instrument. The independent check brings a rounding error into focus."/>
  <RebateStudy />
  <OpticalBench/>
+ <span className="coin-edge" aria-hidden="true"/>
  </section></ReleaseSession>
  return <>
  <section className="ri-feature edition-cover" aria-labelledby="release-heading">
@@ -28,7 +30,8 @@ export default function ReleaseFeature({cover=false}:{cover?:boolean}){
  <p>Two tests <br/>passed.<em>Would you ship?</em></p>
  <p>A Java change passed at $1.04 and $1.06. The team never tested <strong>$1.05</strong>.</p>
  <div><a href="#decision">Take the challenge ↓</a><a href="#evidence">View evidence ↓</a></div></div>
- <figure><Image src="/collection/balance.webp" width={950} height={733} sizes="(max-width:760px) 100vw, 60vw" loading="eager" fetchPriority="high" alt="A green check mark and a copper penny on opposing pans of a brass scale."/>
+ <figure><Image unoptimized src="/collection/balance.webp" width={950} height={733} sizes="(max-width:760px) 100vw, 60vw" loading="eager" fetchPriority="high" alt="A green check mark and a copper penny on opposing pans of a brass scale."/>
+ <Balance/>
  <div className="engraved-rule" aria-hidden="true" />
  <CollectionArt src="/collection/balance.webp" title="The Weight of Evidence" caption="A passing test and the cost of a rounding error, held in balance."/></figure>
  </section>

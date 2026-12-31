@@ -3,8 +3,9 @@ import {StudyTools} from '@/components/StudioSearch';
 import BrandWordmark from '@/components/BrandWordmark';
 import {collectionHref,collectionTitle,type Collection} from '@/lib/knowledge/stories';
 import {CollectionReturnContext} from './CollectionReturnContext';
+import {PlateInks} from './Illustrations';
 import './knowledge.css';
-export default function KnowledgeFrame({collection,children}:{collection:Collection;children:React.ReactNode}){return <div className={`knowledge-room knowledge-${collection}`}><CollectionReturnContext/><a className="kn-skip" href="#knowledge-content">Skip to the collection</a><header className="kn-header">
+export default function KnowledgeFrame({collection,children}:{collection:Collection;children:React.ReactNode}){return <div className={`knowledge-room knowledge-${collection}`}><PlateInks/><CollectionReturnContext/><a className="kn-skip" href="#knowledge-content">Skip to the collection</a><header className="kn-header">
   <Link className="kn-brand" href="/study" aria-label="dAI Learning Studio home">
     <BrandWordmark name="dAI" descriptor="Learning Studio"/>
   </Link>

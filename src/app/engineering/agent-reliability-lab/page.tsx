@@ -1,3 +1,5 @@
+import { CitationCrystal } from "../projects/StudyPlates";
+import StudySwitch from "../projects/StudySwitch";
 import CasePath from "../order-once/CasePath";
 import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
@@ -182,6 +184,10 @@ export default function AgentReliabilityLab() {
               <p className="atlas-eyebrow">Citation support · Recorded synthetic recovery</p>
               <h2 id="lab-model-heading">Sol vs. Luna model comparison</h2>
               <h3>Supporting citations in {sol.supported}/{sol.runs} Sol runs and {luna.supported}/{luna.runs} Luna runs</h3>
+              <StudySwitch label="Compare citation support" views={[
+                ["Sol", `Sol identified the cause in ${sol.correct} runs. Each lit facet represents one of ${sol.supported} runs with supporting citations.`],
+                ["Luna", `Luna identified the cause in ${luna.correct} runs. The ${luna.runs - luna.supported} dim facets represent diagnoses without sufficient citation support.`]
+              ]}><CitationCrystal counts={[sol.supported,luna.supported]} total={sol.runs}/></StudySwitch>
             </div>
             <div>
               <p>Both models chose the right cause in all {sol.correct + luna.correct} runs across {modelComparison.incidents} synthetic incidents. The stricter grader also checked whether each quotation supported the claim it was cited for. Sol passed all eight runs with either prompt. Luna passed {luna.basic}/8 with basic citations and {luna.explicit}/8 with an explicit support check.</p>

@@ -26,6 +26,7 @@ import CollectionArt from "@/components/CollectionArt";
 
 import InstrumentIcon from "@/components/InstrumentIcon";
 import FoundryLight from "@/components/FoundryLight";
+import {PriceRule} from "@/components/engineering/ReleaseSession";
 import ContactDesk from "@/components/ContactDesk";
 import "./contact-desk.css";
 
@@ -56,6 +57,7 @@ export default function Home() {
     </div><ShortCaseResume/>
    </div>
    <Link href="#project-work" className="edition-scroll" aria-label="Inside the case · Release Intelligence"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M10 1v23m-8-8 8 8 8-8"/></svg>Inside the case</Link>
+   <PriceRule/>
    <CollectionArt title="The Foundry" src="/collection/foundry.webp" caption="Light across brushed bronze reveals the tool marks on three letters. An imagined precision workshop for eAI."/>
   </section>
   <ReleaseFeature/>
@@ -108,6 +110,8 @@ export default function Home() {
   <div className="heritage-row heritage-row--reverse" id="atelier">
     <figure className="heritage-row-picture">
      <Image src="/collection/desk.webp" alt="A brass lamp illuminates a drafting table overlooking the city at dusk." fill sizes="(max-width: 760px) 152vw, 78vw" />
+     <span aria-hidden="true" className="after-hours-light"/>
+     <span className="makers-mark" aria-hidden="true">eAI</span>
      <CollectionArt title="After Hours" src="/collection/desk.webp" caption="The city recedes into dusk. A pool of lamplight brings the drawing on the desk into focus."/>
     </figure>
     <div className="heritage-row-content"><ContactDesk /></div>

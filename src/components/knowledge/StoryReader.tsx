@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {stories,references,storyHref,collectionHref,collectionTitle,storyReferences,readingMinutes,type Story} from '@/lib/knowledge/stories';
+import {DiscoveryRule} from './Illustrations';
 import FieldSeal from './FieldSeal';
 import NobelPlate from './NobelPlate';
 import PhotonComparison from './PhotonComparison';
@@ -46,19 +47,20 @@ export default function StoryReader({story:s}:{story:Story}){
   <nav className="knowledge-breadcrumb" aria-label="Story breadcrumb"><CollectionReturnLink fallback={collectionHref(s.collection)}>← {collectionTitle(s.collection)} · back to results</CollectionReturnLink>{pair&&<Link href={storyHref(pair)}>{discovery?'The Nobel companion':'The discovery companion'} →</Link>}<Link href="/study/glossary">Key terms →</Link></nav>
   <header className="knowledge-story-hero"><div><p className="kn-kicker">{s.topic}</p><h1>{discovery?s.name:s.title}</h1>{discovery&&<p className="story-subtitle">{s.title}</p>}<p className="kn-dek">{s.dek}</p><p className="kn-reading-meta">{!s.period.startsWith('Award year')&&<>{s.period} <span>•</span> </>}About {readingMinutes(s)} minutes</p><div className="kn-story-actions">
     <a className="kn-primary" href="#story-opening">Start reading ↓</a>
+    {discovery&&<a className="kn-text-link" href="#visual-journey">Explore the diagram ↓</a>}
     <a className="kn-text-link" href="#one-minute">One-minute summary ↓</a>
     <CopyCitation label="Copy story citation" value={storyCitation(s)}/>
   </div></div><div><NobelPlate story={s}/></div></header>
   <NobelReadingTools slug={s.slug} title={s.title} href={storyHref(s)} collection={s.collection} sections={contents}/>
   <div className="kn-reader-layout">
-   <StoryContents><summary>On this page · {contents.length} sections</summary><nav aria-label="Story contents">{contents.map(section=><a key={section.id} href={'#'+section.id}>{section.title}</a>)}</nav></StoryContents>
+   <StoryContents year={s.award?.year}><summary>On this page · {contents.length} sections</summary><nav aria-label="Story contents">{contents.map(section=><a key={section.id} href={'#'+section.id}>{section.title}</a>)}</nav></StoryContents>
    <article className="kn-reading" aria-label={s.name+' detailed story'}>
     <section className="kn-minute" id="one-minute"><p className="kn-kicker">IN ONE MINUTE</p><h2>{s.name}</h2><p>{s.summary}</p><Citations ids={s.summarySources}/></section>
     <section className="kn-opening-question" id="story-opening"><p className="kn-kicker">THE QUESTION TO KEEP IN VIEW</p><h2>{s.question}</h2>{s.lead.map(p=><p key={p}>{p}</p>)}</section>
     {s.award&&<section className="kn-award-record" id="award-record"><FieldSeal field={s.award.field}/><p className="kn-kicker">THE OFFICIAL AWARD</p><h2>{s.award.year} · {s.award.field}</h2><p>{s.award.recipients.join(' · ')}</p><blockquote><p>“{s.award.citation}”</p><cite><a href={references[s.award.sourceId].url} target="_blank" rel="noreferrer">Official award record ↗</a></cite></blockquote><p className="kn-small">{s.slug==='1921-einstein'?'Award year 1921; awarded in 1922. Einstein was the sole recipient.':s.slug==='1945-penicillin'?'A joint award to Fleming, Chain and Florey.':'The year shown is the official award year.'} The citation records the formal basis for recognition; it is not a complete history of the work or a full allocation of everyone’s contribution.</p></section>}
     {s.sections.map((section,i)=><section className="knowledge-essay-section" id={section.id} key={section.id}>
      <div className="kn-chapter">
-      <span>Chapter {String(i+1).padStart(2,'0')} / {s.sections.length}</span>
+      <span>Chapter {String(i+1).padStart(2,'0')} / {s.sections.length}{discovery&&<DiscoveryRule kind={s.visual}/>}</span>
       <h2>{section.title}</h2>
       {section.paragraphs.map(p=><p key={p}>{passage(p,s.visual)}</p>)}
      </div>

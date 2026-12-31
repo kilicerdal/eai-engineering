@@ -1,3 +1,5 @@
+import CaseReport, {CaseCheck, CaseFigure} from "@/components/engineering/CaseReport";
+import { ClaimPath } from "../projects/StudyPlates";
 import CasePath from "../order-once/CasePath";
 import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
@@ -62,7 +64,7 @@ export default function ClaimTwicePage() {
             The claim that arrived <em>twice.</em>
           </h1></ProjectCover>
       <CasePath study="claims" />
-      <ClaimRedeliveryExplorer capture={capture} />
+      <ClaimRedeliveryExplorer capture={capture}><ClaimPath /></ClaimRedeliveryExplorer>
       <details className="retry-notes" id="claim-flow">
         <summary>How the worker stores a claim · architecture and brief</summary>
         <section className="failure-hero" aria-labelledby="claim-brief-heading">
@@ -89,6 +91,10 @@ export default function ClaimTwicePage() {
             <p className="failure-byline">Node.js · PostgreSQL · Local S3/SQS simulation</p>
             <Link href="/engineering/order-once" className="failure-inline-link">Compare the checkout story →</Link>
           </div>
+          <CaseFigure title="Local ingestion flow" notes={[
+            ["Delivery","The queue can redeliver the same object when acknowledgement fails."],
+            ["Storage","Matching content returns the original ID. A changed payload with that key conflicts."],
+          ]}>
           <div className="failure-diagram">
             <div className="failure-diagram-top">
               <span>LOCAL INGESTION FLOW</span>
@@ -97,11 +103,11 @@ export default function ClaimTwicePage() {
             <div className="claim-flow">
               <span><small>Input</small>Synthetic S3 object</span>
               <b aria-hidden="true">↓</b>
-              <span><small>Delivery</small>Queue → worker</span>
+              <span data-point="0"><small>Delivery</small>Queue → worker</span>
               <b aria-hidden="true">↓</b>
               <span><small>Decision</small>Compare key and content</span>
             </div>
-            <div className="failure-diagram-order">
+            <div className="failure-diagram-order" data-point="1">
               <span aria-hidden="true">◇</span>
               <div>
                 <strong>One persisted claim</strong>
@@ -110,6 +116,7 @@ export default function ClaimTwicePage() {
             </div>
             <p>Architecture illustration. Recorded stages above.</p>
           </div>
+          </CaseFigure>
         </section>
         <div className="failure-provenance">
           <span>
@@ -136,6 +143,11 @@ export default function ClaimTwicePage() {
             The API returned 201 on both matching deliveries. Compare the stored claim ID and row count to see whether the retry created a duplicate.
           </p>
         </div>
+        <CaseReport title="Claim redelivery · Moto" date={capture.capturedAt} revision={capture.source.commit} notes={[
+          ["Commit","The claim was stored before the simulated acknowledgement failure."],
+          ["Retry","The worker retrieved the same claim ID. The row count and amount stayed fixed."],
+          ["Conflict","Changed content under the same key produced 409. The original amount was preserved."],
+        ]}>
         <div
           className="failure-table-scroll claim-table"
           tabIndex={0}
@@ -149,14 +161,14 @@ export default function ClaimTwicePage() {
             <thead>
               <tr>
                 <th scope="col">Stage</th>
-                <th scope="col">API response</th>
-                <th scope="col">Claim records</th>
+                <th scope="col">HTTP</th>
+                <th scope="col">Claims</th>
                 <th scope="col">Stored amount</th>
               </tr>
             </thead>
             <tbody>
-              {capture.stages.map((stage) => (
-                <tr key={stage.id}>
+              {capture.stages.map((stage,index) => (
+                <tr key={stage.id} data-point={index}>
                   <th scope="row">{stage.title}</th>
                   <td>{stage.apiStatus}</td>
                   <td>{stage.persistedClaims}</td>
@@ -166,6 +178,8 @@ export default function ClaimTwicePage() {
             </tbody>
           </table>
         </div>
+        </CaseReport>
+        <CaseCheck example="claims"/>
         <details className="failure-record" id="reproduction">
           <summary>Capture provenance and local reproduction</summary>
           <dl>
@@ -199,7 +213,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-simulator.txt
 .venv/bin/moto_server -H 127.0.0.1 -p 4311
 # In another terminal, with the disposable PostgreSQL lab on 55432:
-npm run showcase:capture`}</pre>
+`}<mark>npm run showcase:capture</mark></pre>
           <p>
             The local eai_quality PostgreSQL lab is supplied by the Playwright
             showcase’s db:local:start command. The capture uses a fresh

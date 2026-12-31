@@ -53,7 +53,7 @@ main .project-turn:is(:focus-visible,:hover){color:#ffcf8c;outline-offset:-6px}
 
 /* The flagship's illuminated title page and the three readings underneath. */
 main.ri-page .edition-cover{
- background:linear-gradient(110deg,#fff4dfcc,#f6e3c9ee 42%),url(/collection/guilloche.svg) left 14vw top -16vw/44vw no-repeat #fff5df
+ background:#faf8f1
 }
 .ri-page .edition-cover #release-heading,.ri-page .edition-stats .edition-label{font-family:Plex,monospace;letter-spacing:.11em}
 .ri-page .edition-cover strong{color:#833814}
@@ -80,3 +80,17 @@ main .project-end .companion-main :is(a,button,summary){font:14px/1.4 Inter,Aria
 .retry-notes summary{cursor:pointer;color:#ffcf87;padding:20px 0}
 .retry-notes :is(.failure-provenance,.failure-brief){margin:0;max-width:none;width:100%}
 #predict .failure-diagram{margin-top:20px}
+
+.project-end .project-finding{
+ display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:22px 4vw;margin:0;
+ border-top:1px solid #b99c64;padding:clamp(30px,4vw,64px) 5%;text-align:left
+}
+.project-finding dt{font:13px Plex,monospace;letter-spacing:.13em;text-transform:uppercase;color:#f1c78c;margin-bottom:12px}
+.project-finding dd{margin:0;font:16px/1.6 Inter,Arial,sans-serif;color:#d5dfe0;text-wrap:pretty}
+.project-finding>div:first-child dd{font:clamp(26px,2.5vw,44px)/1.1 Newsreader,Georgia,serif;color:#fff0dc;text-wrap:balance}
+.project-end .project-finding a{display:inline-block;min-height:44px;color:#acded2;text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:740px){
+ .project-end .project-finding{grid-template-columns:1fr;gap:18px}
+ .project-finding dt{margin-bottom:6px}
+ .project-end .project-finding a{padding-top:5px}
+}

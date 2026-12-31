@@ -15,26 +15,9 @@
  .room-tail summary{min-height:44px}
  .room-tail .companion-main summary{padding-block:10px}
 }
-/* Give the opening pair room for close looking. */
-.art-collection .art-grid .art-tile-image{background:linear-gradient(145deg,#e0dbce,#f3ede2);padding:14px}
-.art-collection .art-grid .art-tile-image img{filter:drop-shadow(0 3px 4px #2f210e30)}
-.art-collection .art-tile-caption>p:first-child{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;line-height:1.5}
-.art-collection .art-tile-caption p>span{color:#685436;font-variant-numeric:tabular-nums}
-.art-collection .art-tile-caption h3{font:italic 400 clamp(22px,1.8vw,34px)/1.1 var(--reading);text-wrap:balance}
-.art-room .art-tile-caption [aria-pressed=true]{background:#174a44;color:white}
-@media(min-width:1101px){
- .art-collection .art-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
- .art-collection .art-tile{grid-column:span 3}
- .art-room .art-collection .art-grid .art-tile-image{height:clamp(280px,25vw,390px)}
- .art-collection .art-tile:is(:nth-child(-n+2),:has([data-shape=wide])){grid-column:span 6}
- .art-collection .art-tile:first-child:has(+article [data-shape=wide]){grid-column:span 4}
- .art-collection .art-tile:nth-child(2):has([data-shape=wide]){grid-column:span 8}
- .art-room .art-collection .art-grid .art-tile:nth-child(-n+2) .art-tile-image{height:min(33vw,490px)}
-}
 @media(max-width:660px){
  .art-room .art-filter-line{grid-template-columns:1fr 1fr;gap:8px 12px}
  .art-room .art-filter-line .art-search-row,.art-room .art-filter-line .art-sort:has(+details[open]){grid-column:1/-1}
- .art-room .art-collection .art-tile-image{padding:6px}
 }
 /* A brass astronomical dial in the space beside the discovery question. */
 @media(min-width:1050px){

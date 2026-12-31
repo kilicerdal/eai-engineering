@@ -13,6 +13,8 @@ import Image from "next/image";
 import StudySubjectLink from "@/components/StudySubjectLink";
 import InstrumentIcon from "@/components/InstrumentIcon";
 import StudyGlyph from "@/components/StudyGlyph";
+import StudioAtlas from "@/components/StudioAtlas";
+import {artPaintings} from "@/lib/art/collection";
 import StudyResumeShortcut from "@/components/StudyResumeShortcut";
 import LearningResources from "@/components/LearningResources";
 import StudyNavigation from "@/components/StudyNavigation";
@@ -63,7 +65,12 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
       <section className="studio-hero" aria-labelledby="studio-title">
         <div className="horizon">
           <Image src="/images/study/library-horizon.webp" alt="" fill preload sizes="100vw" className="studio-hero-image" />
+          <div className="celestial-light" />
+          <div className="window-study" aria-hidden="true"/>
           <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+            <g className="star-field" fill="#fff0c7" stroke="none">
+              {Array.from({length:64},(_,i)=><circle key={i} cx={i*151%281-140} cy={i*87%185-116} r={i%8===0?1.1:.5}/>)}
+            </g>
             <circle r="188" strokeWidth=".45" />
             <circle r="183" strokeWidth="5" pathLength="180" strokeDasharray=".09 .91"/>
             <circle r="178" strokeWidth=".5" pathLength="360" strokeDasharray="63 27" />
@@ -78,10 +85,11 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
         <StudyNavigation overlay />
         <div className="studio-hero-copy">
           <p className="studio-eyebrow">THE ART OF UNDERSTANDING</p>
-          <h1 id="studio-title">Explore what you<br className="studio-desktop-break" /> <em>don’t yet know.</em></h1>
+          <h1 id="studio-title">Explore what <span>you<br className="studio-desktop-break" /> <em>don’t</em></span> <em>yet know.</em></h1>
           <p className="studio-hero-subtitle">Ask questions. Study your sources. Put ideas into practice.</p>
           <div className="studio-actions">
-            <StudyResumeShortcut />
+            <StudyResumeShortcut art={artPaintings.map(({id,title,thumbnail,contentNote})=>({id,title,image:contentNote?undefined:thumbnail||undefined}))} />
+            <StudioAtlas/>
           </div>
           <details className="studio-intro-details"><summary>What can I do here?</summary><p className="studio-hero-description">Work through a question with your AI tutor, learn from your own materials, or build a focused study plan.</p></details>
           <p className="studio-hero-note">No account needed · {accountConfigured ? <Link href="/study/account">Optional account saving →</Link> : "Your work stays in this browser"}</p>
@@ -123,7 +131,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
     
       </QuietChapter>
       <div className="studio-footer">
-        <div className="studio-footer-statement"><p>Ask a better question.<br/>Build a clearer understanding.</p><span>dAI Learning Studio · From eAI Engineering</span></div><nav aria-label="Learning Studio footer"><Link href="/">eAI Engineering</Link><Link href="/study/privacy">Privacy & saved learning</Link><span>Need a hand?{" "}
+        <div className="studio-footer-statement"><p>Ask a better question.<br/>Build a clearer understanding.</p><div id="back-to-study"/><span>dAI Learning Studio · From eAI Engineering</span></div><nav aria-label="Learning Studio footer"><Link href="/">eAI Engineering</Link><Link href="/study/privacy">Privacy & saved learning</Link><span>Need a hand?{" "}
         <a
           href="mailto:support@eai.engineering"
           className="font-medium text-cyan-400 hover:underline"

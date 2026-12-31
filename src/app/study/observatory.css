@@ -10,7 +10,7 @@
  background:var(--night);border-bottom:1px solid var(--rule);color:var(--cream);font:500 14px/1.4 var(--interface)
 }
 .dai .studio-nav-overlay{background:linear-gradient(#020b12cb,#06101859);border-color:#fbdc9a44}
-.studio-brand .brand-lockup:before{content:"";width:36px;height:36px;border:0;background:url(/collection/aperture.svg) center/contain no-repeat}
+.studio-brand .brand-lockup:before{content:"";width:42px;height:42px;border:0;background:url(/collection/reading-aperture.svg) center/contain no-repeat}
 .studio-brand .brand-lockup .brand-wordmark{font:500 36px/1 var(--reading);letter-spacing:-.045em;margin-top:4px}
 .studio-brand .brand-lockup .brand-descriptor{font:14px var(--interface);color:#e8d9c2}
 .dai .studio-nav :where(button,summary,a:not(.studio-skip-link)){display:inline-flex;align-items:center;min-height:44px;color:inherit;gap:10px}
@@ -78,7 +78,7 @@
 .dai .studio-home{color:var(--cream);background:var(--night);font-family:var(--interface)}
 .dai .studio-hero{
  isolation:isolate;position:relative;display:flex;flex-direction:column;
- min-height:clamp(620px,50vw,980px);background:#040c13
+ min-height:clamp(620px,50vw,980px);background:#080e21
 }
 .horizon,.studio-hero-shade{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .horizon img{object-fit:cover;object-position:65% 47%}
@@ -87,8 +87,8 @@
  color:#ffd59991;mix-blend-mode:screen
 }
 .studio-hero-shade{
- z-index:-1;background:linear-gradient(90deg,#040c13f7,#050d14c9 31%,transparent 65%),
- linear-gradient(0deg,#030c17c9,transparent 24%)
+ z-index:-1;background:linear-gradient(90deg,#06091af7,#070f22c9 31%,transparent 65%),
+ linear-gradient(0deg,#080e21b3,transparent 24%)
 }
 .studio-hero-copy{margin:auto 0;padding:clamp(46px,5vw,100px) var(--edge);width:60%}
 .dai .studio-hero .studio-eyebrow{display:flex;align-items:center;gap:14px;color:var(--brass);font:500 12px var(--interface);letter-spacing:.19em}
@@ -122,14 +122,22 @@
  .dai .studio-hero{min-height:0}
 }
 @media(max-width:760px){
- .dai .studio-hero{background:linear-gradient(135deg,#15171a,#061521 66%)}
+ .dai .studio-hero{background:radial-gradient(ellipse at 73% 12%,#2a2944,#080f22 56%)}
  .dai .studio-hero .studio-nav{order:-2}
- .horizon{order:-1;position:relative;aspect-ratio:2.18;mask-image:linear-gradient(#000 80%,transparent)}
- .horizon img{object-position:70% 49%}
- .horizon svg{top:34%}
+ .horizon{order:-1;position:relative;aspect-ratio:1.72;mask-image:linear-gradient(#000 72%,transparent)}
+ .horizon img{object-position:85% 50%}
+ .horizon svg{top:35%;left:63%;width:53%}
  .studio-hero-shade{display:none}
  .studio-hero-copy{padding:15px var(--edge) 24px;width:100%}
  #studio-title{font-size:clamp(36px,11.6vw,72px);margin-block:18px 10px}
+ @media(max-width:450px){
+  #studio-title{font-size:12.8vw;line-height:.98}
+  #studio-title span{display:block}
+  #studio-title br{display:none}
+  .studio-hero-copy{padding-block:0 17px}
+  .studio-hero .studio-actions .atlas-open{position:absolute;top:calc(58vw + 6px);right:var(--edge);padding:0 12px;background:#050d20db;border:1px solid #efca8673}
+  html[data-artwork-visibility=quiet] .studio-actions .atlas-open{position:static}
+ }
  .dai .studio-hero .studio-eyebrow{font-size:11px;letter-spacing:.15em}
  .studio-hero-subtitle{font-size:16px}
  .studio-actions{gap:4px 14px;margin-block:16px 4px}
@@ -141,9 +149,12 @@
 /* Four short routes, then the illustrated room directory. */
 .dai .studio-start-choices{
  display:grid;grid-template-columns:repeat(4,1fr);padding:28px var(--folio);
- color:#15232a;background:#f7ebd8 url(/collection/paper.svg);
+ color:#15232a;background:#f7ebd8 url(/collection/paper.svg);position:relative;counter-reset:entry;
 }
-.studio-start-choices a{padding:2px 1.6vw;border-left:1px solid #865d354f}
+.studio-start-choices a{padding:2px 1.6vw;border-left:1px solid #865d354f;counter-increment:entry}
+.studio-start-choices a:before{content:counter(entry,decimal-leading-zero) / "";float:right;color:#825631;font:italic 22px var(--reading)}
+.studio-start-choices:before{content:"";position:absolute;inset:-18px 0 auto;height:26px;pointer-events:none;
+ background:radial-gradient(ellipse 26% 65% at 65% 60%,#fff7d9,transparent),linear-gradient(transparent,#e7b8787a 56%,#fbdfa9 68%,#957554 71%,transparent),url(/collection/paper.svg);mask-image:linear-gradient(transparent,black 70%,transparent)}
 .studio-start-choices a:first-child{border:0;padding-left:0}
 .studio-start-choices svg{color:#794414;width:27px;height:auto}
 .studio-start-choices strong{display:block;font:520 clamp(21px,1.9vw,39px)/1.12 var(--reading);margin:8px 0;letter-spacing:-.035em}

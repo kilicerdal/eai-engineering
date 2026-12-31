@@ -13,7 +13,7 @@ async function chapterIndex(page: Page) {
 }
 
 test("flagship leads to five decisions and an individual review report", async ({
-  page,
+  page, browserName,
 }) => {
   await page.goto("/");
   const hero = page.locator(".ri-feature");
@@ -47,7 +47,7 @@ test("flagship leads to five decisions and an individual review report", async (
       await panel.getByRole("button", { name: /Next decision/ }).click();
       await expect(question).toBeFocused();
       await expect(question).toBeInViewport({ratio: 1});
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(browserName==="webkit"?"Alt+Tab":"Tab");
       await expect(panel.getByRole("button").first()).toBeFocused();
     }
   }
@@ -388,4 +388,53 @@ test("About gives visitors an evidence path without a personal timeline", async 
   await method.getByRole("link", { name: /missed 500 prices/ }).click();
   await expect(page.locator("#sweep")).toContainText("500 mismatches in 10,001 prices");
   await expect(page.locator("#sweep")).toBeInViewport();
+});
+
+test("the scale follows the evidence and the report preserves decisions independently of advice",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(path);
+  const beam=page.locator(".ri-scale .ri-beam");
+  await expect(beam.locator('ellipse')).toHaveCount(2);
+  await expect(page.locator('.ri-label>span b')).toHaveText(Array.from({length:10},(_,i)=>String(i+1).padStart(2,'0')));
+  const angle=()=>beam.evaluate(el=>getComputedStyle(el).transform);
+  const level=await angle();
+  await page.getByRole("button",{name:"See results now"}).click();
+  await expect.poll(angle).not.toEqual(level);
+  // The global reduced-motion override sets a nominal 0.01ms duration.
+  expect(await beam.evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(.001);
+  await page.getByRole("button",{name:"Review the inputs"}).click();
+  await expect.poll(angle).toEqual(level);
+  const panel=page.locator("#decision");
+  for(const [i,choice] of ["Approve release","Accept the log","The current output","Repeat $1.05","Automatically deploy"].entries()){
+    await panel.getByRole('button',{name:choice}).click();
+    if(i===0) await expect.poll(angle).not.toEqual(level);
+    if(i<4)await panel.getByRole("button",{name:/Next decision/}).click();
+  }
+  await expect.poll(angle).toEqual(level);
+  await expect(page.locator(".ri-chapter .ri-plate")).toHaveCount(10);
+  const report=panel.locator(".decision-paper");
+  await expect(report.locator("dd")).toHaveText(["Approve release","Automatically deploy"]);
+  await expect(report.getByRole("heading",{name:"Hold the candidate."})).toBeVisible();
+  await expect(report).toContainText("Prices above $100");
+  await expect(page.locator(".ri-conclusion .ri-restored")).toBeVisible();
+  await page.emulateMedia({media:'print'});
+  await expect(report.locator("dd").last()).toBeVisible();
+  await expect(page.locator(".ri-conclusion")).toBeHidden();
+});
+
+test("the architecture drawing and the source disclosures follow the same six stages",async({page})=>{
+  await page.goto(path+"#architecture");
+  const map=page.getByRole('group',{name:'Trace one rebate change'});
+  const steps=map.getByRole("button");
+  await expect(steps).toHaveCount(6);
+  for(let i=0;i<6;i++){
+    await steps.nth(i).press('Enter');
+    await expect(steps.nth(i)).toHaveAttribute("aria-pressed","true");
+    const detail=page.locator("#ri-stage-"+i);
+    await expect(detail).toHaveJSProperty("open",true);
+    await expect(page.locator("#architecture details[open]")).toHaveCount(1);
+    await expect(page.locator("#architecture [role=status] a")).toHaveAttribute("href",(await detail.locator("a").getAttribute("href"))!);
+  }
+  await page.locator("#architecture summary").first().press('Enter');
+  await expect(steps.first()).toHaveAttribute("aria-pressed","true");
 });
