@@ -173,3 +173,59 @@ test("engineering illustrations open independently of the project evidence", asy
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test("chapter navigation handles deep links, reverse travel and the last chapter", async ({page}) => {
+  await page.goto(path + "#penny");
+  const bar = page.locator(".chapter-bar");
+  await expect(bar.locator("progress")).toHaveAttribute("value", "2");
+  await bar.getByRole("link", { name: /Previous chapter/ }).click();
+  await expect(page.locator("#decision")).toBeInViewport();
+  await expect(bar.locator("progress")).toHaveAttribute("value", "1");
+  await bar.locator("summary").click();
+  await bar.locator('a[href="#explore"]').click();
+  await expect(bar.locator("progress")).toHaveAttribute("value", "10");
+  await bar.getByRole("link", { name: "Back to top" }).click();
+  await expect(page.locator("#release-heading")).toBeInViewport();
+});
+
+test("engineering gallery keeps zoom and evidence links tied to each work", async ({page}) => {
+  await page.goto("/artworks#engineering");
+  const works = page.locator('article[id^="study-"]');
+  await expect(works).toHaveCount(6);
+  for (const work of await works.all()) {
+    const trigger = work.getByRole("button", {name:/View artwork/});
+    await trigger.click();
+    const dialog = page.getByRole("dialog");
+    await expect.poll(() => dialog.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    await dialog.getByRole("button", {name:"Look closer"}).click();
+    await expect(dialog.getByRole("button", {name:"Fit whole artwork"})).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    const href = await work.locator('a[href*="#"]').getAttribute("href");
+    expect(href).toMatch(/^\/engineering.*#/);
+  }
+  await page.getByRole("link", {name:"Try the rounding test"}).click();
+  await expect(page.locator("#penny")).toBeInViewport();
+});
+
+test("each homepage capture leads to its own recorded evidence", async ({page}) => {
+  for (const [index, slug] of ["order-once", "claim-twice", "settlementlab", "agent-reliability-lab"].entries()) {
+    await page.goto("/#engineering");
+    await page.locator(".quiet-screenshot-trigger").nth(index).click();
+    const link = page.getByRole("dialog").getByRole("link", {name:/Inspect the recorded evidence/});
+    await expect(link).toHaveAttribute("href", "/engineering/" + slug + "#evidence");
+    await link.click();
+    await expect(page.locator("#evidence")).toBeInViewport();
+  }
+});
+
+test("About gives visitors an evidence path without a personal timeline", async ({page}) => {
+  await page.goto("/#evidence-method");
+  const method = page.locator("#evidence-method");
+  await expect(method.locator("ol a")).toHaveCount(3);
+  for (const [i, step] of ["penny", "cases", "evidence"].entries()) {
+    await expect(method.locator("ol a").nth(i)).toHaveAttribute("href", path + "#" + step);
+  }
+  await expect(method.getByRole("link", { name: /Source on GitHub/ })).toHaveAttribute("href", "https://github.com/kilicerdal/release-intelligence");
+  await expect(method).not.toContainText(/résumé|employment history|linkedin|meet the engineer/i);
+});

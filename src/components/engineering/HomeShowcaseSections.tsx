@@ -62,7 +62,7 @@ export function FlagshipProjects() {
                   <p>{highlights[project.id][1]}</p>
                 </div>
 
-                <ProjectScreenshot src={`/collection/${project.id}-case.webp`} title={project.title} demonstrates={captures[project.id]} limitation="This is a capture of the case study. Open the underlying records to check the scope and reproduce the result." />
+                <ProjectScreenshot evidence={`${project.href}#evidence`} src={`/collection/${project.id}-case.webp`} title={project.title} demonstrates={captures[project.id]} limitation="This snapshot cannot establish how a live system behaves. The project record explains which inputs were tested." />
                 <div className="ek-card-actions"><Link href={project.href}>Follow the story →</Link></div>
                 <details className="main-project-story"><summary>Problem, decision, evidence &amp; limitation</summary>
                   {projectStories[project.id as keyof typeof projectStories] && <dl><dt>Problem</dt><dd>{projectStories[project.id as keyof typeof projectStories].problem}</dd><dt>Decision</dt><dd>{projectStories[project.id as keyof typeof projectStories].decision}</dd><dt>Evidence</dt><dd>{projectStories[project.id as keyof typeof projectStories].evidence}</dd><dt>Limitation</dt><dd>{projectStories[project.id as keyof typeof projectStories].limit}</dd></dl>}

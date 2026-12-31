@@ -12,15 +12,13 @@ body:has(.signature-case){background:#071723;color:#eee8db}.signature-case{backg
 
 .tutor-display-drawer{margin:8px 0}.tutor-display-drawer>summary{cursor:pointer;color:#dfbd7d;padding:8px 0;min-height:40px}.tutor-dedicated{padding-top:24px!important}.tutor-dedicated .tutor-section-intro{margin-bottom:16px}.tutor-dedicated .tutor-section-intro>p{margin-block:8px}
 
-.threshold .heritage-row:has(#contact) .heritage-row-picture{align-self:start;margin-top:clamp(24px,3vw,52px)}
+
 .threshold #contact .contact-desk-topics a{padding-block:13px}
 .threshold #contact .contact-desk-topics p{max-width:none}
 .threshold #contact .contact-desk-status:empty{display:none}
 .threshold #contact .contact-desk-proof{display:inline-flex;margin-top:14px}
 .threshold .atlas-dai-invitation .atlas-dai-art img{object-position:78% center}
-@media(max-width:760px){
- .threshold .heritage-row:has(#contact) .heritage-row-picture{margin-top:0}
-}
+
 @media(max-width:760px){
  .threshold :is(#project-work,#learning,#about,#contact,#evidence-method,#explore-ai-atlas,#recorded-replay){scroll-margin-top:84px}
 }

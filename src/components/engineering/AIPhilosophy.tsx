@@ -34,7 +34,7 @@ const filters: { flow: AtlasFlow; title: string }[] = [
   { flow: "eval", title: "Evaluation loop" },
 ];
 
-export default function AIPhilosophy() {
+export default function AIPhilosophy({children}: {children: React.ReactNode}) {
   const [flow, setFlow] = useState<AtlasFlow>("all");
   const [selected, setSelected] = useState("context");
   const [paths, setPaths] = useState<string[]>([]);
@@ -104,7 +104,7 @@ export default function AIPhilosophy() {
             </g>
           </svg>
           <figcaption><Link href="/engineering/order-once#evidence">Inspect the recorded test ↗</Link></figcaption>
-        </figure><div className="heritage-row-content"><div className="bio-copy"><p className="eyebrow">ABOUT eAI</p><h3>What counts as evidence?</h3><p>A passing checkout request can still create a duplicate order. Each case starts with a promise to a customer, then follows the records that show whether the system kept it.</p><p>In <Link href="/engineering/release-intelligence">Release Intelligence</Link>, follow a rounding error from the written rule to the test that missed it. The examples use synthetic data and distinguish recorded results from interactive simulations.</p><Link href="/engineering/projects">Explore the projects ↗</Link></div></div></div></div><div className="atlas-artwork-entry" id="explore-ai-atlas"><HeritageRow scene="city-in-the-drips" caption="The City in the Drips · Painted gestures become connected systems" imageWidth={1024} imageHeight={1536} reverse><details open className="main-architecture-toggle"><summary>Explore the AI Systems Atlas and design principles</summary><div className="philosophy-bridge"><p className="eyebrow">FROM PRINCIPLE TO SYSTEM DESIGN</p><p>How those principles shape an AI system.</p><span>A conceptual map, with links to related work where demonstrated.</span></div>
+        </figure><div className="heritage-row-content"><div className="bio-copy"><p className="eyebrow">ABOUT eAI</p><h3>What counts as evidence?</h3><p>A passing checkout request can still create a duplicate order. Each case starts with a promise to a customer, then follows the records that show whether the system kept it.</p>{children}</div></div></div></div><div className="atlas-artwork-entry" id="explore-ai-atlas"><HeritageRow scene="city-in-the-drips" caption="The City in the Drips · Painted gestures become connected systems" imageWidth={1024} imageHeight={1536} reverse><details open className="main-architecture-toggle"><summary>Explore the AI Systems Atlas and design principles</summary><div className="philosophy-bridge"><p className="eyebrow">FROM PRINCIPLE TO SYSTEM DESIGN</p><p>How those principles shape an AI system.</p><span>A conceptual map, with links to related work where demonstrated.</span></div>
       <section className="atlas" aria-labelledby="ai-atlas-title">
         <div className="atlas-head"><div><p className="eyebrow">THE AI SYSTEMS ATLAS</p><h3 id="ai-atlas-title">Intelligence, connected.</h3></div><small>CONCEPTUAL ARCHITECTURE<br />RETRIEVE / REASON / ACT / VERIFY</small></div>
         <div className="filters" role="group" aria-label="Highlight an architecture path">{filters.map(filter => <button key={filter.flow} type="button" aria-pressed={flow === filter.flow} onClick={() => {setFlow(filter.flow);setSelected(filter.flow==="rag"?"sources":filter.flow==="tools"?"tool":filter.flow==="eval"?"evals":"context");}}>{filter.title}</button>)}</div>

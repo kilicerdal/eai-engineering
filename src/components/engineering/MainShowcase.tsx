@@ -34,10 +34,8 @@ export function GuidedTour(){
  function go(n:number){window.history.pushState(null,"","#"+tourSteps[n].id);window.dispatchEvent(new Event("hashchange"));requestAnimationFrame(()=>title.current?.focus());}
  return <section className="main-section"><div className="main-wrap main-tour">
   <p className="atlas-eyebrow">FOR RECRUITERS / FIVE MINUTES, AT YOUR PACE</p><h1>Three projects. Decisions you can inspect.</h1>
-  <p>Start with my flagship project. <Link href="/engineering/release-intelligence#interview">Release Intelligence · two-minute interview walkthrough →</Link></p>
-  <p>Should a retry return the same status or preserve the same record? Start with the stored order, then follow the claim and settlement decisions.</p>
-  <p>Interested in AI reliability? <Link href="/engineering/agent-reliability-lab#evidence-handoff">Compare the handoff experiment →</Link>{" · "}<a href="https://kilicerdal.github.io/agent-reliability-lab/#failed-trial-invoice-window/recovery/3">Inspect a failed diagnosis ↗</a>{" · "}<a href="https://kilicerdal.github.io/release-intelligence/#case-review" style={{textDecoration:"underline"}}>Try the Java release challenge ↗</a></p>
-  <p className="main-small">{portfolioOwnership.direction} {portfolioOwnership.assistance}</p>
+  <p>What survives a retry? Follow one order, one claim and one settlement through a failure, then check the records each system kept.</p>
+  <p><Link href="/engineering/release-intelligence#interview">Release Intelligence · two-minute interview walkthrough →</Link></p>
   <nav className="tour-projects" aria-label="Jump to a flagship project">{[{index:1,label:"Checkout retries"},{index:2,label:"Claim redelivery"},{index:3,label:"Settlement controls"}].map(({index,label})=><button key={index} onClick={()=>go(index)}>{label} →</button>)}</nav>
   <details className="tour-quick-review" open><summary>Start here: demos, source and evidence</summary><p>Three recorded synthetic cases. The demos explain captured results; they do not execute production systems.</p><div className="tour-review-grid">{recruiterProjects.map((project,index)=><article key={project.id}><h2>{project.title}</h2><p>{["API and database correctness under checkout retries.","Queue redelivery and claim deduplication.","Independent financial verification and recovery."][index]}</p><div className="main-link-row"><Link href={project.href}>Demo →</Link><a href={project.repository} target="_blank" rel="noreferrer">Source ↗</a><Link href={`${project.href}#evidence`}>Evidence →</Link></div></article>)}</div></details>
   <div className="main-segments" role="group" aria-label="Tour stops">{tourSteps.map((s,i)=><button key={s.id} aria-pressed={i===step} aria-label={`Stop ${i+1}: ${s.title}`} onClick={()=>go(i)}>{i+1}</button>)}</div>
@@ -46,6 +44,13 @@ export function GuidedTour(){
    <div className="main-link-row"><Link href={item.href}>{item.link} →</Link>{item.evidenceHref&&<a href={item.evidenceHref}>{item.evidenceLabel} ↗</a>}</div>
    <p className="tour-scope"><strong>Scope:</strong> {item.limit}</p>
    <div className="main-tour-controls"><button disabled={step===0} onClick={()=>go(step-1)}>← Previous</button>{step<tourSteps.length-1?<button onClick={()=>go(step+1)}>Next stop →</button>:<button onClick={()=>go(0)}>Start again ↻</button>}</div>
-  </article><p className="main-small">{portfolioOwnership.scope}</p><Link href="/engineering">Explore at your own pace →</Link>
+  </article>
+  <nav className="main-link-row" aria-label="Further investigations">
+    <Link href="/engineering/agent-reliability-lab#evidence-handoff">Compare the handoff experiment →</Link>
+    <a href="https://kilicerdal.github.io/agent-reliability-lab/#failed-trial-invoice-window/recovery/3">Inspect a failed diagnosis ↗</a>
+    <a href="https://kilicerdal.github.io/release-intelligence/#case-review">Try the Java release challenge ↗</a>
+  </nav>
+    <p className="main-small">{portfolioOwnership.direction} {portfolioOwnership.assistance}</p>
+  <p className="main-small">{portfolioOwnership.scope}</p><Link href="/engineering">Explore at your own pace →</Link>
  </div></section>;
 }

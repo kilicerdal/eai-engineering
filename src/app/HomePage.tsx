@@ -69,7 +69,18 @@ export default function Home() {
    <div className="atlas-dai-copy"><p className="atlas-eyebrow">dAI LEARNING STUDIO · FROM eAI ENGINEERING</p><h2 id="dai-invitation-title">Turn curiosity into understanding.</h2><p>Learn with an AI tutor, work from your materials, and prepare with purpose.</p><ul aria-label="Learning Studio features"><li>Personal learning plans</li><li>AI tutoring</li><li>PSAT &amp; SAT practice</li><li>Reading Room</li></ul><a className="atlas-button primary" href="/study">Explore the Learning Studio <span aria-hidden="true">→</span></a><p className="atlas-dai-note">Start without an account.</p><nav className="main-learning-links" aria-label="Learning rooms"><Link href="/study/tutor">AI Tutor ↗</Link><Link href="/study/reading">Reading Room ↗</Link><Link href="/study/art">Art Room ↗</Link><Link href="/study/curiosity">Curiosity Room ↗</Link><Link href="/study/nobel">Nobel Stories ↗</Link><Link href="/study/materials">Your materials ↗</Link><Link href="/study/certifications">Certification Studio ↗</Link><Link href="/study#learning-rooms">Browse all learning rooms →</Link></nav><aside className="main-discovery"><p className="atlas-eyebrow">ONE SMALL DISCOVERY</p><h3>A sketch can be a memory tool.</h3><p>Experiments have found a memory advantage for drawing studied items compared with writing them. Artistic skill is not the goal: representing the idea is.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/29873039/" target="_blank" rel="noreferrer">Source: Psychonomic Bulletin &amp; Review · 2018 ↗</a></p><Link href="/study/curiosity?fact=drawing-memory">Explore this discovery →</Link></aside></div>
   </section>
   <QuietChapter title="The ideas and artwork behind eAI" description="Field notes, engineering principles and the AI Systems Atlas">  <HeritageRow scene="baalbek-suspended" caption="Baalbek · From stone columns to suspended structures"><FieldNotes /></HeritageRow>
-  <AIPhilosophy />
+  <AIPhilosophy>
+    <p>In <Link href="/engineering/release-intelligence">Release Intelligence</Link>, a rounding change passed both examples. Follow the synthetic rebate through three checks.</p>
+    <ol className="proof-path">
+      <li><Link href="/engineering/release-intelligence#penny">01　Try the $1.05 purchase in the simulator →</Link></li>
+      <li><Link href="/engineering/release-intelligence#cases">02　See how the tests missed 500 prices →</Link></li>
+      <li><Link href="/engineering/release-intelligence#evidence">03　Verify the recorded repair →</Link></li>
+    </ol>
+    <nav className="proof-sources" aria-label="Project resources">
+      <Link href="/engineering/projects">Explore the projects ↗</Link>
+      <a href="https://github.com/kilicerdal/release-intelligence">Source on GitHub ↗</a>
+    </nav>
+  </AIPhilosophy>
 </QuietChapter>
   <HeritageRow scene="hegra-knowledge" caption="Hegra · A future of knowledge within the earth" reverse><ContactDesk /></HeritageRow>
   <HomeJumpNav/>
