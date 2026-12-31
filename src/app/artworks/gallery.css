@@ -1,0 +1,19 @@
+.study-gallery nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px}
+.study-gallery a{display:inline-flex;align-items:center;min-height:44px}
+.study-gallery>h2{border-top:1px solid #bba47755;padding-top:28px;scroll-margin-top:24px}
+.study-gallery .artwork-gallery{margin-block:22px 54px}
+.study-gallery article{display:flex;flex-direction:column}
+.study-gallery article>div{display:flex;flex-direction:column;flex:1}
+.study-gallery article>div>nav{margin-top:auto}
+.study-gallery article>div>p{margin:10px 0 22px}
+.study-gallery article>img{height:auto;object-fit:contain}
+.study-gallery article h3{font-size:clamp(24px,2vw,36px)}
+.study-gallery :focus-visible{outline:2px solid #ffc981;outline-offset:4px}
+
+@media(min-width:761px){
+  .study-gallery #engineering+.artwork-gallery{grid-template-columns:repeat(10,1fr);column-gap:0}
+  .study-gallery #engineering+.artwork-gallery article{grid-column:span 5;margin-right:20px}
+  .study-gallery #engineering+.artwork-gallery article:nth-child(even){margin:0 0 0 20px}
+  .study-gallery #engineering+.artwork-gallery article:first-child{grid-column:span 4}
+  .study-gallery #engineering+.artwork-gallery article:nth-child(2){grid-column:span 6}
+}

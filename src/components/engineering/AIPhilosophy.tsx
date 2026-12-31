@@ -34,7 +34,7 @@ const filters: { flow: AtlasFlow; title: string }[] = [
   { flow: "eval", title: "Evaluation loop" },
 ];
 
-export default function AIPhilosophy() {
+export default function AIPhilosophy({children}: {children: React.ReactNode}) {
   const [flow, setFlow] = useState<AtlasFlow>("all");
   const [selected, setSelected] = useState("context");
   const [paths, setPaths] = useState<string[]>([]);
@@ -47,7 +47,10 @@ export default function AIPhilosophy() {
     if (!map) return;
     let disposed = false;
     let cleanup: (() => void) | undefined;
+    let started = false;
     const load = () => {
+      if (started) return;
+      started = true;
       void import("./atlas-drawing").then(({mountAtlasDrawing}) => {
         if (!disposed) cleanup = mountAtlasDrawing(map, atlasEdges, setPaths);
       }).catch(() => { /* The accessible HTML diagram remains usable without decorative wires. */ });
@@ -55,8 +58,12 @@ export default function AIPhilosophy() {
     const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) { observer?.disconnect(); load(); }
     }, {rootMargin:"600px"});
+    // A narrow screen can place the nodes below the fold when the visitor opens the panel.
+    const panel = map.closest("details");
+    const onOpen = () => { if (panel?.open) load(); };
+    panel?.addEventListener("toggle", onOpen);
     if (observer) observer.observe(map); else load();
-    return () => { disposed = true; observer?.disconnect(); cleanup?.(); };
+    return () => { disposed = true; panel?.removeEventListener("toggle", onOpen); observer?.disconnect(); cleanup?.(); };
   }, []);
 
   const inFlow = (id: string) => flow === "all" || allNodes.find(node => node.id === id)!.groups.includes(flow);
@@ -68,7 +75,7 @@ export default function AIPhilosophy() {
         <nav className="philosophy-principles" aria-label="Explore the engineering principles">{principles.map((principle, index) => <Link key={principle.title} href={principle.href}><span className="principle-number">0{index + 1}</span><div><h3>{principle.title}</h3><p>{principle.detail}</p><span className="principle-destination">{principle.destination}</span></div><span className="principle-arrow" aria-hidden="true">↗</span></Link>)}</nav>
       </div>
       </HeritageRow></div>
-      <div className="main-bio artwork-bio" id="meet-the-engineer"><div className="heritage-row">
+      <div className="main-bio artwork-bio" id="evidence-method"><div className="heritage-row">
         <figure className="engineer-drawing">
           <svg viewBox="0 0 760 500" role="img" aria-label="Sketch of the checkout test. Two deliveries converge on one order. An injected defect creates a second identity.">
             <defs>
@@ -97,7 +104,7 @@ export default function AIPhilosophy() {
             </g>
           </svg>
           <figcaption><Link href="/engineering/order-once#evidence">Inspect the recorded test ↗</Link></figcaption>
-        </figure><div className="heritage-row-content"><div className="bio-copy"><p className="eyebrow">MEET THE ENGINEER</p><h3>Built by Erdal Kilic.</h3><p>I build and test software systems, explore local AI, and make the evidence behind the work visible. My flagship project, <Link style={{textDecoration:"underline"}} href="/engineering/release-intelligence">Release Intelligence</Link>, asks whether passing tests protect the customer.</p><p>My aim is practical: make the rule clear, show where it breaks, and explain the trade-off. The public cases use synthetic data and distinguish captured results from live execution.</p><Link href="/engineering/projects">Explore my work ↗</Link></div></div></div></div><div className="atlas-artwork-entry" id="explore-ai-atlas"><HeritageRow scene="city-in-the-drips" caption="The City in the Drips · Painted gestures become connected systems" imageWidth={1024} imageHeight={1536} reverse><details open className="main-architecture-toggle"><summary>Explore the AI Systems Atlas and design principles</summary><div className="philosophy-bridge"><p className="eyebrow">FROM PRINCIPLE TO SYSTEM DESIGN</p><p>How those principles shape an AI system.</p><span>A conceptual map, with links to related work where demonstrated.</span></div>
+        </figure><div className="heritage-row-content"><div className="bio-copy"><p className="eyebrow">ABOUT eAI</p><h3>What counts as evidence?</h3><p>A passing checkout request can still create a duplicate order. Each case starts with a promise to a customer, then follows the records that show whether the system kept it.</p>{children}</div></div></div></div><div className="atlas-artwork-entry" id="explore-ai-atlas"><HeritageRow scene="city-in-the-drips" caption="The City in the Drips · Painted gestures become connected systems" imageWidth={1024} imageHeight={1536} reverse><details open className="main-architecture-toggle"><summary>Explore the AI Systems Atlas and design principles</summary><div className="philosophy-bridge"><p className="eyebrow">FROM PRINCIPLE TO SYSTEM DESIGN</p><p>How those principles shape an AI system.</p><span>A conceptual map, with links to related work where demonstrated.</span></div>
       <section className="atlas" aria-labelledby="ai-atlas-title">
         <div className="atlas-head"><div><p className="eyebrow">THE AI SYSTEMS ATLAS</p><h3 id="ai-atlas-title">Intelligence, connected.</h3></div><small>CONCEPTUAL ARCHITECTURE<br />RETRIEVE / REASON / ACT / VERIFY</small></div>
         <div className="filters" role="group" aria-label="Highlight an architecture path">{filters.map(filter => <button key={filter.flow} type="button" aria-pressed={flow === filter.flow} onClick={() => {setFlow(filter.flow);setSelected(filter.flow==="rag"?"sources":filter.flow==="tools"?"tool":filter.flow==="eval"?"evals":"context");}}>{filter.title}</button>)}</div>
@@ -115,7 +122,7 @@ export default function AIPhilosophy() {
         <div className="trace-detail" id="ai-atlas-detail" aria-live="polite" aria-atomic="true"><strong>{selectedNode.title.toUpperCase()}</strong><p>{selectedNode.detail}</p></div>
         {example && <aside className="atlas-project-example" aria-label="Related project evidence"><p className="eyebrow">RELATED PROJECT EVIDENCE</p><Link href={example.href}>{example.label} <span aria-hidden="true">↗</span></Link><p>{example.scope}</p></aside>}
       </section></details></HeritageRow></div>
-      <div className="foot"><span>Founded by Erdal Kilic</span><Link href="/engineering">Explore the Engineering Studio <span aria-hidden="true">↗</span></Link></div>
+      <div className="foot"><span>eAI · Engineering principles</span><Link href="/engineering">Explore the Engineering Studio <span aria-hidden="true">↗</span></Link></div>
       <p className="caption">Illustrative AI system design · No live execution or performance metrics<br />Barcelona, Spain · Casa Batlló and the Sagrada Família reimagined</p>
     </div>
   </section>;

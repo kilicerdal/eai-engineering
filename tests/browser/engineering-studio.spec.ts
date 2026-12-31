@@ -9,7 +9,7 @@ test("homepage leads to the dedicated studio and keeps chat and learning distinc
   await expect(page.locator(".main-project").filter({ hasText: "AI Agent Reliability Lab" })).toHaveCount(1);
   await expect(page.locator(".atlas-hero .primary")).toHaveAttribute("href", "/engineering");
   await expect(page.locator(".atlas-dai-invitation")).toBeVisible();
-  await page.getByRole("link", { name: "Explore Engineering Studio", exact: true }).click();
+  await page.getByRole("link", { name: "Explore the work", exact: true }).click();
   await expect(page).toHaveURL(/\/engineering$/);
   await expect(page.locator(".engineering-studio")).toHaveCount(1);
   await expect(page.locator(".studio-case")).toHaveCount(2);
@@ -242,7 +242,7 @@ test("Studio backgrounds and homepage artwork rows reach both viewport edges on 
         const bounds = await page.locator(`#${id}`).evaluate((el, homepage) => {
           // Project sections may use display:contents inside an artwork row.
           // Its row is the full-width surface, not the section's empty CSS box.
-          const surface = homepage ? el.closest(".heritage-row")! : el;
+          const surface = homepage ? (el.closest(".heritage-row") ?? el) : el;
           const rect = surface.getBoundingClientRect();
           const imageWidth = homepage ? rect.width : parseFloat(getComputedStyle(el, "::before").width);
           return { width: imageWidth, left: rect.left + rect.width / 2 - imageWidth / 2 };

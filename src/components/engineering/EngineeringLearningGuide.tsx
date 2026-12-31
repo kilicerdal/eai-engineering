@@ -190,6 +190,8 @@ function downloadBrief(route: Route) {
 }
 
 export default function EngineeringLearningGuide() {
+  const [term,setTerm]=useState("");
+  const matches=concepts.filter(c=>(c.term+" "+c.text+" "+c.tags).toLowerCase().includes(term.trim().toLowerCase()));
   const [expanded, setExpanded] = useState(false);
   const [path, setPath] = useState(0);
   const [query, setQuery] = useState("");
@@ -236,7 +238,14 @@ export default function EngineeringLearningGuide() {
           <p id="studio-search-help">Search titles, project skills, and definitions. Words can appear in any order.</p>
           <p className="studio-guide-status" id="studio-search-status" role="status" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length === 1 ? "result" : "results"}${filtered.length > 8 && !expanded ? " · showing the first eight" : ""}` : "Search when you have a question in mind."}</p>
           {query.trim() && filtered.length > 0 && <>{filtered.length > 8 && <button type="button" aria-expanded={expanded} aria-controls="studio-matches" onClick={()=>setExpanded(!expanded)}>{expanded ? "Show first eight" : `Show all ${filtered.length} results`}</button>}
-          <ul id="studio-matches" className="studio-search-results">{(expanded ? filtered : filtered.slice(0, 8)).map((item) => <li key={`${item.type}-${item.title}`}><Link href={item.href}><span>{item.type}</span><strong>{item.title}</strong><small>{item.description}</small></Link></li>)}</ul></>}
+          <ul id="studio-matches" className="studio-search-results">{(expanded ? filtered : filtered.slice(0, 8)).map((item) => <li key={`${item.type}-${item.title}`}><Link href={item.href} onClick={()=>{
+            if(item.href.startsWith("#concept-")){
+              setTerm("");
+              const panel=document.querySelector<HTMLDetailsElement>(".studio-concepts")?.closest("details");
+              if(panel) panel.open=true;
+              requestAnimationFrame(()=>document.getElementById(item.href.slice(1))?.scrollIntoView({block:"center"}));
+            }
+          }}><span>{item.type}</span><strong>{item.title}</strong><small>{item.description}</small></Link></li>)}</ul></>}
           {query.trim() && filtered.length === 0 && <div className="studio-search-empty"><strong>No matches yet.</strong><p>Try a broader term such as “test,” “evidence,” or “AI.” You can also browse all <Link href="/engineering/projects">projects</Link> or open the <Link href="/engineering/lab">Investigation Lab</Link>.</p></div>}
         </section>
 
@@ -254,7 +263,7 @@ export default function EngineeringLearningGuide() {
         </section>
       </div>
 
-      <section className="studio-learning-routes" aria-labelledby="learning-routes-title">
+      <details className="ek-drawer"><summary>Project reading paths and exercises</summary><section className="studio-learning-routes" aria-labelledby="learning-routes-title">
         <div className="studio-learning-title"><div><p className="atlas-eyebrow">PROJECT READING PATHS</p><h3 id="learning-routes-title">A clear route through each project.</h3></div><Link href="/engineering/projects">Browse the directory →</Link></div>
         <label>Choose a reading path <select value={path} onChange={event=>setPath(Number(event.target.value))}>{routes.map((route,index)=><option key={route.title} value={index}>{route.title}</option>)}</select></label>
         <div className="studio-route-grid" aria-live="polite">
@@ -271,12 +280,14 @@ export default function EngineeringLearningGuide() {
         <p className="studio-guide-status" role="status" aria-live="polite">{message}</p>
       </section>
 
-      <section className="studio-concepts" aria-labelledby="studio-concepts-title">
+      </details><details className="ek-drawer"><summary>Search the engineering glossary</summary><section className="studio-concepts" aria-labelledby="studio-concepts-title">
         <div className="studio-learning-title"><div><p className="atlas-eyebrow">PLAIN-LANGUAGE CONCEPTS</p><h3 id="studio-concepts-title">A small index for the terms used here.</h3></div><p>Definitions describe how the term is used in this Studio; open the linked case for its context and limits.</p></div>
-        <div className="studio-concept-grid">{concepts.map((concept) => <article id={`concept-${concept.id}`} key={concept.id}><h4>{concept.term}</h4><p>{concept.text}</p><Link href={concept.href}>See it in a project →</Link></article>)}</div>
+        <label>Find a term<input type="search" value={term} onChange={e=>setTerm(e.target.value)} placeholder="Try retry or evidence"/></label>
+        {term && <p role="status">{matches.length ? matches.length+" matching terms" : "No matching terms."} <button type="button" onClick={()=>setTerm("")}>Clear search</button></p>}
+        <div className="studio-concept-grid">{matches.map((concept) => <article id={`concept-${concept.id}`} key={concept.id}><h4>{concept.term}</h4><p>{concept.text}</p><Link href={concept.href}>See it in a project →</Link></article>)}</div>
       </section>
 
-      <details className="studio-data-note"><summary>How the Engineering Studio tools handle your work</summary><p>Public case studies and guided records use captured or synthetic examples; they do not execute the project services. Investigation Lab notes are saved in your browser profile and exports are downloaded to your device. If you choose an optional AI action, the text you submit is sent for that request; the Lab explains this beside the relevant controls. Do not enter confidential or identifying information.</p><p><Link href="/engineering/lab">Read the Investigation Lab’s detailed privacy notes →</Link></p></details>
+      </details><details className="studio-data-note"><summary>How the Engineering Studio tools handle your work</summary><p>Public case studies and guided records use captured or synthetic examples; they do not execute the project services. Investigation Lab notes are saved in your browser profile and exports are downloaded to your device. If you choose an optional AI action, the text you submit is sent for that request; the Lab explains this beside the relevant controls. Do not enter confidential or identifying information.</p><p><Link href="/engineering/lab">Read the Investigation Lab’s detailed privacy notes →</Link></p></details>
 
       <div className="studio-guide-footer"><p>Want a paper copy of a route? Open a project brief and use your browser’s print command.</p><button type="button" onClick={() => window.print()}>Print this route guide</button><Link href="/engineering/review-guide">Independent reader review guide →</Link></div>
     </section>

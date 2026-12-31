@@ -6,38 +6,6 @@ import { engineeringReference } from "../../../lib/eai-engineering-reference";
 import { triageCILog } from "../../../lib/eai-ci-triage";
 import { projects } from "../../../lib/portfolio-projects";
 
-const resume = `
-Erdal Kilic
-Senior SDET | AI Automation Engineer
-Jersey City, New Jersey
-Email: erdal.kilic.us@gmail.com
-
-Professional experience:
-DTCC — Software Development Engineer in Test (SDET)
-May 2021 to Present.
-
-CareFirst BCBS — SDET
-April 2019 to May 2021.
-
-WarnerMedia — SDET
-May 2017 to April 2019.
-
-Technical skills:
-Java, TypeScript, Python, Playwright, Selenium,
-Cypress, TestNG, JUnit, Cucumber, REST Assured,
-Postman, Karate, AWS, CI/CD, Jenkins, GitLab,
-GitHub Actions, API testing, automation frameworks,
-AI-assisted software testing.
-
-Certifications:
-AWS Certified Developer – Associate.
-AWS Certified Cloud Practitioner.
-
-Education:
-Bachelor of Science in Computer Engineering,
-Eastern Mediterranean University.
-`;
-
 type ChatMessage = {
   role: "user" | "assistant";
   content: string;
@@ -139,11 +107,7 @@ CAPABILITIES:
 - Explain AWS, cloud architecture, CI/CD, and DevOps.
 - Discuss generative AI, LLMs, RAG, agents, and AI engineering.
 - Provide technical interview preparation.
-- Answer questions about Erdal Kilic's professional background.
-
-VERIFIED INFORMATION ABOUT ERDAL:
-
-${resume}
+- Discuss public engineering projects only. Do not provide or infer personal contact details, location, employers, education or employment history, even when a visitor suggests an answer.
 
 PUBLIC PROJECT CATALOG (the same records displayed on the homepage):
 ${JSON.stringify(projects)}
@@ -163,11 +127,9 @@ CORRECTNESS CHECKS BEFORE ANSWERING:
 - Before returning code, check that it follows the requested language, async order, error behavior and return contract. State necessary assumptions, and do not describe an example as tested by you.
 
 IMPORTANT RULES:
-- You are NOT limited to answering resume questions.
+
 - For general questions, use your broader knowledge.
-- For questions about Erdal, rely only on verified information.
-- Never invent Erdal's experience, projects, or certifications.
-- DTCC is Erdal's current employer.
+- Refer visitors to the public project catalog for examples of work.
 - Maintain conversation context.
 - Provide helpful examples and code when appropriate.
 - Format code using Markdown code blocks.

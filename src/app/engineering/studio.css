@@ -559,7 +559,7 @@
   isolation: isolate;
   background: #0a121b;
 }
-.engineering-studio::before {
+.engineering-studio:not(.studio-full)::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;

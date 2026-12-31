@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/engineering/ProjectCover";
 import { publicPageMetadata } from "@/lib/public-metadata";
 import {Walkthroughs} from "@/components/engineering/MainShowcase";
 import RecordedReplay from "@/components/engineering/RecordedReplay";
@@ -17,24 +18,26 @@ export const metadata: Metadata = {...publicPageMetadata('/engineering','Enginee
 export default function StudioPage() {
   return (
     <main className="threshold studio-page" id="top">
-      <link rel="preload" as="image" href="/images/engineering/studio-computational-landscape-v1.webp" fetchPriority="high" />
       <a className="atlas-skip-link" href="#case-studies">
         Skip to case studies
       </a>
       <header className="studio-page-header">
         <Link className="atlas-brand" href="/">
-          <span>eAI</span>
-          <small>Intelligence Engineered</small>
+          <span>✦ eAI</span>
+
         </Link>
         <nav aria-label="Site navigation">
-          <Link href="/">Home</Link>
+          <Link href="/your-space">Saved work</Link>
           <Link href="/study">Learning Studio ↗</Link>
         </nav>
       </header>
+      <ProjectCover plate="studio"><h1 id="studio-title">Engineering you can <em>inspect.</em></h1></ProjectCover>
       <EngineeringStudio fullPage />
       <nav className="main-case-guide" aria-label="Explore the Studio"><Link href="/engineering/practice">Practice a small case ↗</Link>{" · "}<Link href="/engineering/lab">Investigation Lab ↗</Link>{" · "}<Link href="/engineering/projects">Project directory ↗</Link>{" · "}<Link href="/engineering/field-notes">Field notes ↗</Link>{" · "}<Link href="/engineering/tour">Five-minute project tour ↗</Link>{" · "}<Link href="/engineering/change-story">Follow a public change ↗</Link></nav>
-      <RecordedReplay />
-      <Walkthroughs />
+      <details className="studio-archive"><summary>Recorded checkout replay and video walkthroughs</summary>
+        <RecordedReplay />
+        <Walkthroughs />
+      </details>
       <footer className="atlas-footer">
         <Link href="/">eAI / Intelligence Engineered</Link>
         <a href="#top">Back to top ↑</a>

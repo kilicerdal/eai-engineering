@@ -1,5 +1,7 @@
 "use client";
 
+import StageIcon from "./StageIcon";
+import { projectEdition } from "@/lib/project-editions";
 import { useState, useSyncExternalStore } from "react";
 import {releaseProject} from "@/lib/release-intelligence";
 import Link from "next/link";
@@ -187,6 +189,7 @@ function releaseLabel(id: string) {
 
 export default function ProjectTrustWorkbench() {
   const selectedId = useSyncExternalStore(subscribeEvidenceProject, currentEvidenceProject, () => "playwright");
+  const [view,setView]=useState("Evidence");
   const [walkthroughStep, setWalkthroughStep] = useState(0);
   const [compareIds, setCompareIds] = useState<[string, string]>(["playwright", "healthcare"]);
   const selected = trustProjects.find((item) => item.id === selectedId)!;
@@ -247,7 +250,7 @@ export default function ProjectTrustWorkbench() {
     <section className="trust-workbench" id="trust-workbench" aria-labelledby="trust-workbench-title">
       <div className="trust-workbench-heading">
         <div>
-          <p className="atlas-eyebrow">EVIDENCE / DESIGN / LIMITS</p>
+          <p className="atlas-eyebrow">03 / EVIDENCE / DESIGN / LIMITS</p>
           <h3 id="trust-workbench-title">Follow the work behind each claim.</h3>
           <p>Choose any project to see its evidence status, decision, limitations, and the next useful place to look.</p>
         </div>
@@ -270,12 +273,13 @@ export default function ProjectTrustWorkbench() {
           </div>
           <p>{releaseLabel(selected.id)}</p>
         </div>
+        <div className="ek-tabs" role="group" aria-label="Evidence view">{["Evidence","Architecture","Decisions","Failure"].map(label=><button type="button" key={label} aria-pressed={view===label} onClick={()=>setView(label)}>{label}</button>)}</div>
         <div className="trust-detail-grid">
-          <section aria-labelledby="trust-architecture-title">
+          <section hidden={view!=="Architecture"} aria-labelledby="trust-architecture-title">
             <h5 id="trust-architecture-title">Architecture at a glance</h5>
-            <ol className="trust-flow">{selected.architecture.map((step) => <li key={step}>{step}</li>)}</ol>
+            <ol className="trust-flow">{selected.architecture.map((step) => <li key={step}><StageIcon label={step}/>{step}</li>)}</ol>
           </section>
-          <section aria-labelledby="trust-decision-title">
+          <section hidden={view!=="Decisions"} aria-labelledby="trust-decision-title">
             <h5 id="trust-decision-title">Decision record</h5>
             <p>{selectedStory?.decision ?? "No project decision is claimed in this evidence record."}</p>
             <h5>Alternative considered</h5>
@@ -285,12 +289,12 @@ export default function ProjectTrustWorkbench() {
             <h5>Trade-off</h5>
             <p>{selected.tradeoff}</p>
           </section>
-          <section aria-labelledby="trust-evidence-title">
+          <section hidden={view!=="Evidence"} aria-labelledby="trust-evidence-title">
             <h5 id="trust-evidence-title">Evidence trail · what this supports</h5>
             {selected.evidence.length ? <ul className="trust-evidence-list">{selected.evidence.map((entry) => <li key={entry.claim}><p>{entry.claim}</p><a href={entry.href}>{entry.label} ↗</a></li>)}</ul> : <p className="trust-evidence-empty">No recorded case artifact is attached to this project entry. Use the project links below to inspect its current source or tools.</p>}
             {selectedLedger?.sourceCommit && <p className="trust-source-pin">Pinned source commit: <a href={`${selectedLedger.repository}/commit/${selectedLedger.sourceCommit}`} target="_blank" rel="noreferrer"><code>{selectedLedger.sourceCommit.slice(0, 10)}</code> ↗</a></p>}
           </section>
-          <section className="trust-failure" aria-labelledby="trust-failure-title">
+          <section hidden={view!=="Failure"} className="trust-failure" aria-labelledby="trust-failure-title">
             <p className="trust-label">{selected.evidence.length ? "RECORDED FAILURE / CONTROL" : "CURRENT EVIDENCE GAP"}</p>
             <h5 id="trust-failure-title">{selected.failureTitle}</h5>
             <p>{selected.failure}</p>
@@ -299,14 +303,14 @@ export default function ProjectTrustWorkbench() {
             <Link href={selectedProject.href}>Open the project walkthrough →</Link>
           </section>
         </div>
-        <div className="trust-change-record">
+        <details className="ek-drawer"><summary>Record history and release snapshot</summary><div className="trust-change-record">
           <div><p className="trust-label">WHAT CHANGED / RECORD STATUS</p><p>{selected.changeSummary}</p></div>
           <div><p className="trust-label">CASE &amp; RELEASE SNAPSHOT</p><p>{releaseLabel(selected.id)}</p>
             {selectedLedger?.releaseUrl && <a href={selectedLedger.releaseUrl} target="_blank" rel="noreferrer">Open the observed repository release ↗</a>}
             {"repository" in selectedProject && <p><a href={`${selectedProject.repository}/releases`} target="_blank" rel="noreferrer">Browse project release notes ↗</a></p>}
           </div>
         </div>
-        <p className="trust-limit"><strong>Evidence boundary:</strong> {selectedStory?.limit ?? selectedLedger?.note ?? "This project is exploratory; no benchmark or verified release is claimed."}</p>
+        </details><p className="trust-limit"><strong>Evidence boundary:</strong> {selectedStory?.limit ?? selectedLedger?.note ?? "This project is exploratory; no benchmark or verified release is claimed."}</p>
         <section className="trust-reproduction" aria-labelledby="trust-reproduction-title">
           <div><p className="trust-label">NEXT STEP</p><h5 id="trust-reproduction-title">{selected.evidence.length ? "Check or rerun the record" : "What can be inspected next"}</h5><p>{selected.reproduction.summary}</p></div>
           <Link href={selected.reproduction.href}>{selected.reproduction.label} →</Link>
@@ -322,6 +326,7 @@ export default function ProjectTrustWorkbench() {
           <div role="row" className="trust-compare-header"><span role="columnheader">Comparison</span>{pair.map((project) => <strong role="columnheader" key={project.id}>{project.title}</strong>)}</div>
           <div role="row"><span role="rowheader">Purpose</span>{pair.map((project) => <span role="cell" key={project.id}>{project.detail}</span>)}</div>
           <div role="row"><span role="rowheader">Evidence status</span>{pair.map((project) => <span role="cell" key={project.id}>{evidenceLabel(project.id)}</span>)}</div>
+          <div role="row"><span role="rowheader">Project stage</span>{pair.map(project=><span role="cell" key={project.id}>{projectEdition(project.id)}</span>)}</div>
           <div role="row"><span role="rowheader">Case version</span>{pair.map((project) => <span role="cell" key={project.id}>{project.id === releaseProject.id ? project.version : snapshot(project.id)?.caseVersion ?? "No captured case"}</span>)}</div>
           <div role="row"><span role="rowheader">What to inspect</span>{pair.map((project) => <span role="cell" key={project.id}>{project.id === releaseProject.id ? "Compare the missing tie, assertion and repair." : trustProjects.find((item) => item.id === project.id)?.failureTitle ?? (project.id === "quality-lab" ? "Open the public source; the site image is a design illustration." : "Try the existing engineering tools; they are exploratory.")}</span>)}</div>
           <div role="row"><span role="rowheader">Current record</span>{pair.map((project) => <span role="cell" key={project.id}>{releaseLabel(project.id)}</span>)}</div>

@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/engineering/ProjectCover";
 import EvidenceReceipt from "@/components/EvidenceReceipt";
 import CaseRouteMap from "@/components/engineering/CaseRouteMap";
 import "../main-showcase.css";
@@ -104,12 +105,13 @@ export default function OrderOncePage() {
           Engineering Studio <span aria-hidden="true">↗</span>
         </Link>
       </header>
+      <ProjectCover plate="playwright"><h1>
+            The order that should happen <em>only once.</em>
+          </h1></ProjectCover>
       <section className="failure-hero">
         <div>
           <p className="failure-kicker">FOLLOW A FAILURE / CASE 01</p>
-          <h1>
-            The order that should happen <em>only once.</em>
-          </h1>
+
           <p className="failure-lead">
             A checkout retry tests more than a button. Follow the request,
             predict the outcome, and inspect what the test observed.
