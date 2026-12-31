@@ -15,8 +15,9 @@ const acknowledgementLabels: Record<string, string> = {
   "withheld-after-api-conflict": "Withheld after conflict",
 };
 export default function ClaimRedeliveryExplorer({
-  capture,
+  capture, children,
 }: {
+  children: React.ReactNode;
   capture: ClaimCapture;
 }) {
   const stages = checkedClaims(capture);
@@ -54,6 +55,7 @@ export default function ClaimRedeliveryExplorer({
           </button>
         ))}
       </div>
+      <div data-ack={selected}>{children}</div>
       <article
         className={`linked-outcome ${selected === "changed-object" ? "linked-conflict" : ""}`}
         aria-live="polite"

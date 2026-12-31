@@ -42,7 +42,9 @@ test('current institutional dates agree between the collection and the studies',
 });
 test('appearance changes keep the visible source paragraph in view',async({page})=>{
  await page.goto('/study/reading/11');const paragraphs=page.locator('.rr-reader-paper [data-paragraph]');await expect(paragraphs.nth(8)).toBeVisible();const paragraph=paragraphs.nth(8),id=await paragraph.getAttribute('id');await paragraph.evaluate(el=>el.scrollIntoView({block:'start'}));await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dai-reading-library-v1')??'{}').positions?.['11']?.paragraph)).toBe(await paragraph.getAttribute('data-paragraph'));
- // Dispatch the same change event without scrolling the offscreen control first.
- await page.getByRole('combobox',{name:'Text size',exact:true}).evaluate((el:HTMLSelectElement)=>{el.value='26';el.dispatchEvent(new Event('change',{bubbles:true}));});
+ // The sticky reading bar keeps settings reachable at the saved paragraph.
+ await page.getByRole('button',{name:'Aa · Reading settings',exact:true}).click();
+ await page.getByRole('combobox',{name:'Text size',exact:true}).selectOption('26');
+ await page.keyboard.press('Escape');
  await expect.poll(()=>page.locator('#'+id).evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(80);
 });

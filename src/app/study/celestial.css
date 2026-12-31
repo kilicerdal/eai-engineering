@@ -1,0 +1,78 @@
+/* The brass band marks the observatory's window. All light is confined to the sky. */
+.celestial-light{position:absolute;inset:0;background:radial-gradient(ellipse 17% 33% at 70% 39%,#ffbe6d45,transparent 86%);mix-blend-mode:screen}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) .star-field{animation:sidereal 5s ease-out both}
+ html:not([data-decorative-motion=reduced]) .celestial-light{animation:dawn 4.5s ease-out both}
+}
+@keyframes sidereal{to{transform:rotate(2deg);opacity:.8}}
+@keyframes dawn{from{opacity:.3}to{opacity:1;translate:3% 2%}}
+.studio-actions .atlas-open{font:500 15px var(--interface);color:#ffdfaa;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.atlas-open svg{width:23px}
+.atlas-open:hover{text-decoration:underline;text-underline-offset:5px}
+.studio-resume-context:has(.study-mini){grid-template-columns:auto 1fr;align-items:center}
+.studio-resume-context .study-mini{grid-row:span 3}
+.dai .studio-atlas{width:min(94vw,880px);max-height:92dvh;margin:auto;overscroll-behavior:contain;color:#f5e8cf;border:1px solid #c49455;background:radial-gradient(ellipse at 82% 42%,#164147,#07131e 70%);padding:0}
+.studio-atlas::backdrop{background:#02080ce6}
+.studio-atlas>div{padding:0 clamp(14px,3vw,36px) 24px;display:grid;gap:20px}
+.studio-atlas header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);font:24px var(--reading);padding:10px 0}
+.studio-atlas button{color:#f6d89d;min-height:44px;font:14px var(--interface)}
+.plan-view{display:grid;grid-template-columns:2fr 3fr;gap:4%;align-items:center}
+.plan-arch{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:50% 50% 2px 2px;border:1px solid #f5ce8d;box-shadow:0 0 0 5px #08151d,0 0 0 6px #b58c54,0 0 35px #eaa54024}
+.plan-arch img{object-fit:cover}
+.plan-arch small{position:absolute;bottom:0;width:100%;text-align:center;font:italic 17px/1.35 var(--reading);padding:36px 8px 12px;background:linear-gradient(transparent,#031422f5)}
+.plan-floor{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;position:relative;
+ background:repeating-linear-gradient(#6586af18 0 1px,transparent 1px 13px),repeating-linear-gradient(90deg,#6586af18 0 1px,transparent 1px 13px),#102a3a}
+.plan-floor button{color:#f7e7c7;display:grid;place-items:center;align-content:center;gap:4px;padding:18px 10px;min-height:112px;background:url(/collection/room-plan.svg) center/100% 100%;text-wrap:balance}
+.plan-floor svg{width:30px;height:30px}
+.plan-floor path:first-child{stroke-width:1.7}
+.plan-floor button:is(:hover,:focus-visible){background-color:#224459}
+.plan-floor button[aria-pressed=true]{background-color:#68421a;color:#fff5cf;box-shadow:inset 0 0 22px #1c1510}
+.studio-actions .studio-atlas a{justify-self:center;justify-content:center;background:#f1cb8e;color:#0c1924;padding:8px 21px;text-decoration:none;min-width:55%}
+.dai .studio-home>.studio-footer{min-height:clamp(370px,37vw,720px);background:linear-gradient(90deg,#050f1ae6,transparent 46%,#050f1ade),linear-gradient(#05101a99,transparent 35%,#070f1c8a),linear-gradient(#111a3926,#0a122c26),url('/images/study/03-library-v1.webp') center 16%/cover}
+.dai .studio-footer-statement p{max-width:22ch;text-shadow:0 2px 8px #000}
+#back-to-study a{display:inline-block;min-height:44px;color:#ffdb92;font:500 17px/1.45 var(--interface);margin-bottom:12px;overflow-wrap:anywhere}
+.subject-path{display:flex;align-items:start;justify-content:center;flex-wrap:wrap;gap:6px 2%;margin:16px 0}
+.subject-path p{width:100%}
+#studio-find .subject-path a{display:grid;justify-items:center;gap:6px;flex:1;max-width:30%;text-align:center;font-size:16px;border:0}
+.subject-path a:not(:last-child){background:linear-gradient(#af935d,#af935d) right 46px/30% 1px no-repeat}
+#studio-find .subject-path .study-mini{margin:0;z-index:1}
+@media(max-width:760px){
+ .studio-actions .atlas-open{font-size:14px}
+ .dai .studio-home>.studio-footer{padding-top:210px;background:linear-gradient(#11173544,#07131df2 50%),url('/images/study/03-library-v1.webp') center 34%/cover}
+ .dai #learning-rooms{gap:22px}
+ .dai #learning-rooms a{padding-block:12px}
+ .dai #learning-rooms .shelf-scene{aspect-ratio:2.85;margin-bottom:14px}
+ .dai #learning-rooms .quiet-room-outcome{font-size:14px;line-height:1.4;margin-top:2px}
+ .plan-view{grid-template-columns:1fr;gap:16px}
+ .plan-arch{aspect-ratio:auto;width:90%;height:clamp(98px,21svh,190px);margin:auto}
+ .plan-floor button{min-height:83px;font-size:13px;padding:14px 7px;overflow-wrap:anywhere}
+ .plan-floor svg{width:24px;height:24px}
+ .studio-atlas>div{gap:13px}
+ .studio-atlas header{font-size:20px}
+ #studio-find .subject-path a{font-size:14px}
+}
+@media(max-height:510px){.plan-arch{display:none}.plan-view{grid-template-columns:1fr}.plan-floor button{min-height:54px}}
+html[data-artwork-visibility=quiet] .dai .studio-home>.studio-footer{background:var(--night);padding-top:36px;min-height:0}
+
+/* Match the arch's vanishing point. The preview is decorative, with a direct painting link on the page. */
+.window-study{position:absolute;inset:0;background:url('/images/art/leonardo-01-thumb.webp') 76% 33%/18% auto no-repeat;mask-image:radial-gradient(ellipse 8% 26% at 71% 42%,#000 50%,transparent);opacity:0}
+@media(min-width:950px) and (hover:hover){
+ .studio-hero:has(a[href="/study/art#collection"]:is(:hover,:focus-visible)) .window-study{opacity:.93}
+}
+@media(prefers-reduced-motion:no-preference){html:not([data-decorative-motion=reduced]) .window-study{transition:opacity .65s}}
+/* Room-specific inks continue into the study surfaces. */
+.dai :is(.studio-writing,.library-page-intro,.practice-opening,.tutor-room,.cert-studio){--room:#efbe78}
+.dai .studio-writing{--room:#ffc690}
+.dai .library-page-intro{--room:#f3d8a1}
+.dai .practice-opening{--room:#c2d6ff}
+.dai .tutor-room{--room:#99e4cc}
+.dai .cert-studio{--room:#ffdf90}
+.dai :is(.tutor-heading-row,.writing-hero,.library-page-intro,.cert-hero,.practice-opening) h1:after{
+ content:"";display:block;width:clamp(96px,12vw,190px);height:8px;margin:12px 0 3px;
+ background:radial-gradient(circle at 4px,var(--room) 2px,transparent 3px),linear-gradient(90deg,var(--room),transparent) 10px 50%/100% 1px no-repeat
+}
+.dai .tutor-room .tutor-focus-shell{background:linear-gradient(145deg,#11343a,#081b26 65%);border-top:2px solid #74b7aa}
+.dai .studio-writing .writing-editor-panel{background:linear-gradient(105deg,#875d2b1c,transparent 6%),url(/collection/paper.svg),#fff7e6;box-shadow:0 -16px 95px #ffc8814d,0 14px 54px #150c0999}
+.dai .studio-materials .library-empty{background:radial-gradient(ellipse at top,#224346,#061725);border-block:1px solid #afbead55}
+.dai :is(.cert-hero,.practice-opening,.writing-hero) h1 em{color:var(--room)}
+@media(max-width:760px){.dai :is(.tutor-heading-row,.writing-hero,.library-page-intro,.cert-hero,.practice-opening) h1:after{margin-top:6px}}

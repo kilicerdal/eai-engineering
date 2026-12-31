@@ -1,0 +1,17 @@
+.study-plate{display:block;width:min(100%,680px);height:auto;margin:1rem 0;font:23px Plex,monospace;stroke-linejoin:round}
+.study-plate text{fill:#fff4d9;stroke:none}
+.study-plate :is(.plate-alt,.gear-reuse,.claim-success,.claim-loss,.claim-conflict),
+[data-alternate] .study-plate .plate-base,.failure-reveal .gear-question{display:none}
+[data-alternate] .study-plate .plate-alt,.failure-reveal:not([data-alternate]) .gear-reuse,
+[data-ack=ack-loss] .claim-loss,[data-ack=redelivery] .claim-success,[data-ack=changed-object] .claim-conflict{display:block}
+[data-ack=changed-object] .ack-track{opacity:.18}
+[data-alternate] .dim-facet{opacity:.15}
+[data-alternate] .turn-cog{transform:rotate(90deg)}
+[data-alternate] .opposite{transform:rotate(-90deg)}
+@media(prefers-reduced-motion:no-preference){
+  .study-plate :is(.turn-cog,.dim-facet){transition:transform .55s,opacity .35s}
+}
+.study-switch{margin:1rem 0;color:#b8d9ee}
+.study-switch button{color:inherit;padding:8px 14px;background:transparent;border:1px solid #759199;min-height:44px}
+.study-switch button[aria-pressed=true]{background:#c7edef;color:#0b1b22}
+.study-switch figcaption{font-size:.94rem;line-height:1.55}

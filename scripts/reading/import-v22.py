@@ -2,6 +2,7 @@
 from pathlib import Path
 import gzip,json,re,hashlib,unicodedata,html.parser,xml.etree.ElementTree as E
 import sys
+from catalog_rows import catalog_source
 root=Path.cwd();cache=Path(sys.argv[1]);cur=json.loads((root/'scripts/reading/v22-curation.json').read_text());rows=json.loads((cache/'selected.json').read_text());assert len(cur)==len(rows)==75
 class Heads(html.parser.HTMLParser):
  def __init__(self):super().__init__();self.level=0;self.buf=[];self.out=[]
@@ -75,7 +76,7 @@ for row in rows:
  intros[id]=dict(era='Historical '+c['genre'].lower()+' · English-language edition.',invitation=c['note'],language=guidance,source=data['source'])
  ledger.append({**row,'sha256':data['sha256'],'checked':'2026-11-14','chapterAnchors':len(anchors),'excerpt':excerpt['id']})
  review.append(f"{id} | {c['title']} | {len(anchors)} anchors | {anchors[0]['paragraph']} {anchors[0]['label']} | excerpt {excerpt['id']}: {' '.join(excerpt['text'].split())[:160]}")
-(root/'src/lib/reading/catalog-v22.ts').write_text('export const additionalReadingBooks='+json.dumps(books,ensure_ascii=False,indent=2)+' as const;\n')
+(root/'src/lib/reading/catalog-v22.ts').write_text(catalog_source('additionalReadingBooks',books))
 (root/'src/lib/reading/editions-v22.ts').write_text('export const additionalReadingEditions='+json.dumps(meta,ensure_ascii=False,indent=2)+' as const;\n')
 (root/'src/lib/reading/contents-v22.ts').write_text('export const additionalReadingChapters='+json.dumps(chapters,ensure_ascii=False,indent=2)+';\n')
 (root/'src/lib/reading/introductions-v22.ts').write_text('export const additionalReadingIntroductions='+json.dumps(intros,ensure_ascii=False,indent=2)+';\n')

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 114" preserveAspectRatio="none" fill="none" stroke="#c7a976">
+  <defs>
+    <path id="wall" d="M9 9H64M86 9H141V47M141 67V105H86M64 105H9V67M9 47V9"/>
+    <g id="door"><path d="M64 9V1H86V9" stroke-width=".65"/><path d="M64 9V31A22 22 0 0 0 86 9" stroke-width=".65" stroke-dasharray="2 1"/></g>
+  </defs>
+  <path d="M0 1H150M0 113H150M1 0V114M149 0V114" opacity=".35" stroke-dasharray="1 3"/>
+  <use href="#wall" stroke-width="3"/>
+  <use href="#wall" stroke="#142128"/>
+  <path d="M9 47H0M9 67H0M141 47H150M141 67H150" stroke-width=".65"/>
+  <use href="#door"/><use href="#door" transform="rotate(180 75 57)"/>
+  <path d="M4 4H14V14H4ZM136 4H146V14H136ZM4 100H14V110H4ZM136 100H146V110H136Z" fill="#142128"/>
+</svg>

@@ -25,6 +25,10 @@ export default function OpticalBench() {
           <stop offset=".92" stopColor="#b8f3e0" stopOpacity=".68"/>
           <stop offset="1" stopColor="#34737b"/>
         </linearGradient>
+        <linearGradient id="spectrum" x1="0" x2=".2" y1="0" y2="1">
+          <stop stopColor="#91caff"/><stop offset=".38" stopColor="#59ebcb"/>
+          <stop offset=".58" stopColor="#ffe5a4"/><stop offset=".84" stopColor="#dc8447"/><stop offset="1" stopColor="#b89aff"/>
+        </linearGradient>
         <linearGradient id="bench-metal" x1="0" y1=".2" x2=".9" y2=".8">
           <stop stopColor="#6e2e0b"/><stop offset=".22" stopColor="#fcce91"/>
           <stop offset=".43" stopColor="#d47e40"/><stop offset=".72" stopColor="#73320d"/>
@@ -35,12 +39,13 @@ export default function OpticalBench() {
           <stop offset="1" stopColor="currentColor" stopOpacity="0"/>
         </radialGradient>
         <g id="bench-lens">
-          <path d="M-6 -89 Q-55 0 -6 89H5Q55 0 5 -89Z" fill="url(#bench-glass)" stroke="#c4ecde"/>
+          <path d="M-6 -89 Q-55 0 -6 89H5Q55 0 5 -89Z" fill="url(#bench-glass)" stroke="url(#spectrum)" strokeWidth="2.2"/>
           <ellipse rx="19" ry="89" stroke="#f9d6a2"/>
           <path d="M-10 -89H10M-10 89H10" stroke="#ffcd8d" strokeWidth="5"/>
           <path d="M-10 -70Q-32 -22 -19 34M11 63Q19 34 19 14" stroke="white" strokeWidth="2"/>
           <path d="M0 -114V114" strokeDasharray="7 4 1 4" stroke="#eedeb4" opacity=".65"/>
         </g>
+        <path id="lens-point" fill="white" d="M-21-76l2 22 14 2-14 2-2 12-1-12-14-2 14-2Z"/>
         <path id="bench-tick" d="M0 -90v6M5 -90v3M10 -89v3" stroke="#e7c992"/>
       </defs>
       <rect x="3" y="4" width="594" height="236" fill="url(#bench-grid)"/>
@@ -59,9 +64,9 @@ export default function OpticalBench() {
           {Array.from({length: 36}, (_,i) => <use key={i} href="#bench-tick" transform={`rotate(${i * 10})`}/>)}
           <path d="M0 -112V112M-112 0H112" stroke="#ffe0a6" strokeDasharray="6 4"/>
         </g>
-        <g transform="translate(166)"><use className="objective" href="#bench-lens"/></g>
-        <g transform="translate(248) scale(.7 .76)"><use href="#bench-lens"/></g>
-        <g transform="translate(345) scale(.86 .9)"><use className="eyepiece" href="#bench-lens"/></g>
+        <g className="glass-element" transform="translate(166)"><use className="objective" href="#bench-lens"/><use href="#lens-point"/></g>
+        <g className="glass-element" transform="translate(248) scale(.7 .76)"><use href="#bench-lens"/><use href="#lens-point"/></g>
+        <g className="glass-element" transform="translate(345) scale(.86 .9)"><use className="eyepiece" href="#bench-lens"/><use href="#lens-point"/></g>
         <path stroke="#e4cca1" d="M4 -99v-16h16m556 0h17v16M4 99v16h16m556 0h17V99"/>
       </g>
     </RebateBench>

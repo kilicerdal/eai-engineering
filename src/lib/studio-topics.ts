@@ -25,4 +25,4 @@ export const topics = [
     nobel+'2022-annie-ernaux', painting+'vermeer-07', book+'514', nobel+'1993-toni-morrison', nobel+'2024-han-kang',
   ]},
 ];
-export type CatalogueItem = {title:string;room:string;by:string;href:string;terms:string};
+export type CatalogueItem = {title:string;room:string;by:string;href:string;terms:string;image?:string};

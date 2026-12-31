@@ -23,28 +23,17 @@ import ReadingBookContext from './ReadingBookContext';
 import ReadingQueue,{QueueThisBook} from './ReadingQueue';
 import ReadingPersonal from './ReadingPersonal';
 import {PassagePeek,SavedPassage,LibrarianTable,BookReason,ReadingEntrance} from './ReadingComfort';
-import {bookplates} from '@/lib/reading/bookplates';
+import ReadingBookplate from './ReadingBookplate';
 import {collectionOrder} from '@/lib/reading/smoother';
 import {pinnedNext,pinNext} from '@/lib/reading/returning';
 import {ownBookMatches} from '@/lib/reading/refinements';
 import {ReadingDialog} from './ReadingDialog';
 type Book=typeof readingBooks[number];
 const subscribe=()=>()=>{};
-const cloth=['#612c36','#154a52','#294231','#36314d','#173d64','#553646','#63422c','#1c4854','#43323c','#24514b','#324630','#594031'];
-function bookCloth(book:Book){return {backgroundColor:cloth[readingBooks.indexOf(book)%cloth.length]};}
-function bookplate(id:BookId) {
-  const [subject, border] = bookplates[id] ?? ["quill", 0];
-  const sprite = "/collection/bookplates.svg#";
-  const edge = sprite + "edge" + border;
-  return (
-    <svg aria-hidden="true" viewBox="-14 -10 124 100" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round">
-      <use href={sprite + subject}/>
-      <g strokeWidth=".85">
-        <use href={edge}/>
-        <use href={edge} transform="translate(96) scale(-1 1)"/>
-      </g>
-    </svg>
-  );
+const bindingColors=['#612c36','#154a52','#294231','#36314d','#173d64','#553646','#63422c','#1c4854','#43323c','#24514b','#324630','#594031'];
+function binding(book:Book){
+ const index=readingBooks.indexOf(book);
+ return {style:{backgroundColor:bindingColors[index%bindingColors.length]},'data-material':['cloth','leather','paper'][index%3]};
 }
 function shelfTime(words:number){
   if(words<15000)return estimateLength(words);
@@ -114,10 +103,10 @@ function LibraryRooms(){
  {!visible.length&&<div className="rr-v23-empty"><span aria-hidden="true">❧</span><h3>{browse.room==='books'?(browse.ownQuery?'No match on this shelf.':'Your shelf begins with a book.'):'Another door may open.'}</h3><p>{browse.room==='books'?(browse.ownQuery?'Try another title or author, clear your search, or choose All saved.':'Save a book you’d like to read, open one that catches your eye, or choose another shelf.'):'Try a different category or clear your choices.'}</p><button onClick={()=>browse.room==='books'?room('discover'):clearDiscovery()}>{browse.room==='books'?'Discover a book →':'Show all books'}</button></div>}
  <div className={`rr-book-tiles rr-book-tiles-${view}`}>{tiles.map(book=>{const info=readingEditions[book.id],place=library.positions[book.id];
    const progress=place&&shelf[book.id]!=='Finished'&&!(browse.room==='discover'&&library.preferences.justBrowsing)?resumeSummary(book.id,place):null;
-   return <article className="rr-book-tile" key={book.id} aria-label={book.title}>{view==='list'&&<span className={`rr-mini-spine rr-spine-${readingBooks.indexOf(book)%5}`} aria-hidden="true">{info.motif}</span>}
-   <div className="rr-binding" style={view==='grid'?bookCloth(book):undefined}>
+   return <article className="rr-book-tile" key={book.id} aria-label={book.title}>{view==='list'&&<span className="rr-mini-spine" {...binding(book)} aria-hidden="true">{info.motif}</span>}
+   <div className="rr-binding" {...(view==='grid'&&binding(book))}>
     <p className="rr-tile-author">{book.author}</p>
-    {view==='grid'&&bookplate(book.id)}
+    {view==='grid'&&<ReadingBookplate id={book.id}/>}
     <h3><button onClick={()=>setPreview(book)}>{book.title}</button></h3>
    </div>
    <div className="rr-tile-data">{progress&&<div className="rr-place-line"><progress value={progress.percent} max={100} aria-label={`Saved place in ${book.title}`}/>{progress.percent?progress.percent+'%':'Opening'}</div>}<p className="rr-tile-time">{shelfTime(info.words)}{library.bookExtras?.[book.id]?.paused?' · Put aside':browse.room==='discover'&&shelf[book.id]?` · ${shelf[book.id]}`:''}</p>{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))&&<p className="rr-tile-reason">{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))!.text.slice(BOOK_REASON.length)}</p>}</div><div className="rr-book-actions"><Link className="rr-tile-read" href={readerLink(book.id)} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();setEntry(book.id);}}}>{library.positions[book.id]?'Resume':'Read'} <span aria-hidden="true">→</span><span className="sr-only"> {book.title}</span></Link><PassagePeek id={book.id}/></div>{browse.room==='books'&&shelf[book.id]==='Want to read'&&<button className="rr-pin-next" aria-pressed={library.upNext===book.id} disabled={!!libraryError} onClick={()=>pin(library.upNext===book.id?null:book.id)}>{library.upNext===book.id?'Up next · unpin':'Make this Up next'}</button>}</article>;})}</div>
@@ -131,7 +120,7 @@ function LibraryRooms(){
  {notice&&<p className="rr-room-notice" role="status">{notice}</p>}
  {preview&&<ReadingDialog title={preview.title} onClose={()=>{if(previewDirty.current){setNotice('Save or discard your private changes before closing book details.');return;}setPreview(null);}}>
    <div className="rr-book-brief">
-     <span aria-hidden="true" style={bookCloth(preview)}>{bookplate(preview.id)}</span>
+     <span aria-hidden="true" {...binding(preview)}><ReadingBookplate id={preview.id}/></span>
      <div><p className="rr-eyebrow">{preview.author} · {preview.genre}</p><p>{preview.note}</p><p className="rr-length">{shelfTime(readingEditions[preview.id].words)} · {readingEditions[preview.id].moods.join(' · ')}</p></div>
    </div>
    <div className="rr-book-actions"><Link className="rr-primary" href={readerLink(preview.id)} onClick={guardReadingNavigation}>{library.positions[preview.id]?'Resume reading':'Read here'} →</Link><Link href={`/study/reading/${preview.id}?session=10`} onClick={guardReadingNavigation}>Just ten minutes →</Link></div>

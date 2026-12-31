@@ -6,6 +6,7 @@ import "./tutor-workspace.css";
 import "./observatory.css";
 import "./studio-find.css";
 import "./finishes.css";
+import "./celestial.css";
 import StudioSearch from "@/components/StudioSearch";
 import DailySessionReturn from "@/components/DailySessionReturn";
 import StudyCloudBridge from "@/components/StudyCloudBridge";

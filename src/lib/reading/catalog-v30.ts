@@ -1,702 +1,108 @@
-export const v30ReadingBooks=[
-  {
-    "id": "946",
-    "title": "Lady Susan",
-    "author": "Jane Austen",
-    "genre": "Romance",
-    "note": "Letters turn manners and persuasion into a contest of competing intentions."
-  },
-  {
-    "id": "1212",
-    "title": "Love and Freindship",
-    "author": "Jane Austen",
-    "genre": "Short fiction",
-    "note": "Early comic writing plays with the conventions of feeling, friendship, and fashionable storytelling."
-  },
-  {
-    "id": "1023",
-    "title": "Bleak House",
-    "author": "Charles Dickens",
-    "genre": "Social fiction",
-    "note": "A long-running legal dispute connects lives across a richly observed social world."
-  },
-  {
-    "id": "786",
-    "title": "Hard Times",
-    "author": "Charles Dickens",
-    "genre": "Social fiction",
-    "note": "A town shaped by industry becomes a setting for questions about education and human feeling."
-  },
-  {
-    "id": "550",
-    "title": "Silas Marner",
-    "author": "George Eliot",
-    "genre": "Literary fiction",
-    "note": "An isolated life is changed by a new responsibility and the possibility of belonging."
-  },
-  {
-    "id": "507",
-    "title": "Adam Bede",
-    "author": "George Eliot",
-    "genre": "Literary fiction",
-    "note": "Work, community, and moral choices shape the lives of people in a rural setting."
-  },
-  {
-    "id": "394",
-    "title": "Cranford",
-    "author": "Elizabeth Cleghorn Gaskell",
-    "genre": "Social fiction",
-    "note": "Small rituals and everyday conversations reveal the texture of a close community."
-  },
-  {
-    "id": "4274",
-    "title": "Wives and Daughters",
-    "author": "Elizabeth Cleghorn Gaskell",
-    "genre": "Coming of age",
-    "note": "Family changes and social observation shape a young woman's understanding of others."
-  },
-  {
-    "id": "2153",
-    "title": "Mary Barton",
-    "author": "Elizabeth Cleghorn Gaskell",
-    "genre": "Social fiction",
-    "note": "Working lives and family relationships unfold against an industrial city."
-  },
-  {
-    "id": "1028",
-    "title": "The Professor",
-    "author": "Charlotte Brontë",
-    "genre": "Literary fiction",
-    "note": "Work, independence, and teaching shape a young man's account of life abroad."
-  },
-  {
-    "id": "30486",
-    "title": "Shirley",
-    "author": "Charlotte Brontë",
-    "genre": "Social fiction",
-    "note": "Private relationships unfold beside conflicts over work, industry, and social expectations."
-  },
-  {
-    "id": "767",
-    "title": "Agnes Grey",
-    "author": "Anne Brontë",
-    "genre": "Literary fiction",
-    "note": "A governess observes the unequal relationships within the households where she works."
-  },
-  {
-    "id": "969",
-    "title": "The Tenant of Wildfell Hall",
-    "author": "Anne Brontë",
-    "genre": "Gothic",
-    "note": "A mysterious arrival challenges a community's assumptions about reputation and private life."
-  },
-  {
-    "id": "110",
-    "title": "Tess of the d'Urbervilles",
-    "author": "Thomas Hardy",
-    "genre": "Literary fiction",
-    "note": "A young woman's life confronts social judgment, circumstance, and the limits of sympathy."
-  },
-  {
-    "id": "153",
-    "title": "Jude the Obscure",
-    "author": "Thomas Hardy",
-    "genre": "Literary fiction",
-    "note": "An ambition for learning meets difficult barriers of class, convention, and circumstance."
-  },
-  {
-    "id": "107",
-    "title": "Far from the Madding Crowd",
-    "author": "Thomas Hardy",
-    "genre": "Romance",
-    "note": "Rural work and complicated attachments surround a woman's effort to live independently."
-  },
-  {
-    "id": "482",
-    "title": "The Woodlanders",
-    "author": "Thomas Hardy",
-    "genre": "Literary fiction",
-    "note": "Woodland lives expose tensions between social position, loyalty, and personal desire."
-  },
-  {
-    "id": "2662",
-    "title": "Under the Greenwood Tree",
-    "author": "Thomas Hardy",
-    "genre": "Romance",
-    "note": "Village music and courtship offer a quieter encounter with a changing rural community."
-  },
-  {
-    "id": "221",
-    "title": "The Return of Sherlock Holmes",
-    "author": "Arthur Conan Doyle",
-    "genre": "Mystery",
-    "note": "A series of separate investigations offers clues, deduction, and the company of a familiar narrator."
-  },
-  {
-    "id": "834",
-    "title": "The Memoirs of Sherlock Holmes",
-    "author": "Arthur Conan Doyle",
-    "genre": "Mystery",
-    "note": "Watson recounts further cases that reward attention to details and explanations."
-  },
-  {
-    "id": "2097",
-    "title": "The Sign of the Four",
-    "author": "Arthur Conan Doyle",
-    "genre": "Mystery",
-    "note": "A puzzling request opens an investigation into promises, secrets, and a complicated past."
-  },
-  {
-    "id": "3289",
-    "title": "The Valley of Fear",
-    "author": "Arthur Conan Doyle",
-    "genre": "Mystery",
-    "note": "A coded warning leads into an investigation with a wider history behind it."
-  },
-  {
-    "id": "139",
-    "title": "The Lost World",
-    "author": "Arthur Conan Doyle",
-    "genre": "Adventure",
-    "note": "An expedition tests its travelers' expectations about evidence and the unfamiliar."
-  },
-  {
-    "id": "903",
-    "title": "The White Company",
-    "author": "Arthur Conan Doyle",
-    "genre": "Historical fiction",
-    "note": "A medieval adventure brings companions into a landscape of travel, conflict, and changing loyalties."
-  },
-  {
-    "id": "1013",
-    "title": "The First Men in the Moon",
-    "author": "H. G. Wells",
-    "genre": "Science fiction",
-    "note": "An imagined lunar journey asks what explorers can understand about an unfamiliar society."
-  },
-  {
-    "id": "780",
-    "title": "The War in the Air",
-    "author": "H. G. Wells",
-    "genre": "Science fiction",
-    "note": "An unsettling speculation considers technological power and the consequences of aerial warfare."
-  },
-  {
-    "id": "5230",
-    "title": "The Invisible Man",
-    "author": "H. G. Wells",
-    "genre": "Science fiction",
-    "note": "A scientific achievement becomes a story about isolation, power, and responsibility."
-  },
-  {
-    "id": "11696",
-    "title": "The Food of the Gods",
-    "author": "H. G. Wells",
-    "genre": "Science fiction",
-    "note": "A strange invention changes the scale of ordinary life and exposes competing visions of progress."
-  },
-  {
-    "id": "159",
-    "title": "The Island of Doctor Moreau",
-    "author": "H. G. Wells",
-    "genre": "Science fiction",
-    "note": "A disturbing island encounter questions the boundary between scientific ambition and restraint."
-  },
-  {
-    "id": "103",
-    "title": "Around the World in Eighty Days",
-    "author": "Jules Verne",
-    "genre": "Adventure",
-    "note": "A wager becomes a journey in which schedules and unexpected encounters compete."
-  },
-  {
-    "id": "164",
-    "title": "Twenty Thousand Leagues under the Sea",
-    "author": "Jules Verne",
-    "genre": "Adventure",
-    "note": "A submarine voyage combines imagined engineering with encounters beneath the sea."
-  },
-  {
-    "id": "18857",
-    "title": "A Journey to the Centre of the Earth",
-    "author": "Jules Verne",
-    "genre": "Adventure",
-    "note": "An expedition follows a remarkable possibility into a world beneath familiar ground."
-  },
-  {
-    "id": "1268",
-    "title": "The Mysterious Island",
-    "author": "Jules Verne",
-    "genre": "Adventure",
-    "note": "Castaways confront practical problems through cooperation, observation, and invention."
-  },
-  {
-    "id": "421",
-    "title": "Kidnapped",
-    "author": "Robert Louis Stevenson",
-    "genre": "Adventure",
-    "note": "A young traveler is drawn into danger, contested loyalties, and an unfamiliar landscape."
-  },
-  {
-    "id": "848",
-    "title": "The Black Arrow",
-    "author": "Robert Louis Stevenson",
-    "genre": "Historical fiction",
-    "note": "A young man's loyalties are tested amid conflict and uncertain identities."
-  },
-  {
-    "id": "535",
-    "title": "Travels with a Donkey in the Cevennes",
-    "author": "Robert Louis Stevenson",
-    "genre": "Travel writing",
-    "note": "A walking journey makes room for landscape, encounters, and an occasionally uncooperative companion."
-  },
-  {
-    "id": "86",
-    "title": "A Connecticut Yankee in King Arthur's Court",
-    "author": "Mark Twain",
-    "genre": "Fantasy",
-    "note": "A collision of eras becomes a comic and questioning encounter with power and progress."
-  },
-  {
-    "id": "1837",
-    "title": "The Prince and the Pauper",
-    "author": "Mark Twain",
-    "genre": "Historical fiction",
-    "note": "An exchange of appearances challenges assumptions about rank, justice, and experience."
-  },
-  {
-    "id": "245",
-    "title": "Life on the Mississippi",
-    "author": "Mark Twain",
-    "genre": "Memoir",
-    "note": "River experience and recollection combine in an account of work, travel, and change."
-  },
-  {
-    "id": "3177",
-    "title": "Roughing It",
-    "author": "Mark Twain",
-    "genre": "Travel writing",
-    "note": "Travel and recollection become opportunities for comic exaggeration and observation."
-  },
-  {
-    "id": "3176",
-    "title": "The Innocents Abroad",
-    "author": "Mark Twain",
-    "genre": "Travel writing",
-    "note": "A traveling observer questions familiar expectations through humor and encounters abroad."
-  },
-  {
-    "id": "11231",
-    "title": "Bartleby, the Scrivener",
-    "author": "Herman Melville",
-    "genre": "Short fiction",
-    "note": "An office narrator encounters a refusal he cannot easily explain."
-  },
-  {
-    "id": "1900",
-    "title": "Typee",
-    "author": "Herman Melville",
-    "genre": "Adventure",
-    "note": "A travel narrative invites questions about observation, storytelling, and unfamiliar communities."
-  },
-  {
-    "id": "33",
-    "title": "The Scarlet Letter",
-    "author": "Nathaniel Hawthorne",
-    "genre": "Historical fiction",
-    "note": "A public mark of judgment shapes private lives within a tightly governed community."
-  },
-  {
-    "id": "77",
-    "title": "The House of the Seven Gables",
-    "author": "Nathaniel Hawthorne",
-    "genre": "Gothic",
-    "note": "An old house connects family history, suspicion, and the possibility of change."
-  },
-  {
-    "id": "2081",
-    "title": "The Blithedale Romance",
-    "author": "Nathaniel Hawthorne",
-    "genre": "Literary fiction",
-    "note": "An observer recalls a communal experiment through uncertain motives and relationships."
-  },
-  {
-    "id": "976",
-    "title": "Tanglewood Tales",
-    "author": "Nathaniel Hawthorne",
-    "genre": "Fairy tales",
-    "note": "Classical stories are retold for a new audience through a nineteenth-century narrative voice."
-  },
-  {
-    "id": "432",
-    "title": "The Ambassadors",
-    "author": "Henry James",
-    "genre": "Literary fiction",
-    "note": "A journey abroad becomes an occasion for revising assumptions about other people's lives."
-  },
-  {
-    "id": "2870",
-    "title": "Washington Square",
-    "author": "Henry James",
-    "genre": "Literary fiction",
-    "note": "Family expectations and a courtship test the ways people interpret one another."
-  },
-  {
-    "id": "208",
-    "title": "Daisy Miller",
-    "author": "Henry James",
-    "genre": "Short fiction",
-    "note": "An observer's judgments reveal the uncertainty of interpreting someone across social conventions."
-  },
-  {
-    "id": "541",
-    "title": "The Age of Innocence",
-    "author": "Edith Wharton",
-    "genre": "Literary fiction",
-    "note": "Private hopes meet the rules and expectations of a closely watched social world."
-  },
-  {
-    "id": "284",
-    "title": "The House of Mirth",
-    "author": "Edith Wharton",
-    "genre": "Literary fiction",
-    "note": "A woman's place in society depends on appearances, resources, and difficult choices."
-  },
-  {
-    "id": "4517",
-    "title": "Ethan Frome",
-    "author": "Edith Wharton",
-    "genre": "Literary fiction",
-    "note": "A visitor reconstructs a life constrained by place, duty, and frustrated longing."
-  },
-  {
-    "id": "11052",
-    "title": "The Custom of the Country",
-    "author": "Edith Wharton",
-    "genre": "Literary fiction",
-    "note": "Social ambition exposes the pressures and assumptions surrounding marriage and status."
-  },
-  {
-    "id": "166",
-    "title": "Summer",
-    "author": "Edith Wharton",
-    "genre": "Literary fiction",
-    "note": "A young woman seeks a wider life while confronting the limits of her circumstances."
-  },
-  {
-    "id": "4368",
-    "title": "Flappers and Philosophers",
-    "author": "F. Scott Fitzgerald",
-    "genre": "Short fiction",
-    "note": "Separate stories explore aspiration, performance, and surprising changes of circumstance."
-  },
-  {
-    "id": "71865",
-    "title": "Mrs. Dalloway",
-    "author": "Virginia Woolf",
-    "genre": "Literary fiction",
-    "note": "A single day opens into memories, passing encounters, and interconnected private lives."
-  },
-  {
-    "id": "4217",
-    "title": "A Portrait of the Artist as a Young Man",
-    "author": "James Joyce",
-    "genre": "Coming of age",
-    "note": "A developing consciousness tests inherited language, belief, and artistic ambition."
-  },
-  {
-    "id": "4300",
-    "title": "Ulysses",
-    "author": "James Joyce",
-    "genre": "Literary fiction",
-    "note": "A day of encounters becomes an experiment in voice, form, and the movement of thought."
-  },
-  {
-    "id": "2817",
-    "title": "Chamber Music",
-    "author": "James Joyce",
-    "genre": "Poetry",
-    "note": "Short lyric poems invite attention to sound, repetition, and musical phrasing."
-  },
-  {
-    "id": "2641",
-    "title": "A Room with a View",
-    "author": "E. M. Forster",
-    "genre": "Romance",
-    "note": "Travel and changing surroundings unsettle familiar expectations about life and love."
-  },
-  {
-    "id": "2891",
-    "title": "Howards End",
-    "author": "E. M. Forster",
-    "genre": "Literary fiction",
-    "note": "Several households expose contrasting ideas of connection, property, and responsibility."
-  },
-  {
-    "id": "2781",
-    "title": "Just So Stories",
-    "author": "Rudyard Kipling",
-    "genre": "Stories & fables",
-    "note": "Playful origin tales make language and explanation part of the storytelling."
-  },
-  {
-    "id": "1074",
-    "title": "The Sea-Wolf",
-    "author": "Jack London",
-    "genre": "Adventure",
-    "note": "Life aboard a ship becomes a confrontation between different ideas of strength and morality."
-  },
-  {
-    "id": "1056",
-    "title": "Martin Eden",
-    "author": "Jack London",
-    "genre": "Literary fiction",
-    "note": "A pursuit of learning and writing tests ambition against social divisions and personal change."
-  },
-  {
-    "id": "1688",
-    "title": "The People of the Abyss",
-    "author": "Jack London",
-    "genre": "Social nonfiction",
-    "note": "A historical observer reports on poverty through firsthand encounters and a particular viewpoint."
-  },
-  {
-    "id": "310",
-    "title": "Before Adam",
-    "author": "Jack London",
-    "genre": "Adventure",
-    "note": "An imagined prehistory explores memory, survival, and a speculative human past."
-  },
-  {
-    "id": "974",
-    "title": "The Secret Agent",
-    "author": "Joseph Conrad",
-    "genre": "Political fiction",
-    "note": "Private relationships intersect with political intrigue and the limits of understanding others."
-  },
-  {
-    "id": "2021",
-    "title": "Nostromo",
-    "author": "Joseph Conrad",
-    "genre": "Political fiction",
-    "note": "Personal loyalties and public ambitions intersect around a contested source of wealth."
-  },
-  {
-    "id": "1142",
-    "title": "Typhoon",
-    "author": "Joseph Conrad",
-    "genre": "Adventure",
-    "note": "A voyage tests practical judgment in conditions that resist tidy explanations."
-  },
-  {
-    "id": "525",
-    "title": "Youth",
-    "author": "Joseph Conrad",
-    "genre": "Short fiction",
-    "note": "An older narrator recalls a sea voyage through the distance between youth and memory."
-  },
-  {
-    "id": "18247",
-    "title": "The Last Man",
-    "author": "Mary Wollstonecraft Shelley",
-    "genre": "Science fiction",
-    "note": "An imagined future becomes a meditation on companionship, loss, and human vulnerability."
-  },
-  {
-    "id": "14522",
-    "title": "The Canterville Ghost",
-    "author": "Oscar Wilde",
-    "genre": "Short fiction",
-    "note": "A ghost story meets comedy as familiar supernatural expectations fail to impress a new household."
-  },
-  {
-    "id": "902",
-    "title": "The Happy Prince and Other Tales",
-    "author": "Oscar Wilde",
-    "genre": "Fairy tales",
-    "note": "Short tales combine imaginative settings with questions of generosity and suffering."
-  },
-  {
-    "id": "1257",
-    "title": "The Three Musketeers",
-    "author": "Alexandre Dumas & Auguste Maquet",
-    "genre": "Historical fiction",
-    "note": "Companionship and intrigue propel a young adventurer into a world of competing loyalties."
-  },
-  {
-    "id": "1184",
-    "title": "The Count of Monte Cristo",
-    "author": "Alexandre Dumas & Auguste Maquet",
-    "genre": "Adventure",
-    "note": "A long adventure explores confinement, identity, and the far-reaching consequences of revenge."
-  },
-  {
-    "id": "965",
-    "title": "The Black Tulip",
-    "author": "Alexandre Dumas & Auguste Maquet",
-    "genre": "Historical fiction",
-    "note": "A seemingly small ambition becomes entangled with political suspicion and personal rivalry."
-  },
-  {
-    "id": "2600",
-    "title": "War and Peace",
-    "author": "Leo, graf Tolstoy",
-    "genre": "Historical fiction",
-    "note": "Private lives unfold alongside public conflict in a large, shifting historical panorama."
-  },
-  {
-    "id": "1399",
-    "title": "Anna Karenina",
-    "author": "Leo, graf Tolstoy",
-    "genre": "Literary fiction",
-    "note": "Interwoven relationships explore family, social judgment, and conflicting ideas of a meaningful life."
-  },
-  {
-    "id": "2554",
-    "title": "Crime and Punishment",
-    "author": "Fyodor Dostoyevsky",
-    "genre": "Literary fiction",
-    "note": "An intensely troubled consciousness confronts an act and its consequences."
-  },
-  {
-    "id": "28054",
-    "title": "The Brothers Karamazov",
-    "author": "Fyodor Dostoyevsky",
-    "genre": "Literary fiction",
-    "note": "A family conflict opens into questions about belief, responsibility, and moral choice."
-  },
-  {
-    "id": "2638",
-    "title": "The Idiot",
-    "author": "Fyodor Dostoyevsky",
-    "genre": "Literary fiction",
-    "note": "An unusual presence unsettles a social circle's assumptions about goodness and judgment."
-  },
-  {
-    "id": "600",
-    "title": "Notes from the Underground",
-    "author": "Fyodor Dostoyevsky",
-    "genre": "Literary fiction",
-    "note": "A combative narrator challenges readers to question his account of himself."
-  },
-  {
-    "id": "1081",
-    "title": "Dead Souls",
-    "author": "Nikolai Vasilevich Gogol",
-    "genre": "Social fiction",
-    "note": "A strange business scheme becomes a journey through social ambition and appearances."
-  },
-  {
-    "id": "1237",
-    "title": "Father Goriot",
-    "author": "Honoré de Balzac",
-    "genre": "Literary fiction",
-    "note": "Ambition and family attachments meet within a closely observed social world."
-  },
-  {
-    "id": "2413",
-    "title": "Madame Bovary",
-    "author": "Gustave Flaubert",
-    "genre": "Literary fiction",
-    "note": "Private dissatisfaction meets the promises of romance and the texture of everyday life."
-  },
-  {
-    "id": "2527",
-    "title": "The Sorrows of Young Werther",
-    "author": "Johann Wolfgang von Goethe",
-    "genre": "Literary fiction",
-    "note": "Letters turn private feeling into an account of longing and self-interpretation."
-  },
-  {
-    "id": "2446",
-    "title": "An Enemy of the People",
-    "author": "Henrik Ibsen",
-    "genre": "Drama",
-    "note": "A public dispute tests the relationship between evidence, reputation, and collective interests."
-  },
-  {
-    "id": "2467",
-    "title": "Ghosts",
-    "author": "Henrik Ibsen",
-    "genre": "Drama",
-    "note": "A household conversation exposes the force of inherited expectations and concealed history."
-  },
-  {
-    "id": "4093",
-    "title": "Hedda Gabler",
-    "author": "Henrik Ibsen",
-    "genre": "Drama",
-    "note": "Conversation and constrained choices create tension within a small social circle."
-  },
-  {
-    "id": "1531",
-    "title": "Othello",
-    "author": "William Shakespeare",
-    "genre": "Drama",
-    "note": "An intimate tragedy examines trust, persuasion, and the construction of suspicion."
-  },
-  {
-    "id": "1515",
-    "title": "The Merchant of Venice",
-    "author": "William Shakespeare",
-    "genre": "Drama",
-    "note": "Competing obligations, bargains, and identities shape a difficult historical play."
-  },
-  {
-    "id": "1228",
-    "title": "On the Origin of Species",
-    "author": "Charles Darwin",
-    "genre": "Natural history",
-    "note": "A historical scientific argument develops through observations, examples, and competing explanations."
-  },
-  {
-    "id": "944",
-    "title": "The Voyage of the Beagle",
-    "author": "Charles Darwin",
-    "genre": "Travel writing",
-    "note": "A naturalist's journey records observations of landscapes, organisms, and human societies."
-  },
-  {
-    "id": "14474",
-    "title": "The Chemical History of a Candle",
-    "author": "Michael Faraday",
-    "genre": "Science writing",
-    "note": "A familiar flame becomes a starting point for exploring physical and chemical processes."
-  },
-  {
-    "id": "2376",
-    "title": "Up from Slavery",
-    "author": "Booker T. Washington",
-    "genre": "Memoir",
-    "note": "A firsthand account connects education, work, and self-presentation within a particular historical setting."
-  },
-  {
-    "id": "2397",
-    "title": "The Story of My Life",
-    "author": "Helen Keller",
-    "genre": "Memoir",
-    "note": "A personal account explores language, education, and discovering ways to communicate."
-  },
-  {
-    "id": "11030",
-    "title": "Incidents in the Life of a Slave Girl",
-    "author": "Harriet A. Jacobs",
-    "genre": "Memoir",
-    "note": "A firsthand narrative describes enslavement, family ties, and a struggle for freedom."
-  },
-  {
-    "id": "3420",
-    "title": "A Vindication of the Rights of Woman",
-    "author": "Mary Wollstonecraft",
-    "genre": "Essays",
-    "note": "An argument about education and social expectations asks how independence can be cultivated."
-  },
-  {
-    "id": "1022",
-    "title": "Walking",
-    "author": "Henry David Thoreau",
-    "genre": "Essays",
-    "note": "A short essay uses walking as an invitation to reconsider habits of attention."
-  }
+// Generated catalog. Each row contains id, title, author index, genre index and note.
+const authors = ["Jane Austen", "Charles Dickens", "George Eliot", "Elizabeth Cleghorn Gaskell", "Charlotte Brontë", "Anne Brontë", "Thomas Hardy", "Arthur Conan Doyle", "H. G. Wells", "Jules Verne", "Robert Louis Stevenson", "Mark Twain", "Herman Melville", "Nathaniel Hawthorne", "Henry James", "Edith Wharton", "F. Scott Fitzgerald", "Virginia Woolf", "James Joyce", "E. M. Forster", "Rudyard Kipling", "Jack London", "Joseph Conrad", "Mary Wollstonecraft Shelley", "Oscar Wilde", "Alexandre Dumas & Auguste Maquet", "Leo, graf Tolstoy", "Fyodor Dostoyevsky", "Nikolai Vasilevich Gogol", "Honoré de Balzac", "Gustave Flaubert", "Johann Wolfgang von Goethe", "Henrik Ibsen", "William Shakespeare", "Charles Darwin", "Michael Faraday", "Booker T. Washington", "Helen Keller", "Harriet A. Jacobs", "Mary Wollstonecraft", "Henry David Thoreau"] as const;
+const genres = ["Romance", "Short fiction", "Social fiction", "Literary fiction", "Coming of age", "Gothic", "Mystery", "Adventure", "Historical fiction", "Science fiction", "Travel writing", "Fantasy", "Memoir", "Fairy tales", "Poetry", "Stories & fables", "Social nonfiction", "Political fiction", "Drama", "Natural history", "Science writing", "Essays"] as const;
+const rows = [
+  ["946", "Lady Susan", 0, 0, "Letters turn manners and persuasion into a contest of competing intentions."],
+  ["1212", "Love and Freindship", 0, 1, "Early comic writing plays with the conventions of feeling, friendship, and fashionable storytelling."],
+  ["1023", "Bleak House", 1, 2, "A long-running legal dispute connects lives across a richly observed social world."],
+  ["786", "Hard Times", 1, 2, "A town shaped by industry becomes a setting for questions about education and human feeling."],
+  ["550", "Silas Marner", 2, 3, "An isolated life is changed by a new responsibility and the possibility of belonging."],
+  ["507", "Adam Bede", 2, 3, "Work, community, and moral choices shape the lives of people in a rural setting."],
+  ["394", "Cranford", 3, 2, "Small rituals and everyday conversations reveal the texture of a close community."],
+  ["4274", "Wives and Daughters", 3, 4, "Family changes and social observation shape a young woman's understanding of others."],
+  ["2153", "Mary Barton", 3, 2, "Working lives and family relationships unfold against an industrial city."],
+  ["1028", "The Professor", 4, 3, "Work, independence, and teaching shape a young man's account of life abroad."],
+  ["30486", "Shirley", 4, 2, "Private relationships unfold beside conflicts over work, industry, and social expectations."],
+  ["767", "Agnes Grey", 5, 3, "A governess observes the unequal relationships within the households where she works."],
+  ["969", "The Tenant of Wildfell Hall", 5, 5, "A mysterious arrival challenges a community's assumptions about reputation and private life."],
+  ["110", "Tess of the d'Urbervilles", 6, 3, "A young woman's life confronts social judgment, circumstance, and the limits of sympathy."],
+  ["153", "Jude the Obscure", 6, 3, "An ambition for learning meets difficult barriers of class, convention, and circumstance."],
+  ["107", "Far from the Madding Crowd", 6, 0, "Rural work and complicated attachments surround a woman's effort to live independently."],
+  ["482", "The Woodlanders", 6, 3, "Woodland lives expose tensions between social position, loyalty, and personal desire."],
+  ["2662", "Under the Greenwood Tree", 6, 0, "Village music and courtship offer a quieter encounter with a changing rural community."],
+  ["221", "The Return of Sherlock Holmes", 7, 6, "A series of separate investigations offers clues, deduction, and the company of a familiar narrator."],
+  ["834", "The Memoirs of Sherlock Holmes", 7, 6, "Watson recounts further cases that reward attention to details and explanations."],
+  ["2097", "The Sign of the Four", 7, 6, "A puzzling request opens an investigation into promises, secrets, and a complicated past."],
+  ["3289", "The Valley of Fear", 7, 6, "A coded warning leads into an investigation with a wider history behind it."],
+  ["139", "The Lost World", 7, 7, "An expedition tests its travelers' expectations about evidence and the unfamiliar."],
+  ["903", "The White Company", 7, 8, "A medieval adventure brings companions into a landscape of travel, conflict, and changing loyalties."],
+  ["1013", "The First Men in the Moon", 8, 9, "An imagined lunar journey asks what explorers can understand about an unfamiliar society."],
+  ["780", "The War in the Air", 8, 9, "An unsettling speculation considers technological power and the consequences of aerial warfare."],
+  ["5230", "The Invisible Man", 8, 9, "A scientific achievement becomes a story about isolation, power, and responsibility."],
+  ["11696", "The Food of the Gods", 8, 9, "A strange invention changes the scale of ordinary life and exposes competing visions of progress."],
+  ["159", "The Island of Doctor Moreau", 8, 9, "A disturbing island encounter questions the boundary between scientific ambition and restraint."],
+  ["103", "Around the World in Eighty Days", 9, 7, "A wager becomes a journey in which schedules and unexpected encounters compete."],
+  ["164", "Twenty Thousand Leagues under the Sea", 9, 7, "A submarine voyage combines imagined engineering with encounters beneath the sea."],
+  ["18857", "A Journey to the Centre of the Earth", 9, 7, "An expedition follows a remarkable possibility into a world beneath familiar ground."],
+  ["1268", "The Mysterious Island", 9, 7, "Castaways confront practical problems through cooperation, observation, and invention."],
+  ["421", "Kidnapped", 10, 7, "A young traveler is drawn into danger, contested loyalties, and an unfamiliar landscape."],
+  ["848", "The Black Arrow", 10, 8, "A young man's loyalties are tested amid conflict and uncertain identities."],
+  ["535", "Travels with a Donkey in the Cevennes", 10, 10, "A walking journey makes room for landscape, encounters, and an occasionally uncooperative companion."],
+  ["86", "A Connecticut Yankee in King Arthur's Court", 11, 11, "A collision of eras becomes a comic and questioning encounter with power and progress."],
+  ["1837", "The Prince and the Pauper", 11, 8, "An exchange of appearances challenges assumptions about rank, justice, and experience."],
+  ["245", "Life on the Mississippi", 11, 12, "River experience and recollection combine in an account of work, travel, and change."],
+  ["3177", "Roughing It", 11, 10, "Travel and recollection become opportunities for comic exaggeration and observation."],
+  ["3176", "The Innocents Abroad", 11, 10, "A traveling observer questions familiar expectations through humor and encounters abroad."],
+  ["11231", "Bartleby, the Scrivener", 12, 1, "An office narrator encounters a refusal he cannot easily explain."],
+  ["1900", "Typee", 12, 7, "A travel narrative invites questions about observation, storytelling, and unfamiliar communities."],
+  ["33", "The Scarlet Letter", 13, 8, "A public mark of judgment shapes private lives within a tightly governed community."],
+  ["77", "The House of the Seven Gables", 13, 5, "An old house connects family history, suspicion, and the possibility of change."],
+  ["2081", "The Blithedale Romance", 13, 3, "An observer recalls a communal experiment through uncertain motives and relationships."],
+  ["976", "Tanglewood Tales", 13, 13, "Classical stories are retold for a new audience through a nineteenth-century narrative voice."],
+  ["432", "The Ambassadors", 14, 3, "A journey abroad becomes an occasion for revising assumptions about other people's lives."],
+  ["2870", "Washington Square", 14, 3, "Family expectations and a courtship test the ways people interpret one another."],
+  ["208", "Daisy Miller", 14, 1, "An observer's judgments reveal the uncertainty of interpreting someone across social conventions."],
+  ["541", "The Age of Innocence", 15, 3, "Private hopes meet the rules and expectations of a closely watched social world."],
+  ["284", "The House of Mirth", 15, 3, "A woman's place in society depends on appearances, resources, and difficult choices."],
+  ["4517", "Ethan Frome", 15, 3, "A visitor reconstructs a life constrained by place, duty, and frustrated longing."],
+  ["11052", "The Custom of the Country", 15, 3, "Social ambition exposes the pressures and assumptions surrounding marriage and status."],
+  ["166", "Summer", 15, 3, "A young woman seeks a wider life while confronting the limits of her circumstances."],
+  ["4368", "Flappers and Philosophers", 16, 1, "Separate stories explore aspiration, performance, and surprising changes of circumstance."],
+  ["71865", "Mrs. Dalloway", 17, 3, "A single day opens into memories, passing encounters, and interconnected private lives."],
+  ["4217", "A Portrait of the Artist as a Young Man", 18, 4, "A developing consciousness tests inherited language, belief, and artistic ambition."],
+  ["4300", "Ulysses", 18, 3, "A day of encounters becomes an experiment in voice, form, and the movement of thought."],
+  ["2817", "Chamber Music", 18, 14, "Short lyric poems invite attention to sound, repetition, and musical phrasing."],
+  ["2641", "A Room with a View", 19, 0, "Travel and changing surroundings unsettle familiar expectations about life and love."],
+  ["2891", "Howards End", 19, 3, "Several households expose contrasting ideas of connection, property, and responsibility."],
+  ["2781", "Just So Stories", 20, 15, "Playful origin tales make language and explanation part of the storytelling."],
+  ["1074", "The Sea-Wolf", 21, 7, "Life aboard a ship becomes a confrontation between different ideas of strength and morality."],
+  ["1056", "Martin Eden", 21, 3, "A pursuit of learning and writing tests ambition against social divisions and personal change."],
+  ["1688", "The People of the Abyss", 21, 16, "A historical observer reports on poverty through firsthand encounters and a particular viewpoint."],
+  ["310", "Before Adam", 21, 7, "An imagined prehistory explores memory, survival, and a speculative human past."],
+  ["974", "The Secret Agent", 22, 17, "Private relationships intersect with political intrigue and the limits of understanding others."],
+  ["2021", "Nostromo", 22, 17, "Personal loyalties and public ambitions intersect around a contested source of wealth."],
+  ["1142", "Typhoon", 22, 7, "A voyage tests practical judgment in conditions that resist tidy explanations."],
+  ["525", "Youth", 22, 1, "An older narrator recalls a sea voyage through the distance between youth and memory."],
+  ["18247", "The Last Man", 23, 9, "An imagined future becomes a meditation on companionship, loss, and human vulnerability."],
+  ["14522", "The Canterville Ghost", 24, 1, "A ghost story meets comedy as familiar supernatural expectations fail to impress a new household."],
+  ["902", "The Happy Prince and Other Tales", 24, 13, "Short tales combine imaginative settings with questions of generosity and suffering."],
+  ["1257", "The Three Musketeers", 25, 8, "Companionship and intrigue propel a young adventurer into a world of competing loyalties."],
+  ["1184", "The Count of Monte Cristo", 25, 7, "A long adventure explores confinement, identity, and the far-reaching consequences of revenge."],
+  ["965", "The Black Tulip", 25, 8, "A seemingly small ambition becomes entangled with political suspicion and personal rivalry."],
+  ["2600", "War and Peace", 26, 8, "Private lives unfold alongside public conflict in a large, shifting historical panorama."],
+  ["1399", "Anna Karenina", 26, 3, "Interwoven relationships explore family, social judgment, and conflicting ideas of a meaningful life."],
+  ["2554", "Crime and Punishment", 27, 3, "An intensely troubled consciousness confronts an act and its consequences."],
+  ["28054", "The Brothers Karamazov", 27, 3, "A family conflict opens into questions about belief, responsibility, and moral choice."],
+  ["2638", "The Idiot", 27, 3, "An unusual presence unsettles a social circle's assumptions about goodness and judgment."],
+  ["600", "Notes from the Underground", 27, 3, "A combative narrator challenges readers to question his account of himself."],
+  ["1081", "Dead Souls", 28, 2, "A strange business scheme becomes a journey through social ambition and appearances."],
+  ["1237", "Father Goriot", 29, 3, "Ambition and family attachments meet within a closely observed social world."],
+  ["2413", "Madame Bovary", 30, 3, "Private dissatisfaction meets the promises of romance and the texture of everyday life."],
+  ["2527", "The Sorrows of Young Werther", 31, 3, "Letters turn private feeling into an account of longing and self-interpretation."],
+  ["2446", "An Enemy of the People", 32, 18, "A public dispute tests the relationship between evidence, reputation, and collective interests."],
+  ["2467", "Ghosts", 32, 18, "A household conversation exposes the force of inherited expectations and concealed history."],
+  ["4093", "Hedda Gabler", 32, 18, "Conversation and constrained choices create tension within a small social circle."],
+  ["1531", "Othello", 33, 18, "An intimate tragedy examines trust, persuasion, and the construction of suspicion."],
+  ["1515", "The Merchant of Venice", 33, 18, "Competing obligations, bargains, and identities shape a difficult historical play."],
+  ["1228", "On the Origin of Species", 34, 19, "A historical scientific argument develops through observations, examples, and competing explanations."],
+  ["944", "The Voyage of the Beagle", 34, 10, "A naturalist's journey records observations of landscapes, organisms, and human societies."],
+  ["14474", "The Chemical History of a Candle", 35, 20, "A familiar flame becomes a starting point for exploring physical and chemical processes."],
+  ["2376", "Up from Slavery", 36, 12, "A firsthand account connects education, work, and self-presentation within a particular historical setting."],
+  ["2397", "The Story of My Life", 37, 12, "A personal account explores language, education, and discovering ways to communicate."],
+  ["11030", "Incidents in the Life of a Slave Girl", 38, 12, "A firsthand narrative describes enslavement, family ties, and a struggle for freedom."],
+  ["3420", "A Vindication of the Rights of Woman", 39, 21, "An argument about education and social expectations asks how independence can be cultivated."],
+  ["1022", "Walking", 40, 21, "A short essay uses walking as an invitation to reconsider habits of attention."]
 ] as const;
+
+export const v30ReadingBooks = rows.map(([id, title, author, genre, note]) =>
+  ({id, title, author: authors[author], genre: genres[genre], note} as const));

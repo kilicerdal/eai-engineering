@@ -1,19 +1,56 @@
-/* The cloth cover, duration and actions belong to one edition. */
-.rr-library .rr-book-tiles{gap:0 clamp(16px,2vw,36px);grid-template-columns:repeat(4,minmax(0,1fr))}
-.rr-library .rr-book-tile{background:none;border:0;padding:0;gap:0;align-items:stretch;grid-template-columns:1fr;grid-template-rows:1fr auto auto}
+/* Keep each edition’s binding consistent in tiles, previews and the list. */
+.rr-library .rr-book-tiles{display:grid;gap:0 clamp(16px,2vw,36px);grid-template-columns:repeat(4,minmax(0,1fr))}
+.rr-library .rr-book-tile{display:grid;align-content:start;min-width:0;grid-template-columns:1fr}
 .rr-book-tiles-grid .rr-book-tile{grid-row:span 4;grid-template-rows:subgrid;margin-bottom:25px}
 .rr-book-tiles-grid .rr-binding{
  position:relative;display:grid;justify-items:center;align-items:center;grid-template-rows:auto 1fr auto;gap:10px;
  text-align:center;min-height:clamp(280px,26vw,392px);padding:26px 20px 26px 26px;
  color:#ffda91;outline:1px solid #f9d58970;outline-offset:-10px;
- background-image:linear-gradient(90deg,#0006,transparent 2%,#0005 4%,#fff1 6%,transparent 25%,#0002),repeating-linear-gradient(30deg,#ffdfbb05 0 1px,transparent 1px 3px);
- box-shadow:inset -2px 0 #ffda9140,inset 0 1px #fff3,0 9px 15px #0005;
- border-radius:4px 2px 2px 4px
+ margin:0 4px 6px 0;
 }
-.rr-binding svg,.rr-book-brief svg{width:80%;max-width:164px}
+.rr-home [data-material=cloth]{--grain:repeating-linear-gradient(26deg,#ffdfbb0c 0 1px,transparent 1px 3px),repeating-linear-gradient(-26deg,#0002 0 1px,transparent 1px 3px)}
+.rr-home [data-material=leather]{
+ --grain:radial-gradient(ellipse at top left,#fff1,transparent 45%) 0 0/3px 4px,
+  repeating-linear-gradient(72deg,#0002,transparent 1px 7px),
+  repeating-linear-gradient(117deg,#16050129,transparent 1px 4px),
+  radial-gradient(ellipse at 38% 42%,#ffe6af0e,transparent 35%,#0004 78%,#ffe6af1e)
+}
+.rr-home [data-material=paper]{
+ --grain:linear-gradient(90deg,#15100982 10%,#d6b677 10% calc(10% + 1px),#ebd39818 0),
+  repeating-linear-gradient(3deg,#f0ddbd10 0 1px,transparent 1px 4px,#0001 4px 5px,transparent 5px 7px)
+}
+.rr-binding[data-material=leather]:after{
+ content:"";position:absolute;inset:0 auto 0 0;width:5%;pointer-events:none;
+ background:linear-gradient(transparent 45%,#fff3 46%,#0006 52%,transparent 55%) 0 0/100% 25%
+}
+.rr-mini-spine{
+ display:grid;place-items:center;grid-row:1/3;min-height:80px;width:100%;color:#ffdf9f;
+ background:linear-gradient(90deg,#0009,#ffe0a92f 26%,transparent 55%,#0009),var(--grain);
+ box-shadow:inset 0 1px #fff4,inset 0 -2px #0005,2px 4px 4px #0006;
+ border-radius:4px;font:16px var(--reading);text-shadow:0 1px 1px #000
+}
+.rr-mini-spine:before,.rr-mini-spine:after{content:"";width:100%;border-block:1px solid #f5cc7f96;height:5px;box-shadow:0 1px 2px #0004}
+.rr-book-tiles-grid .rr-binding,.rr-book-brief>span{
+ position:relative;
+ text-shadow:0 1px 1px #000b,0 -1px #ffe49f2b;
+ background:
+  linear-gradient(90deg,#0007,#fff2 2%,#0003 4%,#0008 5%,#ffedbe23 6%,transparent 15%,#0001 90%,#0003),
+  linear-gradient(155deg,#ffdfa518,transparent 40%,#0002),
+  var(--grain);
+ box-shadow:inset -2px 0 #ffda9140,inset 0 1px #fff4,inset 0 -2px #0005,
+  1px 1px #291d17,2px 2px #dac39e,3px 3px #8b7256,4px 4px #dbc7a4,5px 5px #493423,
+  4px 8px 5px #0009,7px 16px 20px #0006;
+ border-radius:7px 2px 3px 7px
+}
+.rr-book-tiles-grid .rr-binding:before,.rr-book-brief>span:before{
+ content:"";position:absolute;inset:auto 0 -6px 4px;height:5px;transform:skewX(40deg);transform-origin:top;
+ background:linear-gradient(90deg,#2c201a,#bea683 10%,transparent 45%),repeating-linear-gradient(#ebd6ae 0 1px,#9f8b6e 1px 2px);
+ border-bottom:2px solid #483126;border-radius:0 0 3px 6px
+}
+.rr-binding svg,.rr-book-brief svg{width:80%;max-width:164px;filter:drop-shadow(0 1px 1px #100800c9)}
 .rr-book-tiles-grid .rr-binding p{color:#ffe6b8;font:12px/1.5 Georgia;letter-spacing:.08em;text-transform:uppercase;overflow-wrap:anywhere}
 .rr-book-tiles-grid .rr-binding h3{margin:0;font:normal clamp(20px,1.7vw,29px)/1.14 var(--reading);color:#fff3db;text-wrap:balance}
-.rr-book-tiles-grid h3 button{text-align:center}
+.rr-book-tiles-grid h3 button{text-align:center;text-shadow:inherit}
 .rr-book-tiles-grid h3 button:after{content:"";position:absolute;inset:0}
 .rr-binding:is(:hover,:focus-within){outline-color:#ffe2a5}
 .rr-tile-data{margin:14px 0 3px}

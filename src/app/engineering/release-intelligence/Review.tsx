@@ -89,9 +89,13 @@ export function Decision() {
   }, [step, answers]);
   const r = rounds[step],
     answer = answers[step];
+  const recommendation = "Hold the candidate.";
+  const handoff = "Refer the repair to the release owner for review. The original change returned 10¢ of the 11¢ owed at $1.05.";
+  const scope = "The synthetic sweep covers 0¢ through $100 in one-cent steps. Verify the tested revision and evidence source before any approval. Prices above $100 and production payments remain outside this exercise.";
   const report = [
     "Release Intelligence · REBATE-7 · Synthetic decision exercise",
     "Local simulation. No release was authorized.",
+    "Independent recommendation", recommendation, handoff, scope,
     ...answers.map((a, i) =>
       [
         rounds[i].title,
@@ -103,7 +107,7 @@ export function Decision() {
     source("docs/REGRESSION129.md"),
   ].join("\n\n");
   return (
-    <div className="ri-panel">
+    <div className="ri-panel" data-repaired={answers.length>=4 || undefined}>
       <div className="ri-meta">
         Simulated pull request · REBATE-7 · Decision {step + 1} of 5
       </div>
@@ -184,11 +188,28 @@ export function Decision() {
             </button>
           ) : (
             <>
-              <details className="decision-paper"><summary>Read my decision report</summary>
-              <h3>Release Intelligence · REBATE-7</h3>
-              <p>Simulated review · No release authorized</p>
-              {answers.map((a,i)=><section key={i}><h4>0{i+1} / {rounds[i].title}</h4><p><strong>{rounds[i].choices[a]}</strong></p><p>{rounds[i].advice[a]}</p><p>{rounds[i].finding}</p></section>)}
-              <button onClick={()=>window.print()}>Print report</button></details>
+              <details className="decision-paper" open>
+                <summary>Read my decision report</summary>
+                <small>REBATE-7　/　Independent recommendation</small>
+                <h3>{recommendation}</h3>
+                <p>{handoff}</p>
+                <dl>
+                  <div><dt>Your opening call</dt><dd>{rounds[0].choices[answers[0]]}</dd></div>
+                  <div><dt>Your final call</dt><dd>{rounds[4].choices[answers[4]]}</dd></div>
+                </dl>
+                <section>
+                  <h4>Evidence and limits</h4>
+                  <p>The repair cleared all 500 mismatches in 10,001 prices. {scope}</p>
+                </section>
+                <h4>Your review, step by step</h4>
+                {answers.map((a,i)=><section key={i}>
+                  <small>0{i+1} / {rounds[i].title}</small>
+                  <p><strong>{rounds[i].choices[a]}</strong></p>
+                  <p>{rounds[i].advice[a]} {rounds[i].finding}</p>
+                </section>)}
+                <p>Simulated review · No release authorized</p>
+                <button onClick={()=>window.print()}>Print report</button>
+              </details>
               <a
                 download="release-review.txt"
                 href={

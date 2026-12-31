@@ -1,3 +1,5 @@
+import CaseReport, {CaseCheck} from "@/components/engineering/CaseReport";
+import { CheckoutGears } from "../projects/StudyPlates";
 import CasePath from "./CasePath";
 import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
@@ -47,39 +49,6 @@ export const metadata: Metadata = {
   },
 };
 
-function RetryDiagram() {
-  return (
-    <div
-      className="failure-diagram"
-      role="group" aria-label="Illustrative request flow with the same checkout key sent twice"
-    >
-      <div className="failure-diagram-top">
-        <span>Request → HTTP response</span>
-        <span>Illustrative request</span>
-      </div>
-      <div className="failure-diagram-row">
-        <span className="failure-diagram-number">01</span>
-        <div>
-          <strong>Initial checkout</strong>
-          <code>key: journey-key-one</code>
-        </div>
-        <span aria-hidden="true">→</span>
-        <b>201</b>
-      </div>
-      <div className="failure-diagram-line" aria-hidden="true" />
-      <div className="failure-diagram-row">
-        <span className="failure-diagram-number">02</span>
-        <div>
-          <strong>Repeat request</strong>
-          <code>same customer · same key</code>
-        </div>
-        <span aria-hidden="true">→</span>
-        <b><span className="sr-only">Predict the response</span>?</b>
-      </div>
-    </div>
-  );
-}
-
 export default function OrderOncePage() {
   return (
     <main className="failure-story" id="story-top">
@@ -103,7 +72,7 @@ export default function OrderOncePage() {
             The order that should happen <em>only once.</em>
           </h1></ProjectCover>
       <CasePath study="checkout" />
-      <RetryExplorer capture={capture}><RetryDiagram /></RetryExplorer>
+      <RetryExplorer capture={capture}><CheckoutGears /></RetryExplorer>
       <details className="retry-notes" id="brief">
         <summary>The 60-second brief</summary>
       <div className="failure-provenance" aria-label="Evidence scope">
@@ -160,20 +129,24 @@ export default function OrderOncePage() {
             execute tests on this website.
           </p>
         </div>
+        <CaseReport title="J-REPLAY · Step 04" date={capture.generatedAt} revision={capture.source.commit} notes={[
+          ["Expected", "The model expects a 200 response and the same order identity."],
+          ["Observed", "The injected defect returned 201 with a different identity. The run stopped at this step."],
+        ]}>
         <div className="failure-evidence-grid">
-          <article className="failure-evidence-card">
+          <article data-point="0" className="failure-evidence-card">
             <div className="failure-card-heading">
               <span className="failure-kicker">EXPECTED ON RETRY</span>
               <span className="failure-badge">Independent model</span>
             </div>
             <h3>Reuse the original result</h3>
-            <pre>{JSON.stringify(capture.divergence.expected, null, 2)}</pre>
+            <pre>{JSON.stringify(capture.divergence.expected, null, 2).split(/("sameOrder": \w+)/g).map((part, i) => i%2 ? <mark key={i}>{part}</mark> : part)}</pre>
             <p>
               The reference model derives expectations without importing
               application or store code.
             </p>
           </article>
-          <article className="failure-evidence-card is-fault">
+          <article data-point="1" className="failure-evidence-card is-fault">
             <div className="failure-card-heading">
               <span className="failure-kicker">
                 OBSERVED WITH INJECTED DEFECT
@@ -181,13 +154,15 @@ export default function OrderOncePage() {
               <span className="failure-badge">First divergence</span>
             </div>
             <h3>A different order was created</h3>
-            <pre>{JSON.stringify(capture.divergence.actual, null, 2)}</pre>
+            <pre>{JSON.stringify(capture.divergence.actual, null, 2).split(/("sameOrder": \w+)/g).map((part, i) => i%2 ? <mark key={i}>{part}</mark> : part)}</pre>
             <p>
               Step {capture.divergence.index} · second checkout · the runner
               stops at the first mismatch.
             </p>
           </article>
         </div>
+        </CaseReport>
+        <CaseCheck example="checkout"/>
         <details className="failure-record" id="reproduction">
           <summary>Capture identity, full step record and reproduction</summary>
           <dl>
@@ -278,7 +253,7 @@ cd playwright-ai-automation
 git checkout ${capture.source.tag}
 npm ci
 npm run db:local:start
-${capture.reproduction}`}</pre>
+`}<mark>{capture.reproduction}</mark></pre>
           <p>
             Requires Node.js 22+, installed PostgreSQL binaries and local
             project dependencies. Synthetic data only. No paid API or cloud

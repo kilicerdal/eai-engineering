@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" stroke="#f4ce90" fill="none">
+  <defs>
+    <path id="leaf" d="M0-43Q-2-30-14-15C-30 5-19 31 16 40"/>
+    <g id="pair"><use href="#leaf"/><use href="#leaf" transform="rotate(45)"/></g>
+  </defs>
+  <g stroke-width="2">
+    <circle r="46"/><circle r="42"/>
+    <use href="#pair"/><use href="#pair" transform="rotate(90)"/>
+    <use href="#pair" transform="rotate(180)"/><use href="#pair" transform="rotate(270)"/>
+  </g>
+  <path fill="#ffe0a5" stroke="none" d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14"/>
+</svg>

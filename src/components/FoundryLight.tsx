@@ -14,7 +14,7 @@ export default function FoundryLight(){
         <path id="edge-i" d="M1512 189L1652 176Q1631 186 1631 212L1634 637Q1636 660 1657 669L1515 663Q1536 650 1536 628L1533 217Q1533 195 1512 189Z"/>
       </clipPath>
       <linearGradient id="rim-light" x1=".25" y1="0" x2=".55" y2="1">
-        <stop stopColor="#fff0cd"/>
+        <stop stopColor="#dcf7ff"/><stop offset=".08" stopColor="#deeafa" stopOpacity=".74"/>
         <stop offset=".24" stopColor="#ffba68" stopOpacity=".2"/>
         <stop offset=".38" stopColor="#ffedc6" stopOpacity=".85"/>
         <stop offset=".51" stopColor="#7c390e" stopOpacity=".25"/>
@@ -42,25 +42,45 @@ export default function FoundryLight(){
         <path d="M0 1h71m-58 4h37" stroke="#ffedc9" strokeWidth=".7" opacity=".19"/>
         <path d="M0 3h71m-32 4h32" stroke="#462216" strokeWidth=".6" opacity=".21"/>
       </pattern>
+      <linearGradient id="shaft" gradientUnits="userSpaceOnUse" x1="600" y1="90" x2="1200" y2="415">
+        <stop stopColor="#ffd597" stopOpacity=".22"/><stop offset="1" stopColor="#ffbf72" stopOpacity="0"/>
+      </linearGradient>
+      <linearGradient id="satin" x1="0" y1="0" x2="1" y2=".5">
+        <stop stopColor="#ffc465" stopOpacity="0"/><stop offset=".46" stopColor="#ffdf8c" stopOpacity=".09"/>
+        <stop offset=".54" stopColor="#fff4d9" stopOpacity=".45"/><stop offset=".59" stopColor="#ffe4b2" stopOpacity=".20"/>
+        <stop offset="1" stopColor="#ffd480" stopOpacity="0"/>
+      </linearGradient>
       <radialGradient id="foot-shadow">
-        <stop stopColor="#090500" stopOpacity=".96"/>
+        <stop stopColor="#090300"/>
         <stop offset=".54" stopColor="#0b0600" stopOpacity=".62"/>
         <stop offset="1" stopColor="#1d0c01" stopOpacity="0"/>
       </radialGradient>
     </defs>
+    {/* Shadows meet the feet of the letters. The light travels parallel to the
+        diagonal edges of the window in the base image. */}
+    <path fill="#120804" opacity=".36" d="M1301 198l57 10 183 448-48 6ZM1652 176l36 15 4 458-35 20q-22-8-23-32l-3-425q0-26 21-36ZM994 314Q1090 351 1078 489l40-6Q1122 335 994 314Z"/>
+    <path fill="#120b0a" opacity=".33" d="M944 650h58l757 196h-66Zm443 14h59l414 107v16Zm160 5h55l258 67v15Z"/>
     <g fill="url(#foot-shadow)">
-      <ellipse cx="948" cy="649" rx="104" ry="10"/>
-      <ellipse cx="1104" cy="650" rx="83" ry="9"/>
-      <ellipse cx="1432" cy="664" rx="101" ry="10"/>
-      <ellipse cx="1608" cy="671" rx="112" ry="12"/>
+      <ellipse cx="948" cy="649" rx="113" ry="16"/>
+      <ellipse cx="1104" cy="650" rx="90" ry="16"/>
+      <ellipse cx="1432" cy="664" rx="113" ry="15"/>
+      <ellipse cx="1608" cy="671" rx="130" ry="17"/>
     </g>
     {['e','a','i'].map((letter,index)=>
       <g key={letter} clipPath={`url(#bronze-${letter})`}>
         <path d="M780 155h900v525H780Z" fill="url(#foundry-window)"/>
         <path d="M780 155h900v525H780Z" fill="url(#turned-metal)"/>
-        <use href={`#edge-${letter}`} stroke="url(#rim-light)" fill="none" strokeWidth="4" strokeLinejoin="round"/>
+        <use href={`#edge-${letter}`} stroke="url(#rim-light)" fill="none" strokeWidth="5" strokeLinejoin="round"/>
+        <path className="specular" d={`M${[714,1060,1340][index]} 130h420v550h-420Z`} fill="url(#satin)"/>
         <rect x={[784,1095,1416][index]} y="150" width="300" height="540" fill="url(#bronze-brush)"/>
       </g>
     )}
+    <g className="window-beams" fill="url(#shaft)">
+      <path d="M452 0H615L1490 507L489 123ZM647 10L731 11L1470 440L662 118Z"/>
+      <path d="M324 78L406 98L1340 538L329 150Z" opacity=".48"/>
+    </g>
+    <g fill="#fff0bc" className="brass-dust">
+      {Array.from({length:32},(_,i)=><circle key={i} cx={500+i*127%650} cy={22+(i*127%650)*.47+(83*i%136)} r={i%4===0?1.7:.9}/>)}
+    </g>
   </svg>;
 }

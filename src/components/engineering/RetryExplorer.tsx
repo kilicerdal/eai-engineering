@@ -44,7 +44,10 @@ export default function RetryExplorer({
           An unclear response is the illustrative setup. The captured regression
           repeats the request; it does not inject a network outage.
         </p>
-        {children}
+        {!revealed && <figure>
+          {children}
+          <figcaption className="failure-small">The first request created order A. What happens to the retry?</figcaption>
+        </figure>}
       </div>
       <form
         ref={formRef}
@@ -111,7 +114,7 @@ export default function RetryExplorer({
         )}
       </form>
       {revealed && (
-        <div className="failure-reveal">
+        <div className="failure-reveal" data-alternate={mode==="fault"||undefined}>
           <p className="failure-kicker">
             RECORDED LOCAL EXECUTION · NOT A LIVE TEST
           </p>
@@ -145,6 +148,7 @@ export default function RetryExplorer({
               Injected duplicate defect
             </button>
           </div>
+          {children}
           <div
             className={`failure-response-grid ${mode === "fault" ? "has-fault" : ""}`}
           >

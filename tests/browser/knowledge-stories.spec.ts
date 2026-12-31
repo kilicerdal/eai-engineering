@@ -42,6 +42,7 @@ test("a companion returns to its own collection and retains the original search 
   await page.getByLabel("Prize field").selectOption("Physics");
   const story = page.locator('.nobel-index a[href="/study/nobel/1921-einstein"]');
   await story.click();
+  await expect(page.locator(".knowledge-contents time")).toHaveText("1921");
   const back = page.locator(".knowledge-breadcrumb a").first();
   await expect(back).toHaveAttribute("href", "/study/nobel?field=Physics");
   await page.locator('.knowledge-breadcrumb a[href="/study/curiosity/discoveries/photoelectric-effect"]').click();
@@ -50,4 +51,51 @@ test("a companion returns to its own collection and retains the original search 
   await expect(back).toHaveAttribute("href", "/study/nobel?field=Physics");
   await back.click();
   await expect(page.getByLabel("Prize field")).toHaveValue("Physics");
+});
+
+test('each award has a distinct illustrated plate across both layouts and the comparison',async({page})=>{
+  await page.goto('/study/nobel');
+  const index=page.locator('.nobel-index svg.kn-engraving');
+  await expect(index).toHaveCount(18);
+  await expect(page.locator('.nobel-index time')).toHaveCount(18);
+  const descriptions=await index.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')));
+  expect(new Set(descriptions).size).toBe(18);
+  expect(descriptions.every(Boolean)).toBe(true);
+  for(const plate of await index.all()){
+    const rendered=await plate.evaluate(node=>(node.children[1] as SVGGraphicsElement).getBBox().width);
+    expect(rendered).toBeGreaterThan(100);
+  }
+  await page.getByRole('button',{name:'Illustrated stories'}).click();
+  const cards=page.locator('.knowledge-story-card svg.kn-engraving');
+  await expect(cards).toHaveCount(18);
+  expect(await cards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')))).toEqual(descriptions);
+  await page.locator('summary').filter({hasText:'Compare two achievements'}).click();
+  await expect(page.locator('.nobel-compare-grid svg.kn-engraving')).toHaveCount(2);
+});
+
+test('all discovery diagrams connect three keyboard-selectable views to cited chapters',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const story of data.stories.filter(s=>s.collection==='discoveries')){
+    await page.goto(href(story));
+    await expect(page.locator('.kn-chapter>span svg[aria-hidden=true]')).toHaveCount(story.sections.length);
+    const diagram=page.locator('#visual-journey');
+    const controls=diagram.getByRole('button');
+    await expect(controls).toHaveCount(3);
+    const descriptions=new Set<string|null>(), captions=new Set<string>();
+    for(let i=0;i<3;i++){
+      const step=controls.nth(i);
+      await step.press('Enter');
+      await expect(step).toHaveAttribute('aria-pressed','true');
+      await expect(diagram.locator('[aria-pressed=true]')).toHaveCount(1);
+      descriptions.add(await diagram.getByRole('img').getAttribute('aria-label'));
+      captions.add(await diagram.getByRole('status').innerText());
+      const section=await diagram.getByRole('link').getAttribute('href');
+      expect(story.sections.map(s=>'#'+s.id)).toContain(section);
+      await expect(page.locator(section+' .knowledge-citations a').first()).toHaveAttribute('href',/^#source-/);
+    }
+    expect(descriptions.size).toBe(3);
+    expect(captions.size).toBe(3);
+    await diagram.getByRole('link').click();
+    await expect(page.locator(new URL(page.url()).hash)).toBeInViewport();
+  }
 });

@@ -37,13 +37,13 @@
     linear-gradient(0deg, #06111d, #06111d00 75%),
     url('/images/study/library-horizon.webp');
   background-position: center top;
-  background-size: 100% 680px;
+  background-size: cover,cover,max(1180px,100%) auto;
   background-repeat: no-repeat;
 }
 .dai main.studio-writing {
-  background-image: linear-gradient(90deg, #06111def, #06111d80),
+  background-image: linear-gradient(90deg, #1b110df2, #26140933),
     linear-gradient(0deg, #06111d, #06111d00 75%),
-    url('/images/study/pantheon-future.webp');
+    url('/collection/desk.webp');
 }
 @media (max-width: 760px) {
   .dai #ai-assistant::before {

@@ -21,12 +21,14 @@
 .lab-evidence p+p,.lab-trial-links {margin-top:1rem}
 .lab-results>.lab-trial-links{grid-column:1/-1;display:grid;gap:8px 24px;grid-template-columns:1fr;border-block:1px solid #88aba54a;padding-bottom:12px;margin:0 0 8px}
 .lab-results>.lab-trial-links h3{grid-column:1/-1}
-.lab-experiment{border-left:2px solid #90c9cf;background:linear-gradient(130deg,#102831,#091a2b)}
+.engineering-collection :is(.lab-evidence.main-replay-panel,.lab-evidence .main-replay-panel){
+ border:0;border-top:1px solid #90c9cf70;padding:24px 0;background:none;border-radius:0
+}
 .lab-experiment h3{color:#a9e0ed;font-variant-numeric:tabular-nums}
 .lab-experiment .lab-links{margin-bottom:0}
 @media(min-width:850px){
  .lab-results>.lab-trial-links{grid-template-columns:1fr 1fr}
- .lab-experiment{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:start}
+ .lab-experiment{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center}
  .lab-experiment h2{font-size:clamp(34px,3vw,45px)}
 }
 .lab-trial-links h4 { margin: 0 0 0.25rem; color: #eee8db; font-size: 0.9rem; }
