@@ -1,3 +1,4 @@
+import './steps.css';
 import {publicPageMetadata} from "@/lib/public-metadata";
 import LearningJourneys from '@/components/LearningJourneys';
 import {journeys} from '@/lib/learning-paths';

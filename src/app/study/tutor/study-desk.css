@@ -1,0 +1,53 @@
+/* A low lamp on the right, the writing surface aligned to the left of it. */
+html:not([data-artwork-visibility=quiet],[data-comfort-focus=on]) .tutor-room #ai-assistant:not(.tutor-focus-active)::before {
+  height:clamp(340px,36vw,670px);
+  background:
+    linear-gradient(0deg,#06111d 1%,transparent 60%),
+    linear-gradient(90deg,#0b0d11ed 0%,#14100c9e 39%,transparent 84%),
+    url('/atelier/tutor.webp') 74% center / cover no-repeat;
+}
+.dai .tutor-room #ai-assistant:not(.tutor-focus-active) .tutor-section-intro>p:last-of-type {
+  color:#f3e9da;
+  max-width:44ch;
+}
+.dai .tutor-room #ai-assistant .tutor-heading-row h1 {
+  font:400 clamp(40px,4.6vw,72px)/1.07 var(--reading);
+}
+.dai .tutor-room #ai-assistant .tutor-how-button {
+  background:#151514ed;
+  color:#f7deae;
+  padding-inline:12px;
+  border:1px solid #c7ae785c;
+}
+.dai .tutor-room #ai-assistant:not(.tutor-focus-active) .tutor-focus-shell {
+  border-top:2px solid #c7a36a;
+  background:#081a21;
+  box-shadow:0 18px 60px #05050666;
+}
+.dai .tutor-room .tutor-focus-shell>.tutor-mode-bar {
+  background:linear-gradient(115deg,#172e30,#0c1b24);
+}
+.dai .tutor-room .tutor-focus-shell>.tutor-input-row {
+  background:linear-gradient(112deg,#112325,#08181f 76%);
+}
+.dai .tutor-room #ai-assistant:not(.tutor-focus-active) .tutor-focus-shell>.tutor-input-row textarea {
+  color-scheme:light;
+  color:#203032;
+  border-color:#b9a682;
+  border-radius:2px;
+  background:linear-gradient(104deg,#f5efdf,#fffaf1 78%,#f2e6cf);
+  box-shadow:0 3px 9px #07060538;
+  caret-color:#793e12;
+}
+.dai .tutor-room #ai-assistant:not(.tutor-focus-active) .tutor-focus-shell>.tutor-input-row textarea::placeholder {
+  color:#665e50;
+}
+@media(max-width:760px) {
+  html:not([data-artwork-visibility=quiet],[data-comfort-focus=on]) .tutor-room #ai-assistant:not(.tutor-focus-active)::before {
+    height:290px;
+    background-position:center,center,97% 50%;
+    background-image:linear-gradient(0deg,#06111d 9%,#06111d99 45%,transparent 82%),linear-gradient(90deg,#100e0be8,transparent),url('/atelier/tutor.webp');
+  }
+  .dai .tutor-room #ai-assistant .tutor-heading-row h1 { font-size:clamp(32px,8.5vw,40px) }
+  .dai .tutor-room #ai-assistant .tutor-how-button { font-size:13px;padding-inline:6px }
+}

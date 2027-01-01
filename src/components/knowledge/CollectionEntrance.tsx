@@ -28,7 +28,7 @@ export default function CollectionEntrance({collection}:{collection:Collection})
       <p className="kn-small">{selected.length} {discovery?'investigations across science and history':'illustrated histories across five Nobel categories and Economic Sciences'}</p>
     </div>
     <Link className="knowledge-entrance-art" href={storyHref(featured)}>
-      <NobelPlate story={featured} compact/>
+      {discovery && <NobelPlate story={featured} compact/>}
       <div>
         <span>{discovery?'Interactive diagram':'Featured award'} · {readingMinutes(featured)} min</span>
         <strong>{featured.name} →</strong>

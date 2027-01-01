@@ -1,17 +1,35 @@
 import { mismatches } from "@/lib/rebate";
 import RebateBench from "./RebateBench";
 import "./optical-bench.css";
+import "./optical-plate.css";
+
+// Rays traced to the coin at x=480 through the two quadratic faces of
+// each element. The effective index ranges from 1.127 to 1.130.
+const rays=[
+  "M13 52H143.86L187.98 50.41L234.78 46.58L261.74 43.58L322.38 33.15L368.71 24.95L480 0",
+  "M13 45H141.76L190.03 43.48L232.78 40.43L263.64 37.43L321.50 28.81L369.25 21.48L480 0",
+  "M13 29H138.10L193.55 27.86L229.22 26.20L266.83 23.81L319.92 18.70L370.17 13.71L480 0",
+];
+// Fixed, sparse tooling marks keep the face legible as its amount changes.
+const wear="M-35 -16l5 -6m-3 7 7 -8m4 1 2 -3M25 18l9 -6m-16 7 3 -3m-14 5 6 -2M-18 35l7 -4m-2 6 2 -2M-37 6l1 -5M23 -27l5 1M13 -32l2 -4";
+
 
 // A drafting plate, drawn in section. The coin sits on the optical axis.
 // The five banks below the drawing each stand for 100 affected prices.
 export default function OpticalBench() {
   return (
     <RebateBench prices={mismatches(1)} remaining={mismatches(2).length} coin={<>
-      <ellipse cy="3" rx="51" ry="51" fill="#5c2b15" stroke="#ac6b2e"/>
-      <circle r="51" fill="url(#bench-metal)" stroke="#ffdd9e" strokeWidth="2"/>
-      <circle r="47" stroke="#4d210a" strokeWidth="2"/>
-      <circle r="44" stroke="#ffcf8b" strokeDasharray="1 3" strokeWidth="3"/>
-      <path d="M-25 25Q0 34 25 25M-18 -24Q0 -30 18 -24" stroke="#ffe9b6"/>
+      <ellipse cy="4" rx="51" ry="51" fill="#5c2b15" stroke="#ac6b2e"/>
+      <circle cy="3" r="50" stroke="#ffb762" strokeDasharray=".9 2" strokeWidth="2.4"/>
+      <circle r="51" fill="url(#bench-metal)" stroke="#ffdd9e" strokeWidth="1.6"/>
+      <circle r="48" stroke="#4d210a" strokeWidth="2"/>
+      <circle r="46.5" stroke="#fff0c7"/>
+      <circle r="43.5" stroke="#ffe1ae" strokeDasharray=".7 2.9" strokeLinecap="round" strokeWidth="2.2"/>
+      <circle r="40" stroke="#9a521b" fill="url(#bench-grain)"/>
+      <path d={wear} stroke="#5f2712" opacity=".72"/>
+      <path d={wear} transform="translate(.1 1)" stroke="#ffe9b6" opacity=".9"/>
+      <path d="M-25 25Q0 35 25 25M-18 -24Q0 -30 18 -24" stroke="#ffe9b6"/>
+      <path d="M-25 26Q0 36 25 26M-18 -23Q0 -29 18 -23" stroke="#642405"/>
     </>}>
       <defs>
         <pattern id="bench-grid" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -29,6 +47,10 @@ export default function OpticalBench() {
           <stop stopColor="#91caff"/><stop offset=".38" stopColor="#59ebcb"/>
           <stop offset=".58" stopColor="#ffe5a4"/><stop offset=".84" stopColor="#dc8447"/><stop offset="1" stopColor="#b89aff"/>
         </linearGradient>
+        <pattern id="bench-grain" patternUnits="userSpaceOnUse" width="13" height="11" patternTransform="rotate(23)">
+          <path d="M1 3l2 1m2 4h2M11 6h1M4 1h.5" stroke="#ffefc9" opacity=".38"/>
+          <path d="M2 4h2m1 5h2M7 2l2 1M10 6h1" stroke="#4f170a" opacity=".26"/>
+        </pattern>
         <linearGradient id="bench-metal" x1="0" y1=".2" x2=".9" y2=".8">
           <stop stopColor="#6e2e0b"/><stop offset=".22" stopColor="#fcce91"/>
           <stop offset=".43" stopColor="#d47e40"/><stop offset=".72" stopColor="#73320d"/>
@@ -52,11 +74,12 @@ export default function OpticalBench() {
       <g transform="translate(0 120)">
         <ellipse cx="312" rx="274" ry="115" fill="url(#bench-beam)" opacity=".68"/>
         <path stroke="#ddc692" strokeDasharray="14 4 2 4" d="M8 0H592"/>
-        <g stroke="currentColor">
-          <path d="M13 -62H166L355 -18L480 0L583 21M13 62H166L355 18L480 0L583 -21"/>
-          <path d="M13 -32H166L355 -7L480 0L583 9M13 32H166L355 7L480 0L583 -9" opacity=".65"/>
-          <path d="M13 -62H166L480 0L166 62H13Z" fill="currentColor" fillOpacity=".075" stroke="none"/>
-        </g>
+        {[1,-1].map(direction=><g key={direction} transform={'scale(1 '+direction+')'} stroke="currentColor">
+          <path d={rays[0]+'H13Z'} fill="currentColor" fillOpacity=".085" stroke="none"/>
+          <path d={rays[0]} strokeWidth="1.8"/>
+          <path d={rays[1]} opacity=".65"/>
+          <path d={rays[2]} strokeWidth="1.3"/>
+        </g>)}
         <g transform="translate(480)">
           <circle r="102" stroke="#b59458" opacity=".48"/>
           <circle r="78" stroke="#eed2a7" opacity=".7"/>

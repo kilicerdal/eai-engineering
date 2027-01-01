@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,type ReactNode,type CSSProperties} from 'react';
+import './museum.css';
 import ArtNavigation from './ArtNavigation';
 import {useArtReturnContext} from './useArtReturnContext';
 import {useArtPersonal} from './useArtPersonal';

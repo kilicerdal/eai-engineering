@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import ReplayDial from './ReplayDial';
+import RecordTab from './RecordTab';
 import EvidenceReceipt from '../EvidenceReceipt';
 import recorded from '../../../public/evidence/order-once.json';
 import { summarizeOrderOnce, type OrderOnceCapture } from '@/lib/engineering-story';
 import './recorded-replay.css';
+import './readings.css';
 
 const capture = recorded as OrderOnceCapture;
 const replay = summarizeOrderOnce(capture);
@@ -33,16 +35,13 @@ export default function RecordedReplay() {
         <ReplayDial scenarios={runs.map(([,retry]) => retry.actual)}>
           <div className="retry-sources">
             <a href="/evidence/order-once.json">Open capture →</a>
-            <a href="/evidence/order-once.json" download>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-              Download JSON
-            </a>
+            <RecordTab href="/evidence/order-once.json" label="Download JSON"/>
           </div>
           <table className="retry-table" aria-label="Recorded checkout retries">
             <thead><tr><th scope="col">Checkout</th><th scope="col">Healthy</th><th scope="col">Defect</th></tr></thead>
             <tbody>
-              <tr><th scope="row">First status</th>{runs.map(([first], i) => <td key={i}>{first.actual.status}</td>)}</tr>
-              <tr className="retry-change"><th scope="row">Retry status</th>{runs.map(([, retry], i) => <td key={i}>{retry.actual.status}</td>)}</tr>
+              <tr className="meter-row"><th scope="row">First status</th>{runs.map(([first], i) => <td key={i}>{first.actual.status}</td>)}</tr>
+              <tr className="retry-change meter-row"><th scope="row">Retry status</th>{runs.map(([, retry], i) => <td key={i}>{retry.actual.status}</td>)}</tr>
               <tr className="retry-change"><th scope="row"><code>sameOrder</code></th>{runs.map(([, retry], i) => <td key={i}>{String(retry.actual.sameOrder)}</td>)}</tr>
               <tr><th scope="row">Retry check</th>{runs.map(([, retry], i) => <td key={i}>{retry.passed ? 'Passed' : 'Failed'}</td>)}</tr>
             </tbody>

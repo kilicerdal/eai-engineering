@@ -1,0 +1,44 @@
+.directory .project-index{min-width:0;container-type:inline-size}
+.directory .project-index .ri-search{display:block;font:13px/1.5 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ebc997}
+.directory .project-index input{
+ display:block;border-radius:3px;width:100%;margin-top:.5rem;min-height:52px;
+ font:16px/1.4 var(--ui);padding:.75rem 1rem .75rem 3rem;
+ border:1px solid #ac956b91;
+ background:
+  radial-gradient(circle at 21px 45%,transparent 5px,#d8b485 6px 7px,transparent 8px),
+  linear-gradient(45deg,transparent 40%,#d8b485 45% 58%,transparent 63%) 26px 64%/7px 7px no-repeat,
+  #061014;
+ color:#fff6e6;box-shadow:inset 0 4px 11px #000b,0 1px #fff2
+}
+.directory .project-index input:focus-visible{outline:2px solid #ffc77a;outline-offset:2px}
+.directory .finder .project-index .main-segments{
+ display:grid;grid-template-columns:.66fr 1.25fr 1.1fr 1.2fr .95fr;
+ gap:1px;align-items:stretch;margin-top:8px
+}
+.directory .finder .project-index .main-segments button{
+ border:0;border-radius:0;background:#19282d;color:#d6e4e5;
+ border-bottom:2px solid #b6bdc335;min-width:0;padding:7px 2px;line-height:1.35
+}
+.directory .finder .project-index .main-segments button:is(:hover,:focus-visible,[aria-pressed=true]){
+ background:#3b3226;color:#ffda9d;border-bottom-color:#ffc77a
+}
+@container (max-width:560px) {
+ .directory .project-index .main-segments span{display:none}
+ .directory .finder .project-index .main-segments{grid-template-columns:1fr 1.6fr 1.85fr 2.35fr 1fr}
+}
+@container (max-width:305px) {
+ .directory .finder .project-index .main-segments{grid-template-columns:1fr 1fr}
+ .directory .finder .project-index .main-segments button:first-child{grid-column:1/-1}
+}
+@media(min-width:900px){
+ .directory [data-gallery] article[data-project=settlement]>div{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:0 clamp(30px,5vw,100px);
+  padding:clamp(24px,2.5vw,42px) 0 12px
+ }
+ .directory [data-gallery] article[data-project=settlement] h2{grid-area:1 / 1;margin:0}
+ .directory [data-gallery] article[data-project=settlement] h2+p{grid-area:2 / 1;max-width:60ch}
+ .directory [data-gallery] article[data-project=settlement]>div>:is(.project-edition,.main-link-row){
+  grid-column:2;justify-content:flex-start;border-inline-start:1px solid #8dd9e663;
+  margin:0;padding-inline-start:clamp(20px,3vw,52px);align-items:center
+ }
+}

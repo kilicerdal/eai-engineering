@@ -16,11 +16,19 @@ export default function ProjectCover({ plate, children }: {
   plate: EngineeringPlate;
   children: React.ReactNode;
 }) {
-  const art = engineeringArt[plate];
-  const src = `/collection/${plate}.webp`;
+  const studio = plate === "studio";
+  const art = studio ? {
+    ...engineeringArt.studio,
+    title: "Inside the workshop",
+    alt: "Cutaway of a workshop with a testing press, a drafting table and optical instruments.",
+    caption: "Testing, investigation and verification share a roof. The team moves from the press to the plans, then to the lenses that bring the smallest defects into view.",
+  } : engineeringArt[plate];
+  const image = studio
+    ? { src: "/atelier/cutaway.webp", width: 1800, height: 600 }
+    : { src: `/collection/${plate}.webp`, width: 1774, height: 887 };
   return (
     <div className="project-cover" data-plate={plate}>
-      <Image src={src} alt={art.alt} width={1774} height={887} unoptimized loading="eager" fetchPriority="high" />
+      <Image {...image} alt={art.alt} unoptimized loading="eager" fetchPriority="high" />
       <div className="cover-type">
         <small>
           <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true">
@@ -40,7 +48,7 @@ export default function ProjectCover({ plate, children }: {
         <button popoverTarget="cover-study" aria-label={`View artwork · ${art.title}`}>⛶ <span>{art.title}</span></button>
         <div id="cover-study" popover="auto" aria-label={art.title} role="region">
           <button popoverTarget="cover-study" popoverTargetAction="hide">Close ×</button>
-          <Image src={src} alt={art.alt} width={1774} height={887} unoptimized />
+          <Image {...image} alt={art.alt} unoptimized />
           <p><strong>{art.title}</strong> · {art.caption}</p>
         </div>
       </div>

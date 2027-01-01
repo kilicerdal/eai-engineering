@@ -9,6 +9,7 @@ import Link from "next/link";
 import EngineeringStudio from "@/components/engineering/EngineeringStudio";
 import "../threshold.css";
 import "./studio.css";
+import "./cutaway.css";
 
 export const metadata: Metadata = {...publicPageMetadata('/engineering','Engineering Studio | eAI','Inspect engineering case studies, recorded evidence and public source by Erdal Kilic.'),
   title: "Engineering Studio | eAI",

@@ -1,0 +1,105 @@
+/* The observatory and the rooms below share an architectural horizon. */
+/* Keep the open menu above the next section when the hero is short. */
+.dai .studio-hero:has(.studio-more[open]){z-index:2}
+.dai .studio-hero .studio-nav-overlay{
+  box-shadow:inset 0 16px 19px -12px #000c,0 8px 24px #020b192b
+}
+@media (forced-colors:none){
+ .dai .studio-brand .brand-wordmark{
+   background:linear-gradient(#ac743b 3%,#ffeec2 22%,#ffe5ac 40%,#ca914b 57%,#ffdf9c 75%,#b47039);
+   background-clip:text;color:transparent;
+   filter:drop-shadow(0 1px #754725) drop-shadow(0 2px 1px #000);
+   font-weight:540
+ }
+}
+.horizon::after{
+ content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 16% 9% at 75% 52%,#ffc98763,transparent 76%),
+ radial-gradient(ellipse 28% 12% at 72% 56%,#949dc72e,transparent)
+}
+@media(min-width:1000px){
+ .horizon img{object-position:69% 40%}
+ .horizon svg{width:max(27vw,16rem);left:75%;top:38%}
+ .studio-hero-shade{background:linear-gradient(90deg,#040c1aec,#081426bb 32%,transparent 64%),linear-gradient(0deg,#040d1e62,transparent 24%)}
+ .horizon .celestial-light{background:radial-gradient(ellipse 10% 14% at 76% 55%,#ffb35f68,transparent)}
+ .dai .studio-hero{min-height:clamp(600px,46.5vw,970px)}
+}
+@media(min-aspect-ratio:21/10) and (min-width:1600px){
+ .dai .studio-hero{min-height:clamp(680px,37vw,1100px)}
+ .studio-hero-copy{padding-block:3vw}
+}
+#studio-title em{letter-spacing:-.044em;font-weight:390;font-feature-settings:"liga","kern";color:#ffdc9e}
+#studio-title em i{font-style:inherit;position:relative;white-space:nowrap}
+#studio-title em i::after{
+ content:"";position:absolute;inset:auto -5% .035em 34%;height:.12em;
+ border-top:.018em solid #f9c177;border-radius:80% 40% 0 0;transform:rotate(-3deg);opacity:.86
+}
+.dai .studio-hero .study-resume-shortcut a:not(.resume-all-work){
+ color:#211909;background:linear-gradient(167deg,#fff0cc,#efc581 75%,#fbdba7);
+ border:1px solid #daa15e;border-radius:3px;
+ box-shadow:inset 0 0 0 2px #fbe4ba,inset 0 0 0 3px #935d2f94,inset 0 4px 6px #935d2f36,0 2px 0 #935d2f,0 7px 18px #02080d66
+}
+.studio-start-choices::after{
+ content:"";position:absolute;inset:-8px 0 auto;height:11px;pointer-events:none;
+ background:linear-gradient(#140c0530,#fde2ad66 25%,#35210f40 32%,transparent 40%),
+ repeating-linear-gradient(117deg,transparent 0 24px,#96653380 25px,transparent 26px);
+ mask-image:radial-gradient(ellipse 50% 120% at 68% 40%,black,transparent)
+}
+.studio-start-choices a{
+ display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:1fr auto;align-items:start;row-gap:0
+}
+.studio-start-choices a:before{
+ grid-column:2;grid-row:1;text-shadow:0 1px #fff,0 -1px #50240942;
+ border-bottom:1px solid #b7844f47;box-shadow:0 1px #ffffff8a
+}
+.studio-start-choices :is(strong,span){grid-column:1/-1;overflow-wrap:anywhere}
+.dai #learning-rooms{column-gap:0}
+.dai #learning-rooms .shelf-scene{
+ aspect-ratio:1.06;border-bottom:1px solid #be8e57;
+ background:#392c20;margin-bottom:clamp(21px,2.2vw,34px)
+}
+#learning-rooms .shelf-scene img{
+ object-position:var(--bay,0%) 50%;object-fit:cover;
+ /* The three panels are consecutive crops of one elevation. */
+ width:300%!important;max-width:none;translate:var(--offset,0) 0
+}
+#learning-rooms section:nth-child(2){--offset:-33.3333%}
+#learning-rooms section:nth-child(3){--offset:-66.6667%}
+#learning-rooms .shelf-scene span{
+ inset:auto auto 2% 50%;translate:-50% 0;white-space:nowrap;
+ font-size:clamp(10px,.84vw,14px);letter-spacing:.14em;padding:6px 16px;
+ color:#ffe0b3;border:1px solid #b88b53;border-radius:2px;
+ background:linear-gradient(168deg,#634730,#251c15 58%,#423020);
+ box-shadow:inset 0 0 0 2px #19130d,0 2px 5px #100b03;text-shadow:0 1px 2px #000
+}
+@media (min-width:761px){
+ #learning-rooms section:not(:last-child)>:not(.shelf-scene){margin-right:1.65vw}
+ #learning-rooms section:not(:first-child)>:not(.shelf-scene){margin-left:1.65vw}
+}
+@media (max-width:760px){
+ .dai #learning-rooms .shelf-scene{aspect-ratio:1.64;margin-inline:calc(-1 * var(--edge))}
+ #learning-rooms .shelf-scene img{object-position:50% 38%}
+ #learning-rooms .shelf-scene span{bottom:6%}
+}
+.plan-floor button[aria-pressed=true]{
+ background:url(/collection/room-plan.svg) center/100% 100%,radial-gradient(ellipse 61% 69% at 50% 43%,#99682e,#603d1c 55%,#142430);
+ box-shadow:inset 0 0 0 1px #ebc37c; text-shadow:0 1px 3px #301300
+}
+.plan-arch:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #ffdc9c9c,inset 0 0 0 6px #4a382a99,inset 2px 7px 14px #0b0909d6;pointer-events:none}
+.studio-atlas header{background:url(/atelier/elevation.svg) 56% bottom/44% auto no-repeat;background-blend-mode:soft-light;background-color:#0e232f}
+@media(max-width:700px){.studio-atlas header{background-position:73% bottom;background-size:27% auto}}
+.dai .topic-entry button:not(:first-child)::first-letter,#studio-find>div>button::first-letter{
+ color:#ffd38a;font:italic 1.28em var(--reading);text-shadow:0 0 10px #f8c47269
+}
+#studio-find a mark{background:linear-gradient(transparent 82%,#dda75f9e 82% 91%,transparent 91%);color:inherit}
+html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) :is(.studio-atlas header,.studio-start-choices::after){background-image:none}
+
+@media(max-width:370px){
+ .studio-atlas>div{padding-inline:7px}
+ .plan-floor button{padding-inline:3px;font-size:12px}
+ #studio-find .subject-path a{flex:1 0 46%;max-width:49%;background:none}
+ #studio-find .find-top{gap:4px}
+ #studio-find h2{font-size:21px}
+ #studio-find .find-top button{padding-right:0}
+ .dai .studio-home>.topic-entry button:first-child{font-size:20px;padding-inline:12px}
+}

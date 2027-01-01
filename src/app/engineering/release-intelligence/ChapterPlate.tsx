@@ -20,6 +20,69 @@ function Cent({x,y,r}:{x:number;y:number;r:number}){
   </g>;
 }
 
+// The numbers follow the same out-and-back route as ArchitectureTrace.
+// Each leader belongs to its component, so a stage can light up both.
+function Assembly({foil}:{foil:string}){
+  const key=(i:number,x:number,y:number,d:string)=><g stroke={mint} strokeWidth=".9">
+    <path d={d}/>
+    <circle cx={x} cy={y} r="10.5" fill={ink}/>
+    <text x={x} y={y+4} fill={paper} stroke="none" textAnchor="middle" fontSize="12" fontFamily="monospace">0{i}</text>
+  </g>;
+  return <g className="ri-assembly">
+    <defs>
+      <path id="ri-yoke" d="M-7 -4H7L3 3V8A6 6 0 1 1-3 8V3Z"/>
+      <path id="ri-bowl" d="M-43 0Q-28 18-4 17L0 19L4 17Q28 18 43 0Z"/>
+      <g id="ri-hanger">
+        <path d="M0 0L-39 41M0 0V39M0 0L39 41" strokeDasharray="2 1.5"/>
+        <circle r="3" fill={ink}/>
+        <path d="M-39 41v5M0 39v4M39 41v5"/>
+      </g>
+    </defs>
+    <g stroke={mint} strokeWidth=".55" strokeDasharray="3 3">
+      <path d="M88 21V161M272 21V161M112 71H248M112 95H248M88 154H272"/>
+      <circle cx="180" cy="71" r="39"/>
+      <circle cx="180" cy="71" r="45"/>
+    </g>
+    <g data-part="1">
+      <use href="#ri-yoke" x="88" y="54" fill={foil}/>
+      <use href="#ri-hanger" x="88" y="79"/>
+      {key(1,27,40,"M38 40H56L76 56")}
+    </g>
+    <g data-part="2">
+      <path d="M79 32Q99 44 156 24H204Q261 44 281 32L278 42Q249 48 199 35L194 40H166L161 35Q111 48 82 42Z" fill={foil}/>
+      <path stroke={ink} strokeWidth="1" d="M91 39Q119 41 157 29H203Q241 41 269 39M162 28V36M198 28V36"/>
+      <path d={repeat(7,i=>'M'+(167+i*4)+' 32v6')} stroke={ink} strokeWidth=".85"/>
+      {key(2,130,21,"M130 31V34")}
+    </g>
+    <g data-part="3">
+      <circle cx="180" cy="71" r="20" strokeWidth="4" fill={ink}/>
+      <circle cx="180" cy="71" r="15" strokeDasharray="1 2"/>
+      <circle cx="180" cy="71" r="9" fill={foil}/>
+      <path d="M174 74L186 68" stroke={ink}/>
+      {key(3,324,40,"M314 40H305L285 67H208")}
+    </g>
+    <g data-part="4">
+      <use href="#ri-yoke" x="272" y="54" fill={foil}/>
+      <use href="#ri-hanger" x="272" y="79"/>
+      {key(4,329,114,"M319 114H311L290 92")}
+    </g>
+    <g data-part="5">
+      {[88,272].map(x=><g key={x} transform={'translate('+x+' 134)'}>
+        <use href="#ri-bowl" fill={foil}/>
+        <ellipse rx="43" ry="4" fill={ink}/>
+        <path d="M-19 10Q0 16 19 10" stroke={ink} strokeWidth=".8"/>
+      </g>)}
+      {key(5,229,171,"M238 165L252 151")}
+    </g>
+    <g data-part="6">
+      <path d="M170 101H190L186 109L190 138L201 147H159L170 138L174 109Z" fill={foil}/>
+      <path d="M151 155H209L218 163H142ZM145 168H215" strokeWidth="3"/>
+      <path d="M178 109L176 137M182 109L184 137M170 140H190" stroke={ink} strokeWidth=".8"/>
+      {key(6,31,165,"M42 165H102L130 151H148")}
+    </g>
+  </g>;
+}
+
 function Detail({id,foil}:{id:string;foil:string}){
   switch(id){
     case "decision":return <>
@@ -42,14 +105,7 @@ function Detail({id,foil}:{id:string;foil:string}){
       <Cent x={152} y={98} r={76}/>
       <path d="M240 98H304L282 78M304 98L282 118" strokeWidth="5" stroke={mint}/>
     </>;
-    case "architecture":return <>
-      {[0,1,2].map(i=><g key={i} transform={`translate(0 ${-i*36})`}>
-        <path d="M180 90L307 132 180 174 53 132Z" fill={i===1?"#77523e":ink} strokeWidth="3"/>
-        <path d="M129 116L255 157M232 116L106 157M76 124L204 167M279 123L151 164" stroke={mint}/>
-      </g>)}
-      <path d="M53 60V132M307 60V132M180 103V174" strokeDasharray="4 4"/>
-      <Cent x={180} y={59} r={24}/>
-    </>;
+    case "architecture":return <Assembly foil={foil}/>;
     case "policy":return <>
       <path d="M72 164V31H287V164M83 164V43H275V164M58 163H96M260 163H300" strokeWidth="5"/>
       <path d={repeat(12,i=>`M${145+i*9} 46V163`)} stroke={mint}/>

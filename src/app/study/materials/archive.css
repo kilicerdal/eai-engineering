@@ -1,0 +1,18 @@
+/* Colour and silhouette both indicate the source format. */
+.library-document-list .document-heading {
+  display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;
+}
+.document-heading svg {width:29px;height:36px;color:#f0c484}
+.document-heading [data-format=md] {color:#8bdbd6}
+.document-heading [data-format=note] {color:#c2d1ed}
+.dai .library-evidence summary .excerpt-index,.studio-materials .excerpt-index {
+  display:inline-block;max-width:100%;margin:.15em .2em;
+  padding:3px 9px 2px;background:#ebd9ad;color:#182936;
+  border-radius:4px 4px 0 0;border-bottom:2px solid #b69054;
+  font:600 13px/1.45 var(--interface);font-variant-numeric:tabular-nums;
+}
+.dai .studio-materials .library-evidence .material-evidence-nav {justify-content:space-between}
+.dai .library-evidence details[open] blockquote {
+  padding:8px 14px;margin:16px 0;border-left:2px solid #c19455;
+  font:19px/1.55 var(--reading);color:#f4e9d4;
+}

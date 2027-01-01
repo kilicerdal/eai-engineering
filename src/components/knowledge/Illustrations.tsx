@@ -12,6 +12,16 @@ export function PlateInks() {
         <stop stopColor="#a56937"/><stop offset=".3" stopColor="#ffe4a1"/><stop offset=".53" stopColor="#c88048"/>
         <stop offset=".8" stopColor="#fff0b7"/><stop offset="1" stopColor="#bd7e41"/>
       </linearGradient>
+      <linearGradient id="kn-bronze" x2=".58" y2="1">
+        <stop stopColor="#f9ce87"/><stop offset=".2" stopColor="#bc7437"/>
+        <stop offset=".37" stopColor="#70a892"/><stop offset=".53" stopColor="#275953"/>
+        <stop offset=".64" stopColor="#b68346"/><stop offset=".9" stopColor="#ffd297"/>
+        <stop offset="1" stopColor="#795027"/>
+      </linearGradient>
+      <pattern id="kn-verdigris" width="47" height="47" patternUnits="userSpaceOnUse" strokeLinecap="round">
+        <path d={repeat(32,i=>'M'+(i*17%47)+' '+(i*i*7%47)+'h1')} stroke="#28655d" strokeWidth="3.5" opacity=".38"/>
+        <path d={repeat(14,i=>'M'+(i*i%47)+' '+(i*23%47)+'h1')} stroke="#8ac6a5" strokeWidth="1.8" opacity=".63"/>
+      </pattern>
       <pattern id="kn-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
         <path d="M0 8L8 0" stroke={paper} opacity=".38"/>
       </pattern>
@@ -43,13 +53,18 @@ export function Plate({tone,description,children,year}:{tone:string;description:
 
 function Gear({x,y,r,teeth}:{x:number;y:number;r:number;teeth:number}) {
   return <g transform={`translate(${x} ${y})`}>
-    <circle r={r-6} stroke={foil} strokeWidth="16" fill={ink}/>
-    <circle r={r} stroke={foil} strokeWidth="15" strokeLinecap="butt" strokeDasharray={Math.PI*r/teeth}/>
+    <circle r={r} cy="7" stroke="#130f0c" strokeWidth="16" fill="#090d0d"/>
+    <circle r={r-7} fill={ink} stroke="url(#kn-bronze)" strokeWidth="17"/>
+    <circle r={r-15} stroke="url(#kn-verdigris)" strokeWidth="14"/>
+    <circle r={r} stroke="url(#kn-bronze)" strokeWidth="15" strokeLinecap="butt" strokeDasharray={Math.PI*r/teeth}/>
+    <circle r={r-27} stroke="#804627" strokeWidth="4"/>
     <circle r={r-20} stroke={paper}/>
     <path d={ticks(r-22,teeth)} stroke={jade}/>
     <path d={ticks(r-18,6)} stroke={foil} strokeWidth="8" transform="scale(.98)"/>
     <path d={`M0 ${18-r}V${r-18}M${18-r} 0H${r-18}`} transform="rotate(27)" strokeWidth="9" stroke={foil}/>
-    <circle r="18" fill={foil} stroke={ink}/><circle r="8" fill={ink}/>
+    <circle r="19" cy="4" fill="#402616" stroke={ink}/>
+    <circle r="18" fill="url(#kn-bronze)" stroke={paper}/><circle r="8" fill={ink} stroke="#804627"/>
+    <circle r="4" fill={foil} stroke="none"/>
   </g>;
 }
 function Culture(){
@@ -85,9 +100,10 @@ export function DiscoveryArt({kind,phase}:{kind:string;phase:number}){
   switch(kind){
     case 'antikythera':return <>
       <path d={stars} fill={paper} stroke="none" opacity=".8"/>
-      {phase<2&&<path d="M137 84L188 52 269 41 322 60 354 47 398 73 425 136 401 164 416 211 362 282 281 290 242 313 182 287 124 239 116 198 136 152 112 122ZM458 64L498 85 540 158 511 196 463 179 448 120ZM434 237L477 221 503 266 456 290Z" fill="#316361" stroke={jade} strokeWidth="5"/>}
+      {phase<2&&<path d="M137 84L188 52 269 41 322 60 354 47 398 73 425 136 401 164 416 211 362 282 281 290 242 313 182 287 124 239 116 198 136 152 112 122ZM458 64L498 85 540 158 511 196 463 179 448 120ZM434 237L477 221 503 266 456 290Z" fill="url(#kn-bronze)" stroke="#573b2e" strokeWidth="7"/>}
       {phase===0?<g transform="translate(273 179)">
-        <path d="M-133-61L-50-114 8-74 71-109 112-68 93 14 56 84 18 73-53 113-148 40Z" fill={hatch} stroke="none"/>
+        <path d="M-133-61L-50-114 8-74 71-109 112-68 93 14 56 84 18 73-53 113-148 40Z" fill="url(#kn-verdigris)" stroke="none"/>
+        <path d="M-90 79A119 119 0 0 1 96-72" stroke="#1e1c11" strokeWidth="31"/>
         <path d="M-90 79A119 119 0 0 1 96-72" stroke={foil} strokeWidth="18" strokeLinecap="butt" strokeDasharray="7 7"/>
         <path d="M-80 68A105 105 0 0 1 87-59M-51 47A69 69 0 0 1 59-36" strokeWidth="4"/>
         <circle r="19" fill={ink}/><path d="M-8-20L-41-95M-19 5L-95 28M17-7L94-28" strokeWidth="9" stroke={foil}/>

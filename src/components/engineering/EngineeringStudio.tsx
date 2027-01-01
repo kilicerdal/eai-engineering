@@ -8,6 +8,7 @@ import StageIcon from "./StageIcon";
 import { projects } from "@/lib/portfolio-projects";
 import ProjectTrustWorkbench from "@/components/engineering/ProjectTrustWorkbench";
 import RetryComparison from "./RetryComparison";
+import RecordTab from "./RecordTab";
 import EngineeringLearningGuide from "@/components/engineering/EngineeringLearningGuide";
 
 const QADashboard = dynamic(() => import("@/components/QADashboard"));
@@ -176,13 +177,9 @@ export default function EngineeringStudio() {
                   <Link href={`${item.path}#decisions`}>Engineering decision →</Link>
                   <details>
                     <summary>Download records</summary>
-                    <a href={item.record} download>
-                      {item.recordLabel} <span aria-hidden="true">↓</span>
-                    </a>
+                    <RecordTab href={item.record} label={item.recordLabel}/>
                     {"secondaryRecord" in item && item.secondaryRecord && (
-                      <a href={item.secondaryRecord} download>
-                        {item.secondaryRecordLabel} <span aria-hidden="true">↓</span>
-                      </a>
+                      <RecordTab href={item.secondaryRecord} label={item.secondaryRecordLabel}/>
                     )}
                   </details>
                 </div>

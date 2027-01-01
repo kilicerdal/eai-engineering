@@ -1,0 +1,65 @@
+#architecture:has(.ri-trace button:nth-of-type(1)[aria-pressed=true]) [data-part="1"],
+#architecture:has(.ri-trace button:nth-of-type(2)[aria-pressed=true]) [data-part="2"],
+#architecture:has(.ri-trace button:nth-of-type(3)[aria-pressed=true]) [data-part="3"],
+#architecture:has(.ri-trace button:nth-of-type(4)[aria-pressed=true]) [data-part="4"],
+#architecture:has(.ri-trace button:nth-of-type(5)[aria-pressed=true]) [data-part="5"],
+#architecture:has(.ri-trace button:nth-of-type(6)[aria-pressed=true]) [data-part="6"]{filter:brightness(1.35) drop-shadow(0 0 4px #ffb24b)}
+
+/* The pans counter-rotate with the beam. A short residual swing
+   settles around the same suspension pin each time the load changes. */
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) .ri-page:has(.ri-study [aria-pressed=true],#decision .ri-reset):not(:has([data-repaired])) .ri-scale .ri-pendant{animation:ri-weigh 1.25s ease-in-out}
+ html:not([data-decorative-motion=reduced]) .ri-page:has([data-repaired]) .ri-scale .ri-pendant{animation:ri-release 1.25s ease-in-out}
+ @keyframes ri-weigh{25%{transform:rotate(-2deg)}55%{transform:rotate(1deg)}75%{transform:rotate(-.4deg)}}
+ @keyframes ri-release{25%{transform:rotate(2deg)}55%{transform:rotate(-1deg)}75%{transform:rotate(.4deg)}}
+}
+
+/* Three sheets share one fixed change margin. */
+.ri-page .ri-drawings{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:0
+}
+.ri-page #penny .ri-drawings button{
+ padding:8px 2px;border-radius:2px 2px 0 0;font-size:clamp(13px,1vw,16px);text-align:center
+}
+.ri-drawings button span{display:block;font:12px var(--mono);letter-spacing:.14em}
+.ri-page .ri-drawings+.ri-revision{
+ margin-top:0;border:1px solid #977557;border-top:3px solid var(--gold);padding-left:27px;
+ background:
+ linear-gradient(#e4b58088,#e4b58088) 14px 0/1px 100% no-repeat,
+ repeating-linear-gradient(to bottom,#d3ede809 0 1px,transparent 1px 1.6em) 0 15px,
+ #061a24
+}
+.ri-page .ri-revision mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.ri-docket{
+ display:grid;grid-template-columns:1fr clamp(108px,12vw,190px);align-items:center;
+ border-block:1px solid #b89367;margin:20px 0 12px;padding-block:15px;gap:12px
+}
+.ri-docket>div{min-width:0}
+.ri-docket :is(svg,span){grid-area:1/2;color:#803211}
+.ri-docket svg{width:100%;opacity:.16}
+.ri-docket span{
+ justify-self:center;transform:rotate(-10deg);font:bold clamp(23px,2.3vw,41px)/1 var(--mono);
+ letter-spacing:.13em;border:4px double;padding:.22em .15em .22em .27em;
+ text-shadow:0 1px 1px #a7765047
+}
+.ri-page .ri-docket h3{margin:12px 0 0}
+.ri-page .decision-paper .ri-scope{color:#71391b;font:14px/1.45 var(--mono);margin:0 0 24px}
+.ri-page .decision-paper dt{letter-spacing:.04em}
+.ri-page .decision-paper dd{margin:4px 0 22px}
+.ri-page .decision-paper section{border-color:#bfad91}
+.ri-page .decision-paper section p:last-child{margin:0}
+.ri-page .decision-paper section h4{margin-top:0}
+@media(max-width:600px){
+ .ri-docket{grid-template-columns:1fr auto;gap:8px}
+ .ri-docket :is(svg,span){grid-area:1/1/2/3;justify-self:end}
+ .ri-docket svg{width:92px}
+ .ri-docket span{font-size:19px}
+ .ri-docket>div{grid-area:1/1/2/3}
+ .ri-docket small{display:block;padding-right:100px;min-height:80px}
+ .ri-docket :is(svg,span){align-self:start}
+ .ri-docket span{margin-top:25px}
+}
+@media(max-width:360px){
+ .ri-page .ri-docket small{font-size:12px;letter-spacing:.03em}
+}

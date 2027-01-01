@@ -49,6 +49,19 @@ function groups(data:Entry[], text:string) {
   return buckets;
 }
 
+// Highlight matches without injecting HTML or changing the displayed spelling.
+function ResultTitle({title,query}:{title:string;query:string}) {
+  const words=normalize(query).split(' ').filter(Boolean);
+  if(!words.length)return title;
+  return title.split(/([\p{L}\p{M}\p{N}]+)/u).map((part,i)=>{
+    const value=normalize(part);
+    const match=words.find(w=>value.includes(w));
+    if(!match)return part;
+    const at=value.indexOf(match);
+    return <span key={i}>{part.slice(0,at)}<mark>{part.slice(at,at+match.length)}</mark>{part.slice(at+match.length)}</span>;
+  });
+}
+
 export default function StudioSearch(){
   const path=usePathname();
   const modal=useRef<HTMLDialogElement>(null);
@@ -119,7 +132,7 @@ export default function StudioSearch(){
           {Array.from(matches,([room,rows],position)=><section key={room} id={'result-group-'+position}>
             <h3>{room} · {rows.length}</h3>
             {rows.slice(0,expanded[room]||3).map(r=><a key={r.href} href={r.href} onClick={()=>modal.current?.close()}>
-              <StudyMark href={r.href} image={r.image}/>{r.title}<small>{r.by}{r.href===path?' · This page':''}</small>
+              <StudyMark href={r.href} image={r.image}/><span><ResultTitle title={r.title} query={text}/></span><small>{r.by}{r.href===path?' · This page':''}</small>
             </a>)}
             {rows.length>3&&<button aria-expanded={!!expanded[room]} onClick={event=>{
               const section=event.currentTarget.closest('section');

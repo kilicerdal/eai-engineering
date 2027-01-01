@@ -784,9 +784,11 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
                     type="button"
                     disabled={loading}
                     onClick={() => {setConversations(previous=>{const current=previous.find(c=>c.id===conversation.id)!;return [{...current,updatedAt:Date.now()},...previous.filter(c=>c.id!==conversation.id)];});setActiveId(conversation.id);setResumeNotice(conversation.draft?.trim()?"Your unsent message is restored. Review it before choosing Send.":"");setOpenPanel(null);}}
-                    className="w-full truncate text-left text-sm text-slate-200"
+                    className="tutor-session-entry w-full text-left text-sm text-slate-200"
+                    title={conversation.title}
                   >
-                    {conversation.workspace?.pinned?"★ ":""}{conversation.title}
+                    {conversation.workspace?.pinned&&<span className="session-star" aria-label="Pinned" role="img">★</span>}
+                    <span className="session-name">{conversation.title}</span>
                   </button>
 
                   {conversation.workspace?.nextStep&&<p className="tutor-history-next">Next: {conversation.workspace.nextStep}</p>}
@@ -937,7 +939,7 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
             </div>
 
             {replyIndex!==null&&reply?.role==='assistant'&&<TutorReplyWorkbench key={`${activeId}-${replyIndex}-${replyToolVersion}`} index={replyIndex} question={selectedReply?.question||''} reply={reply.content} source={selectedReply?.source} workspace={workspace} patch={patchWorkspace} save={saveTakeaway} prepare={prepareTool} close={()=>setReplyIndex(null)} disabled={loading||!hydrated}/>}
-            {selectedText&&<aside className="tutor-selection" aria-label="Selected tutor passage"><label>Exact part to explain<textarea aria-label="Selected tutor text to explain" rows={3} maxLength={1000} value={selectedText} onChange={e=>setSelectedText(e.target.value)}/></label><button disabled={loading||!selectedText.trim()} onClick={()=>prepareTool(selectedExplanation(selectedText))}>Explain this selection</button><button onClick={()=>setSelectedText('')}>Dismiss selection</button></aside>}
+            {selectedText&&<aside className="tutor-selection" aria-label="Selected tutor passage"><label>Exact part to explain<span className="study-quote"><textarea aria-label="Selected tutor text to explain" rows={3} maxLength={1000} value={selectedText} onChange={e=>setSelectedText(e.target.value)}/></span></label><button disabled={loading||!selectedText.trim()} onClick={()=>prepareTool(selectedExplanation(selectedText))}>Explain this selection</button><button onClick={()=>setSelectedText('')}>Dismiss selection</button></aside>}
             {audio?.id===activeId&&<ReadingAudio context="tutor" key={audio.text} paragraphs={[{id:'explanation',text:audio.text}]} paragraph="explanation" onClose={()=>setAudio(null)}/>}
             {active?.messages.some(m=>m.role==='user')&&<TutorPauseHere key={active.id} session={active} patch={patchWorkspace} disabled={loading||!hydrated}/>}
             <div className="tutor-composer">{active&&<TutorRequestPreview payload={requestBody(active.draft||'')||{}}/>}

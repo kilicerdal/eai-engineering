@@ -1,3 +1,4 @@
+import './draft.css';
 import type {Metadata} from 'next';
 import {privatePageMetadata} from '@/lib/public-metadata';
 

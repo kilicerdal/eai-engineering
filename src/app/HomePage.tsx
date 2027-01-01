@@ -43,13 +43,19 @@ export default function Home() {
   <HomeHeader/>
   <section className="atlas-hero" aria-labelledby="hero-title">
    <div className="foundry-stage">
-    <Image src="/collection/foundry.webp" alt="Sculpted bronze eAI letters on a sunlit workbench" fill loading="eager" fetchPriority="high" sizes="(max-width: 760px) 148vw, 100vw" className="atlas-landscape" />
+    <picture>
+     <source media="(min-width: 1600px) and (min-aspect-ratio: 21/10)" srcSet="/atelier/workswide.webp" />
+     <Image src="/atelier/foundry.webp" alt="Sculpted bronze eAI letters on a sunlit workbench" fill loading="eager" fetchPriority="high" sizes="(max-width: 760px) 148vw, 100vw" className="atlas-landscape" />
+    </picture>
     <FoundryLight/>
    </div>
    <div className="atlas-hero-shade" aria-hidden="true"/><div className="engraved-rule" aria-hidden="true"/>
    <div className="atlas-hero-copy">
     <p className="foundry-kicker">Quality engineering &amp; AI reliability</p>
-    <h1 id="hero-title" tabIndex={-1}>Would you <br/><em>ship it?</em></h1>
+    <h1 id="hero-title" tabIndex={-1}>Would you <br/><em><span className="gilding">ship it</span><span className="engraved-question">?<svg aria-hidden="true" focusable="false" viewBox="0 0 49 84">
+      <path fill="currentColor" d="M12 57C14 42 34 33 36 16C37 8 35 4 28 4C22 4 17 8 16 13C20 20 14 25 9 22C2 17 12 1 30 1C45 1 49 10 46 21C42 36 19 42 15 57Z"/>
+      <circle cx="10" cy="73" r="6" fill="currentColor"/>
+     </svg></span></em></h1>
     <p className="home-purpose">Two tests passed. A new rebate rule applies to <strong>10,001 prices</strong>.</p>
     <div className="atlas-actions home-primary-actions">
      <Link className="atlas-button primary" href="/engineering/release-intelligence">Explore Release Intelligence <LinkProgress label="Release Intelligence"/><span aria-hidden="true">→</span></Link>
@@ -58,7 +64,7 @@ export default function Home() {
    </div>
    <Link href="#project-work" className="edition-scroll" aria-label="Inside the case · Release Intelligence"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M10 1v23m-8-8 8 8 8-8"/></svg>Inside the case</Link>
    <PriceRule/>
-   <CollectionArt title="The Foundry" src="/collection/foundry.webp" caption="Light across brushed bronze reveals the tool marks on three letters. An imagined precision workshop for eAI."/>
+   <CollectionArt title="The Foundry" src="/atelier/foundry.webp" caption="Light across brushed bronze reveals the tool marks on three letters. An imagined precision workshop for eAI."/>
   </section>
   <ReleaseFeature/>
   <FlagshipProjects />
@@ -109,10 +115,10 @@ export default function Home() {
 </QuietChapter>
   <div className="heritage-row heritage-row--reverse" id="atelier">
     <figure className="heritage-row-picture">
-     <Image src="/collection/desk.webp" alt="A brass lamp illuminates a drafting table overlooking the city at dusk." fill sizes="(max-width: 760px) 152vw, 78vw" />
+     <Image src="/atelier/nightdesk.webp" alt="A brass lamp illuminates a drawing and a bronze eAI model against the evening skyline." fill sizes="(max-width: 760px) 152vw, 78vw" />
      <span aria-hidden="true" className="after-hours-light"/>
      <span className="makers-mark" aria-hidden="true">eAI</span>
-     <CollectionArt title="After Hours" src="/collection/desk.webp" caption="The city recedes into dusk. A pool of lamplight brings the drawing on the desk into focus."/>
+     <CollectionArt title="After Hours" src="/atelier/nightdesk.webp" caption="A small bronze model of the foundry letters stands on the drafting table at dusk."/>
     </figure>
     <div className="heritage-row-content"><ContactDesk /></div>
   </div>

@@ -1,0 +1,45 @@
+/* Full articles share their baselines when arranged in three columns. */
+.field-journal .main-notes-grid {gap:0 clamp(18px,3vw,48px)}
+.field-journal .main-notes-grid article {
+  display:grid;
+  align-content:start;
+  row-gap:12px;
+  padding-top:24px;
+  border-top:2px solid #cea563;
+}
+@supports(grid-template-rows:subgrid) {
+  @media(min-width:861px) {
+    .field-journal .main-notes-grid {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+    .field-journal .main-notes-grid article {grid-row:span 10;grid-template-rows:subgrid}
+  }
+}
+.field-journal .main-notes-grid article :is(h3,p,h4) {margin:0}
+.field-journal .main-notes-grid h3 {font:400 clamp(24px,2.1vw,34px)/1.18 Newsreader,Georgia,serif;text-wrap:balance}
+.field-journal .main-notes-grid h4 {
+  border-top:1px solid #e4c58a40;
+  padding-top:16px;
+  font:500 .8rem/1.4 Plex,monospace;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:#f2ce8d;
+}
+.field-journal .main-notes-grid p {text-wrap:pretty}
+.field-journal .main-notes-grid a,.journal-postscripts a {display:inline-flex;align-items:center;min-height:44px;text-wrap:balance}
+.field-journal .journal-postscripts {
+  padding:clamp(24px,4vw,56px);
+  border-block:1px solid #ccb58663;
+  background:#0d2232;
+}
+.journal-postscripts h2 {font:400 clamp(29px,3vw,44px)/1.15 Newsreader,Georgia,serif;color:#f5eddb;text-align:center;text-wrap:balance}
+.journal-postscripts>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+.journal-postscripts article {display:flex;flex-direction:column;align-items:flex-start;padding:12px 9% 0}
+.journal-postscripts article+article {border-left:1px solid #ccb58673}
+.journal-postscripts h3 {font:400 1.45rem/1.2 Newsreader,Georgia,serif;color:#f5eddb;margin:0}
+.journal-postscripts a {margin-top:auto}
+@media(max-width:860px) {
+  .field-journal .main-notes-grid {grid-template-columns:1fr}
+  .journal-postscripts h2 {text-align:left}
+  .journal-postscripts>div {grid-template-columns:1fr}
+  .journal-postscripts article {padding:0}
+  .journal-postscripts article+article {border-left:0;border-top:1px solid #ccb58673;margin-top:16px;padding-top:24px}
+}

@@ -6,10 +6,10 @@ import "./collection-art.css";
 
 type Artwork = { title: string; src: string; caption: string };
 const plates: Record<string, string> = {
-  "/collection/foundry.webp": "01",
+  "/atelier/foundry.webp": "01",
   "/collection/optics.webp": "02",
   "/collection/stacks.webp": "03",
-  "/collection/desk.webp": "04",
+  "/atelier/nightdesk.webp": "04",
 };
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));

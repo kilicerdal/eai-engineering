@@ -7,6 +7,7 @@ import "./observatory.css";
 import "./studio-find.css";
 import "./finishes.css";
 import "./celestial.css";
+import "./arcade.css";
 import StudioSearch from "@/components/StudioSearch";
 import DailySessionReturn from "@/components/DailySessionReturn";
 import StudyCloudBridge from "@/components/StudyCloudBridge";
