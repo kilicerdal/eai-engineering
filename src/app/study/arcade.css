@@ -14,13 +14,13 @@
 }
 .horizon::after{
  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
- background:radial-gradient(ellipse 16% 9% at 75% 52%,#ffc98763,transparent 76%),
+ background:radial-gradient(ellipse 13% 7% at 76% 53%,#ffd39480,transparent 76%),
  radial-gradient(ellipse 28% 12% at 72% 56%,#949dc72e,transparent)
 }
 @media(min-width:1000px){
  .horizon img{object-position:69% 40%}
  .horizon svg{width:max(27vw,16rem);left:75%;top:38%}
- .studio-hero-shade{background:linear-gradient(90deg,#040c1aec,#081426bb 32%,transparent 64%),linear-gradient(0deg,#040d1e62,transparent 24%)}
+ .studio-hero-shade{background:linear-gradient(90deg,#040b16ee,#071426c4 30%,transparent 61%),linear-gradient(0deg,#06101e87,transparent 17%)}
  .horizon .celestial-light{background:radial-gradient(ellipse 10% 14% at 76% 55%,#ffb35f68,transparent)}
  .dai .studio-hero{min-height:clamp(600px,46.5vw,970px)}
 }
@@ -49,7 +49,7 @@
  display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:1fr auto;align-items:start;row-gap:0
 }
 .studio-start-choices a:before{
- grid-column:2;grid-row:1;text-shadow:0 1px #fff,0 -1px #50240942;
+ grid-column:2;grid-row:1;align-self:center;text-shadow:0 1px #fff,0 -1px #50240942;
  border-bottom:1px solid #b7844f47;box-shadow:0 1px #ffffff8a
 }
 .studio-start-choices :is(strong,span){grid-column:1/-1;overflow-wrap:anywhere}

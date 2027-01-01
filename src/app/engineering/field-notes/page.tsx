@@ -15,12 +15,12 @@ export default function Page(){return <main className="threshold field-journal">
         <div>
           <article>
             <h3>The missing assertion</h3>
-            <p>A passing test can still miss a customer promise. In the rebate experiment, a third test printed the wrong amount without failing. One assertion exposed the error.</p>
+            <p>The third test printed the wrong rebate and still passed. One assertion changed the outcome by checking the amount the customer should receive.</p>
             <Link href="/engineering/release-intelligence#penny">Inspect the assertion →</Link>
           </article>
           <article>
             <h3>The missed warning</h3>
-            <p>When WebKit missed a warning, I held publication. Reproducing a lost edit gave me a fix while leaving the original timeout open to investigation.</p>
+            <p>I held publication when WebKit missed a warning. I reproduced a lost edit and found a fix. The cause of the original timeout remained open.</p>
             <Link href="/engineering/release-intelligence#review">Follow the release investigation →</Link>
           </article>
         </div>

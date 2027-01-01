@@ -72,7 +72,7 @@ export default function ClaimTwicePage() {
             <p className="failure-kicker">THE 60-SECOND BRIEF</p>
             <h2 id="claim-brief-heading">An unacknowledged message can return.</h2>
             <p>
-              The database commits the claim before the worker acknowledges the message. On redelivery the worker checks the bucket and object key. If the content matches, the API returns the original claim. If it changed, the API rejects it.
+              The database commits the claim before the worker acknowledges the message. If the same message returns, the worker checks the bucket and object key. Matching content returns the original claim. Changed content produces a conflict and leaves the original record intact.
             </p>
             <dl className="claim-summary">
               <div>

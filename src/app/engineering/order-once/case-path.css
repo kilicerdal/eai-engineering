@@ -5,11 +5,11 @@ main:has(>.case-path)>:is(.project-mast,.studio-page-header,.project-mast+.failu
 }
 main:has(>.case-path)>.project-cover{--gutter:var(--case-edge)}
 main:has(>.case-path) .project-end>:is(nav,.project-finding){padding-inline:var(--case-edge)}
-.case-path{padding-block:12px;margin:auto;display:flex;list-style:none;border-bottom:1px solid #fff2}
+.case-path{padding-block:10px;margin:auto;display:flex;background:linear-gradient(#112029,#080f15);list-style:none;border-bottom:1px solid #fff2}
 .case-path li{flex:1;position:relative}
-.case-path li+li:before{content:"";position:absolute;width:48%;left:-24%;top:15px;border-top:1px solid;opacity:.4}
-.case-path li+li:after{content:"";position:absolute;top:12px;left:calc(24% - 7px);width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
-.case-path li a{display:grid;justify-items:center;gap:8px;color:inherit;font:clamp(14px,1.2vw,17px)/1.4 Georgia,serif;text-align:center;padding:4px;text-underline-offset:4px}
+.case-path li+li:before{content:"";position:absolute;width:48%;left:-24%;top:24px;border-top:1px solid;opacity:.4}
+.case-path li+li:after{content:"";position:absolute;top:21px;left:calc(24% - 7px);width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+.case-path li a{display:grid;justify-items:center;gap:4px;color:inherit;font:clamp(14px,1.2vw,17px)/1.4 Georgia,serif;text-align:center;padding:4px;text-underline-offset:4px}
 .case-path a:hover{color:white;text-decoration:underline}
 .case-path a:focus-visible{outline:2px solid}
 .case-receipt-wrap .case-takeaway{max-width:42em;font:clamp(21px,2vw,30px)/1.35 Georgia,serif;color:#f4eadd;text-wrap:pretty}
@@ -20,4 +20,46 @@ main:has(>.case-path) .project-end>:is(nav,.project-finding){padding-inline:var(
  .failure-story .failure-table-scroll tr>*,.settlement-story .v41-comparison tr>:is(th,td){padding-inline:2px;font-size:13px}
  .failure-table-scroll tr>*+*{box-shadow:inset 1px 0 #fff2}
  .settlement-story .v41-comparison tr>th:first-child{white-space:normal}
+}
+
+.case-path svg{
+ width:40px;height:40px;padding:7px;border-radius:50%;
+ border:1px solid color-mix(in srgb,currentColor 40%,transparent);
+ background:radial-gradient(at 38% 30%,#32454a,#09141d 76%);
+ box-shadow:inset 0 1px #eef4dc4d,0 2px 5px #020709
+}
+.case-path a:is(:hover,:focus-visible) svg{border-color:currentColor}
+main:has(>.case-path) .project-cover:before{
+ background:linear-gradient(90deg,#030912f5,#030912c7 38%,transparent 67%),linear-gradient(transparent 72%,#0610198c)
+}
+main:has(>.case-path) .project-cover small svg{filter:drop-shadow(0 0 8px currentColor)}
+main:has(>.case-path) .cover-type a span{margin-left:.35em}
+main:has(>.case-path) .edition-art>button{background:#04101eeb;color:#ffebc7}
+main:has(>.case-path) #cover-study p{border-top:1px solid #c7ab7755;text-wrap:pretty}
+main:has(>.case-path) #cover-study strong{color:var(--accent);font:italic 21px Georgia,serif}
+@media(max-width:850px){
+ main:has(>.case-path) .cover-type{
+  padding-block:20px;background:radial-gradient(ellipse at 12% 0,color-mix(in srgb,var(--accent) 10%,transparent),transparent 75%)
+ }
+ main:has(>.case-path) .project-cover>img{border-bottom:1px solid #dbb77866}
+}
+
+/* Keep fine lines and small labels legible in the phone layouts. */
+main:has(>.case-path) .study-plate{
+ outline:1px solid color-mix(in srgb,currentColor 32%,transparent);
+ box-shadow:0 5px 16px #0004
+}
+@media(max-width:540px){
+ main:has(>.case-path) .study-plate{
+  width:calc(100% + 24px);max-width:none;margin:20px -12px;
+  font-size:clamp(24px,32px - 1vw,28px);font-weight:500
+ }
+ .study-plate>g{stroke-width:2}
+ .study-plate text[x="521"]{translate:-10px}
+ .study-plate text[y="185"]{translate:0 5px}
+ .study-switch button{min-width:6em}
+ .case-path li a{font-size:clamp(14px,4vw,17px);text-wrap:balance}
+ .case-path svg{width:44px;height:44px}
+ .case-path li+li:before{width:40%;left:-20%;top:26px}
+ .case-path li+li:after{top:23px;left:calc(20% - 7px)}
 }

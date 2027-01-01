@@ -12,8 +12,9 @@ export default function SamplePage() {
       <p className="studio-eyebrow">FIVE-MINUTE SAMPLE LESSON</p>
       <h1 className="my-4 font-serif text-4xl">Keep an equation <em>balanced.</em></h1>
       <p>Solve two problems. Use a hint if you get stuck, then compare your results. This sample stays in this tab for the session.</p>
-      <SampleLesson/>
-      <Link href="/study?from=algebra-sample#ai-assistant" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Discuss this sample with your AI Tutor&nbsp;→</Link>
+      <SampleLesson>
+        <Link href="/study?from=algebra-sample#ai-assistant" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Discuss this sample with your AI Tutor&nbsp;→</Link>
+      </SampleLesson>
     </section>
   </main>;
 }

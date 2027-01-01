@@ -434,7 +434,11 @@ test('the ruler, optics, receipt and price map preserve the selected price throu
   await page.goto('/');
   const ruler=page.getByRole('group',{name:'Inspect three consecutive prices'});
   for(const price of ['$1.04','$1.06','$1.05']){
-    await ruler.getByRole('button',{name:price}).click();
+    const control=ruler.getByRole('button',{name:price});
+    await expect(control).toHaveAccessibleDescription(price==='$1.05'
+      ? 'The original tests skipped this price.'
+      : 'The original test passed at this price.');
+    await control.click();
     await expect(ruler.locator('output')).toHaveText(price==='$1.05'?'Missing test':'Passing test');
   }
   const bench=page.locator('#rebate-bench');

@@ -120,7 +120,7 @@ export default function StudyPractice() {
               <div><dt>Correct on first attempt</dt><dd>{hydrated ? summary.firstTryCorrect : '–'}</dd></div>
               <div><dt>First attempt correct without hints</dt><dd>{hydrated ? summary.independentCorrect : '–'}</dd></div>
             </dl>
-            <p>These counts reflect practice in this browser. They don’t establish mastery.</p>
+            <p>Only first attempts in this browser count here. Use them to choose what to revisit.</p>
           </aside>
         </div>
         <StudyLearningPlan track={track} attempts={attempts} ready={hydrated} onPractice={practiceInWorkspace} />

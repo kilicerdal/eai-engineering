@@ -1,32 +1,46 @@
 /* Ornament stays separate from the collection records and reproductions. */
 @media screen {
- .art-room:not(.art-focused) .art-collection-heading {
-   min-height:clamp(110px,13vw,190px);
-   padding:1rem clamp(16px,3vw,44px);
-   background:linear-gradient(90deg,#091310ed,transparent 66%),url(/atelier/gallery.webp) center 51% / cover #263831;
-   align-items:center;flex-wrap:wrap;gap:6px
+ /* The gallery shares the width of the scene above and the text edge of the works below. */
+ .art-room .art-collection {
+   --aisle:max(20px,5vw,50vw - 680px);
+   max-width:none;padding-inline:var(--aisle)
  }
- .art-room .art-collection-heading h2 {color:#fff6dd;text-shadow:0 2px 6px #000}
+ html:not([data-artwork-visibility=quiet]) .art-room:not(.art-focused) .art-collection-heading {
+   margin-inline:calc(-1 * var(--aisle));
+   min-height:clamp(128px,15vw,255px);
+   padding:1rem var(--aisle);
+   background:linear-gradient(90deg,#091310ed,transparent 69%),linear-gradient(#081819ab,transparent 49%,#10171380),url(/atelier/gallery.webp) center 51% / cover #263831;
+   border-block:1px solid #bda377;align-items:center;flex-wrap:wrap;gap:6px
+ }
+ .art-room .art-collection-heading h2 {color:#fff6dd;font-size:clamp(32px,3.85vw,64px);text-shadow:0 2px 6px #000}
  .art-room .art-collection-heading .art-gallery-entry {color:#ffedc1;background:#12231eec;padding:10px 14px}
  .art-room .art-collection .art-grid {
-   padding-block:20px;
+   padding-top:0;padding-bottom:16px;
    background:linear-gradient(90deg,#614d2917,transparent 2% 98%,#614d2917);
-   box-shadow:inset 0 22px 30px -33px #39271480
+
  }
  .art-room .art-artist-header {
-   background:linear-gradient(111deg,#faf7ed 63%,#e6deca 63.1%,#f1ead9);
+   background:radial-gradient(ellipse at 72% 0,#fff9e3,transparent 54%),linear-gradient(110deg,#faf7ed 57%,#d1c09d 57.1%,#f1ead9);
+   padding:clamp(32px,4vw,70px) max(8vw,50vw - 625px);
    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4vw;
    border-block:1px solid #94795254
  }
  .art-artist-header figure {position:relative;isolation:isolate}
- .art-artist-header figure>img {background:#ddd5c5;padding:.7rem;box-shadow:0 2px 12px #49372829}
+ .art-artist-header figure:has(>img){justify-self:center;max-width:100%}
+ .art-artist-header figure>img {
+   width:auto;max-width:100%;max-height:clamp(395px,35vw,540px);
+   background:#f7edd8;padding:clamp(10px,1.2vw,20px);border:6px double #4a4331;
+   box-shadow:var(--frame),14px 18px 32px -8px #321e1066
+ }
+ .art-artist-header figure>img+figcaption{width:0;min-width:100%;margin-top:20px;line-height:1.55;text-wrap:pretty;color:#414940}
+ .art-artist-header figcaption a{text-decoration:underline}
  .art-room .art-artist-header .artist-monogram {
-   position:absolute;top:8%;left:-1.5rem;display:grid;place-items:center;border:4px double #c89b5e;
+   position:absolute;top:8%;left:-2.45rem;display:grid;place-items:center;border:4px double #c89b5e;
    border-radius:50%;background:#27362d;color:#ffe2a7;box-shadow:0 3px 9px #11080733;
    font:italic 24px/1 Georgia,serif;letter-spacing:-.08em;width:58px;aspect-ratio:1
  }
- .art-room .art-artist-header h1 {margin:.3em 0;font-size:clamp(44px,5.85vw,94px);letter-spacing:-.05em;line-height:1.03}
- .art-room .art-artist-header h1 span {display:block;font-size:.48em;line-height:1.16;color:#80512b;letter-spacing:0;font-style:italic}
+ .art-room .art-artist-header h1 {margin:.3em 0;font-size:clamp(44px,5.85vw,94px);letter-spacing:-.042em;line-height:1.02}
+ .art-room .art-artist-header h1 span {display:block;font-size:.58em;line-height:1.18;color:#80512b;letter-spacing:0;font-style:italic}
  .art-room .era-front {position:relative;isolation:isolate;overflow:hidden;background:#e9e0cd;border-bottom:1px solid #7a5e3055}
  .art-room .era-front h1 {max-width:17ch}
  .era-facade {position:absolute;bottom:0;right:0;width:57%;color:#714c23;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000b)}
@@ -56,9 +70,10 @@
    width:clamp(64px,17vw,135px);aspect-ratio:1;background:url(/atelier/charcoal.svg) center/contain no-repeat
  }
  @media(max-width:820px){
-  .art-room .art-artist-header {grid-template-columns:1fr;padding:24px}
+  .art-room .art-artist-header {grid-template-columns:minmax(0,1fr);padding:24px;gap:30px}
+  .art-artist-header figure>img {max-height:min(98vw,430px)}
   .art-room .art-artist-header h1 {font-size:clamp(32px,11vw,64px)}
-  .art-room .art-artist-header .artist-monogram{left:-.5rem}
+  .art-room .art-artist-header .artist-monogram{left:-.9rem;top:-.85rem}
   .art-room .era-front {padding-bottom:29vw}
   .era-facade{width:86%}
   .art-room.art-picasso .art-picasso-intro {padding-right:0;background-position:right top 36px;background-size:30%}

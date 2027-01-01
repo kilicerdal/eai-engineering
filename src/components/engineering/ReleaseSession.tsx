@@ -71,8 +71,11 @@ export function Verdicts() {
 export function PriceRule(){
  const [price,setPrice]=useState(105);
  return <div className="brass-scale" role="group" aria-label="Inspect three consecutive prices">
-   <output>{price===105?'Missing test':'Passing test'}</output>
+   <output data-gap={price===105} aria-live="polite">{price===105?'Missing test':'Passing test'}</output>
+   <span hidden id="foundry-missing">The original tests skipped this price.</span>
+   <span hidden id="foundry-passed">The original test passed at this price.</span>
    <div>{[104,105,106].map(n=><button key={n} aria-pressed={n===price}
+     aria-describedby={n===105?"foundry-missing":"foundry-passed"}
      onClick={()=>setPrice(n)} type="button">${(n/100).toFixed(2)}</button>)}</div>
  </div>;
 }

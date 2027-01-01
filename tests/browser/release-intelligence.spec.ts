@@ -331,6 +331,23 @@ test("wide screens keep the chapter index in view and phones combine it with rea
   await expect(page.locator("#ai")).toBeInViewport();
 });
 
+test("chapter shortcuts reach the requested evidence below the sticky bar", async ({page}) => {
+  await page.setViewportSize({width:844,height:390});
+  const bar = page.locator(".chapter-bar");
+  await page.goto(path + "#evidence");
+  await expect(bar.locator("progress")).toHaveAttribute("value","8");
+  await bar.locator("summary").click();
+  await bar.getByRole("link", {name:/Verification scope/}).press("Enter");
+  await expect(bar.locator("details")).toHaveJSProperty("open", false);
+  const target = page.locator("#verification-scope");
+  await expect(target).toBeFocused();
+  await expect(target).toBeInViewport({ratio:1});
+  await expect.poll(() => target.evaluate(el => {
+    const bottom = document.querySelector(".chapter-bar")!.getBoundingClientRect().bottom;
+    return el.getBoundingClientRect().top - bottom;
+  })).toBeGreaterThanOrEqual(16);
+});
+
 test("chapter navigation handles deep links, reverse travel and the last chapter", async ({page}) => {
   await page.goto(path + "#penny");
   const bar = page.locator(".chapter-bar");

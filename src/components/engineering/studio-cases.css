@@ -1,0 +1,20 @@
+.studio-page .project-cover[data-plate=studio] .cover-type{
+ background:radial-gradient(ellipse at 20% 110%,#29403b,transparent 70%)
+}
+.studio-page .project-cover[data-plate=studio] .cover-type a span{margin-left:.35em}
+.studio-page .studio-case{--case-tone:#f6ca89;border-top:2px solid var(--case-tone)}
+.studio-page .studio-case+.studio-case{--case-tone:#afdfc1}
+.studio-page .studio-full .studio-case-top{font-size:13px;line-height:1.35;letter-spacing:.1em;color:var(--case-tone);align-items:center;gap:8px;flex-wrap:nowrap}
+.studio-page .studio-case-top span:first-child{display:flex;gap:9px;align-items:center;white-space:nowrap}
+.studio-page .studio-case-top .stage-symbol{width:30px;height:30px}
+.studio-page .studio-case-top span:last-child{text-align:right;text-wrap:balance}
+.studio-page .studio-case p{text-wrap:pretty}
+.studio-page .studio-case .studio-outcome{color:var(--case-tone)}
+.studio-page .studio-case h3 a:hover{color:var(--case-tone)}
+.studio-page .retry-comparison .retry-pair>div{background:radial-gradient(ellipse at 30% 20%,#214341,#091721)}
+@media(max-width:480px){
+ .studio-page .studio-full .retry-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .studio-page .studio-full .retry-choices button:last-child{grid-column:auto;width:100%}
+ .studio-page .studio-full .retry-choices button{padding-inline:3px;font-size:14px}
+ .studio-page .studio-full .studio-case{padding:18px}
+}

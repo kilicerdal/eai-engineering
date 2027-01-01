@@ -168,29 +168,40 @@ main.edition{
 .foundry-light .specular,.window-beams,.brass-dust{opacity:0}
 .edition .atlas-hero-copy h1{font-kerning:normal;font-optical-sizing:auto;letter-spacing:-.055em}
 #hero-title em{padding-right:.08em;letter-spacing:-.045em}
-.edition .foundry-stage:after,.after-hours-light{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 86%,#ffb45621,transparent 29%)}
-.after-hours-light{background:radial-gradient(ellipse 34% 33% at 73% 65%,#f6aa5d5c,transparent 86%),linear-gradient(118deg,transparent 45%,#ffb56017 61%,transparent 78%);mix-blend-mode:screen}
+.edition .foundry-stage:after,.after-hours-light{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 23% 6% at 68% 82%,#ffc0742b,transparent),
+ radial-gradient(ellipse 23% 32% at 83% 16%,#8adaff22,transparent)
+}
+.after-hours-light{background:radial-gradient(ellipse 23% 25% at 71% 63%,#ffc77369,transparent 83%),radial-gradient(ellipse 36% 10% at 56% 78%,#ffcd8e44,transparent 82%),linear-gradient(118deg,transparent 45%,#ffb56017 61%,transparent 78%);mix-blend-mode:screen}
 #atlas-nav:not(.is-open) a{position:relative}
 #atlas-nav:not(.is-open) a:after{content:"";position:absolute;inset:auto 0 3px;height:3px;background:linear-gradient(90deg,transparent,#f7be68 29%,#fff3ce 54%,#f7be68 65%,transparent) center/100% 1px no-repeat,radial-gradient(circle 2px,#f9da9f,transparent);scale:0 1}
 #atlas-nav:not(.is-open) a:is(:hover,:focus-visible,[aria-current]):after{scale:1}
 .brass-scale{
- display:grid;justify-items:center;position:absolute;bottom:10px;left:50%;translate:-50%;font:13px/1 var(--mono);
- color:#ffdfb3;background:radial-gradient(ellipse at bottom,#261406bf,transparent 74%)
+ display:grid;justify-items:center;position:absolute;bottom:10px;left:50%;translate:-50%;font:clamp(14px,1.04vw,19px)/1 var(--mono);
+ color:#ffdfb3;background:radial-gradient(ellipse at top,#583b20,#201711 53%,#101010);
+ border:1px solid #af8b60;box-shadow:inset 0 2px 0 #ffe8bd52,inset 0 0 0 3px #170f08,0 5px 14px #100c09ad
 }
-.brass-scale output{color:#fff2cf;text-transform:uppercase;letter-spacing:.14em;font-size:11px;text-shadow:0 1px 3px black;background:#100b08ac;padding:4px 8px}
-.brass-scale button{position:relative;min-width:74px;min-height:44px;color:inherit;background:linear-gradient(transparent,#120d09e6 44%,#130e09bc 72%,transparent)}
-.brass-scale button[aria-pressed=true]{color:#fff7d9;text-shadow:0 0 8px #ffc971}
-.brass-scale button:after{content:"";position:absolute;bottom:0;left:50%;height:8px;border-left:1px solid currentColor}
-.brass-scale button[aria-pressed=true]:after{width:7px;height:7px;translate:-50%;rotate:45deg;background:#fff2ce;box-shadow:0 0 8px #feaf56}
+.brass-scale output{color:#c6f7dd;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(11px,.78vw,14px);padding:8px 0 4px;display:flex;align-items:center;gap:9px}
+.brass-scale output[data-gap=true]{color:#ffda97}
+.brass-scale output:before,.brass-scale output:after{content:"";height:1px;width:1.8em;background:currentColor;opacity:.45}
+.brass-scale>div{display:flex;align-items:center;padding:0 3px 3px}
+.brass-scale button+button{border-left:1px solid #c3a37f42}
+.brass-scale button:is(:hover,:focus-visible){background:#624421;color:#fff6eb}
+.brass-scale button:focus-visible{outline:2px solid #ffebb8;outline-offset:-3px}
+.brass-scale button{position:relative;min-width:clamp(74px,5.8vw,108px);min-height:44px;color:inherit;cursor:pointer;background:transparent}
+.brass-scale button[aria-pressed=true]{color:#fff7d9;text-shadow:0 0 8px #ffc971;background:radial-gradient(ellipse at 50% 105%,#8f5927,#533719 71%,#352613);box-shadow:inset 0 1px #dfbf84,inset 0 -1px #eeb96880}
+.brass-scale button:after{content:"";position:absolute;bottom:0;left:50%;height:5px;border-left:1px solid currentColor}
+.brass-scale button[aria-pressed=true]:after{width:7px;height:7px;translate:-50% 50%;rotate:45deg;background:#fff2ce;box-shadow:0 0 8px #feaf56}
 .makers-mark{position:absolute;inset:auto auto 6% 9%;color:#271207cc;text-shadow:0 1px #ffd99888,0 -1px #140705;transform:skewX(-23deg) scaleY(.68);font:600 clamp(28px,3vw,58px) var(--serif);letter-spacing:-.05em;pointer-events:none}
 html[data-artwork-visibility=quiet] :is(.after-hours-light,.makers-mark,.brass-scale,.coin-edge){display:none}
 .edition .atlas-hero{background:linear-gradient(#03070c 88%,#382314)}
 .edition .atlas-hero-shade{box-shadow:inset 0 -65px 62px -48px #2c160c}
 @media(max-width:760px){
- .brass-scale{bottom:6px;background:linear-gradient(#19120ee8,#100c09f5);box-shadow:inset 0 1px #d69a5b76,0 0 17px #1a0f09a6}
- .brass-scale output{padding-block:5px 0;background:none}
- .brass-scale button{min-width:clamp(50px,16vw,76px)}
- .edition .atlas-hero{background:radial-gradient(ellipse at top right,#362415,transparent 45%),linear-gradient(#04080d 80%,#36200e)}
+ .brass-scale{bottom:9px}
+ .brass-scale output{padding-block:6px 3px;background:none}
+ .brass-scale button{min-width:clamp(55px,17.2vw,76px)}
+ .edition .atlas-hero{background:radial-gradient(ellipse at top right,#53311d,transparent 48%),linear-gradient(#07111a 30%,#060c11 65%,#302015)}
  .edition .atlas-hero .foundry-stage{height:clamp(239px,74vw,438px);--origin:100%;mask-image:linear-gradient(transparent,#000 20%,#000 78%,#0003)}
  .edition .atlas-hero .foundry-stage img{object-position:var(--origin) center}
  .edition .atlas-hero .atlas-hero-copy{padding-bottom:0}
@@ -217,13 +228,13 @@ html[data-artwork-visibility=quiet] :is(.after-hours-light,.foundry-stage:after)
 
 /* The closer casting and its wide architectural view use different perspectives. */
 .edition .atlas-hero .foundry-kicker{
- width:fit-content;line-height:1.65;letter-spacing:.11em;padding:.33em 1em;
- border:1px solid #a67d49;color:#ffe0a8;border-radius:2px;
- background:var(--brush),linear-gradient(168deg,#513820,#1d1918 62%,#382b22);
- box-shadow:inset 0 0 0 2px #15120d,inset 0 0 0 3px #926c4059,0 3px 8px #0006;
- text-shadow:0 1px #000
+ display:flex;align-items:center;gap:1em;line-height:1.55;letter-spacing:.13em;
+ color:#ffe0a8;text-shadow:0 2px 5px #020609
 }
-.edition .atlas-hero .foundry-kicker:before{display:none}
+.edition .atlas-hero .foundry-kicker:before{
+ content:"";width:clamp(26px,2.8vw,56px);height:8px;display:inline-block;flex:none;margin:0;
+ background:radial-gradient(circle at 90% center,#ffdfa0 2px,transparent 3px),linear-gradient(90deg,#c88842,transparent) center/100% 1px no-repeat
+}
 .engraved-question{position:relative;white-space:nowrap;color:transparent;background:#0000}
 .engraved-question svg{position:absolute;inset:auto auto .21em 0;width:.39em;color:#f5be7a}
 @media(forced-colors:active),print{
@@ -243,6 +254,109 @@ html[data-artwork-visibility=quiet] :is(.after-hours-light,.foundry-stage:after)
  .edition .atlas-hero .foundry-kicker{padding-block:.18em;line-height:1.5;margin-block:0 8px}
 }
 @media(max-width:360px){
- .edition .atlas-hero .foundry-kicker{font-size:10px;letter-spacing:.04em;padding-inline:.7em}
+ .edition .atlas-hero .foundry-kicker{font-size:10px;letter-spacing:.04em;padding-inline:0}
  .edition .atlas-hero .foundry-stage{margin-top:-10px}
+}
+
+/* Let the polished type read against the shaded side of the workshop. */
+.edition #hero-title{filter:drop-shadow(0 3px 8px #04080b4f)}
+.edition .home-purpose{text-shadow:0 1px 4px #04080b}
+.edition .home-purpose strong{font-variant-numeric:tabular-nums}
+.edition .home-primary-actions a+a{color:#fff7e7;text-decoration-color:#f5d293a6}
+.edition .home-primary-actions .primary{gap:1em;justify-content:space-between}
+.edition .home-primary-actions .primary:hover{filter:brightness(1.06)}
+.edition .atlas-hero .edition-scroll:hover{color:#fff7dc}
+.edition .atlas-hero .edition-art button{min-height:44px}
+.edition .atlas-hero .edition-art button:focus-visible{outline:2px solid #ffdfa5;outline-offset:2px}
+@media(max-width:760px) and (orientation:portrait){
+ .edition .atlas-hero .home-primary-actions{column-gap:15px}
+ .edition .atlas-hero .home-primary-actions a+a{padding-inline:0}
+ .edition .atlas-hero .foundry-kicker{font-size:clamp(10px,2.9vw,14px)}
+ .edition .atlas-hero .foundry-kicker:before{width:24px}
+ .edition .atlas-hero .home-purpose{max-width:32ch;line-height:1.43}
+ .edition .atlas-hero .foundry-stage{margin-top:-8px;mask-image:linear-gradient(transparent,#000 17%,#000 80%,#0006)}
+}
+@media(max-width:360px){
+ .brass-scale button{font-size:13px}
+ .edition .atlas-hero .home-primary-actions{column-gap:10px}
+ main.edition .atlas-hero .home-primary-actions a{font-size:13px}
+ .edition .home-primary-actions .primary{gap:6px}
+}
+@media(min-width:761px){
+ .edition .atlas-hero-copy h1{letter-spacing:-.059em}
+ .edition .atlas-hero .home-primary-actions{align-items:center}
+ .brass-scale output{padding-bottom:6px}
+ .edition .atlas-hero .home-purpose{max-width:31ch}
+}
+@media (prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) :is(.home-primary-actions a.primary>span:last-child,.contact-desk-topics a>span:last-child){transition:transform .2s ease-out}
+ html:not([data-decorative-motion=reduced]) .home-primary-actions a.primary:hover>span:last-child{transform:translateX(3px)}
+ html:not([data-decorative-motion=reduced]) .contact-desk-topics a:hover>span:last-child{transform:translate(2px,-2px)}
+ html:not([data-decorative-motion=reduced]) .brass-scale button:after{transition:box-shadow .3s}
+}
+.edition .atlas-dai-copy .main-learning-links a{min-height:48px;text-wrap:balance}
+.edition .main-learning-links a:is(:hover,:focus-visible){background:#bc80381a}
+.edition .atlas-dai-copy>p:not(.atlas-eyebrow){max-width:43ch;text-wrap:pretty}
+.edition .atlas-dai-copy .main-discovery summary{line-height:1.45;padding-block:14px}
+.edition .atlas-dai-copy .main-learning-links a:last-child{color:#663519;font-weight:600}
+.edition #contact .contact-desk-topics h3{letter-spacing:-.022em}
+.edition #contact .contact-desk-topics a p{max-width:46ch;text-wrap:pretty;line-height:1.54}
+.edition #contact .contact-desk-topics a:is(:hover,:focus-visible){background:linear-gradient(90deg,#ffc78012,transparent)}
+.edition #contact .contact-desk-email a{font-variant-ligatures:none}
+.edition .atlas-footer nav a{text-underline-offset:5px}
+.edition .atlas-footer nav a:is(:hover,:focus-visible){color:#ffe1b0;text-decoration:underline}
+.edition .atlas-footer .companion-main>*{min-height:44px;align-content:center}
+.edition #recorded-replay .main-small{max-width:52ch;text-wrap:pretty;color:#c0d7d9}
+.edition #recorded-replay .retry-table{font-variant-numeric:tabular-nums}
+.edition #recorded-replay .retry-table td[data-unchecked]{font-style:italic}
+.edition #recorded-replay .retry-table tbody+tbody tr:first-child{border-top:2px solid #b49462}
+.edition #recorded-replay summary{min-height:46px}
+.edition #recorded-replay pre{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Carry the bronze bench edge into the ivory paper of the case. */
+.edition #project-work{border-image:linear-gradient(90deg,#6e4b2e,#d7aa61 35%,#fff1c5 50%,#b88348 66%,#694827) 1;border-top-width:3px;border-top-style:solid}
+.edition #project-work .rebate-question>.edition-label{
+ display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.11em
+}
+.edition #project-work .rebate-question>.edition-label:after{
+ content:"";flex:1;height:7px;background:linear-gradient(90deg,#965e2c,transparent) center/100% 1px no-repeat,repeating-linear-gradient(90deg,#95572880 0 1px,transparent 1px 8px);mask-image:linear-gradient(90deg,#000,transparent)
+}
+.edition #project-work .rebate-question>a{color:#5b3019;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:#ae753d}
+.edition #project-work .rebate-question>a:is(:focus-visible,:hover){text-decoration-color:currentColor}
+.edition .brass-scale output[data-gap=false]{text-shadow:0 0 9px #72e8c26b}
+@media(max-width:760px){
+ .edition #project-work .rebate-question{padding-block:20px 8px}
+ .edition #project-work .rebate-question h2{margin-block:12px}
+ .edition #project-work .rebate-question p:not(.edition-label){line-height:1.42}
+ .edition #project-work .sweep{padding-block:10px 15px;row-gap:7px}
+ .edition #rebate-bench{row-gap:19px;padding-block:18px}
+ #rebate-bench .bench-lenses{margin-bottom:10px}
+ #rebate-bench .slip{margin-block:11px 8px;padding-block:11px 17px}
+ #rebate-bench .price-proof{margin-block:8px;padding-block:7px}
+ #rebate-bench .price-field{padding-top:14px}
+ #rebate-bench .price-comparison [role=status]{min-height:2.9em}
+ .edition .coin-edge{height:42px}
+ .edition #engineering .home-professional-intro{padding-block:23px}
+ .edition #engineering .main-wrap:not(:has(#project-index:checked)) .main-project-copy{padding-block:12px;row-gap:8px}
+ .edition #engineering .main-project-story summary{min-height:46px;padding-block:9px}
+ .edition #engineering .main-project .project-result p{line-height:1.45}
+ .edition #learning .atlas-dai-copy{padding-block:18px}
+ .edition #learning .main-learning-links{margin-block:8px}
+ .edition #learning .main-learning-links a{min-height:45px}
+ .edition #learning .atlas-button{margin-top:12px}
+ .edition #atelier .heritage-row-content{padding-block:18px}
+ #atelier #contact .contact-desk-email{margin-block:12px;padding-block:10px}
+ #atelier #contact .contact-desk-topics a{padding-block:7px}
+ .edition #engineering .main-wrap:not(:has(#project-index:checked)) .case-title{padding-block:clamp(84px,22vw,140px) 10px}
+ .edition #engineering .main-project .case-title h3{margin-top:8px}
+ .edition #engineering .home-professional-intro .atlas-eyebrow,.edition #learning .atlas-eyebrow{margin-bottom:8px}
+ .edition .quiet-chapter>summary{padding-block:14px;gap:6px}
+ .edition #engineering .main-link-row{padding-block:8px}
+ .edition #learning .main-discovery{margin-top:12px}
+ .edition #checkout-replay .heritage-row-content{padding-block:16px}
+ .edition #checkout-replay .heritage-row-picture{height:clamp(214px,60vw,350px);min-height:0}
+ .edition #project-work .price-detail{margin-top:10px}
+ .edition #project-work .bench-explanation{min-height:2em}
+ .edition #project-work .slip+p{margin-block:9px 5px}
+ .edition .atlas-footer nav>span{margin-block:0}
 }

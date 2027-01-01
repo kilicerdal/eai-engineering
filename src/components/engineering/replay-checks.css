@@ -1,15 +1,16 @@
-#recorded-replay .retry-table tbody + tbody tr:first-child th {
-  position: relative;
-  padding-top: .9em;
+#recorded-replay .main-replay-panel { scroll-margin-top: 76px }
+#recorded-replay .retry-guide { font: 14px/1.45 var(--ui); color: #c4e7df; margin: 0 0 12px }
+#recorded-replay .retry-table caption {
+  margin: 16px 0 0; padding-block: 10px;
+  border-top: 4px double #c9a671; text-align: left;
+  font: 500 14px/1.5 var(--mono); color: #ffe2ac
 }
-#recorded-replay .retry-table tbody + tbody tr:first-child td { padding-top: .9em; }
-#recorded-replay .retry-table tbody + tbody tr:first-child th::before {
-  content: "";
-  position: absolute;
-  inset: -2px auto auto 0;
-  width: 3.5rem;
-  border-top: 4px double #dfbd80;
+#recorded-replay .retry-table [scope=rowgroup] {
+  color: #ecd3a5; padding-block: .7em;
+  border-top: 1px solid #ae9067; text-align: left;
+  background: #e6b86909
 }
+#recorded-replay .retry-table tr:first-child.meter-row td { font-size: clamp(19px,5.5cqi,26px); color: #b7cacc }
 #recorded-replay .retry-table td[data-unchecked] {
   background: repeating-linear-gradient(135deg,#a6c2cb14 0 1px,transparent 1px 6px);
   color: #cedae1;

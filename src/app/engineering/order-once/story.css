@@ -361,7 +361,7 @@
 }
 .failure-answer:hover,.failure-answer.is-selected {
   border-color: var(--story-gold);
-  background: #202628;
+  background: linear-gradient(115deg,#332e24,#151f28);
 }
 .failure-answer input {
   accent-color: var(--story-gold);
@@ -372,8 +372,8 @@
 }
 .failure-answer strong {
   display: block;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
 }
 .failure-answer small {
   display: block;
@@ -936,4 +936,30 @@
  #delivery .failure-mode-switch{display:grid;margin:14px 0;gap:4px}
  #delivery .failure-mode-switch button{text-align:left;padding:8px 12px}
  #delivery .linked-outcome{margin-top:12px}
+}
+
+.failure-story:has(#delivery){--story-gold:#b6dfbc}
+.failure-story .failure-section-intro p{text-wrap:pretty}
+.failure-story :is(#predict figure svg,#delivery [data-ack]>svg){box-shadow:0 10px 24px #03060885;outline:1px solid #91baa52e}
+.failure-prediction legend{color:#ffdc9f;font-size:16px}
+.failure-answer.is-selected,.failure-story .failure-mode-switch button[aria-pressed=true]{box-shadow:inset 3px 0 var(--story-gold)}
+.failure-story .failure-mode-switch button[aria-pressed=true]{background:#213133}
+#predict figure figcaption.failure-small{font:italic 17px/1.45 Georgia,serif;color:#e9d1aa;text-wrap:pretty}
+#delivery .linked-outcome{background-image:linear-gradient(115deg,#ffffff08,transparent 70%)}
+#delivery .linked-observation{border-top:1px solid #b1e1c53b;margin-top:12px;padding-top:12px}
+#delivery .linked-statuses{overflow-wrap:anywhere}
+#delivery .linked-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#delivery .linked-metrics div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:2px;overflow-wrap:anywhere}
+@media(min-width:980px){
+ #delivery{display:grid;grid-template-columns:1fr 1fr;column-gap:4%;align-items:start;padding-block:44px}
+ #delivery .linked-outcome{grid-area:1/2/4/3;margin:0}
+ #delivery .failure-mode-switch{display:grid;margin:12px 0 24px}
+ #delivery .failure-mode-switch button{text-align:left}
+ #delivery>.failure-small{grid-column:1/-1;margin-top:22px}
+}
+@media(max-width:500px){
+ #delivery .linked-outcome{padding:16px}
+ #delivery .linked-metrics small{font:13px/1.4 Arial,sans-serif}
+ #delivery .linked-metrics dd{font-size:23px}
+ #delivery .linked-metrics .linked-statuses{font-size:16px}
 }

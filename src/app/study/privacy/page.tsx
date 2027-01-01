@@ -3,7 +3,7 @@ import StudyNavigation from "@/components/StudyNavigation";
 export const metadata={title:"Privacy & saved learning | dAI Learning Studio",description:"How browser storage, optional learning accounts, and AI requests handle your learning data."};
 export default function LearningPrivacy(){return <><StudyNavigation/><main className="studio-account-page"><article className="studio-account-card studio-privacy">
 <p className="studio-eyebrow">PRIVACY & SAVED LEARNING</p><h1>Your work. Your choices.</h1><p className="studio-account-fine">Updated November 14, 2026 · dAI Learning Studio, part of eAI Engineering</p>
-<p>This notice explains the data used by the Learning Studio at eai.engineering. Account and sign-in options are available only after their setup is complete. Browser-only learning remains available without an account.</p>
+<p>You can study in this browser without an account. This guide explains what stays on your device, what an AI request sends and what changes if you choose account saving where available.</p>
 <nav className="reference-links" aria-label="Privacy topics">
   <a href="#browser">Browser</a>
   <a href="#sign-in">Sign-in</a>

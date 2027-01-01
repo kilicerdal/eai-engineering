@@ -10,6 +10,22 @@ const graduations=repeat(60,i=>{
   return "M"+point(70)+"L"+point(i%5===0?57:64);
 });
 
+// The same strokes appear next to the case and inside the inspection lens.
+const caseDrawings = [
+  // Rounding fork, price step, competing withdrawals, lost focus, matching errors.
+  'M6 24H17Q22 24 22 19V10H41M35 4L41 10L35 16M14 24Q22 24 22 32V38H41M35 32L41 38L35 44M4 18V30',
+  'M6 39H43M9 43V5M9 31H25V13H42M22 10L25 7L28 10M25 31V38M18 31H16',
+  'M4 10H12L21 21M44 10H36L27 21M15 20L21 21L21 15M33 20L27 21L27 15M7 26H41V41H7ZM13 32H24M13 36H20M34 33H35',
+  'M5 13V6H13M35 6H43V13M43 35V42H35M13 42H5V35M10 17H28V31H10ZM15 20V28M32 19L41 24L32 29M23 24H40',
+  'M4 8H20V25H4ZM28 8H44V25H28ZM9 13L15 20M15 13L9 20M33 13L39 20M39 13L33 20M12 29L24 35L36 29M24 35V43',
+];
+
+export function CaseDrawing({ index }: { index:number }) {
+  return <svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+    <path d={caseDrawings[index]} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"/>
+  </svg>;
+}
+
 function Cent({x,y,r}:{x:number;y:number;r:number}){
   return <g transform={`translate(${x} ${y}) scale(${r/50})`} stroke={paper}>
     <circle r="49" fill={copper} strokeWidth="3"/>
@@ -117,7 +133,10 @@ function Detail({id,foil}:{id:string;foil:string}){
       <path d="M195 121L294 168 282 184 185 132Z" fill={foil}/>
       <circle cx="147" cy="86" r="64" fill={ink} strokeWidth="8"/>
       <circle cx="147" cy="86" r="54" stroke={mint}/>
-      <Cent x={147} y={86} r={35}/>
+      <g className="ri-lens-cent"><Cent x={147} y={86} r={35}/></g>
+      {caseDrawings.map((d,i)=><path key={d} className="ri-lens-case" data-lens={i}
+        transform="translate(111 50) scale(1.5)" d={d} stroke={paper} strokeWidth="2.2" strokeLinecap="round"/>)}
+
       <path d="M105 80Q108 56 133 47" stroke={paper} strokeWidth="5"/>
     </>;
     case "ai":return <>

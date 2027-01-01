@@ -123,11 +123,14 @@ export function Decision() {
             developer has replaced integer arithmetic with decimal rounding.
           </p>
           <table>
-            <caption>Candidate build · 2 of 2 tests passed</caption>
+            <caption>
+              Candidate build · 2 of 2 tests passed
+              {answer !== undefined && <span>The original tests skipped $1.05. This review adds the middle row.</span>}
+            </caption>
             <thead>
               <tr>
                 {["Price", "Expected", "Actual", "Result"].map((t) => (
-                  <th key={t}>{t}</th>
+                  <th key={t} scope="col">{t}</th>
                 ))}
               </tr>
             </thead>

@@ -29,9 +29,9 @@ const journeys: Record<string,{tone:string; steps:[Frame,Frame,Frame]}> = {
   light:{
     tone:'#504478',
     steps:[
-      ['Emission','puzzle','Light hits a surface and an electron leaves it.',
+      ['Emission','puzzle','Incoming light reaches a metal surface. An electron escapes.',
         'Light could release electrons from a surface. What determined the energy of the fastest electrons?'],
-      ['Threshold','threshold','Several low-frequency rays hit the same surface. No electron emerges.',
+      ['Threshold','threshold','Several low-frequency rays hit the metal surface. No electron emerges.',
         'In the single-photon model, each photon must supply enough energy to free an electron. More photons below that threshold cannot make up the difference.'],
       ['Graph','measurement','Above a threshold frequency, maximum electron energy rises along a straight line. This shows the prediction.',
         'Einstein’s equation predicted a linear rise in maximum energy with frequency above threshold. Millikan’s measurements supported that relationship.'],
@@ -61,13 +61,36 @@ const journeys: Record<string,{tone:string; steps:[Frame,Frame,Frame]}> = {
   },
 };
 
+const photonSymbols=[
+  'M2 6L13 15M7 5L15 11M2 18H22M14 15L20 6M15 7L20 6L21 11',
+  'M2 16H22M12 3V21M2 10H9M6 7L9 10L6 13M15 10H16M19 10H20',
+  'M3 3V20H22M6 17L20 4M7 9V17',
+];
+
+function LightLabels({emission}:{emission:boolean}) {
+  return <g className="kn-light-labels">
+    <text x="50" y="60">{emission?'Incoming light':'Below threshold'}</text>
+    <text x="300" y="321" textAnchor="middle">Metal surface</text>
+    {emission
+      ? <><text x="605" y="150" textAnchor="end">Escaping</text>
+          <text x="605" y="179" textAnchor="end">electron</text>
+          <path d="M521 78V114H556V124" stroke="#fff1c9"/></>
+      : <><text x="604" y="96" textAnchor="end">No electron</text>
+          <text x="604" y="125" textAnchor="end">escapes</text></>}
+  </g>;
+}
+
 export default function DiscoveryJourney({kind,compact}:{kind:string;compact:boolean}) {
   const {tone,steps}=journeys[kind];
   const render=(phase:number)=><Plate tone={tone} description={steps[phase][2]}>
     <DiscoveryArt kind={kind} phase={phase}/>
+    {!compact && kind==='light' && phase<2 && <LightLabels emission={phase===0}/>}
   </Plate>;
   if(compact) return <figure className="kn-figure kn-figure-compact">{render(kind==='light'?0:2)}</figure>;
   return <EvidenceViewer key={kind} steps={steps.map(([label,section,,detail],phase)=>({
     label,section,detail,illustration:render(phase),
+    icon:kind==='light' && <svg aria-hidden="true" className="kn-light-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d={photonSymbols[phase]}/>
+    </svg>,
   }))}/>;
 }

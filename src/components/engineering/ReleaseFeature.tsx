@@ -16,7 +16,7 @@ export default function ReleaseFeature({cover=false}:{cover?:boolean}){
  <div className="rebate-question">
   <p className="edition-label">01　/　Flagship project</p>
   <h2 id="release-heading"><Link href={releasePath}>Release <em>Intelligence</em></Link></h2>
-  <p>A shop promises a 10% rebate. Half cents round up. What happens at <strong>$1.05</strong>?</p>
+  <p>A shop promises a 10% rebate and rounds half cents up. What does it owe on <strong>$1.05</strong>?</p>
   <Verdicts/>
   <Link href={releasePath+"#decision"}>Take the release challenge →</Link>
  </div>
@@ -29,7 +29,12 @@ export default function ReleaseFeature({cover=false}:{cover?:boolean}){
  <section className="ri-feature edition-cover" aria-labelledby="release-heading">
  <div><h1 className="edition-label" id="release-heading"><span aria-hidden="true">01 / </span>Release Intelligence</h1>
  <p>Two tests <br/>passed.<em>Would you ship?</em></p>
- <p>A Java change passed at $1.04 and $1.06. The team never tested <strong>$1.05</strong>.</p>
+ <p>A Java change affects how a 10% rebate rounds.</p>
+ <ol className="ri-price-line" aria-label="Original test coverage">
+   <li><strong>$1.04</strong>Passed</li>
+   <li><strong>$1.05</strong>Untested</li>
+   <li><strong>$1.06</strong>Passed</li>
+ </ol>
  <div><a href="#decision">Take the challenge ↓</a><a href="#evidence">View evidence ↓</a></div></div>
  <figure><Image unoptimized src="/collection/balance.webp" width={950} height={733} sizes="(max-width:760px) 100vw, 60vw" loading="eager" fetchPriority="high" alt="A green check mark and a copper penny on opposing pans of a brass scale."/>
  <Balance/>

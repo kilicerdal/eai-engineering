@@ -460,7 +460,7 @@ main.edition .atlas-header .atlas-dai-entry{color:#ffdaa1}
  width:max(100cqw,219.858cqh);max-width:none;pointer-events:none
 }
 [data-artwork-visibility=quiet] .foundry-light{display:none}
-.edition .atlas-hero-shade{z-index:-1;background:linear-gradient(90deg,#03070ce3,#03070c99 33%,transparent 48%),linear-gradient(0deg,#03070c93,transparent 24%)}
+.edition .atlas-hero-shade{z-index:-1;background:linear-gradient(90deg,#030912ed,#03070cb8 30%,transparent 49%),linear-gradient(0deg,#03070ca1,transparent 24%)}
 .atlas-hero-copy{width:43%;padding:max(112px,10vw) 0 max(80px,7vw) var(--gutter)}
 .edition .foundry-kicker:before{content:"";display:inline-block;width:2.6em;height:1px;vertical-align:.32em;margin-right:1em;background:linear-gradient(90deg,#efb469,transparent)}
 .edition .foundry-kicker{font:clamp(11px,.92vw,19px)/1.4 var(--mono);color:#ffdaa3;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1.9vw}
@@ -468,10 +468,10 @@ main.edition .atlas-header .atlas-dai-entry{color:#ffdaa1}
 .edition #hero-title em{font-weight:500}
 @supports(background-clip:text){
  @media(forced-colors:none){
-  .edition #hero-title .gilding{background:linear-gradient(125deg,#d39658 0%,#ffe4af 33%,#f9cb87 60%,#d99a60);background-clip:text;color:transparent;padding-right:.12em}
+  .edition #hero-title .gilding{background:linear-gradient(132deg,#e4a75f 3%,#fff3d4 29%,#f1ba70 54%,#ffd899 77%,#ce8743);background-clip:text;color:transparent;padding-right:.12em}
  }
 }
-.edition .home-purpose{font:400 clamp(18px,1.45vw,32px)/1.5 var(--ui);color:#eeeae3;max-width:35ch;margin:1.5vw 0 2vw;text-wrap:balance}
+.edition .home-purpose{font:400 clamp(18px,1.45vw,32px)/1.5 var(--ui);color:#eeeae3;max-width:34ch;margin:1.5vw 0 2vw;text-wrap:balance}
 .home-purpose strong{font-weight:560;color:#ffda9f}
 .home-primary-actions{display:flex;flex-wrap:wrap;gap:0 2vw}
 main.edition .atlas-hero .home-primary-actions a{font:550 clamp(14px,1.07vw,22px) var(--ui)}

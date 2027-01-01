@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,json,re,hashlib,unicodedata,html.parser,xml.etree.ElementTree as E
 import sys
-from catalog_rows import catalog_source
+from catalog_rows import catalog_source, chapter_source
 root=Path.cwd();cache=Path(sys.argv[1]);cur=json.loads((root/'scripts/reading/v22-curation.json').read_text());rows=json.loads((cache/'selected.json').read_text());assert len(cur)==len(rows)==75
 class Heads(html.parser.HTMLParser):
  def __init__(self):super().__init__();self.level=0;self.buf=[];self.out=[]
@@ -78,7 +78,7 @@ for row in rows:
  review.append(f"{id} | {c['title']} | {len(anchors)} anchors | {anchors[0]['paragraph']} {anchors[0]['label']} | excerpt {excerpt['id']}: {' '.join(excerpt['text'].split())[:160]}")
 (root/'src/lib/reading/catalog-v22.ts').write_text(catalog_source('additionalReadingBooks',books))
 (root/'src/lib/reading/editions-v22.ts').write_text('export const additionalReadingEditions='+json.dumps(meta,ensure_ascii=False,indent=2)+' as const;\n')
-(root/'src/lib/reading/contents-v22.ts').write_text('export const additionalReadingChapters='+json.dumps(chapters,ensure_ascii=False,indent=2)+';\n')
+(root/'src/lib/reading/contents-v22.ts').write_text(chapter_source('additionalReadingChapters', chapters))
 (root/'src/lib/reading/introductions-v22.ts').write_text('export const additionalReadingIntroductions='+json.dumps(intros,ensure_ascii=False,indent=2)+';\n')
 (root/'docs/reading-sources-v22.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2));(cache/'review.txt').write_text('\n'.join(review));print('\n'.join(review))
 

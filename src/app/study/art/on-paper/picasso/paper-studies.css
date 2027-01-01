@@ -1,0 +1,18 @@
+.paper-sample {
+  margin:0 0 1.2rem;
+  padding:.5rem .9rem .8rem;
+  background:linear-gradient(112deg,#ddd3bc66,#f6f0e3 66%,#ded6c470);
+  color:#252722;
+}
+.paper-sample svg { display:block; width:100%; height:clamp(65px,6vw,92px) }
+.art-room .paper-sample figcaption { font:600 11px/1.5 var(--font-sans, sans-serif); color:#675039; letter-spacing:.09em; text-transform:uppercase }
+.art-picasso-catalog h3 em[lang] { display:block; color:#765336; font-size:.83em; margin-top:.18em }
+.paper-medium { display:flex; align-items:center; gap:.8rem }
+.paper-states { flex:none; width:min(32%,8rem) }
+.paper-glaze { flex:none; width:2.65rem; aspect-ratio:1; border-radius:50%; border:3px double #a58b67;
+  background:radial-gradient(ellipse at 28% 16%,#fffa 0,transparent 25%),radial-gradient(circle,#202525 40%,#494439 62%,#101717 70%); box-shadow:1px 2px 3px #49392233 }
+.paper-dates { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap }
+.paper-dates span { width:clamp(18px,2vw,36px); height:1px; color:transparent; background:#937657; position:relative }
+.paper-dates span::before,.paper-dates span::after { content:''; position:absolute; top:-2px; width:5px; height:5px; border-radius:50%; background:#77502e }
+.paper-dates span::before { left:0 }
+.paper-dates span::after { right:0 }

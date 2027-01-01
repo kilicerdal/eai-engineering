@@ -1,10 +1,11 @@
+import { Fragment } from "react";
 import {ReleaseSession} from "@/components/engineering/ReleaseSession";
 import ProjectMasthead from "@/components/ProjectMasthead";
 import NextProject from "../NextProject";
 import Balance from "./Balance";
 import ArchitectureTrace from "./ArchitectureTrace";
 import Chapters from "./Chapters";
-import ChapterPlate from "./ChapterPlate";
+import ChapterPlate, { CaseDrawing } from "./ChapterPlate";
 import Link from "next/link";
 import ReleaseFeature from "@/components/engineering/ReleaseFeature";
 import { publicPageMetadata } from "@/lib/public-metadata";
@@ -339,16 +340,25 @@ export default function ReleasePage() {
             {id === "cases" && (
               <>
                 {cases.map(([tag, name, body, file, url, check], index) => (
-                  <details key={name}>
+                  <Fragment key={name}>
+                  {index===5 && <h3 id="release-note" tabIndex={-1} className="ri-history-title">Release note</h3>}
+                  <details className={index===5 ? "ri-history-note" : "ri-investigation"}
+                    name={index===5 ? undefined : "controlled-case"} data-lens={index}>
                     <summary>
-                      <small>0{index+1}　/　{tag}</small>
-                      {name}
+                      {index!==5 && <CaseDrawing index={index}/>}
+                      <small>
+                        <span>0{index+1}</span>
+                        <span>{tag.split(" · ")[0]}</span>
+                        <span>{tag.split(" · ")[1]}</span>
+                      </small>
+                      <span>{name}</span>
                     </summary>
                     <p>{body}</p>
                     <p className="ri-check">{check}</p>
                     <a href={url}>Explore this case {url.startsWith("#") ? "↓" : "↗"}</a>{" "}
                     <a href={source(file)}>Read the evidence ↗</a>
                   </details>
+                  </Fragment>
                 ))}
               </>
             )}
@@ -356,7 +366,7 @@ export default function ReleasePage() {
               <>
                 <div className="ri-accuracy">
                 <table>
-                  <caption>Correct decisions · 120 receipts</caption>
+                  <caption>Recorded study · Correct decisions on 120 receipts</caption>
                   <tbody>
                     {[
                       ["Accept matching amounts", "100"],
@@ -411,7 +421,7 @@ export default function ReleasePage() {
             {id === "evidence" && (
               <>
                 <div className="ri-total"><Count record={executionTotal}/></div>
-                <h3>Execution breakdown</h3>
+                <h3 id="executions" tabIndex={-1}>Execution breakdown</h3>
                 <div className="ri-counts">
                   <div>{executions.map(record => <Count key={record[1]} record={record}/>)}</div>
                   <div className="ri-engines">
@@ -421,7 +431,7 @@ export default function ReleasePage() {
                     {browserExecutions.map(record => <Count key={record[1]} record={record}/>)}
                   </div>
                 </div>
-                <h3>Verification scope</h3>
+                <h3 id="verification-scope" tabIndex={-1}>Verification scope</h3>
                 <p>Read these counts separately. A stage can contain many executions. Accessibility views describe screens inspected.</p>
                 <div className="ri-counts">
                   {scope.map(record => <Count key={record[1]} record={record}/>)}
@@ -439,13 +449,13 @@ export default function ReleasePage() {
             )}
             {id === "implementation" && (
               <>
-                <h3>Keep expected results independent</h3>
+                <h3 id="expected-results" tabIndex={-1}>Keep expected results independent</h3>
                 <p>
                   Java and JUnit exercise the candidate. A separate calculation
                   uses the written rule. Reusing the production rounding method
                   in the test could let one mistake pass on both sides.
                 </p>
-                <h3>Check affordability at the write</h3>
+                <h3 id="affordability" tabIndex={-1}>Check affordability at the write</h3>
                 <p>
                   The FastAPI backend runs controlled PostgreSQL
                   experiments. A preliminary read can become stale while a
@@ -454,7 +464,7 @@ export default function ReleasePage() {
                     Compare SettlementLab →
                   </Link>
                 </p>
-                <h3>Separate review from execution</h3>
+                <h3 id="execution" tabIndex={-1}>Separate review from execution</h3>
                 <p>
                   Next.js and TypeScript present the evidence. Playwright checks
                   the review flow across engines. The portable workshop uses

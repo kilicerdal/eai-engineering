@@ -1,0 +1,38 @@
+@media screen {
+  .art-room .art-museum-guide { max-width:84rem }
+  .art-museum-guide .art-guide-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:1.1rem; padding:clamp(.9rem,2vw,1.7rem) }
+  .art-museum-guide .art-guide-controls :is(select,input[type=search]) { width:100%; min-width:0 }
+  .art-museum-guide .art-guide-controls label:has(>input[type=checkbox]) { display:flex; flex-direction:row; align-items:baseline; gap:.6rem }
+  .art-museum-guide .art-guide-controls p { font-size:.9rem; line-height:1.55 }
+  .art-room .art-museum-guide .art-guide-controls h2 { font-size:1.7rem; margin:.5rem 0 }
+  .art-room .guide-stops { margin:1.4rem 0 0; padding:0; list-style:none; counter-reset:none }
+  .art-room .guide-stops li { position:relative; padding:0 0 1.1rem 2.2rem; margin:0 }
+  .guide-stops li:not(:last-child)::before { content:''; position:absolute; left:.82rem; top:1.6rem; bottom:0; border-left:1px solid #af9875 }
+  .guide-stop-number { position:absolute; inset:0 auto auto 0; background:#243e36; border-radius:50%; color:#fff; text-align:center; width:1.65rem; font:16px/1.65rem Georgia,serif }
+  .art-room .guide-stops .art-tool-row { margin:9px 0 0; gap:4px 12px }
+  .guide-move { display:inline-flex }
+  .art-room .guide-stops button { padding:.55rem .65rem; min-height:40px }
+  .art-room .guide-move button+button { margin-left:-1px }
+  .art-room .guide-stops button.guide-remove { margin-left:auto; color:#783d2a; text-decoration:underline; text-underline-offset:4px; background:none; border-color:transparent; padding-inline:0 }
+  .art-museum-guide .art-guide-print:not(:has(article)) { display:none }
+  .art-museum-guide .art-guide-print { margin-top:1.6rem }
+  .art-museum-guide .art-guide-print article { margin:0 0 1.5rem; padding:clamp(1.1rem,3.2vw,3.4rem); border:1px solid #d6cdbb; box-shadow:0 10px 22px #3c322012; background:#fffdf8; overflow-wrap:anywhere }
+  .art-museum-guide .art-guide-print .art-guide-location { float:right; max-width:63%; text-align:right; margin:0 0 .75rem .8rem; line-height:1.35; font-size:.9rem }
+  .art-museum-guide .art-guide-print h2 { clear:both; border-top:var(--art-rule); padding-top:1.2rem }
+  @media (min-width:960px) {
+    .art-museum-guide { display:grid; grid-template-columns:minmax(23rem,4fr) minmax(0,5fr); gap:2.2rem; align-items:start }
+    .art-museum-guide>header { grid-column:1/-1 }
+    .art-museum-guide .art-guide-print { margin-top:0 }
+    .art-guide-spacious .art-guide-print article { aspect-ratio:1/1.3; width:100%; display:flex; flex-direction:column }
+    .art-guide-spacious .art-guide-print .art-guide-location { text-align:left; max-width:none; margin:0 0 1rem }
+    .art-guide-spacious .art-guide-note-space { margin-top:auto }
+  }
+}
+@media print {
+  .guide-source { padding-left:1.4em; text-indent:-1.4em; font-size:9pt; line-height:1.35 }
+  .guide-source a span:first-child { display:none }
+  .guide-source a .art-guide-print-only { display:inline }
+  .art-museum-guide .art-guide-note-space { break-inside:avoid; break-before:avoid; height:auto; min-height:0 }
+  .art-museum-guide .art-guide-note-space hr { display:block; border:0; border-bottom:.5pt solid #9da7a3; margin:0; height:8mm }
+  .art-guide-compact .art-guide-note-space hr:last-child { display:none }
+}

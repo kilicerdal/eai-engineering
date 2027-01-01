@@ -105,3 +105,25 @@
 .practice-watch {position:relative;display:inline-grid;place-items:center;flex:none;width:5.6em}
 .practice-watch svg {width:100%}
 .practice-watch span {position:absolute;padding-top:11%;font-size:1.04em}
+
+/* A provider's index tab and its chapter rule share the same ink. */
+.cert-provider{--index-ink:#f5cd91;position:relative}
+.cert-provider[data-provider=istqb]{--index-ink:#a8dbcb}
+.cert-provider[data-provider=microsoft-github]{--index-ink:#c8c7f1}
+#cert-paths .cert-provider{background:linear-gradient(155deg,#173744,#0c1d29 21rem);border-top:2px solid var(--index-ink)}
+#cert-paths .cert-provider>h3{font-size:clamp(28px,2.3vw,42px);line-height:1.1;letter-spacing:-.02em}
+#cert-paths .cert-provider>p:first-child{color:var(--index-ink);margin-bottom:8px}
+#cert-paths .cert-provider>p:not(:first-child){line-height:1.55;text-wrap:pretty}
+#cert-paths .cert-compact-path .cert-eyebrow{font-size:12px;line-height:1.7;letter-spacing:.08em}
+.cert-compact-path>a{display:block;text-wrap:pretty}
+.cert-compact-path>a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--index-ink)}
+#cert-paths .cert-compact-path details[open]{border-left:2px solid var(--index-ink);padding-inline-start:12px}
+#cert-paths .cert-tabs button{min-height:44px}
+@media(min-width:901px){
+ #cert-paths .cert-provider:not(:only-child)>p:not(:first-child){min-height:4.65em}
+}
+@media (max-width:600px){
+ .dai .cert-studio .cert-hero{background-image:linear-gradient(90deg,#051827f2,#081829aa 85%),url(/images/study/pantheon-future.webp);background-position:75% 40%}
+ #cert-paths .cert-compact-path{padding-block:18px}
+ #cert-paths .cert-tabs{gap:8px}
+}

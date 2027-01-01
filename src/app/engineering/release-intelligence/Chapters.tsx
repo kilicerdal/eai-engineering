@@ -1,6 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const shortcuts: Record<string, [string, string][]> = {
+  penny: [["sweep", "Compare 10,001 prices"]],
+  cases: [["release-note", "Release note"]],
+  evidence: [["executions", "Execution breakdown"], ["verification-scope", "Verification scope"]],
+  implementation: [["expected-results", "Independent checks"], ["affordability", "Affordability"], ["execution", "Review and execution"]],
+};
+
 function closeAfterJump(event: React.MouseEvent<HTMLAnchorElement>) {
   const list = event.currentTarget.closest("details");
   if (list) requestAnimationFrame(() => { list.open = false; });
@@ -64,6 +71,7 @@ export default function Chapters({ chapters, paths }: { chapters: string[][]; pa
 
   const previous = chapters[current - 1];
   const next = chapters[current + 1];
+  const jumps = shortcuts[chapters[current][0]];
   const index = (
     <div className="ri-index">
       {chapters.map(([id, title], i) => (
@@ -101,6 +109,10 @@ export default function Chapters({ chapters, paths }: { chapters: string[][]; pa
           <span>Reading paths<span> &amp; chapters</span></span>
         </summary>
         <div>
+          {jumps && <div className="ri-jumps">
+            <strong className="ri-meta">In this chapter</strong>
+            {jumps.map(([id, name]) => <a key={id} href={"#" + id} onClick={closeAfterJump}>{name} ↓</a>)}
+          </div>}
           <strong className="ri-meta">Choose a reading path</strong>
           {paths.map(([href, label]) => <a key={href} href={href} onClick={closeAfterJump}>{label}</a>)}
           {previous && next && <a href="#ri-top" onClick={closeAfterJump}>Back to top ↑</a>}

@@ -36,17 +36,17 @@ export default function ArtworksPage() {
       <header className="gallery-opening">
         <div>
           <small>ART, IMAGINATION &amp; ENGINEERING</small>
-          <h1>A mark can become a world.</h1>
-          <p>A copper penny tips a brass scale. A pencil line becomes a dome. These AI-generated illustrations introduce the questions behind the work. Each project holds its own evidence.</p>
+          <h1>A mark can <em>become a world.</em></h1>
+          <p>Start with the penny. What could a passing test miss? These AI-generated illustrations take you from a small detail to the question behind a project.</p>
           <nav aria-label="Artwork collections">
-            <a href="#engineering">Engineering studies · {Object.keys(studies).length} ↓</a>
-            <a href="#heritage">Heritage studies · {artworks.length} ↓</a>
+            <a href="#engineering">Engineering studies <span>{Object.keys(studies).length} ↓</span></a>
+            <a href="#heritage">Heritage studies <span>{artworks.length} ↓</span></a>
           </nav>
         </div>
         <div>
           <ArtworkViewer id="balance" study={scaleStudy} preview={
             <>
-              <Image src="/collection/balance.webp" alt="" width={950} height={733} unoptimized loading="eager" />
+              <Image src="/collection/balance.webp" alt="" width={950} height={733} unoptimized loading="eager" fetchPriority="high" />
               {/* The amber window maps the visible excerpt back to the balance. */}
               <svg className="gallery-finder" aria-hidden="true" viewBox="0 0 247 190" fill="none" stroke="currentColor" strokeWidth="3">
                 <path d="M126 9V142M112 147L119 136H133L141 147ZM58 40Q92 29 124 39T192 42M30 117L58 40L93 117ZM162 117L192 42L224 117Z"/>
@@ -85,18 +85,19 @@ export default function ArtworksPage() {
         })}
       </div>
       <h2 id="heritage">Heritage studies</h2>
+      <p>Follow a stone arch, a painted circle or a trail of ink into an imagined space. Each study begins with the detail that inspired it.</p>
       <a href="#gallery-top">Back to collections ↑</a>
       <div className="artwork-gallery">
         {artworks.map((a, index) => (
-          <article key={a.id}>
-            <Image src={`/images/heritage/${a.id}.webp`} alt={a.caption} width={a.width} height={a.height} sizes={index===0 ? "92vw" : "(max-width: 760px) 100vw, 45vw"} loading="lazy" />
+          <article key={a.id} data-vertical={a.height > a.width || undefined}>
+            <Image src={`/images/heritage/${a.id}.webp`} alt={a.caption} width={a.width} height={a.height} sizes={index === 0 || index === artworks.length - 1 ? "(max-width: 1610px) 92vw, 1450px" : "(max-width: 760px) 100vw, (max-width: 1610px) 45vw, 700px"} loading="lazy" />
             <div>
               <header className="gallery-caption">
                 <small aria-hidden="true">{String(index+1).padStart(2,"0")}</small>
                 <h3>{a.title}</h3>
                 <ArtworkViewer id={a.id}/>
               </header>
-              <p>{a.transformation}</p>
+              <p><em>{a.inspiration}</em> {a.transformation}</p>
             </div>
           </article>
         ))}

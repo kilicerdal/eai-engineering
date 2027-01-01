@@ -11,14 +11,19 @@ const retry = replay.control.at(-1)!.actual;
 const defect = replay.faulty.at(-1)!.actual;
 const claim = claims.stages.find(stage => stage.id === "redelivery")!;
 
+function ResponseCode({status}:{status:number}) {
+  const digits = String(status);
+  return <strong>HTTP <span>{digits.slice(0,-1)}<b>{digits.slice(-1)}</b></span></strong>;
+}
+
 export default function RetryComparison() {
   const [choice, select] = useState("");
   return <section className="retry-comparison" aria-labelledby="retry-prediction">
     <p className="atlas-eyebrow">RECORDED REPLAYS · SYNTHETIC DATA</p>
     <h2 id="retry-prediction">Which retry created a duplicate?</h2>
     <div className="retry-pair">
-      <div>Checkout retry<strong>HTTP <span>{retry.status}</span></strong></div>
-      <div>Claim redelivery<strong>HTTP <span>{claim.apiStatus}</span></strong></div>
+      <div>Checkout retry<ResponseCode status={retry.status}/></div>
+      <div>Claim redelivery<ResponseCode status={claim.apiStatus}/></div>
     </div>
     <div role="group" aria-labelledby="retry-prediction" className="retry-choices">
       {["Checkout", "Claim", "Neither"].map(label =>

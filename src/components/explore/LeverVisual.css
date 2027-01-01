@@ -1,0 +1,51 @@
+.lever-diagram-ruler {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  margin:0 7px .35rem;
+}
+.lever-diagram-ruler i {width:1px;height:5px;background:#70929f}
+.lever-diagram-ruler i:nth-child(5n+1) {height:10px;background:#b5ced9}
+.lever-diagram-ruler i.lever-diagram-active {height:12px;background:#f2cb87;box-shadow:0 0 0 1px #f2cb87}
+.lever-diagram-figure.lever-diagram-figure figcaption {font-size:.76rem;color:#aac2ce}
+.lever-diagram-results.lever-diagram-results {
+  grid-template-columns:1fr .88fr 1.18fr;
+  font-variant-numeric:tabular-nums;
+}
+.lever-diagram-results.lever-diagram-results>div {min-width:0}
+.lever-diagram-results.lever-diagram-results span {font-size:.76rem}
+.lever-diagram-results.lever-diagram-results .lever-diagram-reading {display:flex;align-items:center;gap:.5rem}
+.lever-diagram-reading svg {width:1em;height:1em;flex:none}
+.lever-diagram-ratio {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.lever-diagram-results .lever-diagram-fraction {
+  text-align:center;
+  font:normal .85rem/1.4 Arial,sans-serif;
+  color:#f2cb87;
+}
+.lever-diagram-fraction b {display:block;font-weight:normal}
+.lever-diagram-fraction b:first-child {
+  color:#98d0d5;
+  border-bottom:1px solid #abc5cf;
+}
+@media (max-width:1150px) {
+  .lever-diagram-results.lever-diagram-results {grid-template-columns:1fr 1fr;row-gap:.9rem}
+  .lever-diagram-results.lever-diagram-results>div:nth-child(2) {padding-right:0;border-right:0}
+  .lever-diagram-results.lever-diagram-results>div:last-child {
+    grid-column:1/-1;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    padding:.8rem 0 0;
+    border-top:1px solid #bfa16b33;
+  }
+  .lever-diagram-results.lever-diagram-results>div:last-child span {margin:0}
+  .lever-diagram-results.lever-diagram-results strong {font-size:clamp(1.05rem,4.9vw,1.4rem)}
+  .lever-diagram-results.lever-diagram-results>div:first-child strong {font-size:clamp(1.15rem,5.1vw,1.6rem)}
+}
+@media (max-width:359px) {
+  .lever-diagram-results.lever-diagram-results {grid-template-columns:1fr}
+  .lever-diagram-results.lever-diagram-results>div:first-child {padding:0;border:0}
+  .lever-diagram-results.lever-diagram-results>div:nth-child(2) {padding:0}
+}

@@ -17,13 +17,6 @@
 .excerpt-pair code{font:15px/1.6 Plex,monospace;color:#dae3e6}
 .excerpt-pair ins{background:#134a44;color:#b8ffe8;text-decoration:none}
 .excerpt-pair del{background:#49281f;color:#ffbfaa;text-decoration-thickness:1px}
-.change-story .snapshot-dates{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:1px;background:#b6975c50;border-block:1px solid #b6975c50;margin-block:1.5rem
-}
-.snapshot-dates>div{display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:#071925;padding:1.1rem}
-.snapshot-dates dt{font-size:.925em;color:#b2c2ca}
-.snapshot-dates dd{margin:0;color:#ffda94;font:500 clamp(17px,2vw,25px)/1.4 Plex,monospace;letter-spacing:-.035em}
 .stock-rail{
  display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(2px,.35vw,6px);
  margin:1rem 0;max-width:34rem
@@ -39,9 +32,118 @@
  .excerpt-pair>span{grid-row:span 2}
  .excerpt-pair article{padding:.7rem}
  .excerpt-context{display:block}
- .change-story .snapshot-dates{grid-template-columns:1fr}
- .snapshot-dates>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.75rem}
 }
 @media(forced-colors:active){
  .stock-rail i:not([data-depleted]){forced-color-adjust:none;background:CanvasText}
+}
+.change-story .replay-gap {
+  max-width: 40rem;
+  margin: 1.6rem auto;
+  padding: 1rem 0;
+  border-block: 1px solid #bea66b66;
+  color: #96d1cf;
+  text-align: center;
+  font-size: .92rem;
+  line-height: 1.4;
+}
+.replay-gap figcaption {color: #ead7af; margin-bottom: .6rem}
+.replay-gap svg {display: block; width: 100%}
+.replay-gap div {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: .4rem}
+.replay-gap span {padding-inline: .2rem; text-wrap: balance}
+.replay-gap span:nth-child(2) {color: #f3ce89}
+.change-story .replay-coverage {max-width: 38rem; margin-block: 1.2rem; line-height: 1.4}
+.change-story .replay-coverage :is(th,td) {text-align: center; padding: .6rem .3rem; font-weight: 400}
+.change-story .replay-coverage th:first-child {text-align: start}
+.replay-coverage .replay-new {background: #9adfc9; color: #05221e}
+.snapshot-history {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(14rem,21rem);
+  gap: 1.5rem;
+  align-items: start;
+  margin-block: 1.5rem;
+}
+.snapshot-dates {
+  padding-left: 1.2rem;
+  margin-left: .35rem;
+  border-left: 1px solid #b6975c88;
+}
+.snapshot-dates > div + div {margin-top: 1.25rem}
+.snapshot-dates dt {
+  position: relative;
+  color: #ffda94;
+  font: 500 1.2rem/1.5 Plex,monospace;
+}
+.snapshot-dates dt::before {
+  content: "";
+  position: absolute;
+  left: -1.55rem;
+  top: .48rem;
+  width: .65rem;
+  height: .65rem;
+  border: 2px solid #e5c387;
+  border-radius: 50%;
+  background: #0c2030;
+}
+.snapshot-dates dd {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-block: .3rem;
+  color: #cfdae0;
+  margin: 0;
+}
+.snapshot-dates dd time {color: #a8d4cd; font-variant-numeric: tabular-nums}
+.snapshot-commit {padding: 1rem; color: #bed0da; background: #071925; font-size: .92rem}
+.snapshot-commit code {
+  display: block;
+  color: #ffe1ab;
+  font: 1rem/1.6 Plex, monospace;
+  max-width: 20ch;
+  margin-top: .5rem;
+  word-break: break-all;
+  user-select: all;
+}
+@media(max-width: 800px) {
+  .snapshot-history {grid-template-columns: minmax(0,1fr); gap: .8rem}
+  .change-story .path-steps {
+    display: grid;
+    grid-template-columns: .88fr 1fr 1.08fr;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    margin-top: 1rem;
+  }
+  .change-story .path-steps button {
+    min-width: 0;
+    margin: 0;
+    padding: 6px 1px;
+    border-radius: 5px 5px 0 0;
+    font-size: .91rem;
+    line-height: 1.25;
+    min-height: 50px;
+  }
+  .change-story .path-steps span {display: block; font-size: .83rem}
+  .change-story .path-steps [aria-current=step] {
+    background: #0b202e;
+    color: #ffda94;
+    border-bottom: 1px solid #0b202e;
+    box-shadow: inset 0 3px #f4c578;
+    position: relative;
+    top: 1px;
+  }
+  .change-story .path-steps + .change-active {
+    margin-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+.change-story .replay-narrow {display:none}
+@media(max-width: 540px) {
+  .change-story .replay-gap {font-size: .82rem}
+  .change-story .replay-wide {display:none}
+  .change-story .replay-narrow {display:table; font-size:.875rem; table-layout:auto}
+  .change-story .replay-coverage :is(th,td) {padding-inline:.28rem; overflow-wrap:normal}
+  .change-story .replay-coverage th:first-child {width:46%}
 }

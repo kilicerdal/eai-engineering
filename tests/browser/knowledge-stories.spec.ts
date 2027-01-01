@@ -42,6 +42,26 @@ test("featured stories and the discovery index lead directly into the reader", a
   }
 });
 
+test("expanded story contents keep both ends reachable on a landscape phone", async ({page}) => {
+  await page.setViewportSize({width:844,height:390});
+  for (const route of ["/study/nobel/1993-toni-morrison", "/study/curiosity/discoveries/plate-tectonics"]) {
+    await page.goto(route);
+    const contents = page.locator(".knowledge-contents");
+    const menu = contents.locator("summary");
+    await menu.click();
+    await expect(contents.locator("nav")).toBeVisible();
+    await page.locator("#story-opening").evaluate(section => section.scrollIntoView({behavior:"instant"}));
+    const last = contents.locator("nav a").last();
+    await last.focus();
+    for (const control of [menu, last, contents.locator('a[href="#knowledge-content"]')]) {
+      await expect(control).toBeInViewport({ratio:0.99});
+    }
+    await last.press("Enter");
+    await expect(page.locator("#references")).toBeFocused();
+    await expect(contents.locator("nav")).toBeHidden();
+  }
+});
+
 test("a companion returns to its own collection and retains the original search on return", async ({page}) => {
   await page.goto("/study/nobel");
   await page.getByLabel("Prize field").selectOption("Physics");

@@ -18,6 +18,16 @@ export function PlateInks() {
         <stop offset=".64" stopColor="#b68346"/><stop offset=".9" stopColor="#ffd297"/>
         <stop offset="1" stopColor="#795027"/>
       </linearGradient>
+      <linearGradient id="kn-depth" x2="0" y2="1">
+        <stop stopColor="#63b7b9"/><stop offset="1" stopColor="#16455b"/>
+      </linearGradient>
+      <radialGradient id="kn-glass" cx=".28" cy=".2" r=".82">
+        <stop stopColor="#377677"/><stop offset=".72" stopColor="#0e2834"/><stop offset="1" stopColor="#061621"/>
+      </radialGradient>
+      <linearGradient id="kn-leaf">
+        <stop stopColor="#ebbd74"/><stop offset=".18" stopColor="#fff5d9"/><stop offset=".45" stopColor="#ffe5ab"/>
+        <stop offset=".5" stopColor="#c48d59"/><stop offset=".56" stopColor="#ffe0a3"/><stop offset=".83" stopColor="#fff5d9"/><stop offset="1" stopColor="#ebbd74"/>
+      </linearGradient>
       <pattern id="kn-verdigris" width="47" height="47" patternUnits="userSpaceOnUse" strokeLinecap="round">
         <path d={repeat(32,i=>'M'+(i*17%47)+' '+(i*i*7%47)+'h1')} stroke="#28655d" strokeWidth="3.5" opacity=".38"/>
         <path d={repeat(14,i=>'M'+(i*i%47)+' '+(i*23%47)+'h1')} stroke="#8ac6a5" strokeWidth="1.8" opacity=".63"/>
@@ -41,13 +51,15 @@ const hatch = 'url(#kn-hatch)';
 
 export function Plate({tone,description,children,year}:{tone:string;description:string;children:ReactNode;year?:string}){
   return <svg viewBox="0 0 640 352" className="kn-engraving" role="img" aria-label={description} focusable="false"
-    style={{background:`radial-gradient(ellipse at 37% 40%,${tone},#091c27 94%)`}}>
+    style={{background:`linear-gradient(118deg,#fff4cc0d,transparent 43%,#030c1440),radial-gradient(ellipse at 32% 34%,${tone},#091c27 86%)`}}>
     <g stroke={paper} strokeOpacity=".25" fill="none">
-      <path d="M20 18H620V334H20ZM320 0V352M0 176H640" />
+      <path d="M20 18H620V334H20Z" />
       <path strokeWidth="4" strokeDasharray="1 9" d="M20 24H620M20 328H620" />
+      <path d="M20 40V18H42M598 18H620V40M20 312V334H42M598 334H620V312" stroke={gold} strokeOpacity=".95" strokeWidth="2"/>
+      <path d="M320 18V334M20 176H620" strokeOpacity=".14" strokeDasharray="3 6"/>
     </g>
     <g stroke={gold} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="none">{children}</g>
-    {year && <g><path fill={ink} d="M506 282H640V352H506Z"/><text x="620" y="331" className="kn-svg-year" textAnchor="end">{year}</text></g>}
+    {year && <g><path fill={ink} d="M506 282H640V352H506Z" stroke={gold} strokeOpacity=".6"/><text x="620" y="331" className="kn-svg-year" textAnchor="end">{year}</text></g>}
   </svg>;
 }
 
@@ -69,8 +81,9 @@ function Gear({x,y,r,teeth}:{x:number;y:number;r:number;teeth:number}) {
 }
 function Culture(){
   return <g>
-    <circle r="142" fill={ink} stroke={foil} strokeWidth="5"/>
+    <circle r="142" fill="url(#kn-glass)" stroke={foil} strokeWidth="5"/>
     <circle r="134" stroke={jade}/>
+    <path d="M-135-21A137 137 0 0 1-58-124M-46-129L-31-133M135 21A137 137 0 0 1 58 124" stroke={paper} strokeWidth="3"/>
     <path stroke="none" fill={paper} d={repeat(199,i=>{
       const r=Math.sqrt(i)*9, x=Math.round(r*Math.sin(i*2.4)), y=Math.round(r*Math.cos(i*2.4));
       return Math.hypot(x+16,y-3)>73?dot(x,y,2+i%4):'';
@@ -120,7 +133,11 @@ export function DiscoveryArt({kind,phase}:{kind:string;phase:number}){
     </>;
     case 'penicillin':return <>
       <g transform={phase===0?'translate(320 176)':'translate(168 176) scale(.9)'}><Culture/></g>
-      {phase===0?<path d="M353 220L447 283H557M468 94H415L386 126" stroke={gold}/>:<>
+      {phase===0?<g className="kn-light-labels">
+        <path d="M353 206L451 263H575M46 101H178L237 127" stroke={gold}/>
+        <circle cx="353" cy="206" r="4" fill={gold}/><circle cx="237" cy="127" r="4" fill={gold}/>
+        <text x="46" y="89">Growth</text><text x="575" y="294" textAnchor="end">Clear ring</text>
+      </g>:<>
         <path d="M300 176H391M376 165L391 176 376 187" strokeDasharray="4 6"/>
         {phase===1?<g transform="translate(406 56)">
           <path d="M0 0H150V232H0ZM13 14H137V218H13Z" fill={ink} stroke={foil}/>
@@ -133,7 +150,7 @@ export function DiscoveryArt({kind,phase}:{kind:string;phase:number}){
       </>}
     </>;
     case 'plate-tectonics':return <>
-      <path d="M24 84H616V208L425 186 320 102 215 186 24 208Z" fill="#3c838b" stroke={jade}/>
+      <path d="M24 84H616V208L425 186 385 144 355 138 330 110 320 125 312 110 285 138 255 144 215 186 24 208Z" fill="url(#kn-depth)" stroke={jade}/>
       <path d="M24 208L215 186 255 144 285 138 312 110 320 125 330 110 355 138 385 144 425 186 616 208V303H24Z" fill={hatch} stroke={paper} strokeWidth="4"/>
       {phase>0&&<g strokeWidth="22" strokeLinecap="butt">
         <path d="M48 234L180 220 263 185 314 157M592 234L460 220 377 185 326 157" stroke={paper}/>
@@ -141,6 +158,9 @@ export function DiscoveryArt({kind,phase}:{kind:string;phase:number}){
       </g>}
       {phase===2&&<><path d="M260 302L320 136 380 302" stroke={rust} fill={rust}/><path d="M240 124H98L117 108M98 124L117 140M400 124H542L523 108M542 124L523 140" stroke={paper} strokeWidth="6"/></>}
       <path d="M26 74H614M26 69H614" stroke={jade}/>
+      {phase===0&&<g className="kn-light-labels">
+        <path d="M320 112V46H405" stroke={paper}/><text x="417" y="55">Ridge</text>
+      </g>}
     </>;
     case 'light':return phase===2?<g transform="translate(118 42)">
       <path d="M0 0V229H425M-10 14L0 0 10 14M410 219L425 229 410 239" stroke={paper} strokeWidth="3"/>
@@ -181,7 +201,8 @@ function Light({energy=true}:{energy?:boolean}){
 function Book(){
   return <g transform="translate(320 190)">
     <path d="M-208-80L-21-60H21L208-80V99L16 118H-16L-208 99Z" stroke={foil} fill={ink} strokeWidth="6"/>
-    <path d="M-190-96Q-90-118 0-62Q90-118 190-96V77Q90 63 0 110Q-90 63-190 77Z" fill={paper} stroke={foil} strokeWidth="7"/>
+    <path d="M-190-96Q-90-118 0-62Q90-118 190-96V77Q90 63 0 110Q-90 63-190 77Z" fill="url(#kn-leaf)" stroke={foil} strokeWidth="7"/>
+    <path d="M-190 84Q-90 70-8 112M190 84Q90 70 8 112M-190 90Q-90 76-18 115M190 90Q90 76 18 115" stroke={gold}/>
     <path d="M0-62V110" stroke={rust} strokeWidth="4"/>
     <path d={repeat(8,i=>`M-160 ${i*15-67}q74 -5 133 25M160 ${i*15-67}q-74 -5 -133 25`)} stroke={ink} opacity=".76"/>
   </g>;

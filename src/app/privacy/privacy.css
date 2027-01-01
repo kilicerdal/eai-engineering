@@ -1,0 +1,26 @@
+.dai .metrics-page {
+  padding:clamp(20px,4vw,84px) max(14px,4vw);
+  background:linear-gradient(105deg,#091824de,#0a1a24bf 60%,#172833bf),url(/atelier/cutaway.webp) center top/100% auto no-repeat,#081520
+}
+.metrics-page .studio-privacy{max-width:960px;background-image:linear-gradient(120deg,#0c1f29fa,#081924fa);border-top:2px solid #cda971}
+.metrics-page nav{display:flex;justify-content:space-between;flex-wrap:wrap;column-gap:20px}
+.metrics-page a{display:inline-flex;align-items:center;min-height:44px;color:#efca96;text-underline-offset:4px}
+.metrics-page a:hover{text-decoration:underline}
+.metrics-page article>a{margin-right:24px}
+.metrics-page h1,.metrics-page h2,.metrics-page dt{font-family:Newsreader,Georgia,serif;letter-spacing:-.025em;text-wrap:balance;color:#fff3df}
+.metrics-page h1+p{font-size:14px;color:#9fb7c2;margin-bottom:20px}
+.metrics-page p{max-width:68ch;line-height:1.72;color:#d3dce2;text-wrap:pretty}
+.metrics-page p+p{margin-top:14px}
+.metrics-page h2{font-size:clamp(26px,2.7vw,40px);margin:1em 0 .25em}
+.metric-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 20px;margin-block:28px}
+.metric-key>div{border-top:1px solid #678384;padding-top:17px}
+.metric-key dt{font-size:23px;line-height:1.15}
+.metric-key svg{width:48px;color:#f4c383;float:right;margin-bottom:8px}
+.metric-key dt span{display:block;font:13px monospace;letter-spacing:.08em;color:#f4c383;margin-bottom:10px}
+.metric-key dd{color:#c3d4d4;line-height:1.5;font-size:15px;margin-top:10px}
+.metrics-page section{background:#15313b;border-left:3px solid #e8ba72;margin-block:32px;padding:clamp(15px,3vw,30px)}
+.metrics-page #performance-choice{margin-top:0;scroll-margin:80px}
+.metrics-page .studio-privacy section button{margin-top:18px;min-height:44px;background:#f4d295;color:#181917;font-weight:600;border-radius:2px}
+.metrics-page .studio-privacy section button[aria-pressed=true]{background:#16373f;border-color:#ecd197;color:#ffe2ac}
+.metrics-page [role=status]:not(:empty){margin-top:12px}
+html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .dai .metrics-page{background-image:none}
