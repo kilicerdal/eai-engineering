@@ -8,6 +8,7 @@ import ArtPicassoBullStates from '@/components/art/ArtPicassoBullStates';
 import {picassoStudies,picassoStudy,picassoStudyHref,picassoSources,picassoBullStates,picassoRoutes} from '@/lib/art/picasso-paper';
 import {publicPageMetadata} from '@/lib/public-metadata';
 import '../../../art-room.css';
+import '../../../catalogue.css';
 export function generateStaticParams(){return picassoStudies.map(s=>({slug:s.slug}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params,s=picassoStudy(slug);return s?publicPageMetadata(picassoStudyHref(slug),s.title+' | Picasso on Paper',s.lead):{};}
 function References({ids}:{ids:string[]}){return <ul className="art-picasso-section-sources">{ids.map(id=><li key={id}><a href={picassoSources[id].url} target="_blank" rel="noreferrer">{picassoSources[id].title} ↗</a></li>)}</ul>}

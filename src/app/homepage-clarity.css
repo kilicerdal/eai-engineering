@@ -110,12 +110,14 @@ main.edition .atlas-header:is([data-floating],:has(.is-open)) .atlas-menu{
  display:flex;gap:8px;color:#f4ce94;font:14px var(--ui)
 }
 main.edition .atlas-header .atlas-menu[aria-expanded=true] svg{rotate:180deg}
-main.edition .atlas-header:has(#atlas-nav.is-open){background:#09161b}
+main.edition .atlas-header:has(#atlas-nav.is-open){
+ background:#09161b;box-shadow:0 0 0 120vmax #020913ad
+}
 main.edition .atlas-header #atlas-nav.is-open{
  position:absolute;inset:100% 0 auto auto;display:grid;grid-template-columns:1fr 1fr;
  width:min(740px,100%);max-height:calc(100dvh - 70px);overflow:auto;
  background:linear-gradient(100deg,#09161b 30%,#09161bd9),url(/collection/guilloche.svg) right -140px center/450px no-repeat #122828;
- padding:10px 24px;gap:0 22px;box-shadow:0 20px 38px #0006;border:1px solid #efc18155
+ padding:10px 24px;gap:0 22px;box-shadow:0 14px 22px #01090f99;border:1px solid #efc18155;border-bottom:2px solid #a58756
 }
 main.edition .atlas-header #atlas-nav.is-open a{
  padding:10px 0;gap:12px;font:420 22px/1.05 var(--serif);border-bottom:1px solid #fff2;
@@ -131,7 +133,7 @@ main.edition .atlas-header #atlas-nav.is-open a{
  main.edition .atlas-header:is([data-floating],:has(.is-open)) .atlas-menu{margin-right:auto}
 }
 @media(max-width:760px){
- main.edition .atlas-header #atlas-nav.is-open{padding:4px var(--gutter)}
+ main.edition .atlas-header #atlas-nav.is-open{padding:4px var(--gutter) 13px}
  main.edition .atlas-header #atlas-nav.is-open a{font-size:20px}
 }
 @media(max-width:640px){

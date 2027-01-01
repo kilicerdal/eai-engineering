@@ -31,9 +31,9 @@ export default function RoomWayfinding({studio=false}:{studio?:boolean}) {
   // The compact rail shares a single masthead with StudyNavigation.
   const studioHome = studio && room.prefix==='/study';
   return (
-    <aside className="room-wayfinding" aria-label="Room orientation">
+    <aside className="room-wayfinding" data-explore={room.prefix==='/explore'||undefined} aria-label="Room orientation">
       <nav aria-label="Your location">
-        <Link className="room-back-link" href={studioHome?"/study":room.parent}>← {studioHome?"Learning Studio":room.parentName}</Link>
+        <Link className="room-back-link" href={studioHome?"/study":room.parent}>{room.prefix==='/explore'?<span>← <span className="room-home-brand">eAI</span> home</span>:<>← {studioHome?"Learning Studio":room.parentName}</>}</Link>
         {!studioHome&&<span className="room-wayfinding-current" aria-current="page">{room.name}</span>}
         <Link className="room-saved-link" href="/your-space">Saved work</Link>
       </nav>

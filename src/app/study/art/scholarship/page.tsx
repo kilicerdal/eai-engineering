@@ -1,6 +1,7 @@
 import {scholarshipQuery} from '@/lib/art/scholarship-query';
 import {Suspense} from 'react';
 import Link from 'next/link';import StudyNavigation from '@/components/StudyNavigation';import ArtRoomFrame from '@/components/art/ArtRoomFrame';import {searchScholarship,groupScholarship} from '@/lib/art/scholarship';import {normalizeArtText} from '@/lib/art/navigation';import '../art-room.css';
+import '../catalogue.css';
 function Highlight({text,query}:{text:string;query:string}){const terms=scholarshipQuery(query).excerptTerms;return <>{text.split(/(\s+)/).map((word,i)=>terms.some(term=>normalizeArtText(word).includes(term))?<mark key={i}>{word}</mark>:word)}</>}
 async function ScholarshipResults({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const p=await searchParams,q=typeof p.q==='string'?p.q.slice(0,100):'',kind=['paintings','painters','eras','essays','drawings','connections'].includes(String(p.kind))?String(p.kind):'all',results=searchScholarship(q,kind),groups=groupScholarship(results),pages=Math.max(1,Math.ceil(groups.length/10)),page=Math.min(Math.max(0,Math.floor(Number(p.page)||0)),pages-1),shown=groups.slice(page*10,page*10+10),href=(index:number)=>'?'+new URLSearchParams({q,kind,page:String(index)})+'#scholarship-results';

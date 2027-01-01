@@ -29,8 +29,21 @@
  .dai #learning-rooms section>div:last-child>a{align-content:start;position:relative}
  #learning-rooms strong span[aria-hidden]{order:2}
  #learning-rooms strong::after{content:"";flex:1;min-width:0;height:1px;background:linear-gradient(90deg,transparent,var(--brass));opacity:.42}
- #learning-rooms .workshop-sketch{position:absolute;right:0;top:57px;opacity:.9;max-width:20%}
- #learning-rooms section:last-child .quiet-room-outcome{padding-right:23%}
+ #learning-rooms section:not(:first-child) h2{position:relative}
+ #learning-rooms section:not(:first-child) h2::before{
+   content:"";position:absolute;left:-1.65vw;top:clamp(-34px,-2.2vw,-21px);width:1px;
+   height:clamp(40px,4.4vw,70px);background:linear-gradient(#be8e57,transparent)
+ }
+ #learning-rooms a:has(.workshop-sketch){
+   grid-template-columns:clamp(34px,4vw,62px) minmax(0,1fr);column-gap:clamp(8px,1vw,16px)
+ }
+ #learning-rooms a .workshop-sketch{
+   width:100%;height:auto;grid-row:1/span 2;align-self:start;margin:0;
+   border-inline-end:1px solid var(--rule);padding-inline-end:10%;opacity:.95
+ }
+ #learning-rooms a:has(.workshop-sketch) strong{min-width:0;flex-wrap:nowrap;gap:6px}
+ html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) #learning-rooms a:has(.workshop-sketch){grid-template-columns:1fr}
+ html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) #learning-rooms h2::before{display:none}
 }
 @media(max-width:680px){
  body:has(.studio-home) .site-companion.room-tail .companion-main{

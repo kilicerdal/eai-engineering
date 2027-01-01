@@ -17,6 +17,7 @@ export type PracticeQuestion = {
   skill: PracticeSkill;
   title: string;
   prompt: string;
+  equation?: { coefficient: number; constant: number; result: number };
   code?: string;
   choices: string[];
   answerIndex: number;
@@ -33,6 +34,7 @@ function linearQuestion(a: number, b: number, solution: number, index: number): 
   const inverse = b < 0 ? `Add ${-b}` : `Subtract ${b}`;
   return {
     id: `linear-v1-${index}`, track: "math", skill: "linear", title: "Balance the equation",
+    equation: { coefficient: a, constant: b, result: rhs },
     prompt: `Solve for x: ${a}x ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${rhs}.`,
     choices: rotated.map(String), answerIndex: rotated.indexOf(solution),
     hints: ["Undo the addition or subtraction first. Apply the same operation to both sides.", `${inverse} on both sides, then divide both sides by ${a}.`],

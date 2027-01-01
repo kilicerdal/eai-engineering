@@ -35,6 +35,21 @@ function binding(book:Book){
  const index=readingBooks.indexOf(book);
  return {style:{backgroundColor:bindingColors[index%bindingColors.length]},'data-material':['cloth','leather','paper'][index%3]};
 }
+// Keep phrases intact on narrow bindings. The spaces preserve the full title in reader tools.
+const coverPhrases: Partial<Record<BookId, string[]>> = {
+  '1661': ['The Adventures of', 'Sherlock Holmes'],
+  '11': ['Alice’s', 'Adventures', 'in Wonderland'],
+  '36': ['The War', 'of the Worlds'],
+  '45': ['Anne of', 'Green Gables'],
+  '174': ['The Picture', 'of Dorian Gray'],
+  '43': ['The Strange', 'Case of', 'Dr. Jekyll', 'and Mr. Hyde'],
+};
+function CoverTitle({id,title}:{id:BookId;title:string}) {
+  const phrases=coverPhrases[id];
+  if(!phrases || phrases.join(' ')!==title) return title;
+  return phrases.map((part,i)=><span key={part} className="rr-title-phrase">{i>0?' ':''}{part}</span>);
+}
+
 function AuthorName({author}:{author:string}) {
  const ending = author.match(/(?:^|\s)(?:(?:\p{L}\.\s)+|\S+\s)\S+$/u);
  if (!ending) return author;
@@ -105,7 +120,7 @@ function LibraryRooms(){
  <section hidden={browse.room!=='notebook'} aria-label="My Notebook"><ReadingNotebook embedded onClose={()=>room('books')}/></section>
  {browse.room!=='notebook'&&<>
  {compare.length>0&&<div className="rr-comparison-bar"><span>{compare.length} / 3 books to compare</span><button disabled={compare.length<2} onClick={()=>setComparing(true)}>Compare selected books</button><button onClick={()=>setCompare([])}>Clear comparison</button><div>{compare.map(id=><button key={id} onClick={()=>toggleCompare(id)} aria-label={`Remove ${readingBooks.find(b=>b.id===id)!.title} from comparison`}>{readingBooks.find(b=>b.id===id)!.title} ×</button>)}</div></div>}
- <div className="rr-shelf-heading" ref={results} tabIndex={-1} role="group" aria-label="Book results" aria-describedby={visible.length?undefined:"rr-empty-title"}>{visible.length>0&&<><p>{visible.length===1?'1 book':`${pagination.start}–${pagination.end} of ${visible.length} books`}</p><div role="group" aria-label="Bookshelf layout"><button aria-pressed={view==='grid'} onClick={()=>changeView('grid')}>Tiles</button><button aria-pressed={view==='list'} onClick={()=>changeView('list')}>List</button></div></>}</div>
+ <div className="rr-shelf-heading" ref={results} tabIndex={-1} role="group" aria-label="Book results" aria-describedby={visible.length?undefined:"rr-empty-title"}>{visible.length>0&&<><p>{visible.length===1?'1 book':`${pagination.start}–${pagination.end} of ${visible.length} books`}</p><div role="group" aria-label="Bookshelf layout"><button aria-pressed={view==='grid'} onClick={()=>changeView('grid')}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M1 0h6v7H1zM9 0h6v7H9zM1 9h6v7H1zM9 9h6v7H9z"/></svg>Tiles</button><button aria-pressed={view==='list'} onClick={()=>changeView('list')}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" strokeWidth="1.5"><path d="M0 3h2m2 0h12M0 8h2m2 0h12M0 13h2m2 0h12"/></svg>List</button></div></>}</div>
  {!visible.length&&<div className="rr-v23-empty">
    <svg aria-hidden="true" viewBox="0 0 152 76" stroke="currentColor" strokeLinejoin="round" fill="none">
      <path d="M4 18Q37 9 76 24Q115 9 148 18V70Q109 62 76 74Q43 62 4 70Z" fill="#913e32"/>
@@ -121,7 +136,7 @@ function LibraryRooms(){
    <div className="rr-binding" {...(view==='grid'&&binding(book))}>
     {progress&&view==='grid'&&<span className="rr-silk" aria-hidden="true"/>}<p className="rr-tile-author"><AuthorName author={book.author}/></p>
     {view==='grid'&&<ReadingBookplate id={book.id}/>}
-    <h3><button onClick={()=>setPreview(book)}>{book.title}</button></h3>
+    <h3><button onClick={()=>setPreview(book)}>{view==='grid'?<CoverTitle id={book.id} title={book.title}/>:book.title}</button></h3>
    </div>
    <div className="rr-tile-data">{progress&&<div className="rr-place-line"><progress value={progress.percent} max={100} aria-label={`Saved place in ${book.title}`}/>{progress.percent?progress.percent+'%':'Opening'}</div>}<p className="rr-tile-time">{shelfTime(info.words)}{library.bookExtras?.[book.id]?.paused?' · Put aside':browse.room==='discover'&&shelf[book.id]?` · ${shelf[book.id]}`:''}</p>{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))&&<p className="rr-tile-reason">{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))!.text.slice(BOOK_REASON.length)}</p>}</div><div className="rr-book-actions"><Link className="rr-tile-read" href={readerLink(book.id)} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();setEntry(book.id);}}}><svg aria-hidden="true" viewBox="0 0 24 20" className="rr-read-icon" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M2 3Q7 1 12 5Q17 1 22 3V16Q17 14 12 18Q7 14 2 16ZM12 5V18M5 6L9 7M19 6L15 7"/></svg>{library.positions[book.id]?'Resume':'Read'} <span aria-hidden="true">→</span><span className="sr-only"> {book.title}</span></Link><PassagePeek id={book.id}/></div>{browse.room==='books'&&shelf[book.id]==='Want to read'&&<button className="rr-pin-next" aria-pressed={library.upNext===book.id} disabled={!!libraryError} onClick={()=>pin(library.upNext===book.id?null:book.id)}>{library.upNext===book.id?'Up next · unpin':'Make this Up next'}</button>}</article>;})}</div>
  {pagination.pages>1&&<nav className="rr-page-nav" aria-label="Book pages"><button disabled={pagination.page===1} onClick={()=>turn(pagination.page-1)}>← Previous</button><span>Page {pagination.page} of {pagination.pages}</span><button disabled={pagination.page===pagination.pages} onClick={()=>turn(pagination.page+1)}>Next →</button></nav>}

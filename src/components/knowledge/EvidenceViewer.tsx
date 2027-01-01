@@ -2,7 +2,7 @@
 
 import {useState, type ReactNode} from 'react';
 
-type Step = {label:string; detail:string; section:string; icon?:ReactNode; illustration:ReactNode};
+type Step = {label:string; detail:string; section:string; keyAbove?:ReactNode; annotation?:ReactNode; icon?:ReactNode; illustration:ReactNode};
 
 export default function EvidenceViewer({steps}:{steps:Step[]}) {
   const [selected,setSelected] = useState(0);
@@ -12,9 +12,10 @@ export default function EvidenceViewer({steps}:{steps:Step[]}) {
       {steps.map(({label,icon},i)=><button key={label} type="button" aria-pressed={selected===i}
         onClick={()=>setSelected(i)}>{icon}{i+1}. {label}</button>)}
     </div>
+    {current.keyAbove}
     {current.illustration}
     <figcaption>
-      <p role="status" aria-atomic="true">{current.detail}</p>
+      <p role="status" aria-atomic="true">{current.detail}{current.annotation}</p>
       <a href={'#'+current.section}>Read the evidence ↓</a><span>Conceptual illustration</span>
     </figcaption>
   </figure>;

@@ -23,12 +23,22 @@
  background:#3b3226;color:#ffda9d;border-bottom-color:#ffc77a
 }
 @container (max-width:560px) {
- .directory .project-index .main-segments span{display:none}
- .directory .finder .project-index .main-segments{grid-template-columns:1fr 1.6fr 1.85fr 2.35fr 1fr}
+ .directory .finder .project-index .main-segments{
+   grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"all quality money" "health health ai"
+ }
+ .directory .finder .project-index .main-segments button{
+   white-space:normal;min-height:44px;font-size:14px;padding-inline:4px;text-wrap:balance
+ }
+ .directory .finder .project-index .main-segments span{display:inline}
+ .directory .finder .project-index .main-segments button:nth-child(1){grid-area:all}
+ .directory .finder .project-index .main-segments button:nth-child(2){grid-area:quality}
+ .directory .finder .project-index .main-segments button:nth-child(3){grid-area:money}
+ .directory .finder .project-index .main-segments button:nth-child(4){grid-area:health}
+ .directory .finder .project-index .main-segments button:nth-child(5){grid-area:ai}
 }
-@container (max-width:305px) {
- .directory .finder .project-index .main-segments{grid-template-columns:1fr 1fr}
- .directory .finder .project-index .main-segments button:first-child{grid-column:1/-1}
+@container (max-width:335px) {
+ .directory .finder .project-index .main-segments{grid-template-columns:42px minmax(0,1fr) minmax(0,1.25fr)}
+ .directory .finder .project-index .main-segments button{font-size:13px;padding-inline:1px}
 }
 @media(min-width:900px){
  .directory [data-gallery] article[data-project=settlement]>div{

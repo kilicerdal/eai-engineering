@@ -1,0 +1,24 @@
+/* Keep the room guide and its links while using the home link as the mobile brand. */
+@media(max-width:760px) {
+  .room-wayfinding[data-explore] {
+    gap:0;padding:3px 16px;background:#091c29;border-bottom:0
+  }
+  .room-wayfinding[data-explore] .room-back-link {
+    border:0;background:none;padding:0 5px 0 0;font-size:14px;font-weight:400
+  }
+  .room-wayfinding[data-explore] .room-home-brand {
+    font:500 1.55rem/1 Newsreader,Georgia,serif;letter-spacing:-.05em;vertical-align:-.06em
+  }
+  .room-wayfinding[data-explore] .room-saved-link {
+    margin-left:auto;display:flex;align-items:center;min-height:44px
+  }
+  .room-wayfinding[data-explore] summary{font-size:13px;min-height:35px}
+  .explore-page .studio-page-header{padding:0 16px;background:#091c29}
+  .explore-page .studio-page-header :is(.atlas-brand,a[href="/"]){display:none}
+  .explore-page .studio-page-header nav{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+    width:100%;font-size:14px;border-top:1px solid #cda97838
+  }
+  .explore-page .studio-page-header nav a{min-height:42px;align-content:center;color:#f2d29e}
+  .explore-page .explore-intro{padding-top:18px}
+}

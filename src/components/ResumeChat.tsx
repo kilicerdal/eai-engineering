@@ -637,23 +637,6 @@ export default function ResumeChat() {
                 </button>
                 {!historyOpen && <p className="text-lg font-bold text-white">eAI</p>}
               </div>
-              <div className="atlas-chat-controls">
-              <select
-                value={active?.mode || "general"}
-                onChange={(event) =>
-                  changeMode(event.target.value as Mode)
-                }
-                disabled={!hydrated || loading}
-                aria-label="AI assistant mode"
-                className="rounded-xl border border-white/15 bg-slate-950 px-4 py-2 text-sm text-cyan-300"
-              >
-                {modes.map((mode) => (
-                  <option key={mode.id} value={mode.id}>
-                    {mode.label}
-                  </option>
-                ))}
-              </select>
-              </div>
             </div>
 
             <div
@@ -667,7 +650,7 @@ export default function ResumeChat() {
               aria-live="polite"
             >
               {!active?.messages.some(message => message.role === "user") && (
-                <div className="atlas-chat-empty"><h3>What’s on your mind?</h3></div>
+                <div className="atlas-chat-empty"><span aria-hidden="true" className="atlas-chat-signature">eAI</span><h3>What’s on your mind?</h3></div>
               )}
               {visibleMessages.map((message, index) => (
                 <div
@@ -762,6 +745,23 @@ export default function ResumeChat() {
                   </button>
                 )}
 
+              <div className="atlas-chat-controls">
+              <select
+                value={active?.mode || "general"}
+                onChange={(event) =>
+                  changeMode(event.target.value as Mode)
+                }
+                disabled={!hydrated || loading}
+                aria-label="AI assistant mode"
+                className="rounded-xl border border-white/15 bg-slate-950 px-4 py-2 text-sm text-cyan-300"
+              >
+                {modes.map((mode) => (
+                  <option key={mode.id} value={mode.id}>
+                    {mode.label}
+                  </option>
+                ))}
+              </select>
+              </div>
               <form onSubmit={handleSubmit} className="flex gap-3">
                 <textarea
                   rows={2}

@@ -33,3 +33,27 @@
  .dai .studio-writing textarea.writing-editor{padding:16px 12px}
  .studio-writing .draft-heading .draft-totals>span:last-child{flex-basis:100%;margin-top:2px;text-align:start}
 }
+
+/* Use the same tracks for both writing tools and the pages below. */
+.dai .studio-writing .draft-heading input[data-untitled]{
+ font-style:italic!important;font-weight:400!important;color:#62625b
+}
+.studio-writing .writing-columns>*{min-width:0}
+.studio-writing .writing-tools:not(:has(details[open])){margin-bottom:0}
+.dai .studio-writing .writing-tools:not(:has(details[open]))>:is(.writing-templates,.writing-workbench){
+ background:linear-gradient(180deg,#142f3b,#0c1c29);border:1px solid #bf9f6966;
+ border-radius:6px 21px 0 0;border-bottom:0;box-shadow:inset 0 2px #ac8a5055
+}
+.dai .studio-writing .writing-tools:not(:has(details[open]))>.writing-templates{
+ background:linear-gradient(180deg,#302b24,#191e20);box-shadow:inset 0 2px #f9d59855
+}
+@media(min-width:1024px){
+ .studio-writing .writing-workspace{--draft-panes:minmax(0,2fr) minmax(370px,1fr)}
+ .studio-writing .writing-tools:not(:has(details[open])),
+ .studio-writing .writing-columns{grid-template-columns:var(--draft-panes);column-gap:24px}
+ .dai .studio-writing textarea.writing-editor{padding-inline:max(24px,calc(50% - 34ch))}
+}
+@media(max-width:1023px){
+ .studio-writing .writing-tools:not(:has(details[open])){gap:3px}
+ .dai .studio-writing .writing-tools:not(:has(details[open]))>.writing-templates{border-bottom:1px solid #bf9f6966}
+}

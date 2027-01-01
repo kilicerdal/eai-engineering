@@ -25,3 +25,30 @@
  .failure-story .claim-table th:last-child{width:23%}
  .failure-story .claim-table td{white-space:nowrap}
 }
+
+.claim-reference{
+ display:inline-block;vertical-align:middle;text-align:center;letter-spacing:0;
+ width:1.6em;font:600 11px/1.52 ui-monospace,monospace;
+ border:1px solid #9cdecf91;color:#b0ecdb;margin-inline:5px
+}
+.case-check .claim-reference{margin-inline:0 9px}
+.claim-code{
+ display:inline-block;font-variant-numeric:tabular-nums;padding:2px 6px;
+ border:1px solid #79cbb58a;border-radius:2em;color:#b2ebda
+}
+.claim-code[data-conflict=true]{
+ background:#ffd09e;color:#42261b;font-weight:600;
+ clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
+ border-radius:0
+}
+.claim-table[data-fixed=true] tbody td:nth-last-child(-n+2){background-color:#82d1bb08}
+.failure-story .claim-table[data-fixed=true] tbody td:last-child{position:relative;padding-right:15px}
+.claim-table[data-fixed=true] tbody td:last-child::after{
+ content:"";position:absolute;right:2px;top:-1px;bottom:-1px;width:6px;border-inline-end:1px solid #83ccbb
+}
+.claim-table[data-fixed=true] tbody tr:first-child td:last-child::after{top:50%;border-top:1px solid #83ccbb}
+.claim-table[data-fixed=true] tbody tr:last-child td:last-child::after{bottom:50%;border-bottom:1px solid #83ccbb}
+@media(max-width:480px){
+ .failure-story .claim-table th:first-child{width:32%}
+ .claim-code{padding-inline:4px}
+}

@@ -31,7 +31,10 @@ export default function StudyPractice() {
     queueMicrotask(()=>{setTrack(initialTrack);setQuestionId(nextPracticeQuestion(initialTrack,attempts).id);setStorageAvailable(available);setHydrated(true);});
   },[ready,attempts]);
 
-  const question = practiceQuestions.find(question => question.id === questionId)!;
+  const trackQuestions = practiceQuestions.filter(item => item.track === track);
+  const questionIndex = trackQuestions.findIndex(item => item.id === questionId);
+  const question = trackQuestions[questionIndex];
+  const { equation } = question;
   const summary = practiceSummary(track, attempts);
   const correct = selected === question.answerIndex;
 
@@ -80,12 +83,25 @@ export default function StudyPractice() {
         {!storageAvailable && <p role="status" className="my-3 text-amber-200">Browser storage is unavailable. This session’s results may not be saved.</p>}
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
           <div id="practice-question" tabIndex={-1} role="region" aria-label="Practice question workspace" className="min-w-0 scroll-mt-6 rounded-2xl border border-cyan-400/20 bg-[#101827] p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 md:p-8">
-            <label className="flex items-center gap-2 text-sm text-slate-300"><span className="sr-only sm:not-sr-only">Question</span>
-                <select aria-label="Practice question" value={questionId} disabled={!hydrated} onChange={event => openQuestion(event.target.value)} className="min-w-0 max-w-full flex-1 rounded-lg border border-white/15 bg-slate-950 px-2 py-2 text-slate-200">
-                  {practiceQuestions.filter(item => item.track === track).map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {item.title}</option>)}
-                </select>
+            <label className="practice-locator">
+              <span aria-hidden="true">{String(questionIndex + 1).padStart(2, "0")}</span>
+              <span aria-hidden="true">{question.title}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+              <select aria-label="Practice question" value={questionId} disabled={!hydrated} onChange={event => openQuestion(event.target.value)}>
+                {trackQuestions.map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {item.title}</option>)}
+              </select>
             </label>
-            <h3 id="practice-question-title" tabIndex={-1} className="scroll-mt-6 mt-5 text-xl text-white">{question.prompt}</h3>
+            <h3 id="practice-question-title" tabIndex={-1} className="scroll-mt-6 mt-5 text-xl text-white">
+              {equation ? <>
+                <span className="sr-only">{question.prompt}</span>
+                <span className="practice-equation" aria-hidden="true">
+                  <span>Solve for <var>x</var></span>
+                  <span>{equation.coefficient}<var>x</var> {equation.constant < 0 ? "−" : "+"} {Math.abs(equation.constant)} = {String(equation.result).replace("-", "−")}</span>
+                </span>
+              </> : question.prompt}
+            </h3>
             {question.code && <pre className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-slate-950 p-4 text-sm text-cyan-100"><code>{question.code}</code></pre>}
             <fieldset className="mt-3 grid gap-2 md:mt-6 md:gap-3" data-compact={question.choices.every(text=>text.length<=8)} disabled={!hydrated || submitted}>
               <legend className="sr-only">Choose your answer</legend>

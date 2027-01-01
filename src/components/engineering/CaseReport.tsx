@@ -34,7 +34,7 @@ const examples = {
   claims: {
     file: "claim-redelivery.json",
     setup: 'const retry = record.stages.find(s => s.id === "redelivery");',
-    check: "expect(retry?.sameClaimAsFirst).toBe(true);",
+    check: "expect(retry?.persistedClaims).toBe(1);\nexpect(retry?.sameClaimAsFirst).toBe(true);",
     note: "Both deliveries returned 201. Comparing claim identity tells us whether the worker reused the stored claim.",
   },
   settlement: {
@@ -52,7 +52,7 @@ export function CaseCheck({example}:{example:keyof typeof examples}) {
     <Fragment key={i}>{i>0&&<wbr/>}{part}</Fragment>
   )}</mark>;
   return <div className="case-check">
-    <div><span>Playwright · Example assertion</span>
+    <div><span>{example==="claims" && <sup className="claim-reference" aria-hidden="true">A</sup>}Playwright · Example assertion</span>
       <pre>{critical}</pre>
       <details>
         <summary>Implementation details</summary>

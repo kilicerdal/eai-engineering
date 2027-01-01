@@ -21,6 +21,13 @@ export function PlateInks() {
       <linearGradient id="kn-depth" x2="0" y2="1">
         <stop stopColor="#63b7b9"/><stop offset="1" stopColor="#16455b"/>
       </linearGradient>
+      <linearGradient id="kn-fresh-rock">
+        <stop stopColor="#f8a45c" stopOpacity="0"/>
+        <stop offset=".38" stopColor="#ffb766"/>
+        <stop offset=".5" stopColor="#fff4ca"/>
+        <stop offset=".62" stopColor="#ffb766"/>
+        <stop offset="1" stopColor="#f8a45c" stopOpacity="0"/>
+      </linearGradient>
       <radialGradient id="kn-glass" cx=".28" cy=".2" r=".82">
         <stop stopColor="#377677"/><stop offset=".72" stopColor="#0e2834"/><stop offset="1" stopColor="#061621"/>
       </radialGradient>
@@ -156,7 +163,18 @@ export function DiscoveryArt({kind,phase}:{kind:string;phase:number}){
         <path d="M48 234L180 220 263 185 314 157M592 234L460 220 377 185 326 157" stroke={paper}/>
         <path d="M48 234L180 220 263 185 314 157M592 234L460 220 377 185 326 157" stroke={ink} strokeDasharray="25 16 39 23"/>
       </g>}
-      {phase===2&&<><path d="M260 302L320 136 380 302" stroke={rust} fill={rust}/><path d="M240 124H98L117 108M98 124L117 140M400 124H542L523 108M542 124L523 140" stroke={paper} strokeWidth="6"/></>}
+      {phase===1 && <g fill={ink} stroke={paper} strokeWidth="3">
+        {[207,433].map(x=><g key={x} transform={`translate(${x} 209)`}>
+          <path d="M0 0V42" stroke={ink} strokeWidth="7"/>
+          <path d="M0 0V42"/>
+          <circle r="5" fill={paper} stroke={ink}/>
+          <path d="M0 31L12 43 0 55 -12 43Z"/>
+        </g>)}
+      </g>}
+      {phase===2&&<><path d="M260 302L320 136 380 302" stroke={rust} fill={rust}/>
+        <path d="M238 163L255 144 285 138 312 110 320 125 330 110 355 138 385 144 402 163"
+          stroke="url(#kn-fresh-rock)" strokeWidth="10"/>
+        <path d="M240 124H98L117 108M98 124L117 140M400 124H542L523 108M542 124L523 140" stroke={paper} strokeWidth="6"/></>}
       <path d="M26 74H614M26 69H614" stroke={jade}/>
       {phase===0&&<g className="kn-light-labels">
         <path d="M320 112V46H405" stroke={paper}/><text x="417" y="55">Ridge</text>

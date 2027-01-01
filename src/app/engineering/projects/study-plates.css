@@ -5,7 +5,9 @@
 [data-alternate] .study-plate .plate-alt,.failure-reveal:not([data-alternate]) .gear-reuse,
 [data-ack=ack-loss] .claim-loss,[data-ack=redelivery] .claim-success,[data-ack=changed-object] .claim-conflict{display:block}
 [data-ack=changed-object] .ack-track{opacity:.18}
-[data-alternate] .dim-facet{opacity:.15}
+.facet-frames{display:none}
+[data-alternate] .facet-frames{display:block;stroke-width:1.75;stroke:#d7cfee}
+[data-alternate] .dim-facet{opacity:0}
 [data-alternate] .turn-cog{transform:rotate(90deg)}
 [data-alternate] .opposite{transform:rotate(-90deg)}
 @media(prefers-reduced-motion:no-preference){

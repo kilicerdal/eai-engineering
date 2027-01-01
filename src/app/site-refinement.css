@@ -24,7 +24,6 @@ html[data-artwork-visibility="quiet"] :is(#ai-assistant,.learning-home-content):
 /* Art remains full-composition and static; the editorial content gets its own rhythm. */
 .threshold .heritage-row-content>section>h2{max-width:24ch;text-wrap:balance}.threshold .heritage-row-content .main-start-grid>a{border-radius:5px;border-color:#c3ac7445}.threshold .heritage-row-content .main-start-grid>a:hover{border-color:#e1bd7e}
 @media(max-width:760px){.scenario-visit>.scenario-choice{padding-inline:16px}.scenario-choice>summary{font-size:21px}.engineering-journey ol{display:grid;grid-template-columns:1fr 1fr;gap:16px}.visit-chooser button{width:100%;text-align:left}.connected-more,.connected-next{padding:16px}.decision-walkthrough h2{font-size:27px}}
-.decision-map{margin:24px 0;padding:18px;background:#071522;border:1px solid #bfa67940}.decision-map figcaption{font-size:13px;color:#bbcbd4;margin-bottom:16px}.decision-map ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0}.decision-map li{padding:12px 8px;border-top:2px solid #56717b;font-size:13px;color:#c0cdd4}.decision-map li[data-highlight=true]{border-color:#edc98e;background:#203846;color:#f2e3c5}@media(max-width:540px){.decision-map ol{grid-template-columns:1fr 1fr}}
 /* Tutor visits: one question, explicit source support, a useful stopping point. */
 .tutor-visit-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tutor-visit-actions button,.tutor-source-evidence button{min-height:44px;padding:10px 14px;border:1px solid #c7ac7660;border-radius:5px;background:#112b3b;color:#f2dfb8;cursor:pointer}.tutor-visit-actions button:disabled{opacity:.5;cursor:default}:is(.tutor-visit-actions,.tutor-source-evidence) button:focus-visible{outline:2px solid #f0cc8c;outline-offset:3px}.tutor-first-question>p{max-width:66ch}.tutor-first-question details{margin-top:18px}.tutor-first-question summary{cursor:pointer;padding-block:10px}.tutor-source-evidence,.tutor-pause-here{margin:16px 0;padding:16px;border:1px solid #baa06e50;border-radius:5px;background:#0a1c29;color:#dbe3e7}.tutor-source-evidence summary,.tutor-pause-here summary{padding-block:8px;color:#ecd099;cursor:pointer}.tutor-source-evidence p,.tutor-pause-here p{font-size:14px;line-height:1.65;margin:12px 0}.tutor-source-evidence ul{padding-left:20px}.tutor-source-evidence li{margin-block:18px}.tutor-source-evidence blockquote{border-left:2px solid #c6aa72;padding-left:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}.tutor-source-evidence mark{background:#e5cd93;color:#0a1822;padding:1px 2px}.tutor-source-evidence a{display:inline-block;margin:14px;color:#f0ce91}.tutor-pause-here label{display:block;margin-block:16px;font-size:14px}.tutor-pause-here :is(textarea,input){display:block;width:100%;margin-top:10px;background:#071723;border:1px solid #c5b17a65;color:#ece5d8;padding:12px;box-sizing:border-box}.tutor-pause-here{margin:16px 24px}.tutor-return-card h3{font:400 21px/1.4 Georgia,serif;margin:16px 0 8px}.tutor-return-card .tutor-preserve-text{max-height:none}.tutor-source-evidence q{overflow-wrap:anywhere}
 @media(max-width:760px){.tutor-pause-here{margin-inline:16px}.tutor-visit-actions button{flex:1 1 160px;text-align:left}.tutor-source-evidence{padding:12px}}
@@ -96,4 +95,38 @@ html[data-artwork-visibility="quiet"] :is(#ai-assistant,.learning-home-content):
 
 html[data-decorative-motion=reduced]  :is(.edition,.engineering-collection,.dai){
  & *,& ::before,& ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.idea-picker>summary{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(8px,2vw,16px);
+  min-height:44px;
+  line-height:1.4;
+  text-wrap:balance;
+  list-style:none;
+}
+.idea-picker>summary::-webkit-details-marker{display:none}
+.idea-picker>summary::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg);
+}
+.idea-picker[open]>summary::before{transform:rotate(45deg)}
+.idea-count{
+  display:flex;
+  align-items:center;
+  color:#c5d4db;
+  border-left:1px solid #a88a5566;
+  padding-left:clamp(8px,2vw,18px);
+  gap:8px;
+  font-size:14px;
+}
+.idea-count strong{font:400 24px/1 Georgia,serif;color:#efc98f}
+@media(max-width:540px){
+  .idea-count{flex-direction:column;gap:3px;font-size:12px}
 }

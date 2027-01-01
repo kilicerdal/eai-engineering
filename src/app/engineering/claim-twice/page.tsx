@@ -150,6 +150,10 @@ export default function ClaimTwicePage() {
         ]}>
         <div
           className="failure-table-scroll claim-table"
+          data-fixed={capture.stages.every(stage=>
+            stage.persistedClaims===capture.stages[0].persistedClaims &&
+            stage.storedAmount===capture.stages[0].storedAmount
+          )}
           tabIndex={0}
           role="region"
           aria-label="Claim redelivery evidence"
@@ -162,7 +166,7 @@ export default function ClaimTwicePage() {
               <tr>
                 <th scope="col">Stage</th>
                 <th scope="col">HTTP</th>
-                <th scope="col">Claims</th>
+                <th scope="col">Claims<wbr/><sup className="claim-reference" aria-hidden="true">A</sup></th>
                 <th scope="col">Stored amount</th>
               </tr>
             </thead>
@@ -170,7 +174,7 @@ export default function ClaimTwicePage() {
               {capture.stages.map((stage,index) => (
                 <tr key={stage.id} data-point={index}>
                   <th scope="row">{stage.title}</th>
-                  <td>{stage.apiStatus}</td>
+                  <td><span className="claim-code" data-conflict={stage.apiStatus===409}>{stage.apiStatus}</span></td>
                   <td>{stage.persistedClaims}</td>
                   <td>{stage.storedAmount.toFixed(2)}</td>
                 </tr>
