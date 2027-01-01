@@ -154,7 +154,7 @@
 .art-object-reading{max-width:72ch;margin:24px 0 36px;padding:18px 22px;border:var(--art-rule);border-radius:8px}.art-object-reading summary{font-weight:600}.art-object-reading dl{margin:22px 0 0}.art-object-reading dt{font-size:13px;letter-spacing:.04em;margin-top:20px;color:var(--art-gold)}.art-object-reading dd{margin:7px 0 0;line-height:1.8}.art-essay-outline li p{font-size:13px;line-height:1.65;margin:6px 0 16px}.art-research-library .art-research-entry>h3{font-size:clamp(23px,2vw,29px);line-height:1.35;margin:0 0 20px;max-width:40ch}.art-research-library .art-research-entry :is(h3,h4){text-wrap:pretty}.art-research-library .art-research-entry>section>h3{font-size:21px;margin-top:26px}.art-research-entry dl{line-height:1.8}.art-research-entry dt{font-weight:600;margin-top:18px}.art-research-entry dd{margin:6px 0 20px}.art-evidence-source{display:inline-block;font-size:14px;margin-bottom:18px;line-height:1.6}.art-editorial-body>section>h3{max-width:38ch;text-wrap:pretty;line-height:1.35}.art-section-references{line-height:1.7}
 .art-chapter-number{display:none}
 @media screen and (min-width:1151px){
- .art-room:not(.art-focused) .art-chapter-number{display:block;font:italic 92px/.9 Georgia,serif;letter-spacing:-.08em;color:#d8c9ac;margin-bottom:20px}
+ .art-room:not(.art-focused) .art-chapter-number{display:block;font:italic 92px/.9 Georgia,serif;letter-spacing:-.08em;color:#907956;margin-bottom:20px}
 }
 .art-painting-story .art-section-notes:not(:empty){
  border-block:1px solid #9e8c675c;border-left:2px solid #997b45;background:#e7dfcd5c;
