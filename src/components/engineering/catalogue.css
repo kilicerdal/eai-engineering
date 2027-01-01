@@ -49,11 +49,11 @@
 }
 .directory .finder .catalogue-line :is(label,p) { margin:0 }
 .directory .main-directory article>div {
-  background:linear-gradient(90deg,#071318f2 10%,#071318c9 82%,transparent);
+  background:linear-gradient(90deg,#071318fa 10%,#071318dd 86%,transparent);
 }
+.directory .main-directory article[data-featured] .project-art{aspect-ratio:950/733}
+.directory .main-directory [data-featured] .project-art img{object-fit:contain;background:#090f13}
 @media(max-width:760px) {
-  .directory .main-directory [data-featured] .project-art { aspect-ratio:950/733 }
-  .directory .main-directory [data-featured] .project-art img { object-fit:contain; object-position:center; background:#090f13 }
   .directory .main-directory .project-edition { display:grid; gap:.18em }
 }
 @media(min-width:900px) {
@@ -62,4 +62,34 @@
     &>div { flex:1; display:flex; flex-direction:column }
     &>div>.main-link-row { margin-top:auto; padding-top:.75rem }
   }
+}
+
+/* The directory keeps the case, release status and evidence together. */
+.studio-page .directory .finder{margin-bottom:clamp(20px,2.6vw,44px)}
+.directory .finder h1{font-size:clamp(31px,4.3vw,64px);line-height:1.06;letter-spacing:-.032em;margin:12px 0}
+.directory .finder .atlas-eyebrow{letter-spacing:.13em}
+.directory .finder>div>p:last-child{font-size:clamp(16px,1.22vw,20px);line-height:1.55;text-wrap:pretty}
+.directory .project-index input::placeholder{color:#aabbbc}
+.directory .finder .project-index .main-segments button[aria-pressed=true]{
+ background:linear-gradient(120deg,#f8d99f,#e3b774);color:#181916;border-color:#ffe7bc;font-weight:650
+}
+.directory .main-directory article h2+p{font-size:clamp(16px,1.21vw,19px);line-height:1.65;text-wrap:pretty;color:#d0dada}
+.directory .main-directory article>div>.main-link-row{margin-top:1rem}
+.directory .main-directory article>div>.main-link-row>a:first-child{
+ padding:8px 14px;border:1px solid color-mix(in srgb,var(--edge,#ffcc8b) 58%,transparent);
+ background:color-mix(in srgb,var(--edge,#ffcc8b) 7%,#07161c)
+}
+.directory .project-claim-review summary{min-height:44px;align-content:center}
+.directory .project-claim-review article{padding-top:1em;border-top:1px solid #b795633b}
+@media(min-width:900px){
+ .directory .main-directory article[data-featured]{grid-template-columns:47% 1fr;gap:4%;padding-bottom:min(2.2vw,40px)}
+ .directory .main-directory article[data-featured]>div{padding:clamp(20px,2.55vw,40px);border-left:1px solid #c49f6659}
+ .directory .main-directory article[data-featured] .project-edition{margin-bottom:1.35rem}
+}
+@media(max-width:899px){
+ .directory .main-directory article>div{padding:8px 0 16px}
+ .directory .main-directory .project-art{margin:0}
+ .directory .main-directory h2{font-size:clamp(28px,8vw,38px)}
+ .directory .main-directory article{margin:0 0 28px}
+ .directory .main-directory article>div>.main-link-row{gap:6px 14px}
 }

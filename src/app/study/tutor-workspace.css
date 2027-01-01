@@ -187,3 +187,29 @@
 }
 .tutor-selection .study-quote::after {content:"”" / "";align-self:end}
 .dai .tutor-selection .study-quote textarea {margin:0;width:100%}
+
+.dai .tutor-room .tutor-section-intro>p:last-of-type{max-width:47ch;line-height:1.55;text-wrap:pretty}
+.dai .tutor-room .tutor-mode-bar{background:linear-gradient(116deg,#26423499,transparent 72%);border-top:1px solid #e4c18377}
+.dai .tutor-room .tutor-mode-bar p{font-size:14px;line-height:1.45;color:#c4d6d4}
+.dai .tutor-room .tutor-input-row .tutor-example{font:italic 17px/1.48 var(--reading);color:#e3e7e1;max-width:64ch;text-wrap:pretty}
+.tutor-example>span{color:var(--brass);font:500 13px/1.45 var(--interface);margin-right:.4em}
+.dai .tutor-input-row #tutor-length{font:13px Plex,monospace;font-variant-numeric:tabular-nums;color:#d1dbdc}
+.dai .tutor-room #tutor-message-input{
+ line-height:1.62;background-image:linear-gradient(110deg,#f5ce8820,transparent),url(/collection/paper.svg);
+ box-shadow:inset 0 2px 5px #58330b22;caret-color:#7e4614
+}
+.dai .tutor-room #tutor-message-input::placeholder{color:#635745}
+.dai .tutor-room #tutor-message-input:focus-visible{outline:2px solid #ebc078;outline-offset:3px}
+.dai .tutor-room .tutor-input-row button[type=submit]{min-height:46px;min-width:96px;font-weight:600}
+.dai .tutor-room .tutor-input-row button[type=submit]:disabled{background:#394952;opacity:1;color:#d1dadd}
+@media(max-width:600px){
+ .dai .tutor-room .tutor-input-row button[type=submit]{width:100%}
+ .dai .tutor-room .tutor-input-row .tutor-example{font-size:16px}
+ .dai .tutor-room .tutor-heading-row{align-items:center}
+}
+
+@media(max-width:550px){
+ .dai .tutor-v11:not(.tutor-dedicated) .tutor-input-row{display:grid;grid-template-columns:minmax(0,1fr)}
+ .dai .tutor-v11:not(.tutor-dedicated) #tutor-message-input{min-height:6.5rem;width:100%}
+ .dai .tutor-v11:not(.tutor-dedicated) .tutor-input-row button[type=submit]{min-height:44px;justify-self:stretch}
+}

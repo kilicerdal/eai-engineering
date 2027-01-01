@@ -20,13 +20,11 @@
  padding:5px;
  background:repeating-linear-gradient(var(--grain,55deg),#11252c66 0 1px,transparent 1px 4px),
  linear-gradient(var(--grain,55deg),#192021,var(--edge,#ffcc8b) 20%,#0a191f 50%,var(--edge,#ffcc8b));
- box-shadow:0 14px 30px #0004
+ box-shadow:0 14px 30px #0007,0 0 38px -12px color-mix(in srgb,var(--edge,#ffcc8b) 24%,transparent)
 }
-/* The central 80% fills the aperture without covering its metal edge. */
-.directory [data-gallery] :is([data-project=playwright],[data-project=agent-reliability]) img{transform:scale(1.25);clip-path:inset(10%)}
-.directory .project-art{aspect-ratio:1.93}
+.directory .project-art{aspect-ratio:2}
 .directory .project-edition{justify-content:space-between}
-.directory .main-directory article h2{text-wrap:balance}
+.directory .main-directory article h2{text-wrap:balance;letter-spacing:-.025em;line-height:1.1;margin:12px 0}
 @media(min-width:900px){
  .directory .main-directory{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw 2.5%}
  .directory .main-directory article:is([data-featured],:only-child),.directory [data-gallery] :is([data-project=settlement],[data-project=agent-reliability]){
@@ -36,20 +34,20 @@
  .directory [data-gallery] [data-project=settlement] .project-art{aspect-ratio:2.8}
  .directory [data-gallery] [data-project=settlement] img{object-position:50% 39%}
  .directory .main-directory .project-art{aspect-ratio:2;margin:0}
- .directory [data-featured] h2{font-size:clamp(40px,4.5vw,70px)}
+ .directory .main-directory article[data-featured] h2{font-size:clamp(38px,3.8vw,60px)}
 }
 @media(max-width:760px){
  .directory .finder .main-segments{display:grid;grid-template-columns:repeat(5,auto);gap:2px}
  .directory .finder .main-segments button{padding:6px 0;font-size:14px;min-width:36px;border-inline:0;border-radius:2px}
  .directory .finder .main-segments span{display:none}
- .directory .main-directory .project-art{aspect-ratio:2.25;margin-bottom:12px;padding:3px}
- .directory .main-directory article{margin-block:22px;padding-bottom:12px}.directory .main-directory article>div{padding:0}
+ .directory .main-directory .project-art{padding:3px}
+ .directory .main-directory article{padding-bottom:12px}
 }
 .directory-status { display:flex; gap:1em; align-items:center; justify-content:space-between; min-height:44px; }
 .directory-status button { background:none; color:#ffcd8a; text-decoration:underline; text-underline-offset:4px; border:0; font-size:15px; }
 .directory .directory-source span { border-inline-start:1px solid #e6bd8155; padding-left:.75rem; }
 .directory .main-directory .main-link-row > a:first-child { font-weight:550; color:var(--edge,#ffce8c); }
-.directory .main-directory article:focus-within { outline:1px solid var(--edge,#ffce8c); }
+.directory .main-directory article:focus-within { outline:1px solid var(--edge,#ffce8c); outline-offset:5px; }
 .directory .project-edition {
   display: flex;
   flex-wrap: wrap;

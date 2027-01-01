@@ -27,9 +27,9 @@
   vertical-align: .08em;
   margin-inline-end: .38em;
   border-block: .3em solid transparent;
-  border-left: .42em solid #b6d2ce;
+  border-left: .42em solid #9de4d2;
 }
-.trade-movements .transfer-head[data-outgoing=true] { transform: rotate(180deg); }
+.trade-movements .transfer-head[data-outgoing=true] { transform: rotate(180deg);border-left-color:#edbd87; }
 .settlement-story .trade-movements td[data-differs] {
   background: #e0ae6e21;
   color: #ffdd99;

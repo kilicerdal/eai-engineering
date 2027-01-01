@@ -75,10 +75,8 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
     <main className="studio-home">
       <section className="studio-hero" aria-labelledby="studio-title">
         <div className="horizon">
-          <picture>
-            <source media="(min-width: 1000px)" srcSet="/atelier/observatory.webp"/>
-            <Image src="/images/study/library-horizon.webp" alt="" fill fetchPriority="high" sizes="100vw" className="studio-hero-image" />
-          </picture>
+          <Image src="/atelier/observatory.webp" alt="" fill unoptimized loading="eager"
+            fetchPriority="high" className="studio-hero-image" />
           <div className="celestial-light" />
           <div className="window-study" aria-hidden="true"/>
           <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
@@ -105,16 +103,16 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
             <StudyResumeShortcut art={artPaintings.map(({id,title,thumbnail,contentNote})=>({id,title,image:contentNote?undefined:thumbnail||undefined}))} />
             <StudioAtlas/>
           </div>
-          <details className="studio-intro-details"><summary>What can I do here?</summary><p className="studio-hero-description">Work through a question with your AI tutor, learn from your own materials, or build a focused study plan.</p></details>
+          <details className="studio-intro-details"><summary>What can I do here?</summary><p className="studio-hero-description">Follow the light in a painting, explore an experiment or take a passage from your own reading to the AI Tutor.</p></details>
           <p className="studio-hero-note">No account needed · {accountConfigured ? <Link href="/study/account">Optional account saving →</Link> : "Your work stays in this browser"}</p>
         </div>
       </section>
       {entrance}
       <TopicEntrance/>
       <nav id="learning-rooms" tabIndex={-1} className="quiet-rooms" aria-label="Choose a learning room">{[
-        {title:'Read, look and discover',rooms:[['Reading Room','Find a book and settle in.','/study/reading'],['Art Room','Look closely at one work and understand a choice the artist made.','/study/art'],['Curiosity Room','Follow one surprising claim back to its evidence.','/study/curiosity'],['Nobel Stories','See what the award recognized and what its citation leaves out.','/study/nobel']]},
-        {title:'Understand and practice',rooms:[['AI Tutor','Leave with a clearer next step on your question.','/study/tutor'],['SAT & PSAT','Work through a reading, writing or math question.','/study/exams'],['Certification Studio','Try an AWS Cloud Practitioner question and check your reasoning.','/study/certifications']]},
-        {title:'Work with your own ideas',rooms:[['Your materials','Start with a source. Mark the passage that matters and return to it as you work.','/study/materials'],['Writing Studio','Develop a first draft, review its structure and compare revisions.','/study/writing']]}
+        {title:'Read, look and discover',rooms:[['Reading Room','Find a book and settle in.','/study/reading'],['Art Room','Trace the choices behind a painting or a drawing.','/study/art'],['Curiosity Room','Follow one surprising claim back to its evidence.','/study/curiosity'],['Nobel Stories','Read the citation, then follow the work behind the prize.','/study/nobel']]},
+        {title:'Understand and practice',rooms:[['AI Tutor','Ask for a hint, a worked example or feedback on your reasoning.','/study/tutor'],['SAT & PSAT','Work through a reading, writing or math question.','/study/exams'],['Certification Studio','Try an AWS Cloud Practitioner question and check your reasoning.','/study/certifications']]},
+        {title:'Work with your own ideas',rooms:[['Your materials','Mark a passage in your source and return to it as you write.','/study/materials'],['Writing Studio','Develop a first draft, review its structure and compare revisions.','/study/writing']]}
       ].map(({title,rooms},index)=><section key={title}>
         <div className="shelf-scene">
           <Image src="/atelier/panorama.webp" alt="" fill sizes="(max-width:760px) 150vw, 100vw" />
@@ -122,9 +120,9 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
         </div>
         <h2>{title}</h2>
         <div>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<WorkshopSketch pen={href==="/study/writing"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>
-      <QuietChapter title="Your learning and plans" description="Sessions, plans and exam preparation"><LearningHome/><GoalLearning/><ExamPreparation/></QuietChapter>
-      <QuietChapter title="Ask your Tutor here" description="The full embedded workspace, including your existing sessions"><SharedAIChat/></QuietChapter>
-      <QuietChapter title="More ways to learn" description="Your library, reading resources and subject shortcuts"><p className="ri-related"><Link href="/engineering/release-intelligence#decision">Practice a release decision · Can two passing tests miss a defect? →</Link></p><LearningResources/>
+      <QuietChapter title="Your learning and plans" description="Review your sessions and plan your next study period"><LearningHome/><GoalLearning/><ExamPreparation/></QuietChapter>
+      <QuietChapter title="Ask your Tutor here" description="Open your conversations and ask a follow-up question"><SharedAIChat/></QuietChapter>
+      <QuietChapter title="More ways to learn" description="Return to the library or browse by subject"><p className="ri-related"><Link href="/engineering/release-intelligence#decision">Practice a release decision · Can two passing tests miss a defect? →</Link></p><LearningResources/>
       <section id="explore" className="studio-explore">
         <div className="studio-section-title"><div><p className="studio-eyebrow">CHOOSE A SUBJECT</p><h2>Explore by subject.</h2></div><p>Across subjects.<br />At your pace.</p></div>
         <StudyGuide section="Explore subjects">Pick a subject to set the tutor’s focus, then type your question. Writing opens a separate workspace where you can draft and revise an essay.</StudyGuide><div className="studio-subjects" aria-label="Explore learning subjects">
@@ -145,7 +143,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
     
       </QuietChapter>
       <div className="studio-footer">
-        <div className="studio-footer-statement"><p>Ask a better question.<br/>Build a clearer understanding.</p><div id="back-to-study"/><span>dAI Learning Studio · From eAI Engineering</span></div><nav aria-label="Learning Studio footer"><Link href="/">eAI Engineering</Link><Link href="/study/privacy">Privacy & saved learning</Link><span>Need a hand?{" "}
+        <div className="studio-footer-statement"><p>What will you<br/>explore next?</p><div id="back-to-study"/><span>dAI Learning Studio · From eAI Engineering</span></div><nav aria-label="Learning Studio footer"><Link href="/">eAI Engineering</Link><Link href="/study/privacy">Privacy & saved learning</Link><span>
         <a
           href="mailto:support@eai.engineering"
           className="font-medium text-cyan-400 hover:underline"

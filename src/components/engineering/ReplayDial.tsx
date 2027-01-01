@@ -29,6 +29,7 @@ export default function ReplayDial({children, scenarios}: DialProps) {
   const retry = scenarios[Number(fault)];
 
   return <div className="main-replay-panel" data-result={fault ? "fault" : "healthy"}>
+    <p className="retry-guide">Choose a saved checkout run.</p>
     <div className="main-segments" role="group" aria-label="Recorded checkout scenario">
       <button aria-pressed={!fault} onClick={() => select(false)}>Healthy control</button>
       <button aria-pressed={fault} onClick={() => select(true)}>Injected defect</button>

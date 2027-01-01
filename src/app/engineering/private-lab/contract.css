@@ -1,54 +1,98 @@
-.contract-ruler{
- margin:1.6rem auto;max-width:44rem;
- --within:#9ee6d1;--beyond:#ffc098;
- font:500 clamp(15px,2vw,22px)/1.4 Plex,monospace;
- font-variant-numeric:tabular-nums
+.contract-comparison {
+  max-width: 44rem;
+  margin: 1.6rem auto .5rem;
+  font: 15px/1.45 var(--ui,Arial,sans-serif);
+  text-align: center;
+  overflow-wrap: anywhere;
+  --within: #9ee6d1;
+  --beyond: #ffc098;
 }
-.contract-ticks{
- position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
- text-align:center;background:#07151b;border-block:1px solid #e7cca655
+.contract-ruler { margin: 0 0 1.3rem }
+.contract-ticks {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  background:#07151b;
+  border-block:1px solid #e7cca655;
+  font:500 clamp(15px,2vw,22px)/1.4 Plex,monospace;
+  font-variant-numeric:tabular-nums;
 }
-.contract-ticks span{
- color:var(--within);padding:14px 0 10px;
- background:linear-gradient(currentColor,currentColor) center bottom/1px 14px no-repeat,
- linear-gradient(#9ee6d109,#9ee6d114)
+.contract-ticks span {
+  color:var(--within);
+  padding:14px 0 10px;
+  background:linear-gradient(currentColor,currentColor) center bottom/1px 14px no-repeat,
+    linear-gradient(#9ee6d109,#9ee6d114);
 }
-.contract-ticks span:after{
- content:"";display:block;height:15px;margin-top:7px;
- background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 20%) 50% bottom/100% 7px no-repeat;
- opacity:.45
+.contract-ticks span:after {
+  content:"";display:block;height:15px;margin-top:7px;
+  background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 20%) 50% bottom/100% 7px no-repeat;
+  opacity:.45;
 }
-.contract-ticks span[data-edge]{font-weight:700;background-color:#9ee6d12b;font-size:1.25em}
-.contract-ticks span:not([data-edge]){padding-top:calc(14px + .35em)}
-.contract-ticks span:nth-child(n+4){
- color:var(--beyond);background-color:#a95c3126
+.contract-ticks span[data-edge] { font-weight:700;background-color:#9ee6d12b;font-size:1.25em }
+.contract-ticks span:not([data-edge]) { padding-top:calc(14px + .35em) }
+.contract-ticks span:nth-child(3) { position: relative }
+.contract-ticks span:nth-child(3)::before {
+  content:"";position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
+  width:11px;height:11px;border-radius:50%;background:currentColor;
 }
-.contract-ticks:after{
- content:"";position:absolute;inset:-8px 50% -8px auto;width:2px;
- background:#ffdc99;box-shadow:0 0 12px #ffc45a80
+.contract-ticks span:nth-child(n+4) {
+  color:var(--beyond);
+  background:repeating-linear-gradient(130deg,transparent 0 6px,#ffc09825 6px 7px),#301e18;
 }
-.contract-ruler figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--within);font:14px/1.4 var(--ui,Arial,sans-serif);margin-top:1rem}
-.contract-ruler figcaption span+span{color:var(--beyond)}
-.approval-trace{
- list-style:none;padding:0;margin:2rem 0 .5rem;
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center
+.contract-ticks:after {
+  content:"";position:absolute;inset:-8px 50% -8px auto;width:2px;
+  background:#ffdc99;box-shadow:0 0 12px #ffc45a80;
 }
-.approval-trace li{
- position:relative;display:grid;grid-template-rows:auto 1fr;
- gap:8px;padding:0 10px;color:#bed0d1;font:15px/1.45 var(--ui,Arial,sans-serif)
+/* Amount 101 occupies the centre of the fourth of six equal divisions. */
+.contract-pointer {
+  display:block;
+  width:80%;margin-inline-start:calc(350% / 6 - 40%);
+  color:var(--within);font-weight:600;font-size:14px;
 }
-.approval-trace svg{color:#f1ca8c;margin:auto}
-.approval-trace li:nth-child(3) svg{color:#ffb197}
-.approval-trace b{display:block;margin-bottom:6px;color:#fff4de}
-.approval-trace li:not(:last-child):after{
- content:"";position:absolute;width:calc(100% - 84px);top:24px;height:10px;left:calc(50% + 42px);
- background:#dcbd8d;
- clip-path:polygon(0 44%,calc(100% - 8px) 44%,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,calc(100% - 8px) 56%,0 56%)
+.contract-pointer+.contract-ticks+.contract-pointer { color:var(--beyond) }
+.contract-pointer:first-child::after,.contract-pointer:last-of-type::before {
+  content:"";display:block;width:12px;height:22px;
+  background:currentColor;margin:5px auto;
+  clip-path:polygon(44% 0,56% 0,56% 65%,100% 65%,50% 100%,0 65%,44% 65%);
 }
-@media(max-width:840px){
- .main-section .main-private-example:has(.contract-ruler){padding:18px 14px}
- .approval-trace{grid-template-columns:1fr;text-align:left;gap:30px}
- .approval-trace li{grid-template-rows:auto;grid-template-columns:54px 1fr;align-items:center;padding:0;gap:14px}
- .approval-trace svg{width:54px}
- .approval-trace li:not(:last-child):after{width:22px;left:16px;top:calc(100% + 10px);transform:rotate(90deg)}
+.contract-pointer:last-of-type::before { transform: rotate(180deg) }
+.contract-ruler figcaption {
+  display:grid;grid-template-columns:1fr 1fr;
+  color:var(--within);font-size:14px;margin-top:1rem;
+}
+.contract-ruler figcaption span+span { color:var(--beyond) }
+.contract-sheets {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  color:#253737;margin:0;background:#f8f2e5;
+  border-block:3px double #977548;
+}
+.contract-sheets>div { padding:clamp(14px,2vw,25px) clamp(6px,1vw,14px);display:grid;grid-template-rows:1fr auto }
+.contract-sheets>div:first-child { background:linear-gradient(to left,#41310b2e,transparent 12%);border-right:1px solid #9e875d }
+.contract-sheets>div+div { background:linear-gradient(to right,#976f3021,transparent 10%) }
+.main-private-example .approval-trace .contract-sheets dt { align-self:center;color:#61451c;font-weight:600;font-size:14px }
+.contract-sheets dd { margin:0 auto;max-width:24ch;text-wrap:balance }
+.contract-sheets b {
+  display:block;font:400 clamp(20px,3vw,35px)/1.25 var(--font-editorial,Georgia),serif;
+  margin:10px 0;color:#114f47;
+}
+.contract-sheets>div+div b { color:#833b26 }
+.approval-trace .contract-join { display:block;width:100%;height:42px;color:#e6c189 }
+.contract-conflict { display:grid;gap:4px;color:#d0dfe2;margin-block:8px 16px }
+.contract-conflict b { color:#ffcea9;font:400 24px/1.2 var(--font-editorial,Georgia),serif }
+.contract-review {
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+  gap:6px 16px;border-top:1px solid #bda27566;padding-top:16px;color:#f3ecdf;
+}
+.contract-review strong { display:inline-flex;align-items:center;gap:8px;color:#f9d699 }
+.contract-review strong::before { content:"";width:16px;height:16px;border:1.5px solid currentColor }
+@media(max-width:840px) {
+  .main-section .main-private-example:has(.contract-ruler) { padding:18px 14px }
+  .main-private-example .approval-trace .contract-sheets dt { font-size:13px }
+  .contract-sheets dd { font-size:14px }
+}
+@media print {
+  .contract-ticks,.contract-ticks span,.contract-ticks span:nth-child(n+4) { print-color-adjust:exact }
+  .contract-pointer,.contract-pointer+.contract-ticks+.contract-pointer,.contract-ruler figcaption span,
+  .contract-review,.contract-review strong,.contract-conflict,.contract-conflict b,.approval-trace .contract-join { color:#111 }
+  .approval-trace { break-inside:avoid }
 }

@@ -11,6 +11,24 @@ import {examBank,examDomains,examSkillLessons,examDomainSource,type ExamSkill,ty
 import {EXAM_PREP_KEY,emptyExamRecord,examWork,editExamWork,navigateExamQuestion,type ExamWork,readExamRecord,examSkillEvidence,recommendedExamDomain,examReviewProgress,startExamReview,startExamSession,sessionAnswers,submitExamAnswer,advanceExamSession,examAttemptToMistake,type ExamRecord,type ExamSession} from "@/lib/study-exam-practice";
 import {normalizeMistakes} from "@/lib/study-exams";
 import {readSavedArray,writeStudyCopy} from "@/lib/study-safe-storage";
+import "./exam-coverage.css";
+
+const areas = Object.keys(examDomains) as ExamDomain[];
+const subjects = [...new Set(areas.map(area=>examDomains[area].section))];
+type Skills = ReturnType<typeof examSkillEvidence>;
+
+function SkillMeter({skills,label,area=false}:{skills:Skills;label:string;area?:boolean}) {
+ const grouped = area ? [skills] : areas.map(d=>skills.filter(s=>s.domain===d));
+ return <span className={area ? "skill-marks" : "skill-track"}>
+   <progress aria-label={label} value={skills.filter(s=>s.checked>0).length} max={skills.length}/>
+   {grouped.map(group=>group.length>0 && <span key={group[0].domain} aria-hidden="true">
+     {group.map(s=><i key={s.skill} data-checked={s.checked>0} title={examSkillLessons[s.skill].name}>
+       {area && s.checked>0 && <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="M2 6l3 3 5-6"/></svg>}
+     </i>)}
+   </span>)}
+ </span>;
+}
+
 const examName=(exam:ExamProfile)=>exam==="sat"?"SAT":"PSAT/NMSQT";
 function eventTime(event:{timeStamp:number}){return Math.round(event.timeStamp>1e12?event.timeStamp:performance.timeOrigin+event.timeStamp);}
 export default function StudyExamPractice(){
@@ -163,7 +181,7 @@ export default function StudyExamPractice(){
    <div className="study-pace">
      <div>
        <p>{examName(exam)} · {covered} of {skills.length} skills checked</p>
-       <progress aria-label="Profile skill coverage" value={covered} max={skills.length}/>
+       <SkillMeter label="Profile skill coverage" skills={skills}/>
      </div>
      {session && <a className="exam-resume" href="#exam-practice-workspace">
        {session.finished ? "Review your session" : `Continue practice · Question ${session.index+1} of ${session.questionIds.length}`} ↓
@@ -203,32 +221,41 @@ export default function StudyExamPractice(){
     </>}
    </section>}
    <section id="skill-coverage" className="exam-evidence-grid" aria-labelledby="exam-evidence-title">
-    <h2 id="exam-evidence-title">{examName(exam)} skill coverage</h2>
-    <progress aria-label="Skills with checked answers" value={covered} max={skills.length}/>
+    <header className="coverage-heading">
+      <h2 id="exam-evidence-title">{examName(exam)} skill coverage</h2>
+      <label className="goal-label">Show skills
+        <select value={coverageFilter} onChange={e=>setCoverageFilter(e.target.value)}>{coverageGroups.map(g=><option key={g.id} value={g.id}>{g.name} ({g.items.length})</option>)}</select>
+      </label>
+    </header>
+    <SkillMeter label="Skills with checked answers" skills={skills}/>
     <p>{covered} of {skills.length} skills have a checked answer. Counts use the latest attempt on each question in this profile. A skill can appear in several groups.</p>
-    <label className="goal-label">Show skills
-      <select value={coverageFilter} onChange={e=>setCoverageFilter(e.target.value)}>{coverageGroups.map(g=><option key={g.id} value={g.id}>{g.name} ({g.items.length})</option>)}</select>
-    </label>
     {!visibleSkills.length && <p role="status">No skills match this group for {examName(exam)} yet. <button type="button" onClick={()=>{setCoverageFilter("all");document.querySelector<HTMLSelectElement>("#skill-coverage select")?.focus();}}>Show all skills →</button></p>}
-    <div>{(Object.keys(examDomains) as ExamDomain[]).map(d=>{
-      const rows=visibleSkills.filter(s=>s.domain===d);
-      const checked=rows.filter(s=>s.checked).length;
-      const reviews=rows.filter(s=>s.needsPractice).length;
-      return rows.length>0 && <article key={exam+d+coverageFilter}>
-        <details open={coverageFilter!=="all"||rows.some(s=>s.skill===requestedSkill)}>
-         <summary><span className="studio-eyebrow">{examDomains[d].section}</span>
-           <strong>{examDomains[d].name}</strong>
-           <progress aria-label={examDomains[d].name+' skills checked'} value={checked} max={rows.length}/>
-           <span>{checked} of {rows.length} skills checked{reviews>0&&" · "+reviews+" to review"}</span>
-         </summary>
-        {rows.map(s=><div className="exam-skill-row" id={`coverage-${s.skill}`} key={s.skill}>
-          <strong>{examSkillLessons[s.skill].name}</strong>
-          <span>{s.checked} of {s.total} questions checked · {s.independent} correct without hints · {s.helped} correct with help · {s.needsPractice} need review{s.unanswered>0 && ` · ${s.unanswered} skipped`}</span>
-          <button type="button" className="goal-primary self-start" aria-label={`Practice this skill · ${examSkillLessons[s.skill].name}`} onClick={event=>start("practice",d,eventTime(event),s.skill)}>Practice this skill →</button>
-        </div>)}
-        </details>
-      </article>;
-    })}</div>
+    {subjects.map(subject=>{
+      const domains=areas.filter(d=>examDomains[d].section===subject && visibleSkills.some(s=>s.domain===d));
+      if(!domains.length) return null;
+      return <div className="coverage-subject" key={subject}>
+        <h3>{subject}</h3>
+        {domains.map(d=>{
+          const rows=visibleSkills.filter(s=>s.domain===d);
+          const checked=rows.filter(s=>s.checked).length;
+          const reviews=rows.filter(s=>s.needsPractice).length;
+          return <article key={exam+d+coverageFilter}>
+            <details open={coverageFilter!=="all"||rows.some(s=>s.skill===requestedSkill)}>
+              <summary>
+                <strong>{examDomains[d].name}</strong>
+                <SkillMeter area skills={rows} label={examDomains[d].name+' skills checked'}/>
+                <span>{checked} of {rows.length} skills checked{reviews>0&&<small>{reviews} to review</small>}</span>
+              </summary>
+              {rows.map(s=><div className="exam-skill-row" id={`coverage-${s.skill}`} key={s.skill}>
+                <strong>{examSkillLessons[s.skill].name}</strong>
+                <span>{s.checked} of {s.total} questions checked · {s.independent} correct without hints · {s.helped} correct with help · {s.needsPractice} need review{s.unanswered>0 && ` · ${s.unanswered} skipped`}</span>
+                <button type="button" className="goal-primary self-start" aria-label={`Practice this skill · ${examSkillLessons[s.skill].name}`} onClick={event=>start("practice",d,eventTime(event),s.skill)}>Practice this skill →</button>
+              </div>)}
+            </details>
+          </article>;
+        })}
+      </div>;
+    })}
    </section>
    <StudyGuide section="Exam skill practice">Choose a short skill check to find a starting point, or practice one skill. Select an answer and check it, then read the explanation. Use the suggested reviews to return to skills that need another attempt.</StudyGuide>
    <footer className="exam-practice-footer"><Link href="/study#exam-preparation">Exam preparation →</Link><p>Saved in this browser{accountConfigured&&<> · <Link href="/study/account">Optional account saving</Link></>}. {examName(exam)} profile results stay separate. Original dAI exercises; not affiliated with or endorsed by College Board. No official score or readiness prediction.</p><button onClick={backup}>Download practice backup</button><label className="exam-backup-import">Open a practice backup<input type="file" accept="application/json,.json" aria-label="Open exam practice backup" onChange={event=>{void importBackup(event.target.files?.[0]);event.target.value="";}}/></label><Link href="/study#mistake-notebook">Open my mistake notebook →</Link>{backupError&&<p className="goal-error" role="alert">{backupError}</p>}{pendingBackup&&<div className="exam-backup-preview"><h3>Review this backup before restoring.</h3><p>{pendingBackup.record.attempts.length} checked or skipped attempts, with separate SAT and PSAT sessions. Restoring replaces exam practice on this device. Your other learning tools stay unchanged. We download the existing exam-practice copy first.</p><button onClick={event=>restoreBackup(eventTime(event))}>Restore this exam-practice backup</button><button onClick={()=>{setPendingBackup(null);setBackupError("");}}>Cancel restore</button></div>}</footer>

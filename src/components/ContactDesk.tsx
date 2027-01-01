@@ -6,14 +6,14 @@ const email = "hello@eai.engineering";
 const conversations = [
   {
     title: "Engineering challenges",
-    detail: "A test that misses a failure or an AI result you can’t explain.",
+    detail: "A passing test that missed a defect, or an AI result you can’t explain.",
     subject: "Engineering challenge | eAI",
     body: "What I expected\n\nWhat happened instead\n\nWhat I’ve tried\n",
     engraving: "dividers",
   },
   {
     title: "Collaborations",
-    detail: "An experiment to design together or a result to reproduce.",
+    detail: "Design an experiment together or reproduce a result.",
     subject: "Collaboration | eAI",
     body: "The question we could investigate\n\nWhat I can contribute\n\nHow we might test the idea\n",
     engraving: "linkage",

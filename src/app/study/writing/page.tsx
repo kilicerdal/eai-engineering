@@ -946,14 +946,14 @@ export default function WritingStudioPage() {
 
   function applyTemplate(template: string) {
     const start=editor.current?.selectionStart??content.length,end=editor.current?.selectionEnd??start;
-    setContent(content.slice(0,start)+(start>0?"\n\n":"")+template+(end<content.length?"\n\n":"")+content.slice(end));setTemplatesOpen(false);requestAnimationFrame(()=>editor.current?.focus());
+    setContent(content.slice(0,start)+(start>0?"\n\n":"")+template+(end<content.length?"\n\n":"")+content.slice(end));setSelection({start:0,end:0});setTemplatesOpen(false);requestAnimationFrame(()=>editor.current?.focus());
   }
 
   return (
     <main className={`studio-writing min-h-screen bg-[#080d19] text-white${focusMode?" writing-focus-mode":""}`}>
       <StudyNavigation />
       <section className="writing-hero mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-5 px-6 pt-7">
-        <div><p className="text-xs font-semibold tracking-widest text-cyan-300">THE WRITING ROOM</p><h1 className="mt-3 text-4xl">dAI Writing <em>Studio</em></h1><p className="mt-3 text-sm text-slate-400">Start a draft or open a template. Select a passage to ask for feedback.</p><StudyGuide section="Writing Studio">Start with a template or write in the editor. Ask for feedback on a specific issue, such as whether your evidence supports your argument. Revise your draft and download it when ready.</StudyGuide></div>
+        <div><p className="text-xs font-semibold tracking-widest text-cyan-300">THE WRITING ROOM</p><h1 className="mt-3 text-4xl">dAI Writing <em>Studio</em></h1><p className="mt-3 text-sm text-slate-400">Draft your essay, then choose a passage for feedback.</p><StudyGuide section="Writing Studio">Start with a blank page or a template. To check a paragraph, highlight it in the editor and choose Selected passage under Review scope. Pick a focus, such as whether your evidence supports your claim. Download your draft to keep a copy.</StudyGuide></div>
         {feedbackWarning && <p role="status">{feedbackWarning}</p>}
 
       </section>
@@ -963,6 +963,7 @@ export default function WritingStudioPage() {
           <details className="writing-templates rounded-2xl border border-white/10 bg-[#111a2b] p-5" open={templatesOpen} onToggle={e=>setTemplatesOpen(e.currentTarget.open)}>
             <summary className="mb-3 cursor-pointer text-sm font-semibold text-slate-200">Start with a Writing Template</summary>
 
+            <p className="mb-4 text-sm text-slate-300">A template inserts an outline at your cursor. It replaces any selected text.</p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {prompts.map((prompt) => (
                 <button
@@ -984,7 +985,7 @@ export default function WritingStudioPage() {
             </div>
           </details>
 
-          <WritingWorkbench title={title} content={content} ready={ready} busy={aiLoading} brief={brief} onBrief={setBrief} onLoad={(t,c)=>{setTitle(t);setContent(c);}} onRecheck={handleRecheck}/>
+          <WritingWorkbench title={title} content={content} ready={ready} busy={aiLoading} brief={brief} onBrief={setBrief} onLoad={(t,c)=>{setTitle(t);setContent(c);setSelection({start:0,end:0});}} onRecheck={handleRecheck}/>
         </div>
         <div className="writing-columns grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(400px,1fr)]">
           <section className="writing-editor-panel overflow-hidden rounded-2xl border border-white/10 bg-[#111a2b]">
@@ -1000,8 +1001,9 @@ export default function WritingStudioPage() {
               />
               <button id="writing-focus-toggle" type="button" aria-pressed={focusMode} onClick={()=>{setFocusMode(!focusMode);requestAnimationFrame(returnToEditor);}} className="min-h-11 rounded-lg border border-current px-3 py-2 text-sm">{focusMode?"Exit focus view":"Focus on writing"}</button>
               <div className="draft-totals flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                <span>{wordCount} words</span>
-                <span>{characterCount} characters</span>
+                <span>{wordCount} {wordCount===1?"word":"words"}</span>
+                <span>{characterCount} {characterCount===1?"character":"characters"}</span>
+                {selection.end>selection.start&&<span className="draft-selection">{selection.end-selection.start} selected</span>}
                 <span>
                   {essayWarning ? <strong role="status">{essayWarning}</strong> : !ready ? "Preparing editor…" : content.trim() ? (savedAt ? `Saved at ${savedAt}` : "Saved in this browser") : "Ready to write"}
                 </span>
@@ -1016,7 +1018,7 @@ export default function WritingStudioPage() {
               value={content}
               onChange={(event) => setContent(event.target.value)}
               aria-label="Essay content"
-              placeholder="What do you want your reader to understand? Begin with one sentence."
+              placeholder="What should your reader remember? Start with one sentence."
               spellCheck
               className="writing-editor min-h-[320px] w-full resize-y bg-transparent p-6 text-base leading-8"
             />
@@ -1034,23 +1036,23 @@ export default function WritingStudioPage() {
               </h2>
 
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Review the opening or select a passage in your draft. For feedback on every section, use Analyze Full Essay.
+                {reviewScope==="selection"?"Highlight the passage you want to review in the editor.":"This review starts at the beginning of your draft."} To cover every section, choose Analyze Full Essay.
               </p>
             </div>
 
             <label className="mb-4 block text-sm">Review scope<select aria-label="Review scope" value={reviewScope} onChange={e=>setReviewScope(e.target.value)} className="mt-2 block w-full rounded border border-white/20 bg-slate-950 p-2"><option value="opening">Opening excerpt</option><option value="selection">Selected passage · {selection.end-selection.start} characters</option></select></label>
             {content.length > 2600 && (
               <p className="mb-4 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200">
-                Standard reviews use a bounded excerpt. Select a passage to review later sections, or use full essay analysis. The exact submitted text is attached to each review.
+                A long excerpt may be cut short. Each review includes the exact text you sent.
               </p>
             )}
 
-            <div className="my-4 space-y-3"><label className="block text-sm">Review focus<select aria-label="Review focus" className="mt-2 block w-full rounded border border-white/20 bg-slate-950 p-3" value={specialistReview} onChange={e=>setSpecialistReview(e.target.value)}><optgroup label="General review">{["Evaluate My Essay","Review my thesis statement","Improve clarity and grammar","Evaluate my argument","Suggest stronger transitions","Identify areas needing evidence"].map(key=><option key={key}>{key}</option>)}</optgroup><optgroup label="Editorial review">{Object.keys(writingReviews).map(key=><option key={key}>{key}</option>)}</optgroup></select></label><button type="button" disabled={aiLoading||retrySeconds>0||!content.trim()} className="rounded-lg border border-cyan-300/30 bg-cyan-300 px-3 py-3 text-sm font-semibold disabled:opacity-50" onClick={()=>void requestFeedback(specialistReview)}>Review: {specialistReview}</button></div>
+            <div className="my-4 space-y-3"><label className="block text-sm">Review focus<select aria-label="Review focus" className="mt-2 block w-full rounded border border-white/20 bg-slate-950 p-3" value={specialistReview} onChange={e=>setSpecialistReview(e.target.value)}><optgroup label="General review">{["Evaluate My Essay","Review my thesis statement","Improve clarity and grammar","Evaluate my argument","Suggest stronger transitions","Identify areas needing evidence"].map(key=><option key={key}>{key}</option>)}</optgroup><optgroup label="Editorial review">{Object.keys(writingReviews).map(key=><option key={key}>{key}</option>)}</optgroup></select></label><button type="button" disabled={aiLoading||retrySeconds>0||!content.trim()} className="review-action rounded-lg border border-cyan-300/30 bg-cyan-300 px-3 py-3 text-sm font-semibold disabled:opacity-50" onClick={()=>void requestFeedback(specialistReview)}>Review: {specialistReview}</button></div>
                 <button
                   type="button"
                   onClick={() => void analyzeFullEssay()}
                   disabled={aiLoading || retrySeconds > 0 || !content.trim()}
-                  className="mb-4 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-4 py-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-400/20 disabled:opacity-50"
+                  className="review-action mb-4 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-4 py-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-400/20 disabled:opacity-50"
                 >
                   Analyze Full Essay
                 </button>
@@ -1156,7 +1158,7 @@ export default function WritingStudioPage() {
 
                 {!chatHistory.length && !aiLoading && !aiError && (
                   <p className="text-sm text-slate-400">
-                    Choose a writing improvement action to start your conversation.
+                    Your feedback will appear here. You can then ask a follow-up question.
                   </p>
                 )}
               </div>
@@ -1210,14 +1212,13 @@ export default function WritingStudioPage() {
 
               {chatHistory.length > 0 && (
                 <p className="mt-3 text-xs text-slate-500">
-                  {Math.ceil(chatHistory.length / 2)} conversation turn(s)
+                  {Math.ceil(chatHistory.length / 2)} conversation {chatHistory.length<=2?"turn":"turns"}
                 </p>
               )}
             </div>}
 
             <p className="mt-6 text-xs leading-5 text-slate-500">
-              Your draft is saved in this browser, not in a cloud account.
-              Download a copy to keep a backup.
+              Your draft stays in this browser. Download a copy to keep a backup.
             </p>
           </aside>
         </div>

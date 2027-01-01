@@ -1,5 +1,5 @@
 import "./directory-print.css";
-import InstrumentIcon from "@/components/InstrumentIcon";
+import { DirectoryDrawing } from "./DirectoryDrawings";
 import Link from "next/link";
 import StudyHome from "./StudyHome";
 import {publicPageMetadata} from "@/lib/public-metadata";
@@ -8,10 +8,10 @@ export const metadata=publicPageMetadata("/study","dAI Learning Studio | Explore
 export default function Page(){
   return <StudyHome entrance={
     <nav className="studio-start-choices" aria-label="Choose your next step">
-      <a href="#learning-rooms"><InstrumentIcon ink mark="compass"/><strong>Explore an idea</strong><span>Choose a book, artwork, discovery or Nobel story.</span></a>
-      <Link href="/study/tutor"><InstrumentIcon ink mark="voice"/><strong className="question-pair">Work through a question</strong><span>Get help understanding an idea or solving a problem.</span></Link>
-      <Link href="/study/certifications"><InstrumentIcon ink mark="study"/><strong>Professional certifications</strong><span>Prepare for an exam such as AWS Cloud Practitioner.</span></Link>
-      <Link href="/your-space"><InstrumentIcon ink mark="bookmark"/><strong>Continue my work</strong><span>Return to saved sessions, notes and places.</span></Link>
+      <a href="#learning-rooms"><DirectoryDrawing scene="sky"/><strong>Explore an idea</strong><span>Start with a book, a painting or a discovery.</span></a>
+      <Link href="/study/tutor"><DirectoryDrawing scene="inquiry"/><strong className="question-pair">Work through a question</strong><span>Bring a question and test your reasoning.</span></Link>
+      <Link href="/study/certifications"><DirectoryDrawing scene="award"/><strong>Professional certifications</strong><span>Prepare for an exam with practice questions.</span></Link>
+      <Link href="/your-space"><DirectoryDrawing scene="book"/><strong>Continue my work</strong><span>Reopen a book, a note or a study session.</span></Link>
     </nav>
   }/>;
 }

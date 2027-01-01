@@ -40,3 +40,31 @@
  display:block;font:500 clamp(34px,3vw,48px)/1.1 Plex,monospace;
  font-variant-numeric:tabular-nums;letter-spacing:-.04em
 }
+
+.studio-page .studio-intro .retry-comparison {
+  padding:0 clamp(14px,1.5vw,24px) 1.15rem;
+  border:1px solid #9dcac645;
+  border-left:2px solid #a4cfc6;
+  background:linear-gradient(127deg,#193339a8,#0b1925);
+}
+.studio-page .retry-comparison .atlas-eyebrow {
+  margin:0; padding:.8rem 0; border-bottom:1px solid #a4cfc64a;
+  color:#b8dccf; font-size:11px; letter-spacing:.11em;
+}
+.studio-page .retry-pair,.studio-page .retry-choices {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+.studio-page .retry-pair>div { padding:clamp(8px,1vw,14px) }
+.studio-page .retry-pair strong span { color:#d2dddf; letter-spacing:.045em }
+.studio-page .retry-pair b { color:#ffcf86; font-weight:600; border-bottom:2px solid #ffcf86 }
+.studio-page .retry-choices button:last-child { grid-column:1/-1; width:60%; justify-self:center }
+.studio-page .studio-nav strong { display:none }
+@media (min-width:761px) {
+  .studio-page .studio-intro { grid-template-columns:1fr minmax(350px,1fr) }
+}
+@media (max-width:760px) {
+  .studio-page .studio-full .studio-nav { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:0 6px }
+  .studio-page .studio-nav strong { display:block; font:1.18rem Georgia,serif }
+  .studio-page .studio-full .studio-nav a:last-child { grid-area:1/2; justify-self:end }
+  .studio-page .studio-full .studio-nav a { gap:6px; font-size:clamp(13px,3.65vw,16px) }
+}

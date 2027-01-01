@@ -38,6 +38,17 @@ export default function FoundryLight(){
         <stop offset=".75" stopColor="#181311" stopOpacity=".16"/>
         <stop offset="1" stopColor="#f6a75d" stopOpacity=".22"/>
       </linearGradient>
+      {/* Reflected glass and mullions share the same angle on all three letters. */}
+      <linearGradient id="foundry-glass" gradientUnits="userSpaceOnUse" x1="840" y1="275" x2="968" y2="562">
+        <stop stopColor="#abd6f5" stopOpacity="0"/>
+        <stop offset=".24" stopColor="#fff8d6" stopOpacity=".14"/>
+        <stop offset=".26" stopColor="#372313" stopOpacity=".08"/>
+        <stop offset=".30" stopColor="#bbddf2" stopOpacity=".17"/>
+        <stop offset=".53" stopColor="#eaf8ff" stopOpacity=".04"/>
+        <stop offset=".56" stopColor="#703d1f" stopOpacity=".14"/>
+        <stop offset=".82" stopColor="#f5bd6d" stopOpacity=".12"/>
+        <stop offset="1" stopColor="#ffda99" stopOpacity="0"/>
+      </linearGradient>
       <pattern id="turned-metal" width="71" height="8" patternTransform="rotate(-7)" patternUnits="userSpaceOnUse">
         <path d="M0 1h71m-58 4h37" stroke="#ffedc9" strokeWidth=".7" opacity=".19"/>
         <path d="M0 3h71m-32 4h32" stroke="#462216" strokeWidth=".6" opacity=".21"/>
@@ -70,6 +81,7 @@ export default function FoundryLight(){
     {['e','a','i'].map((letter,index)=>
       <g key={letter} clipPath={`url(#bronze-${letter})`}>
         <path d="M780 155h900v525H780Z" fill="url(#foundry-window)"/>
+        <path d="M780 155h900v525H780Z" fill="url(#foundry-glass)"/>
         <path d="M780 155h900v525H780Z" fill="url(#turned-metal)"/>
         <use href={`#edge-${letter}`} stroke="url(#rim-light)" fill="none" strokeWidth="5" strokeLinejoin="round"/>
         <path className="specular" d={`M${[714,1060,1340][index]} 130h420v550h-420Z`} fill="url(#satin)"/>

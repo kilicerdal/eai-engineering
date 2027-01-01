@@ -1,0 +1,85 @@
+@media screen {
+  .knowledge-story-hero .kn-kicker { display: flex; align-items: center; gap: 12px }
+  .knowledge-story-hero .kn-seal { width: 36px; height: 36px; margin: 0 }
+  .knowledge-nobel .kn-minute {
+    background: linear-gradient(125deg,#fffdf6,#f0e8d6);
+    border-top: 4px double #9c773e;
+  }
+  .knowledge-discoveries .knowledge-story-hero .kn-kicker {
+    color: var(--kn-teal); max-width: 40em; text-wrap: balance;
+  }
+  .knowledge-discoveries .knowledge-story-hero .kn-kicker svg { min-width: 92px }
+  :is([data-artwork-visibility=quiet],[data-reading-focus]) .knowledge-story-hero .kn-kicker svg { display: none }
+  .knowledge-discoveries .kn-minute { background: #e1ece7; border-color: var(--kn-teal) }
+  html:not([data-artwork-visibility=quiet]) .knowledge-discoveries:not([data-reading-focus]) .knowledge-story-hero {
+    background:
+      linear-gradient(115deg,var(--kn-paper) 21%,transparent 85%),
+      linear-gradient(#306b7010 1px,transparent 1px) center/24px 24px,
+      linear-gradient(90deg,#306b7010 1px,transparent 1px) center/24px 24px,
+      #e7efea;
+  }
+}
+@media print {
+  .knowledge-story-hero .kn-kicker svg { display: none }
+}
+.knowledge-story-hero .kn-story-details {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0 16px; margin-block: 12px 8px;
+}
+.knowledge-story-hero .kn-story-details .kn-reading-meta { margin: 0 }
+.knowledge-story-hero .kn-story-details button {
+  border: none; padding: 6px 0;
+  text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: #a0ada3;
+}
+.knowledge-story-hero .kn-story-details [role=status]:empty { display: none }
+.knowledge-story-hero .kn-story-details .knowledge-copy-control { max-width: 100%; overflow-wrap: anywhere }
+.knowledge-story-hero .kn-story-details textarea { max-width: 100%; min-width: 0 }
+
+/* The prize plate pairs the two dates. The apparatus belongs to the discovery. */
+.knowledge-story-hero .kn-prize-dates {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 52% 0, #27555d, #102d37 78%);
+  color: #fff6e6; padding: clamp(16px,2vw,28px);
+  outline: 1px solid #d6bb816b; outline-offset: -8px;
+  text-align: center;
+}
+.kn-prize-dates dl {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  margin: 8px auto 0; padding-bottom: clamp(14px,4cqi,24px);
+  border-bottom: 1px solid #d6bb816b;
+}
+.kn-prize-dates dl div+div { border-left: 1px solid #d6bb816b }
+.kn-prize-dates dt {
+  font: 600 clamp(11px,2.4cqi,13px)/1.5 Arial,sans-serif;
+  text-transform: uppercase; letter-spacing: .12em; color: #e1e8de;
+}
+.kn-prize-dates dd {
+  margin: 6px 0 0; font: 400 min(15cqi,94px)/1 Georgia,serif;
+  color: #ffe0a6; letter-spacing: -.045em; font-variant-numeric: tabular-nums;
+}
+.kn-prize-dates blockquote {
+  margin: clamp(14px,4cqi,22px) auto 8px; max-width: 32ch;
+  font: italic clamp(18px,4.2cqi,25px)/1.38 Georgia,serif; text-wrap: balance;
+}
+.kn-figure.kn-prize-dates figcaption {
+  padding: 0; border: 0; font-size: 13px; color: #efd6aa;
+}
+.kn-prize-dates figcaption a { display: inline-block; padding: 11px 2px; text-decoration: underline }
+.kn-figure svg .kn-light-labels text {
+  font: 24px Arial,sans-serif; letter-spacing: .25px;
+  fill: #fff6e6; stroke: none;
+}
+.kn-journey button svg.kn-light-symbol {
+  display: inline-block; width: 21px; height: 21px;
+  margin-inline-end: 7px; vertical-align: middle;
+}
+@media(max-width: 1050px) {
+  .kn-journey button svg.kn-light-symbol { display: block; margin: 0 auto 4px }
+}
+@media(max-width: 440px) {
+  .knowledge-story-hero .kn-story-details { margin: 2px 0 6px; gap: 0 9px }
+  .knowledge-story-hero .kn-story-details .kn-reading-meta { font-size: 13px; letter-spacing: -.1px }
+  .knowledge-story-hero .kn-reading-meta span { padding-inline: 1px }
+  .knowledge-story-hero .kn-story-details button { font-size: 13px }
+}

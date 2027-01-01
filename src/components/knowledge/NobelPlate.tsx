@@ -58,11 +58,18 @@ export default function NobelPlate({story, compact=false}: {story:Story; compact
   const title=titles[kind];
   if(!title) return <ScientificFigure kind={kind} compact={compact}/>;
   return <>
-    {award?<figure className={'kn-figure'+(compact?' kn-figure-compact':'')}>
+    {award && kind==='light-award' && !compact ? <figure className="kn-figure kn-prize-dates">
+      <dl>
+        <div><dt>Prize year</dt><dd>{award.year}</dd></div>
+        <div><dt>Recognition</dt><dd>1922</dd></div>
+      </dl>
+      <blockquote>“{award.citation}”</blockquote>
+      <figcaption><a href={'#source-'+award.sourceId}>Nobel Prize in Physics · Official motivation ↓</a></figcaption>
+    </figure> : award?<figure className={'kn-figure'+(compact?' kn-figure-compact':'')}>
       <Plate tone={fieldTone(award.field)} description={descriptions[kind]} year={award.year}>
         <AwardArt kind={kind}/>
       </Plate>
-      {!compact&&<figcaption>{title} · Conceptual illustration</figcaption>}
+      {!compact&&<figcaption><em>{title}</em><span>Conceptual illustration</span></figcaption>}
     </figure>:<DiscoveryJourney kind={kind} compact={compact}/>}
     {!compact&&<details className="nobel-diagram"><summary>{kind==='penicillin-award'?'Compare the three contributions':'See the annotated figure'}</summary><ScientificFigure kind={kind}/></details>}
   </>;

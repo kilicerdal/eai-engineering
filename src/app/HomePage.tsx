@@ -56,7 +56,7 @@ export default function Home() {
       <path fill="currentColor" d="M12 57C14 42 34 33 36 16C37 8 35 4 28 4C22 4 17 8 16 13C20 20 14 25 9 22C2 17 12 1 30 1C45 1 49 10 46 21C42 36 19 42 15 57Z"/>
       <circle cx="10" cy="73" r="6" fill="currentColor"/>
      </svg></span></em></h1>
-    <p className="home-purpose">Two tests passed. A new rebate rule applies to <strong>10,001 prices</strong>.</p>
+    <p className="home-purpose">Two tests passed. The rebate rule applies to <strong>10,001 prices</strong>.</p>
     <div className="atlas-actions home-primary-actions">
      <Link className="atlas-button primary" href="/engineering/release-intelligence">Explore Release Intelligence <LinkProgress label="Release Intelligence"/><span aria-hidden="true">→</span></Link>
      <Link href="/engineering/projects">All projects →<LinkProgress label="projects"/></Link>
@@ -69,7 +69,7 @@ export default function Home() {
   <ReleaseFeature/>
   <FlagshipProjects />
   <ReplayProvider><HeritageRow id="checkout-replay" overlay={<RetryArc />} scene="measure-of-time" caption="The Measure of Time · Ancient geometry, future precision" imageWidth={1122} imageHeight={1402} reverse><RecordedReplay /></HeritageRow></ReplayProvider>
-  <QuietChapter chapter="solve" title="Solve a problem or explore an idea" description="Workspace, models and Investigation Lab">  <HeritageRow id="artwork" scene="ephesus-ai" caption="Ephesus · Ancient knowledge, future possibility"><ProblemEntry /></HeritageRow>
+  <QuietChapter chapter="solve" title="Solve a problem or explore an idea" description="Try a model, inspect a failure or work through your own question">  <HeritageRow id="artwork" scene="ephesus-ai" caption="Ephesus · Ancient knowledge, future possibility"><ProblemEntry /></HeritageRow>
   <HeritageRow id="other-paths" scene="mont-saint-michel-ai" caption="Mont-Saint-Michel · An imagined bridge to future intelligence" reverse><div className="heritage-return">
    <YourNextStep />
    <details className="main-wrap problem-other-starts"><summary>Other ways to explore eAI and dAI</summary><StartHere /></details>
@@ -86,7 +86,7 @@ export default function Home() {
 
   <section id="learning" className="atlas-dai-invitation" aria-labelledby="dai-invitation-title">
    <div className="atlas-dai-art"><Image src="/collection/stacks.webp" alt="A spiral staircase winds through a library under a glass dome." fill sizes="(max-width: 760px) 150vw, 65vw" /><CollectionArt title="The Stacks" src="/collection/stacks.webp" caption="The curve of the staircase repeats the arc of the open book. Follow it from the desk into the light."/></div>
-   <div className="atlas-dai-copy"><p className="atlas-eyebrow">dAI Learning Studio</p><h2 id="dai-invitation-title">Turn curiosity into <em>understanding.</em></h2><p>Trace a discovery, study a painting or bring your own material to an AI tutor.</p><a className="atlas-button primary" href="/study">Explore the Learning Studio <span aria-hidden="true">→</span></a><p className="atlas-dai-note">No account required.</p>
+   <div className="atlas-dai-copy"><p className="atlas-eyebrow">dAI Learning Studio</p><h2 id="dai-invitation-title">Turn curiosity into <em>understanding.</em></h2><p>Look for a painter’s first idea, follow an experiment or ask the AI Tutor about a passage you’re reading.</p><a className="atlas-button primary" href="/study">Explore the Learning Studio <span aria-hidden="true">→</span></a><p className="atlas-dai-note">No account required.</p>
     <nav className="main-learning-links" aria-label="Learning rooms">
      <Link href="/study/tutor">AI Tutor<InstrumentIcon mark="voice"/></Link>
      <Link href="/study/reading">Reading Room<InstrumentIcon mark="book"/></Link>
@@ -99,7 +99,7 @@ export default function Home() {
     </nav>
     <details className="main-discovery"><summary>Why sketching can help you remember</summary><p className="atlas-eyebrow">ONE SMALL DISCOVERY</p><h3>A sketch can be a memory tool.</h3><p>Experiments have found a memory advantage for drawing studied items compared with writing them. Artistic skill is not the goal: representing the idea is.</p><p>Try sketching one idea from your reading, then see what you remember tomorrow.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/29873039/" target="_blank" rel="noreferrer">Source: Psychonomic Bulletin &amp; Review · 2018 ↗</a></p><Link href="/study/curiosity?fact=drawing-memory">Explore this discovery →</Link></details></div>
   </section>
-  <QuietChapter chapter="ideas" title="The ideas and artwork behind eAI" description="Field notes, principles and AI Systems Atlas">  <HeritageRow id="notes" scene="baalbek-suspended" caption="Baalbek · From stone columns to suspended structures"><FieldNotes /></HeritageRow>
+  <QuietChapter chapter="ideas" title="The ideas and artwork behind eAI" description="Read the field notes and explore the AI Systems Atlas">  <HeritageRow id="notes" scene="baalbek-suspended" caption="Baalbek · From stone columns to suspended structures"><FieldNotes /></HeritageRow>
   <AIPhilosophy>
     <p>In <Link href="/engineering/release-intelligence">Release Intelligence</Link>, a rounding change passed both examples. Follow the synthetic rebate through three checks.</p>
     <ol className="proof-path">

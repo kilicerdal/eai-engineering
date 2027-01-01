@@ -718,7 +718,7 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
                   <span id="tutor-length">{active?.draft?.length ?? 0} / 3,000</span>
                 </label>}
                 {firstQuestion && <p className="tutor-example" id="tutor-example">
-                  For example, “I got x = 5 for 3x + 4 = 19. How can I check my reasoning?”
+                  <span>For example</span> “I got x = 5 for 3x + 4 = 19. How can I check my reasoning?”
                 </p>}
                 <textarea
                   id="tutor-message-input"
@@ -726,7 +726,7 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
                   rows={2}
                   value={active?.draft||""}
                   onChange={(event) => {if(active){const value=event.target.value,at=inputTime(event.timeStamp);updateConversation(active.id,c=>({...c,draft:value,updatedAt:at}));}}}
-                  placeholder="Tell me what you want to understand, or paste a problem…"
+                  placeholder={dedicated ? "Tell me what you want to understand, or paste a problem…" : "Tell me what you want to understand…"}
                   maxLength={3000}
                   aria-label="Your message"
                   aria-describedby={[dedicated && "tutor-length", firstQuestion && "tutor-example"].filter(Boolean).join(" ") || undefined}
@@ -748,7 +748,7 @@ export default function SharedAIChat({dedicated=false,initialSession,localPrevie
         <div className="tutor-section-intro" onKeyDown={event=>{if(showTutorHelp&&event.key==="Escape"){event.preventDefault();closeTutorHelp();}}}>
           <p className="studio-eyebrow">ASK · EXPLORE · PRACTICE</p>
           <div className="tutor-heading-row"><TutorHeading id="tutor-heading">Your AI Tutor</TutorHeading><button id="tutor-help-trigger" type="button" className="tutor-how-button" aria-expanded={showTutorHelp} aria-controls="tutor-help-guide" onClick={()=>setShowTutorHelp(!showTutorHelp)}>Tutor guide <span aria-hidden="true">?</span></button></div>
-          <p>Ask a question, work through a problem, or review your reasoning.</p>
+          <p>Share what you tried and where you got stuck. Choose how much help you want.</p>
           {!dedicated&&<Link className="tutor-workspace-link" href={activeId?`/study/tutor?session=${encodeURIComponent(activeId)}`:'/study/tutor'}>Open full workspace →</Link>}
           <TutorReturn/>{dedicated&&active?.messages.some(m=>m.role==="user")&&<Link className="tutor-workspace-link" href={activeId?`/study?session=${encodeURIComponent(activeId)}#ai-assistant`:'/study#ai-assistant'}>{activeId?'Continue this conversation on the Studio home →':'Open the Tutor on the Studio home →'}</Link>}
           {showTutorHelp&&<div id="tutor-help-guide" className="tutor-help-guide" role="region" aria-label="How to use your AI Tutor"><div className="tutor-help-heading"><h3>Start with a question. Build understanding.</h3><button type="button" aria-label="Close tutor guide" onClick={closeTutorHelp}>Close</button></div><ol><li><strong>Tell the tutor what you need.</strong><p>Share a subject, paste a problem or show your attempt. Add your level or goal if useful; you can begin with one question.</p></li><li><strong>Choose how to work.</strong><p><b>Guide me</b> asks guiding questions. <b>Explain</b> clarifies an idea. <b>Quiz me</b> offers practice. <b>Check my work</b> reviews your attempt. <b>Study plan</b> helps structure a goal.</p></li><li><strong>Review your message, then Send.</strong><p>Example prompts only fill your draft. Edit them freely. Follow-up and regeneration buttons request another tutor response.</p></li><li><strong>Keep learning at your pace.</strong><p>Ask for a different explanation, try a fresh question or use Recent sessions to return later. Use New session for a separate topic. To study from a document, <a href="/study/materials">open your personal library</a>.</p></li></ol><p className="tutor-help-saving">Sessions and unsent drafts are saved in this browser. {accountConfigured?<>Choose <a href="/study/account">optional account saving</a> to keep an account copy.</>:"No account is required."} Check important facts and calculations against your materials.</p></div>}

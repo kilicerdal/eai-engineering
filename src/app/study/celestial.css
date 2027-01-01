@@ -28,7 +28,7 @@
 .plan-floor button:is(:hover,:focus-visible){background-color:#224459}
 .plan-floor button[aria-pressed=true]{background-color:#68421a;color:#fff5cf;box-shadow:inset 0 0 22px #1c1510}
 .studio-actions .studio-atlas a{justify-self:center;justify-content:center;background:#f1cb8e;color:#0c1924;padding:8px 21px;text-decoration:none;min-width:55%}
-.dai .studio-home>.studio-footer{min-height:clamp(370px,37vw,720px);background:linear-gradient(90deg,#050f1ae6,transparent 46%,#050f1ade),linear-gradient(#05101a99,transparent 35%,#070f1c8a),linear-gradient(#111a3926,#0a122c26),url('/images/study/03-library-v1.webp') center 16%/cover}
+.dai .studio-home>.studio-footer{min-height:clamp(336px,31vw,640px);background:linear-gradient(90deg,#050f1ae6,transparent 46%,#050f1ade),linear-gradient(#05101a99,transparent 35%,#070f1c8a),linear-gradient(#111a3926,#0a122c26),url('/images/study/03-library-v1.webp') center 16%/cover}
 .dai .studio-footer-statement p{max-width:22ch;text-shadow:0 2px 8px #000}
 #back-to-study a{display:inline-block;min-height:44px;color:#ffdb92;font:500 17px/1.45 var(--interface);margin-bottom:12px;overflow-wrap:anywhere}
 .subject-path{display:flex;align-items:start;justify-content:center;flex-wrap:wrap;gap:6px 2%;margin:16px 0}
@@ -38,7 +38,7 @@
 #studio-find .subject-path .study-mini{margin:0;z-index:1}
 @media(max-width:760px){
  .studio-actions .atlas-open{font-size:14px}
- .dai .studio-home>.studio-footer{padding-top:210px;background:linear-gradient(#11173544,#07131df2 50%),url('/images/study/03-library-v1.webp') center 34%/cover}
+ .dai .studio-home>.studio-footer{padding-top:162px;background:linear-gradient(#11173544,#07131df2 50%),url('/images/study/03-library-v1.webp') center 34%/cover}
  .dai #learning-rooms{gap:22px}
  .dai #learning-rooms a{padding-block:12px}
  .dai #learning-rooms .shelf-scene{aspect-ratio:2.85;margin-bottom:14px}

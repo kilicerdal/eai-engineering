@@ -1,0 +1,64 @@
+/* Native progress conveys the same totals as the grouped marks. */
+.dai .exam-practice-page :is(.skill-track,.skill-marks) progress {
+  position: absolute;
+  clip-path: inset(50%);
+  pointer-events: none;
+  max-width: 1px;
+  max-height: 1px;
+}
+.dai .exam-practice-page .skill-track {
+  display: flex; gap: clamp(6px,1.15vw,15px); margin-block: 12px 5px;
+}
+.dai .skill-track>span { flex: 1; display: flex; gap: 3px }
+.dai .skill-track i {
+  flex: 1; height: 7px; border-radius: 1px;
+  border: 1px solid #638093; background: #182e3e;
+}
+.dai .skill-marks>span { display: flex; gap: 6px }
+.dai .skill-marks i {
+  width: 16px; height: 16px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid #81a1b4;
+}
+.dai :is(.skill-track,.skill-marks) i[data-checked=true] {
+  border-color: var(--brass); background: var(--brass); color: var(--night);
+}
+.dai #skill-coverage .coverage-heading {
+  display: flex; justify-content: space-between; flex-wrap: wrap;
+  align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.dai #skill-coverage h2 { font: 480 clamp(28px,3vw,36px)/1.17 var(--reading) }
+.dai #skill-coverage .goal-label {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  margin: 0; width: auto; max-width: 100%;
+}
+.dai #skill-coverage .goal-label select { min-width: 0; width: auto; max-width: 100%; margin: 0 }
+.dai #skill-coverage .coverage-subject h3 {
+  grid-column: 1/-1; margin: 14px 0 1px; color: var(--brass);
+  font: 480 24px/1.2 var(--reading);
+}
+.dai #skill-coverage summary {
+  display: grid; gap: 0 12px; align-items: center;
+  grid-template-columns: 10px minmax(0,1fr) auto min(9.75rem,38%);
+}
+.dai #skill-coverage summary::-webkit-details-marker { display: none }
+.dai #skill-coverage summary::before {
+  content: ''; transform: rotate(-45deg); border-width: 0 1.5px 1.5px 0;
+  border-style: solid; width: 8px; height: 8px;
+}
+.dai #skill-coverage details[open] summary::before { transform: rotate(45deg) }
+.dai #skill-coverage summary strong { margin: 0; font-size: 20px }
+.dai #skill-coverage summary small { display: block; color: var(--brass); font-size: inherit }
+.dai #skill-coverage summary>span:last-child { font-variant-numeric: tabular-nums }
+@media(max-width:1080px) {
+  .dai #skill-coverage>.coverage-subject { grid-template-columns: minmax(0,1fr) }
+}
+@media(max-width:550px) {
+  .dai #skill-coverage summary { grid-template-columns: 9px 38px minmax(0,1fr); gap: 8px }
+  .dai #skill-coverage summary strong { grid-column: 2/-1 }
+  .dai #skill-coverage .skill-marks { grid-column: 2 }
+  .dai #skill-coverage .goal-label { flex: 1 1 100%; gap: 5px }
+  .dai #skill-coverage .goal-label select { flex: 1 1 205px }
+}
+@media(forced-colors:active) {
+  .dai .skill-track i[data-checked=true] { forced-color-adjust: none; background: Highlight; border-color: Highlight }
+}

@@ -51,7 +51,7 @@ const stats = [
 ];
 const recoverySteps = [
   ["Accept", "Persist the batch before a worker takes ownership."],
-  ["Interrupt", "Terminate a child worker before commit; partial financial writes roll back."],
+  ["Interrupt", "Stop a child worker before commit. Partial financial writes roll back."],
   ["Recover", "Reclaim the expired lease and settle the accepted work once."],
   ["Deduplicate", "Lose an observer acknowledgement, then ignore the repeated delivery."],
   ["Review", "Record a shortage, fund explicitly, and require a checker’s recovery reason."],
@@ -100,8 +100,8 @@ export default function SettlementPage() {
     <section className="failure-hero">
       <div><p className="failure-kicker">SETTLEMENTLAB / V4.1 / PYTHON FINANCIAL ASSURANCE</p>
 
-        <p className="failure-lead">Accepted work should survive a crash. Repeated delivery should preserve one financial effect. And a balanced journal should move the right amounts.</p>
-        <p>A reusable framework for testing those promises, with a post-trade simulator, an independent collateral API, and evidence you can reproduce.</p>
+        <p className="failure-lead">Can a trade survive a worker crash, settle only once and move the right amounts?</p>
+        <p>SettlementLab tests those questions with a post-trade simulator and an independent collateral API. You can inspect the records and reproduce the checks.</p>
         <div className="failure-actions"><a className="failure-button is-primary" href={`${evidence}/scorecard/index.html`}>Inspect the V4.1 scorecard ↗</a><a className="failure-button" href="#recovery">Watch recovery ↓</a></div>
         <p className="failure-byline">A personal engineering project by <strong>Erdal Kilic</strong><br />Python · SQLite · HTTP assurance · Playwright · Optional local AI</p>
       </div>
@@ -112,12 +112,12 @@ export default function SettlementPage() {
 
     <section className="failure-evidence" id="brief">
       <p className="failure-kicker">01 / THE ENGINEERING PROBLEM</p><h2>A successful response is only<br />part of the story.</h2>
-      <p className="v41-section-lead">A worker can stop after work is accepted. An acknowledgement can disappear after a commit. A journal can balance while transferring the wrong economic amount. SettlementLab makes those failures observable and testable.</p>
-      <div className="settlement-control-grid"><article><h3>Separate the agreement</h3><p>Broker and manager submit independent terms. Price or allocation breaks remain visible until a revision resolves them; a different demo checker approves the instruction.</p></article><article><h3>Preserve accepted work</h3><p>Persisted jobs, fenced leases and bounded retries survive worker interruption. Financial posting, execution receipt and outgoing event share one transaction.</p></article><article><h3>Verify the economics</h3><p>A separate read-only oracle derives expected cash and securities movements from retained input terms. It reads the full journal, beyond the dashboard’s history limit.</p></article></div>
+      <p className="v41-section-lead">A worker can stop after accepting a trade. The database can commit a transfer before an acknowledgement goes missing. Even a balanced journal can show the wrong amount. How do you catch each failure?</p>
+      <div className="settlement-control-grid"><article><h3>Separate the agreement</h3><p>Broker and manager submit independent terms. Differences in price or allocation stay visible until a revision resolves them. A separate demo checker approves the instruction.</p></article><article><h3>Preserve accepted work</h3><p>Persisted jobs, fenced leases and bounded retries survive worker interruption. Financial posting, execution receipt and outgoing event share one transaction.</p></article><article><h3>Verify the economics</h3><p>A separate read-only oracle derives expected cash and securities movements from retained input terms. It reads the full journal, beyond the dashboard’s history limit.</p></article></div>
     </section>
 
     <section className="failure-evidence v41-evidence" id="evidence">
-      <p className="failure-kicker">02 / RECORDED V4.1 ENGINEERING SCORECARD</p><h2>The claim has a record.</h2>
+      <p className="failure-kicker">02 / RECORDED V4.1 ENGINEERING SCORECARD</p><h2>What the local run verified.</h2>
       <p>These results come from one clean-source local capture on <time dateTime={release.generated_at}>{recordedDate}</time>. The released revision also passed all seven CI jobs, including Python 3.9/3.13 controls and desktop/mobile browser journeys. Viewing this page does not rerun them.</p>
       <dl className="v41-stats">{stats.map(([value,label])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <p className="failure-small">The 145 cases include two generated-test cases exercising {release.controls.generated_conservation_cases.toLocaleString("en-US")} conservation examples with deliberately unbalanced mutations, and {release.controls.generated_financial_sequences} seeded financial sequences. Coverage is an execution measure, not proof of correctness.</p>
@@ -126,8 +126,8 @@ export default function SettlementPage() {
       <details className="v41-detail"><summary>Source provenance and measured worker workloads</summary><p>Captured source <a href={`${repository}/commit/${release.source.commit}`}><code>{release.source.commit}</code></a>, clean checkout. Python {release.environment.python}, SQLite {release.environment.sqlite}, {release.environment.machine}. One sample per worker count, using identical seeded 40-trade inputs.</p><div className="v41-table-scroll" tabIndex={0} role="region" aria-label="Worker measurements, scroll horizontally"><table><caption>Observed local throughput, including worker startup and shutdown</caption><thead><tr><th>Workers started / with claims</th><th>Settlements</th><th>Elapsed</th><th>Settlements / second</th><th>Attempt p95</th></tr></thead><tbody>{release.load.map(({performance:p})=><tr key={p.workers_requested}><th scope="row">{p.workers_requested} / {p.workers_with_claims}</th><td>{p.completed}</td><td>{p.elapsed_seconds.toFixed(3)} s</td><td>{p.settlements_per_second.toFixed(2)}</td><td>{(p.attempt_seconds.p95*1000).toFixed(2)} ms</td></tr>)}</tbody></table></div><p className="failure-small">SQLite serializes writes. More workers were slower in this capture; these measurements do not establish a capacity SLA. Attempt time includes execution and lock wait, excluding queue age. The scorecard also retains a controlled writer-contention probe and pending-work backup recovery.</p><a className="failure-inline-link" href={`${evidence}/scorecard/scorecard.json`}>Inspect exact measurements and environment ↗</a></details>
     </section>
 
-    <section className="failure-evidence" id="recovery"><p className="failure-kicker">03 / REAL INTERRUPTION. INSPECTABLE RECOVERY.</p><h2>Stop the worker.<br />Keep the promise.</h2><p>The recorded browser journey uses actual child-process exits, a new worker, lost delivery acknowledgement and reviewed shortage recovery. It is a separate four-trade drill; the scorecard above records the 240-trade campaign.</p>
-      <figure className="v41-video"><video controls preload="none" poster="/images/engineering/settlementlab-v41/recovery-overview.svg" aria-label="Recorded SettlementLab crash and recovery walkthrough"><source src={`${evidence}/recovery.webm`} type="video/webm" /><track kind="captions" src={`${evidence}/recovery.vtt`} srcLang="en" label="English stage descriptions" default />Your browser can <a href={`${evidence}/recovery.webm`}>download the recovery recording</a>.</video><figcaption>Silent local recording with stage descriptions. No live financial service or model call. Browser and worker execution are real; all records are synthetic.</figcaption></figure>
+    <section className="failure-evidence" id="recovery"><p className="failure-kicker">03 / REAL INTERRUPTION. INSPECTABLE RECOVERY.</p><h2>Stop the worker.<br />Keep the promise.</h2><p>Watch a worker exit and another take over. The recording also shows a lost delivery acknowledgement and a reviewed shortage recovery. This four-trade drill is separate from the 240-trade campaign above.</p>
+      <figure className="v41-video"><video controls preload="none" poster="/images/engineering/settlementlab-v41/recovery-overview.svg" aria-label="Recorded SettlementLab crash and recovery walkthrough"><source src={`${evidence}/recovery.webm`} type="video/webm" /><track kind="captions" src={`${evidence}/recovery.vtt`} srcLang="en" label="English stage descriptions" default />Your browser can <a href={`${evidence}/recovery.webm`}>download the recovery recording</a>.</video><figcaption>The browser and workers ran locally with synthetic records and made no live financial service or model calls. The video is silent, with captions for each stage.</figcaption></figure>
       <ol className="v41-recovery-steps">{recoverySteps.map(([title,description],i)=><li key={title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
       <a className="failure-inline-link" href={`${source}/docs/DURABLE_OPERATIONS.md`}>Inspect the six crash checkpoints and recovery commands ↗</a>
     </section>

@@ -1,0 +1,96 @@
+.signature-case .short-doors button {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  column-gap: .7rem;
+  padding: 1rem .85rem;
+  line-height: 1.35;
+}
+.short-doors svg {width: 29px; grid-row: span 2; color: #91c8cd}
+.short-doors button[aria-pressed=true] svg {color: #ffda91}
+.short-doors button[aria-pressed=true] {background: #1c3946}
+.signature-case .short-track {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  margin: .85rem 0 0;
+  color: #b7ccd3;
+  font-size: .92rem;
+}
+.short-track > span:not(.sr-only) {
+  text-align: center;
+  padding: .35rem .1rem;
+  border: 1px solid #72868d;
+  border-radius: 2px;
+}
+.short-track [aria-current=step] {
+  color: #071723;
+  background: #dfbd7d;
+  border-color: #dfbd7d;
+  font-weight: 600;
+}
+.signature-case .short-track + section {margin-top: 12px}
+.signature-case .short-track + section h2 {margin-top: 0}
+.signature-case .short-track + section fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  margin: 18px 0 4px;
+}
+.signature-case .short-track + section legend {
+  padding: 0;
+  color: #ffdfa7;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 600;
+  max-width: 100%;
+  margin-bottom: .5rem;
+}
+.signature-case .short-track + section fieldset label {
+  cursor: pointer;
+  padding-block: .55rem;
+  margin: 0;
+  min-height: 44px;
+  line-height: 1.55;
+}
+.signature-case .short-track + section fieldset label.short-unsure {
+  border-top: 1px solid #b99e6666;
+  margin-top: .5rem;
+  padding-top: .8rem;
+  color: #c3d4db;
+}
+.short-prediction {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+}
+.short-sequence {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  width: 350px;
+  height: auto;
+  color: #d2e4e8;
+  font: 15px/1.2 var(--font-geist-sans),Arial,sans-serif;
+  background: radial-gradient(ellipse at 70% 40%,#dfa44514,transparent 70%), #081b28;
+  border-block: 1px solid #d3bb7c4a;
+}
+@media(max-width:760px) {
+  .short-prediction {grid-template-columns: minmax(0,1fr); gap: 1rem}
+  .short-sequence {order: -1}
+  .signature-case .short-doors {grid-template-columns: minmax(0,1fr); gap: 6px; margin: 20px 0}
+  .signature-case .short-doors button {grid-template-columns: auto 1fr auto; padding: .75rem}
+  .signature-case .short-doors svg {width: 24px; grid-row: auto}
+  .signature-case .short-doors small {margin: 0; text-align: right}
+  .signature-case .short-track {font-size: .85rem}
+}
+@media(max-width:380px) {
+  .signature-case .short-doors button {grid-template-columns: auto 1fr}
+  .signature-case .short-doors svg {grid-row: span 2}
+  .signature-case .short-doors small {text-align: left}
+  .signature-case .short-track {font-size: .78rem}
+}
+@media(forced-colors:active) {
+  .short-track [aria-current=step] {outline: 2px solid Highlight}
+}

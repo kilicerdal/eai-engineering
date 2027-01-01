@@ -142,7 +142,7 @@ export function ProjectDirectory() {
           <div>
             <p className="atlas-eyebrow">THE PROJECT DIRECTORY</p>
             <h1 id="directory-title">Explore the projects.</h1>
-            <p>Trace a failure, inspect the evidence or read the source.</p>
+            <p>Follow a checkout retry, trace a claim or find the missing penny in a rebate.</p>
           </div>
           <div className="project-index">
             <div className="catalogue-line">
@@ -166,11 +166,11 @@ export function ProjectDirectory() {
             document.getElementById("project-search")?.focus();
           }}>{items.length ? "Clear filters" : "Clear search and show all projects"}</button>
         </div>}
-        {!items.length&&<p>Try a subject such as “rebate” or “checkout”, or search all categories.</p>}
+        {!items.length&&<p>No projects match these filters. Try “rebate” or “checkout”, or clear the filters to see every project.</p>}
         <div className="main-directory" data-gallery={!filtered||undefined}>
           {items.map(project => <DirectoryEntry key={project.id} project={project} />)}
         </div>
-        <p>For Java/JUnit release evidence, <a href="https://kilicerdal.github.io/release-intelligence/#case-review">try the Release Intelligence challenge ↗</a>.</p>
+        <p>Would you release the change? Review the Java and JUnit evidence, then <a href="https://kilicerdal.github.io/release-intelligence/#case-review">try the Release Intelligence challenge ↗</a>.</p>
         <ClaimReview />
       </div>
     </section>

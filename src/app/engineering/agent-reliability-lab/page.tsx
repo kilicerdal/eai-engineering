@@ -87,8 +87,8 @@ export default function AgentReliabilityLab() {
           <section className="lab-evidence main-replay-panel lab-reproduction" id="reproduction" aria-labelledby="lab-reproduction-heading">
             <p className="atlas-eyebrow">REPRODUCIBILITY / RECORD BOUNDARY</p>
             <h2 id="lab-reproduction-heading">What would it take to rerun this evidence?</h2>
-            <p>The website evidence index pins the record to {source.tag} and commit <code>{source.commit}</code>, but it does not include a complete environment manifest or reproduction command. I’m not claiming that opening the viewer reproduces the evaluation: it displays captured results and makes no model calls.</p>
-            <p>Use the tagged source tree and release artifacts to inspect the project’s own setup instructions. The synthetic fixture counts and scores remain specific to that recorded evaluation.</p>
+            <p>The website evidence index pins the record to {source.tag} and commit <code>{source.commit}</code>, but it does not include a complete environment manifest or reproduction command. The viewer displays saved results. Opening it makes no model calls and does not rerun the evaluation.</p>
+            <p>Use the tagged source tree and release artifacts to inspect the project’s own setup instructions. These counts and scores apply only to this recorded synthetic evaluation.</p>
             <div className="lab-links">
               <a href={`${source.repository}/tree/${source.tag}`}>Inspect the tagged source tree ↗</a>
               <a href={`${source.repository}/releases/tag/${source.tag}`}>Inspect the tagged release ↗</a>

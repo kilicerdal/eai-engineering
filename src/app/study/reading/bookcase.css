@@ -3,7 +3,7 @@
 .rr-home .rr-return-row{position:relative;margin-bottom:34px}
 .rr-home .rr-return-row>.rr-silk{right:auto;left:7px;top:-2px}
 .rr-home .rr-hero-art{object-position:64% 66%}
-.rr-home .rr-hero:after{background:linear-gradient(90deg,#06111ef2,#071521b3 36%,transparent 71%),linear-gradient(0deg,#071521c9,transparent 35%)}
+.rr-home .rr-hero:after{background:radial-gradient(ellipse 20% 53% at 82% 25%,#ffa64a29,transparent),linear-gradient(90deg,#06111ef2,#071521b8 36%,transparent 68%),linear-gradient(0deg,#071521d9,transparent 35%)}
 .rr-home .rr-room-heading .rr-exlibris{
  border-block:3px double #ac8852;padding:10px 22px;text-align:center;
  background:radial-gradient(ellipse,#e9a95911,transparent 70%)
@@ -35,7 +35,16 @@
 }
 .rr-dialog .rr-book-brief .rr-open-leaf p {color:#33291b;font:17px/1.4 var(--reading)}
 .rr-dialog .rr-book-brief .rr-open-leaf :is(p.rr-eyebrow,p.rr-length){font:13px/1.5 var(--interface);letter-spacing:.02em;color:#64451e}
+@media(min-width:1020px){
+ .rr-discover{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+ .rr-discover>:not(.rr-title-finder,.rr-category-nav){grid-column:1/-1}
+ .rr-v24 .rr-discover .rr-category-nav{margin:0}
+}
+@media(min-width:641px) and (max-width:900px){
+ .rr-home .rr-hero-actions{max-width:18rem}
+}
 @media(max-width:640px){
+ .rr-home .rr-hero{padding-bottom:22px!important}
  .rr-home .rr-hero-art {max-height:33.35vw}
  .rr-home .rr-hero:after{background:linear-gradient(transparent 19vw,#071521 33.35vw)}
  html:not([data-artwork-visibility=quiet]) .rr-home .rr-hero-copy{padding-top:calc(32vw - 1.8rem)}

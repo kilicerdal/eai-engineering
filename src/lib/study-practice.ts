@@ -32,7 +32,7 @@ function linearQuestion(a: number, b: number, solution: number, index: number): 
   const rotated = [...choices.slice(rotation), ...choices.slice(0, rotation)];
   const inverse = b < 0 ? `Add ${-b}` : `Subtract ${b}`;
   return {
-    id: `linear-v1-${index}`, track: "math", skill: "linear", title: "Keep the equation balanced",
+    id: `linear-v1-${index}`, track: "math", skill: "linear", title: "Balance the equation",
     prompt: `Solve for x: ${a}x ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${rhs}.`,
     choices: rotated.map(String), answerIndex: rotated.indexOf(solution),
     hints: ["Undo the addition or subtraction first. Apply the same operation to both sides.", `${inverse} on both sides, then divide both sides by ${a}.`],

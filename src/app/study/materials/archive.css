@@ -2,9 +2,9 @@
 .library-document-list .document-heading {
   display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;
 }
-.document-heading svg {width:29px;height:36px;color:#f0c484}
-.document-heading [data-format=md] {color:#8bdbd6}
-.document-heading [data-format=note] {color:#c2d1ed}
+:is(.document-heading,.library-formats) svg {width:29px;height:36px;color:#f0c484}
+:is(.document-heading,.library-formats) [data-format=md] {color:#8bdbd6}
+:is(.document-heading,.library-formats) [data-format=note] {color:#c2d1ed}
 .dai .library-evidence summary .excerpt-index,.studio-materials .excerpt-index {
   display:inline-block;max-width:100%;margin:.15em .2em;
   padding:3px 9px 2px;background:#ebd9ad;color:#182936;
@@ -15,4 +15,29 @@
 .dai .library-evidence details[open] blockquote {
   padding:8px 14px;margin:16px 0;border-left:2px solid #c19455;
   font:19px/1.55 var(--reading);color:#f4e9d4;
+}
+
+.dai .studio-materials .library-focused-shell{box-shadow:0 14px 44px #010b1480,inset 0 1px #ffda9424}
+.dai .studio-materials .library-empty{padding-block:14px;background:radial-gradient(ellipse at top,#29565a,transparent 68%)}
+.library-formats{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 auto 14px;color:#d6b77b;filter:drop-shadow(0 4px 4px #06111d77)}
+.library-empty .library-formats svg{margin:0}
+.library-formats svg:first-child{rotate:-14deg}
+.library-formats svg:last-child{rotate:14deg}
+.library-formats svg:nth-child(2){width:37px;height:44px}
+.dai .studio-materials .library-empty .library-empty-note{color:#b6cbd2}
+.dai .studio-materials .library-management>p{max-width:76ch}
+.dai .library-upload-controls :is(button,input,textarea),.library-management .library-panel-heading button,.library-empty .library-start-actions button,.library-composer form button{min-height:44px}
+.dai .studio-materials .library-composer button:disabled{opacity:1;color:#b6c0c6;background:#182a35;border:1px solid #43535d}
+.dai .library-toolbar>button[aria-expanded=true]{background:#e6bc701c;box-shadow:inset 0 -2px #daba7d}
+.dai .library-composer form>label{color:#d5dfde}
+.dai .studio-materials .library-composer textarea{min-height:86px}
+.studio-materials .library-page-intro h1+p{max-width:37ch;text-wrap:balance}
+.dai .library-management .library-upload-controls label:focus-within{border-color:#ffdb98}
+@media(max-width:600px){
+ .dai .library-composer form button{width:100%}
+ .dai .library-upload-controls :is(input:not([type=file]),textarea){font-size:16px}
+ .dai .library-upload-controls input[type=file]{font-size:13px}
+ .dai .library-upload-controls input::file-selector-button{padding-inline:7px;min-height:44px}
+ .dai .library-panel-heading>span{white-space:nowrap}
+ .dai .studio-materials .library-panel-heading{gap:9px}
 }

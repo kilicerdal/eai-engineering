@@ -1,0 +1,59 @@
+.welcome-home .welcome-entrances article {
+  --inset: clamp(15px, 1.45vw, 23px);
+  padding: var(--inset);
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0,1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-content: start;
+  border-radius: 5px;
+  box-shadow: inset 0 1px #e3bf7f29;
+}
+.welcome-home .welcome-entrances article > span {
+  grid-row: 2;
+  align-self: start;
+  margin-top: .7rem;
+}
+.welcome-home .welcome-entrances .entrance-scene {
+  grid-column: 1 / -1;
+  margin: 0 calc(-1 * var(--inset)) .75rem;
+  padding-top: 8px;
+  width: calc(100% + 2 * var(--inset));
+  max-height: 172px;
+  color: #f1c886;
+  border-bottom: 1px solid #c5ad7e33;
+  background: radial-gradient(ellipse at 50% 37%, #c783352d, transparent 65%), #0b1f2b;
+}
+.welcome-home .welcome-entrances article:nth-child(2) svg {
+  background: radial-gradient(ellipse at 42% 54%,#dd9c4340,transparent 58%),#0b1f2b;
+}
+html[data-artwork-visibility=quiet] .welcome-entrances .entrance-scene {display: none}
+html[data-artwork-visibility=quiet] .welcome-home .welcome-entrances article {padding-top: var(--inset)}
+.welcome-home .welcome-entrances article :is(p,h2) {grid-column: 2; margin: 0}
+.welcome-home .welcome-entrances article h2 {font: 400 clamp(1.45rem,2vw,1.86rem)/1.18 Georgia,serif; grid-row: 2}
+.welcome-home .welcome-entrances h2 a {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.welcome-home .welcome-entrances article .welcome-line {margin: .5rem 0; line-height: 1.35; font-size: 1.08rem; text-wrap: balance}
+.welcome-home .continuity-strip > div {flex: 0 1 32%}
+.welcome-home .continuity-strip h2 {font: 500 1.05rem/1.35 var(--font-geist-sans), sans-serif}
+.welcome-home .continuity-strip ul {min-width: 0}
+.welcome-home .continuity-strip li {padding: 0}
+.welcome-home .continuity-strip li > a {font: 400 clamp(1.5rem,2.6vw,2.1rem)/1.15 Georgia,serif; overflow-wrap: anywhere}
+.welcome-home .continuity-strip li > span {
+  width: fit-content;
+  padding: .2rem 1.3rem .2rem .6rem;
+  margin-bottom: .5rem;
+  background: #9fc9c8;
+  color: #082132;
+  clip-path: polygon(0 0,100% 0,calc(100% - .55rem) 50%,100% 100%,0 100%);
+}
+.welcome-home .continuity-strip li:has(a[href^="/study/reading/"]) > span {background: #e3bf7f}
+@media(max-width: 950px) {
+  .welcome-home .continuity-strip {display: grid; gap: 12px}
+  .welcome-home .space-wrap .welcome-entrances article {padding: 0 var(--inset) var(--inset)}
+  .welcome-home .welcome-entrances article h2 {font-size: clamp(1.33rem,5.7vw,1.95rem)}
+}

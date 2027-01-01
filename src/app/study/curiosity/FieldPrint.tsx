@@ -14,21 +14,33 @@ const engravings: Record<string,string> = {
   'Earth & Weather': 'M49 113C13 106 31 62 63 73C54 29 122 20 131 67Q171 56 168 92Q164 119 131 113ZM62 87Q74 61 107 81M68 126L55 145M91 126L71 157M115 126L95 157M138 126L125 145',
 };
 
-function Impression(){
-  return <g fill="#102831" strokeWidth="2.6">
-    <path d="M33 52H141V131H33Z" />
-    <path fill="none" d="M33 116L60 85L77 99L100 74L141 111M52 94V71M45 82L52 69L59 82M79 114L105 89L141 127M45 121H74M90 122H113M77 66a8 8 0 1 0 .01 0"/>
+function LearningPrint() {
+  return <g strokeWidth="2.2">
+    <path fill="#102d38" d="M31 75Q70 67 100 89Q130 67 169 75V144Q130 135 100 155Q70 135 31 144Z"/>
+    <path fill="url(#cq-pages)" d="M39 66Q70 62 100 82Q130 62 161 66V133Q130 129 100 149Q70 129 39 133Z"/>
+    <path d="M100 82V149M49 82Q69 81 89 93M49 94Q69 93 89 105M49 106Q69 105 89 117M49 118Q69 117 76 121M111 93Q131 81 151 82M111 105Q131 93 151 94M111 117Q131 105 151 106M111 129Q118 124 128 121" stroke="#644229"/>
+    <path d="M132 67V98L139 91L146 94V65Z" fill="#974628" stroke="#713418"/>
+    <path d="M100 31Q102 48 118 50Q102 52 100 69Q98 52 82 50Q98 48 100 31Z" fill="#ffdda1"/>
+    <path d="M73 54L64 52M79 39L72 32M127 54L136 52M121 39L128 32"/>
   </g>;
 }
 
 export default function FieldPrint({field}:{field:string}) {
   return <svg className="cq-print" aria-hidden="true" viewBox="0 0 200 200" stroke="#e9bf7f" fill="none" strokeLinejoin="round" strokeLinecap="round">
-    <circle cx="100" cy="100" r="97" fill="#081a23" fillOpacity=".69" strokeWidth=".6"/>
+    <defs>
+      <radialGradient id="cq-lens" cx=".35" cy=".25" r=".8">
+        <stop stopColor="#325461"/><stop offset=".75" stopColor="#091925"/><stop offset="1" stopColor="#040e18"/>
+      </radialGradient>
+      <linearGradient id="cq-pages">
+        <stop stopColor="#f7d698"/><stop offset=".3" stopColor="#ffedbf"/><stop offset=".5" stopColor="#be9057"/>
+        <stop offset=".7" stopColor="#ffe9b7"/><stop offset="1" stopColor="#edbd73"/>
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="97" fill="url(#cq-lens)" stroke="url(#cq-pages)" strokeWidth="2"/>
+    <circle cx="100" cy="100" r="87" opacity=".45"/>
+    <path d="M19 73A85 85 0 0 1 84 17M181 127A85 85 0 0 1 116 183" stroke="#fff3bb" strokeWidth="1.5"/>
     <circle cx="100" cy="100" r="92" strokeWidth="2.8" pathLength="144" strokeDasharray=".05 1.95" opacity=".8"/>
     <path d="M97 14l3-4 3 4-3 4zM97 186l3-4 3 4-3 4z" fill="#ffe0a2"/>
-    {engravings[field]?<path d={engravings[field]} strokeWidth="2.2"/>:<>
-      <g transform="rotate(-8 100 100)" opacity=".72"><Impression/></g>
-      <g transform="translate(30 17) rotate(6 100 100)"><Impression/></g>
-    </>}
+    {engravings[field]?<path d={engravings[field]} strokeWidth="2.2"/>:<LearningPrint/>}
   </svg>;
 }

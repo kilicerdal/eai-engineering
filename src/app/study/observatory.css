@@ -122,11 +122,12 @@
  .dai .studio-hero{min-height:0}
 }
 @media(max-width:760px){
- .dai .studio-hero{background:radial-gradient(ellipse at 73% 12%,#2a2944,#080f22 56%)}
+ .dai .studio-hero{background:radial-gradient(ellipse at 78% 16%,#4a3850,transparent 47%),linear-gradient(155deg,#090e1b 46%,#0f2632)}
  .dai .studio-hero .studio-nav{order:-2}
- .horizon{order:-1;position:relative;aspect-ratio:1.72;mask-image:linear-gradient(#000 72%,transparent)}
- .horizon img{object-position:85% 50%}
- .horizon svg{top:35%;left:63%;width:53%}
+ .horizon{order:-1;position:relative;aspect-ratio:1.72;mask-image:linear-gradient(#000 70%,transparent 99%)}
+ .horizon img{object-position:98% center}
+ .horizon::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#08111c22,transparent 38%,#06122c0d 62%,#080e21b3)}
+ .horizon svg{top:38%;left:57%;width:43%;opacity:.72}
  .studio-hero-shade{display:none}
  .studio-hero-copy{padding:15px var(--edge) 24px;width:100%}
  #studio-title{font-size:clamp(36px,11.6vw,72px);margin-block:18px 10px}
@@ -136,7 +137,7 @@
   #studio-title br{display:none}
   .studio-hero-copy{padding-block:0 17px}
   .studio-hero .studio-actions .atlas-open{position:absolute;top:calc(58vw + 6px);right:var(--edge);padding:0 12px;background:#050d20db;border:1px solid #efca8673}
-  html[data-artwork-visibility=quiet] .studio-actions .atlas-open{position:static}
+  html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .studio-actions .atlas-open{position:static}
  }
  .dai .studio-hero .studio-eyebrow{font-size:11px;letter-spacing:.15em}
  .studio-hero-subtitle{font-size:16px}
@@ -156,9 +157,9 @@
 .studio-start-choices:before{content:"";position:absolute;inset:-18px 0 auto;height:26px;pointer-events:none;
  background:radial-gradient(ellipse 26% 65% at 65% 60%,#fff7d9,transparent),linear-gradient(transparent,#e7b8787a 56%,#fbdfa9 68%,#957554 71%,transparent),url(/collection/paper.svg);mask-image:linear-gradient(transparent,black 70%,transparent)}
 .studio-start-choices a:first-child{border:0;padding-left:0}
-.studio-start-choices svg{color:#794414;width:27px;height:auto}
-.studio-start-choices strong{display:block;font:520 clamp(21px,1.9vw,39px)/1.12 var(--reading);margin:8px 0;letter-spacing:-.035em}
-.studio-start-choices span{display:block;color:#37444c;font-size:14px;line-height:1.55;max-width:34ch}
+.studio-start-choices svg{color:#744217;width:clamp(72px,6.8vw,108px);height:auto}
+.studio-start-choices strong{display:block;font:520 clamp(21px,1.9vw,39px)/1.12 var(--reading);margin:12px 0 8px;letter-spacing:-.035em}
+.studio-start-choices span{display:block;color:#37444c;font-size:clamp(15px,1.02vw,18px);line-height:1.46;max-width:30ch;text-wrap:pretty}
 .studio-start-choices a:hover strong{color:#8c470e;text-decoration:underline;text-underline-offset:.16em}
 .dai .studio-start-choices a:focus-visible{outline-color:#743d0c}
 #learning-rooms{
@@ -192,7 +193,7 @@
 }
 #learning-rooms strong{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 clamp(21px,1.7vw,32px) var(--reading);letter-spacing:-.02em;color:var(--brass)}
 #learning-rooms a span[aria-hidden]{font:20px var(--interface)}
-#learning-rooms .quiet-room-outcome{display:block;font:15px/1.6 var(--interface);margin-top:5px;max-width:44ch;color:#c4d1d4}
+#learning-rooms .quiet-room-outcome{display:block;font:clamp(15px,1.08vw,18px)/1.55 var(--interface);margin-top:6px;max-width:42ch;text-wrap:pretty;color:#c4d1d4}
 #learning-rooms a:is(:hover,:focus-visible) strong{color:white}
 .dai .studio-home>.quiet-chapter>summary{padding-inline:var(--folio);font-family:var(--reading)}
 .dai .studio-home>.quiet-chapter>summary small{font:14px/1.5 var(--interface)}
@@ -201,11 +202,12 @@
  .studio-start-choices a:nth-child(3){border:0;padding-left:0}
 }
 @media(max-width:760px){
- .dai .studio-start-choices{padding-block:20px;row-gap:14px}
+ .dai .studio-start-choices{padding-block:24px;row-gap:21px}
  .studio-start-choices a{padding:0 0 0 14px}
  .studio-start-choices a:nth-child(odd){padding-right:10px}
  .studio-start-choices strong{font-size:clamp(19px,5.3vw,24px);margin:6px 0;text-wrap:balance}
  .studio-start-choices span{font-size:14px}
+ .studio-start-choices svg{width:61px}
  #learning-rooms{grid-template-columns:1fr;gap:30px}
  #learning-rooms a svg{display:none}
  #learning-rooms h2{font-size:28px}
@@ -226,7 +228,7 @@ html[data-artwork-visibility=quiet] .dai .studio-hero{min-height:0}
 .dai .room-wayfinding summary:after{content:"+" / "";font-size:17px}
 .dai .room-wayfinding [open] summary:after{content:"−" / ""}
 .dai .studio-account-page{
- background:linear-gradient(120deg,#05101c 28%,#06151cd9 64%,#08202d9a),url(/collection/guilloche.svg) right top/60vw auto no-repeat,#07141d;
+ background:linear-gradient(#05101c59,#06151cbd 22rem,#07141d 42rem),url(/collection/stacks.webp) center 39%/cover fixed,#07141d;
  font-family:var(--interface)
 }
 .dai .study-glossary-shell{display:flow-root;--setting:url(/collection/stacks.webp)}
@@ -255,7 +257,7 @@ html[data-artwork-visibility=quiet] .dai .studio-hero{min-height:0}
 }
 .dai .studio-account-card{
  border:0;border-top:1px solid var(--rule);border-radius:0;
- background:linear-gradient(145deg,#0d2231ed,#06111d);padding:clamp(20px,4vw,66px);box-shadow:0 18px 70px #0003
+ background-image:radial-gradient(ellipse at 96% top,#21444573,transparent 21rem),linear-gradient(145deg,#0d2231fa,#06111d);padding:clamp(20px,4vw,66px);box-shadow:0 18px 70px #0003
 }
 .dai .studio-account-card h1{font-size:clamp(38px,4.2vw,65px);margin-top:22px}
 .dai .studio-account-card a{color:var(--brass);text-underline-offset:5px}
@@ -266,7 +268,7 @@ html[data-artwork-visibility=quiet] .dai .studio-hero{min-height:0}
 .dai .studio-account-card.studio-privacy{max-width:930px}
 .dai .studio-privacy h2{border-top:1px solid var(--rule);padding-top:26px;font:450 clamp(26px,3vw,42px)/1.1 var(--reading)}
 .dai .studio-privacy h3{font:500 23px/1.3 var(--reading);color:var(--brass);margin:26px 0 8px}
-.dai .studio-privacy p{max-width:72ch;line-height:1.72}
+.dai .studio-privacy p{max-width:67ch;line-height:1.75;text-wrap:pretty}
 .studio-privacy p+p{margin-top:14px}
 .dai .reference-links{margin-top:20px;display:flex;gap:0 20px;flex-wrap:wrap}
 .dai .reference-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--brass);font:15px var(--interface);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--rule)}
@@ -286,3 +288,28 @@ html[data-artwork-visibility=quiet] .dai .studio-hero{min-height:0}
  .dai .studio-account-card{padding:26px 5vw}
 }
 html[data-artwork-visibility=quiet] .dai :is(.studio-account-page,.study-glossary-shell,.path-page,.tutor-room){background-image:none}
+
+/* Give the account and privacy pages the same binding and section register. */
+.dai .studio-account-page{padding:clamp(32px,5vw,108px) max(14px,4vw)}
+.dai .studio-account-page .studio-account-card{border-top:3px double #e3bd7a;box-shadow:0 16px 50px #03081266}
+.dai .studio-account-card .studio-eyebrow{display:flex;align-items:center;gap:12px;line-height:1.6}
+.studio-account-card .studio-eyebrow:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#dfc38d80,transparent)}
+.dai .studio-account-card .studio-account-notice{border:0;border-left:2px solid #beab82;border-radius:0;background:#1c3743;color:#e9e6db}
+.dai .studio-account-card .studio-account-intro{line-height:1.68;color:#dee5e8;max-width:56ch}
+.dai .studio-account-card .studio-account-fine>a{display:inline-flex;align-items:center;min-height:44px}
+.dai .studio-account-card .studio-account-fine{color:#c0ced5}
+.dai .studio-privacy{counter-reset:chapter}
+.dai .studio-privacy h2[id]{scroll-margin:2rem}
+.dai .studio-privacy h2[id]:before{counter-increment:chapter;content:counter(chapter,decimal-leading-zero) / "";display:block;font:14px Plex,monospace;letter-spacing:.1em;color:var(--brass);margin-bottom:10px}
+.dai .studio-privacy h2:target{border-color:var(--brass);color:#ffdf9e}
+.dai .studio-privacy .reference-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:0 20px;margin-block:26px}
+.dai .studio-privacy .reference-links a{border-bottom:1px solid var(--rule);text-decoration:none;justify-content:space-between}
+.dai .studio-privacy .reference-links a:after{content:"↓" / ""}
+.dai .studio-privacy .reference-links a:hover{border-color:currentColor;color:#ffefc8}
+@media (max-width:760px){
+ .dai .studio-account-page{background-attachment:scroll;background-position:top center;background-size:100% 400px,auto 400px;background-repeat:no-repeat}
+ .dai .studio-account-page .studio-account-card h1{font-size:clamp(33px,9vw,52px);margin-block:17px}
+ .dai .studio-privacy .reference-links{grid-template-columns:1fr 1fr;gap:0 12px}
+ .dai .studio-privacy .reference-links a{gap:2px;font-size:14px}
+}
+html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .dai .studio-account-page{background-image:none}

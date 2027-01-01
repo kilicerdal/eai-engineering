@@ -187,7 +187,7 @@ export default function StudyAccount() {
       <h1 id="account-heading">Keep your next step with you.</h1>
       <p className="studio-account-intro">
         {accountConfigured ? "Learn in this browser, or sign in to save your plan, tutor conversations, mistake notebook, lesson checks, and extracted materials to an account."
-          : "Your learning is saved in this browser. You can continue here or download a backup to keep a separate copy."}
+          : "Your learning is saved in this browser. Download a backup before clearing your browser data or moving to another device."}
       </p>
       {accountConfigured && <StudyGuide section="Account saving">
         Sign in and choose “Save this browser to my account.” On another device,
@@ -234,9 +234,7 @@ export default function StudyAccount() {
             Continue in this browser →
           </Link>
           <p className="studio-account-fine">
-            Browser-only work stays on this browser and device. Clearing browser
-            storage can remove it. Signing in does not automatically upload or
-            replace it.
+            Clearing browser storage can remove local work. Signing in alone won’t upload or replace it.
           </p>
         </>
       ) : (

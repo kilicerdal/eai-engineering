@@ -8,7 +8,7 @@
 .settlement-story .v41-hero-screen>div{padding:14px 18px;border-bottom:1px solid #ffffff25;font-size:12px;letter-spacing:.12em;color:#b5e5d4;display:flex;align-items:center;gap:9px}
 .settlement-story .v41-record-dot{height:6px;width:6px;background:#a3dfca;border-radius:50%;display:inline-block}
 
-.settlement-story .v41-hero-screen figcaption,.settlement-story .v41-video figcaption{padding:15px 0;font-size:14px;line-height:1.7;color:#becbd2}
+.settlement-story .v41-hero-screen figcaption,.settlement-story .v41-video figcaption{padding:14px 16px;font-size:15px;line-height:1.6;color:#c9dfdd;text-wrap:pretty;background:#101f25}
 .settlement-story .v41-reading-guide{max-width:1175px;margin:0 auto;padding:28px 0 36px;border-bottom:1px solid #ffffff25}
 .settlement-story .v41-reading-guide nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:18px}
 .settlement-story .v41-reading-guide nav a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid #487468;font-size:14px;color:#a3dfca;text-underline-offset:5px}
@@ -19,13 +19,13 @@
 .settlement-story .v41-reading-guide .project-ownership dd{margin:4px 0 15px;color:#b9c2cd}
 .settlement-story .v41-section-lead{font-size:18px;max-width:74ch}
 .settlement-story .v41-evidence{border-block:1px solid #ffffff20}
-.settlement-story .v41-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:36px 0 20px}
-.settlement-story .v41-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:14px;padding:20px 12px;border-top:1px solid #77b6a1;background:linear-gradient(#153332,#102027)}
+.settlement-story .v41-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 20px}
+.settlement-story .v41-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:14px;padding:20px 12px;border-top:1px solid #77b6a1;background:linear-gradient(130deg,#21483f,#102027 80%)}
 .settlement-story .v41-stats dt{font-size:14px;line-height:1.6;color:#becbd2}
 .settlement-story .v41-stats dd{font:clamp(32px,3.2vw,46px)/1 Georgia,serif;margin:0;color:#b1e6d3;font-variant-numeric:tabular-nums}
 .settlement-story .v41-day{margin:36px 0;padding:28px 0;border-block:1px solid #a3dfca66}
 .settlement-story .v41-day ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:24px;margin:22px 0 26px}
-.settlement-story .v41-day strong{display:block;font:32px Georgia,serif;color:#f0ece5;margin-bottom:9px}
+.settlement-story .v41-day strong{display:block;font:36px Georgia,serif;color:#b9e6d9;font-variant-numeric:tabular-nums;margin-bottom:8px}
 .settlement-story .v41-day li span{font-size:14px;color:#becbd2;display:block}
 .settlement-story .v41-day p:last-child{margin:0;font-size:14px}
 .settlement-story .v41-detail{margin-top:28px;border-top:1px solid #ffffff30;padding:22px 0;min-width:0}
@@ -43,7 +43,7 @@
 .settlement-story .v41-video video{display:block;width:100%;max-height:700px;background:#0b1421}
 .settlement-story .v41-recovery-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:30px 0}
 .settlement-story .v41-recovery-steps li{border-top:1px solid #4e7165;padding-top:20px;min-width:0}
-.settlement-story .v41-recovery-steps li>span{font-size:14px;color:#a3dfca;display:block;margin-bottom:18px}
+.settlement-story .v41-recovery-steps li>span{font:17px Plex,monospace;color:#a3dfca;display:block;margin-bottom:12px}
 .settlement-story .v41-recovery-steps h3{font-size:23px}
 .settlement-story .v41-recovery-steps p{font-size:14px}
 .settlement-story .v41-comparison{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:center;border-block:1px solid #487468;padding-block:24px;font-variant-numeric:tabular-nums;margin:30px 0}
@@ -71,3 +71,14 @@
 .settlement-story .v41-hero-screen figcaption a{color:#a3dfca;text-decoration:underline;text-underline-offset:3px}
 
 .settlement-story .v41-hero-screen img{display:block;width:100%;height:auto}
+
+.settlement-story .v41-hero-screen>div:first-child{background:#132c2d}
+.settlement-story .v41-record-dot{box-shadow:0 0 8px #9feacf}
+.settlement-story .v41-section-lead{text-wrap:pretty}
+.settlement-story .v41-video{border-radius:0;box-shadow:0 14px 36px #030d1180}
+@media(max-width:760px){
+ .settlement-story .v41-recovery-steps{grid-template-columns:1fr;gap:0}
+ .settlement-story .v41-recovery-steps li{display:grid;grid-template-columns:38px 1fr;padding-block:16px}
+ .settlement-story .v41-recovery-steps h3{margin:0 0 6px}
+ .settlement-story .v41-recovery-steps p{margin:0;font-size:15px}
+}

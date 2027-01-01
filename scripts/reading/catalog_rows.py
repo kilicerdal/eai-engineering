@@ -23,3 +23,22 @@ def catalog_source(name, books):
         f"export const {name} = rows.map(([id, title, author, genre, note]) =>\n"
         "  ({id, title, author: authors[author], genre: genres[genre], note} as const));\n"
     )
+
+
+def chapter_source(name, index):
+    """Emit the same chapter records for both catalogs without repeating field names."""
+    lines = [
+        '// Generated chapter index. One row per source heading.',
+        'function chapters(rows: [string, number, string][]) {',
+        '  return rows.map(([label, section, paragraph]) => ({label, section, paragraph}));',
+        '}',
+        'export const ' + name + ' = {',
+    ]
+    for book, entries in index.items():
+        lines.append('  ' + json.dumps(str(book)) + ': chapters([')
+        for item in entries:
+            row = [item['label'], item['section'], item['paragraph']]
+            lines.append('    ' + json.dumps(row, ensure_ascii=False) + ',')
+        lines.append('  ]),')
+    lines.append('};')
+    return '\n'.join(lines) + '\n'

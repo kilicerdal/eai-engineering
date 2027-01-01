@@ -1,20657 +1,4297 @@
-export const v30ReadingChapters={
-  "946": [
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "II",
-      "section": 0,
-      "paragraph": "p11"
-    },
-    {
-      "label": "III",
-      "section": 1,
-      "paragraph": "p19"
-    },
-    {
-      "label": "IV",
-      "section": 1,
-      "paragraph": "p24"
-    },
-    {
-      "label": "V",
-      "section": 2,
-      "paragraph": "p31"
-    },
-    {
-      "label": "VI",
-      "section": 3,
-      "paragraph": "p38"
-    },
-    {
-      "label": "VII",
-      "section": 3,
-      "paragraph": "p44"
-    },
-    {
-      "label": "VIII",
-      "section": 4,
-      "paragraph": "p49"
-    },
-    {
-      "label": "IX",
-      "section": 4,
-      "paragraph": "p54"
-    },
-    {
-      "label": "X",
-      "section": 5,
-      "paragraph": "p59"
-    },
-    {
-      "label": "XI",
-      "section": 5,
-      "paragraph": "p64"
-    },
-    {
-      "label": "XII",
-      "section": 6,
-      "paragraph": "p69"
-    },
-    {
-      "label": "XIII",
-      "section": 7,
-      "paragraph": "p77"
-    },
-    {
-      "label": "XIV",
-      "section": 7,
-      "paragraph": "p82"
-    },
-    {
-      "label": "XV",
-      "section": 8,
-      "paragraph": "p88"
-    },
-    {
-      "label": "XVI",
-      "section": 9,
-      "paragraph": "p93"
-    },
-    {
-      "label": "XVII",
-      "section": 9,
-      "paragraph": "p99"
-    },
-    {
-      "label": "XVIII",
-      "section": 10,
-      "paragraph": "p105"
-    },
-    {
-      "label": "XIX",
-      "section": 11,
-      "paragraph": "p110"
-    },
-    {
-      "label": "XX",
-      "section": 11,
-      "paragraph": "p116"
-    },
-    {
-      "label": "XXI",
-      "section": 12,
-      "paragraph": "p121"
-    },
-    {
-      "label": "XXII",
-      "section": 12,
-      "paragraph": "p125"
-    },
-    {
-      "label": "XXIII",
-      "section": 13,
-      "paragraph": "p130"
-    },
-    {
-      "label": "XXIV",
-      "section": 14,
-      "paragraph": "p135"
-    },
-    {
-      "label": "XXV",
-      "section": 16,
-      "paragraph": "p142"
-    },
-    {
-      "label": "XXVI",
-      "section": 17,
-      "paragraph": "p147"
-    },
-    {
-      "label": "XXVII",
-      "section": 17,
-      "paragraph": "p152"
-    },
-    {
-      "label": "XXVIII",
-      "section": 18,
-      "paragraph": "p157"
-    },
-    {
-      "label": "XXIX",
-      "section": 18,
-      "paragraph": "p163"
-    },
-    {
-      "label": "XXX",
-      "section": 18,
-      "paragraph": "p168"
-    },
-    {
-      "label": "XXXI",
-      "section": 19,
-      "paragraph": "p173"
-    },
-    {
-      "label": "XXXII",
-      "section": 19,
-      "paragraph": "p178"
-    },
-    {
-      "label": "XXXIII",
-      "section": 19,
-      "paragraph": "p183"
-    },
-    {
-      "label": "XXXIV",
-      "section": 19,
-      "paragraph": "p188"
-    },
-    {
-      "label": "XXXV",
-      "section": 20,
-      "paragraph": "p193"
-    },
-    {
-      "label": "XXXVI",
-      "section": 20,
-      "paragraph": "p198"
-    },
-    {
-      "label": "XXXVII",
-      "section": 20,
-      "paragraph": "p203"
-    },
-    {
-      "label": "XXXVIII",
-      "section": 20,
-      "paragraph": "p208"
-    },
-    {
-      "label": "XXXIX",
-      "section": 21,
-      "paragraph": "p213"
-    },
-    {
-      "label": "XL",
-      "section": 21,
-      "paragraph": "p218"
-    },
-    {
-      "label": "XLI",
-      "section": 21,
-      "paragraph": "p222"
-    },
-    {
-      "label": "CONCLUSION",
-      "section": 22,
-      "paragraph": "p227"
-    }
-  ],
-  "1212": [
-    {
-      "label": "LETTER the FIRST From ISABEL to LAURA",
-      "section": 0,
-      "paragraph": "p16"
-    },
-    {
-      "label": "LETTER 2nd LAURA to ISABEL",
-      "section": 0,
-      "paragraph": "p20"
-    },
-    {
-      "label": "LETTER 3rd LAURA to MARIANNE",
-      "section": 0,
-      "paragraph": "p23"
-    },
-    {
-      "label": "LETTER 4th LAURA to MARIANNE",
-      "section": 1,
-      "paragraph": "p30"
-    },
-    {
-      "label": "LETTER 5th LAURA to MARIANNE",
-      "section": 1,
-      "paragraph": "p36"
-    },
-    {
-      "label": "LETTER 6th LAURA to MARIANNE",
-      "section": 2,
-      "paragraph": "p48"
-    },
-    {
-      "label": "LETTER 7th LAURA to MARIANNE",
-      "section": 2,
-      "paragraph": "p56"
-    },
-    {
-      "label": "LETTER 8th LAURA to MARIANNE, in continuation",
-      "section": 3,
-      "paragraph": "p74"
-    },
-    {
-      "label": "LETTER the 9th From the same to the same",
-      "section": 4,
-      "paragraph": "p83"
-    },
-    {
-      "label": "LETTER 10th LAURA in continuation",
-      "section": 5,
-      "paragraph": "p92"
-    },
-    {
-      "label": "LETTER 11th LAURA in continuation",
-      "section": 6,
-      "paragraph": "p96"
-    },
-    {
-      "label": "LETTER the 12th LAURA in continuation",
-      "section": 6,
-      "paragraph": "p100"
-    },
-    {
-      "label": "LETTER the 13th LAURA in continuation",
-      "section": 7,
-      "paragraph": "p107"
-    },
-    {
-      "label": "LETTER the 14th LAURA in continuation",
-      "section": 9,
-      "paragraph": "p127"
-    },
-    {
-      "label": "LETTER the 15th LAURA in continuation.",
-      "section": 12,
-      "paragraph": "p140"
-    },
-    {
-      "label": "LESLEY CASTLE AN UNFINISHED NOVEL IN LETTERS",
-      "section": 13,
-      "paragraph": "p154"
-    },
-    {
-      "label": "LESLEY CASTLE",
-      "section": 13,
-      "paragraph": "p162"
-    },
-    {
-      "label": "LETTER the FIRST is from Miss MARGARET LESLEY to Miss CHARLOTTE LUTTERELL",
-      "section": 13,
-      "paragraph": "p163"
-    },
-    {
-      "label": "LETTER the SECOND From Miss C. LUTTERELL to Miss M. LESLEY in answer.",
-      "section": 14,
-      "paragraph": "p167"
-    },
-    {
-      "label": "LETTER the THIRD From Miss MARGARET LESLEY to Miss C. LUTTERELL",
-      "section": 15,
-      "paragraph": "p176"
-    },
-    {
-      "label": "LETTER the FOURTH From Miss C. LUTTERELL to Miss M. LESLEY",
-      "section": 16,
-      "paragraph": "p180"
-    },
-    {
-      "label": "LETTER the FIFTH Miss MARGARET LESLEY to Miss CHARLOTTE LUTTERELL",
-      "section": 17,
-      "paragraph": "p188"
-    },
-    {
-      "label": "LETTER the SIXTH LADY LESLEY to Miss CHARLOTTE LUTTERELL",
-      "section": 17,
-      "paragraph": "p192"
-    },
-    {
-      "label": "LETTER the SEVENTH From Miss C. LUTTERELL to Miss M. LESLEY",
-      "section": 19,
-      "paragraph": "p226"
-    },
-    {
-      "label": "LETTER the EIGHTH Miss LUTTERELL to Mrs MARLOWE",
-      "section": 20,
-      "paragraph": "p232"
-    },
-    {
-      "label": "LETTER the NINTH Mrs MARLOWE to Miss LUTTERELL",
-      "section": 21,
-      "paragraph": "p236"
-    },
-    {
-      "label": "LETTER the TENTH From Miss MARGARET LESLEY to Miss CHARLOTTE LUTTERELL",
-      "section": 22,
-      "paragraph": "p243"
-    },
-    {
-      "label": "THE HISTORY OF ENGLAND",
-      "section": 23,
-      "paragraph": "p249"
-    },
-    {
-      "label": "FROM THE REIGN OF HENRY THE 4TH TO THE DEATH OF CHARLES THE 1ST",
-      "section": 23,
-      "paragraph": "p250"
-    },
-    {
-      "label": "THE HISTORY OF ENGLAND",
-      "section": 23,
-      "paragraph": "p255"
-    },
-    {
-      "label": "A COLLECTION OF LETTERS",
-      "section": 27,
-      "paragraph": "p290"
-    },
-    {
-      "label": "To Miss COOPER",
-      "section": 27,
-      "paragraph": "p291"
-    },
-    {
-      "label": "A COLLECTION OF LETTERS",
-      "section": 27,
-      "paragraph": "p295"
-    },
-    {
-      "label": "LETTER the FIRST From a MOTHER to her FREIND.",
-      "section": 27,
-      "paragraph": "p296"
-    },
-    {
-      "label": "LETTER the SECOND From a YOUNG LADY crossed in Love to her freind",
-      "section": 28,
-      "paragraph": "p300"
-    },
-    {
-      "label": "LETTER the THIRD From a YOUNG LADY in distressed Circumstances to her freind",
-      "section": 29,
-      "paragraph": "p317"
-    },
-    {
-      "label": "LETTER the FOURTH From a YOUNG LADY rather impertinent to her freind",
-      "section": 31,
-      "paragraph": "p333"
-    },
-    {
-      "label": "LETTER the FIFTH From a YOUNG LADY very much in love to her Freind",
-      "section": 32,
-      "paragraph": "p350"
-    },
-    {
-      "label": "SCRAPS",
-      "section": 36,
-      "paragraph": "p405"
-    },
-    {
-      "label": "THE FEMALE PHILOSOPHER",
-      "section": 36,
-      "paragraph": "p410"
-    },
-    {
-      "label": "A LETTER",
-      "section": 36,
-      "paragraph": "p411"
-    },
-    {
-      "label": "THE FIRST ACT OF A COMEDY",
-      "section": 37,
-      "paragraph": "p415"
-    },
-    {
-      "label": "A LETTER from a YOUNG LADY, whose feelings being too strong for her Judgement led her into the commission of Errors which her Heart disapproved.",
-      "section": 37,
-      "paragraph": "p454"
-    },
-    {
-      "label": "A TOUR THROUGH WALES— in a LETTER from a YOUNG LADY—",
-      "section": 38,
-      "paragraph": "p457"
-    },
-    {
-      "label": "A TALE.",
-      "section": 38,
-      "paragraph": "p461"
-    }
-  ],
-  "1023": [
-    {
-      "label": "CHAPTER I",
-      "section": 1,
-      "paragraph": "p16"
-    },
-    {
-      "label": "In Chancery",
-      "section": 1,
-      "paragraph": "p17"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 4,
-      "paragraph": "p46"
-    },
-    {
-      "label": "In Fashion",
-      "section": 4,
-      "paragraph": "p47"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 8,
-      "paragraph": "p83"
-    },
-    {
-      "label": "A Progress",
-      "section": 8,
-      "paragraph": "p84"
-    },
-    {
-      "label": "Jarndyce and Jarndyce",
-      "section": 14,
-      "paragraph": "p182"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 18,
-      "paragraph": "p258"
-    },
-    {
-      "label": "Telescopic Philanthropy",
-      "section": 18,
-      "paragraph": "p259"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 25,
-      "paragraph": "p369"
-    },
-    {
-      "label": "A Morning Adventure",
-      "section": 25,
-      "paragraph": "p370"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 32,
-      "paragraph": "p470"
-    },
-    {
-      "label": "Quite at Home",
-      "section": 32,
-      "paragraph": "p471"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 43,
-      "paragraph": "p632"
-    },
-    {
-      "label": "The Ghost’s Walk",
-      "section": 43,
-      "paragraph": "p633"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 49,
-      "paragraph": "p706"
-    },
-    {
-      "label": "Covering a Multitude of Sins",
-      "section": 49,
-      "paragraph": "p707"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 59,
-      "paragraph": "p827"
-    },
-    {
-      "label": "Signs and Tokens",
-      "section": 59,
-      "paragraph": "p828"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 67,
-      "paragraph": "p941"
-    },
-    {
-      "label": "The Law-Writer",
-      "section": 67,
-      "paragraph": "p942"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 73,
-      "paragraph": "p1014"
-    },
-    {
-      "label": "Our Dear Brother",
-      "section": 73,
-      "paragraph": "p1015"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 80,
-      "paragraph": "p1117"
-    },
-    {
-      "label": "On the Watch",
-      "section": 80,
-      "paragraph": "p1118"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 88,
-      "paragraph": "p1236"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 88,
-      "paragraph": "p1237"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 96,
-      "paragraph": "p1371"
-    },
-    {
-      "label": "Deportment",
-      "section": 96,
-      "paragraph": "p1372"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 107,
-      "paragraph": "p1542"
-    },
-    {
-      "label": "Bell Yard",
-      "section": 107,
-      "paragraph": "p1543"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 115,
-      "paragraph": "p1665"
-    },
-    {
-      "label": "Tom-all-Alone’s",
-      "section": 115,
-      "paragraph": "p1666"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 119,
-      "paragraph": "p1741"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 119,
-      "paragraph": "p1742"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 127,
-      "paragraph": "p1871"
-    },
-    {
-      "label": "Lady Dedlock",
-      "section": 127,
-      "paragraph": "p1872"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 136,
-      "paragraph": "p1989"
-    },
-    {
-      "label": "Moving On",
-      "section": 136,
-      "paragraph": "p1990"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 143,
-      "paragraph": "p2102"
-    },
-    {
-      "label": "A New Lodger",
-      "section": 143,
-      "paragraph": "p2103"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 151,
-      "paragraph": "p2229"
-    },
-    {
-      "label": "The Smallweed Family",
-      "section": 151,
-      "paragraph": "p2230"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 160,
-      "paragraph": "p2399"
-    },
-    {
-      "label": "Mr. Bucket",
-      "section": 160,
-      "paragraph": "p2400"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 167,
-      "paragraph": "p2540"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 167,
-      "paragraph": "p2541"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 177,
-      "paragraph": "p2704"
-    },
-    {
-      "label": "An Appeal Case",
-      "section": 177,
-      "paragraph": "p2705"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 187,
-      "paragraph": "p2861"
-    },
-    {
-      "label": "Mrs. Snagsby Sees It All",
-      "section": 187,
-      "paragraph": "p2862"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 192,
-      "paragraph": "p2922"
-    },
-    {
-      "label": "Sharpshooters",
-      "section": 192,
-      "paragraph": "p2923"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 199,
-      "paragraph": "p3062"
-    },
-    {
-      "label": "More Old Soldiers Than One",
-      "section": 199,
-      "paragraph": "p3063"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 205,
-      "paragraph": "p3182"
-    },
-    {
-      "label": "The Ironmaster",
-      "section": 205,
-      "paragraph": "p3183"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 212,
-      "paragraph": "p3272"
-    },
-    {
-      "label": "The Young Man",
-      "section": 212,
-      "paragraph": "p3273"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 217,
-      "paragraph": "p3355"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 217,
-      "paragraph": "p3356"
-    },
-    {
-      "label": "CHAPTER XXXI",
-      "section": 225,
-      "paragraph": "p3475"
-    },
-    {
-      "label": "Nurse and Patient",
-      "section": 225,
-      "paragraph": "p3476"
-    },
-    {
-      "label": "CHAPTER XXXII",
-      "section": 234,
-      "paragraph": "p3617"
-    },
-    {
-      "label": "The Appointed Time",
-      "section": 234,
-      "paragraph": "p3618"
-    },
-    {
-      "label": "CHAPTER XXXIII",
-      "section": 241,
-      "paragraph": "p3752"
-    },
-    {
-      "label": "Interlopers",
-      "section": 241,
-      "paragraph": "p3753"
-    },
-    {
-      "label": "CHAPTER XXXIV",
-      "section": 249,
-      "paragraph": "p3880"
-    },
-    {
-      "label": "A Turn of the Screw",
-      "section": 249,
-      "paragraph": "p3881"
-    },
-    {
-      "label": "CHAPTER XXXV",
-      "section": 257,
-      "paragraph": "p4032"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 257,
-      "paragraph": "p4033"
-    },
-    {
-      "label": "CHAPTER XXXVI",
-      "section": 265,
-      "paragraph": "p4153"
-    },
-    {
-      "label": "Chesney Wold",
-      "section": 265,
-      "paragraph": "p4154"
-    },
-    {
-      "label": "CHAPTER XXXVII",
-      "section": 273,
-      "paragraph": "p4236"
-    },
-    {
-      "label": "Jarndyce and Jarndyce",
-      "section": 273,
-      "paragraph": "p4237"
-    },
-    {
-      "label": "CHAPTER XXXVIII",
-      "section": 283,
-      "paragraph": "p4392"
-    },
-    {
-      "label": "A Struggle",
-      "section": 283,
-      "paragraph": "p4393"
-    },
-    {
-      "label": "CHAPTER XXXIX",
-      "section": 289,
-      "paragraph": "p4482"
-    },
-    {
-      "label": "Attorney and Client",
-      "section": 289,
-      "paragraph": "p4483"
-    },
-    {
-      "label": "CHAPTER XL",
-      "section": 297,
-      "paragraph": "p4575"
-    },
-    {
-      "label": "National and Domestic",
-      "section": 297,
-      "paragraph": "p4576"
-    },
-    {
-      "label": "CHAPTER XLI",
-      "section": 303,
-      "paragraph": "p4676"
-    },
-    {
-      "label": "In Mr. Tulkinghorn’s Room",
-      "section": 303,
-      "paragraph": "p4677"
-    },
-    {
-      "label": "Lady Dedlock",
-      "section": 304,
-      "paragraph": "p4684"
-    },
-    {
-      "label": "CHAPTER XLII",
-      "section": 308,
-      "paragraph": "p4767"
-    },
-    {
-      "label": "In Mr. Tulkinghorn’s Chambers",
-      "section": 308,
-      "paragraph": "p4768"
-    },
-    {
-      "label": "CHAPTER XLIII",
-      "section": 312,
-      "paragraph": "p4850"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 312,
-      "paragraph": "p4851"
-    },
-    {
-      "label": "CHAPTER XLIV",
-      "section": 320,
-      "paragraph": "p4982"
-    },
-    {
-      "label": "The Letter and the Answer",
-      "section": 320,
-      "paragraph": "p4983"
-    },
-    {
-      "label": "CHAPTER XLV",
-      "section": 324,
-      "paragraph": "p5042"
-    },
-    {
-      "label": "In Trust",
-      "section": 324,
-      "paragraph": "p5043"
-    },
-    {
-      "label": "CHAPTER XLVI",
-      "section": 331,
-      "paragraph": "p5145"
-    },
-    {
-      "label": "Stop Him!",
-      "section": 331,
-      "paragraph": "p5146"
-    },
-    {
-      "label": "CHAPTER XLVII",
-      "section": 336,
-      "paragraph": "p5236"
-    },
-    {
-      "label": "Jo’s Will",
-      "section": 336,
-      "paragraph": "p5237"
-    },
-    {
-      "label": "CHAPTER XLVIII",
-      "section": 344,
-      "paragraph": "p5378"
-    },
-    {
-      "label": "Closing In",
-      "section": 344,
-      "paragraph": "p5379"
-    },
-    {
-      "label": "CHAPTER XLIX",
-      "section": 352,
-      "paragraph": "p5517"
-    },
-    {
-      "label": "Dutiful Friendship",
-      "section": 352,
-      "paragraph": "p5518"
-    },
-    {
-      "label": "CHAPTER L",
-      "section": 359,
-      "paragraph": "p5634"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 359,
-      "paragraph": "p5635"
-    },
-    {
-      "label": "CHAPTER LI",
-      "section": 365,
-      "paragraph": "p5711"
-    },
-    {
-      "label": "Enlightened",
-      "section": 365,
-      "paragraph": "p5712"
-    },
-    {
-      "label": "CHAPTER LII",
-      "section": 371,
-      "paragraph": "p5814"
-    },
-    {
-      "label": "Obstinacy",
-      "section": 371,
-      "paragraph": "p5815"
-    },
-    {
-      "label": "CHAPTER LIII",
-      "section": 377,
-      "paragraph": "p5919"
-    },
-    {
-      "label": "The Track",
-      "section": 377,
-      "paragraph": "p5920"
-    },
-    {
-      "label": "CHAPTER LIV",
-      "section": 383,
-      "paragraph": "p6032"
-    },
-    {
-      "label": "Springing a Mine",
-      "section": 383,
-      "paragraph": "p6033"
-    },
-    {
-      "label": "CHAPTER LV",
-      "section": 394,
-      "paragraph": "p6195"
-    },
-    {
-      "label": "Flight",
-      "section": 394,
-      "paragraph": "p6196"
-    },
-    {
-      "label": "CHAPTER LVI",
-      "section": 403,
-      "paragraph": "p6310"
-    },
-    {
-      "label": "Pursuit",
-      "section": 403,
-      "paragraph": "p6311"
-    },
-    {
-      "label": "CHAPTER LVII",
-      "section": 407,
-      "paragraph": "p6367"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 407,
-      "paragraph": "p6368"
-    },
-    {
-      "label": "CHAPTER LVIII",
-      "section": 417,
-      "paragraph": "p6511"
-    },
-    {
-      "label": "A Wintry Day and Night",
-      "section": 417,
-      "paragraph": "p6512"
-    },
-    {
-      "label": "CHAPTER LIX",
-      "section": 424,
-      "paragraph": "p6619"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 424,
-      "paragraph": "p6620"
-    },
-    {
-      "label": "CHAPTER LX",
-      "section": 432,
-      "paragraph": "p6735"
-    },
-    {
-      "label": "Perspective",
-      "section": 432,
-      "paragraph": "p6736"
-    },
-    {
-      "label": "CHAPTER LXI",
-      "section": 439,
-      "paragraph": "p6864"
-    },
-    {
-      "label": "A Discovery",
-      "section": 439,
-      "paragraph": "p6865"
-    },
-    {
-      "label": "CHAPTER LXII",
-      "section": 444,
-      "paragraph": "p6948"
-    },
-    {
-      "label": "Another Discovery",
-      "section": 444,
-      "paragraph": "p6949"
-    },
-    {
-      "label": "CHAPTER LXIII",
-      "section": 449,
-      "paragraph": "p7043"
-    },
-    {
-      "label": "Steel and Iron",
-      "section": 449,
-      "paragraph": "p7044"
-    },
-    {
-      "label": "CHAPTER LXIV",
-      "section": 453,
-      "paragraph": "p7111"
-    },
-    {
-      "label": "Esther’s Narrative",
-      "section": 453,
-      "paragraph": "p7112"
-    },
-    {
-      "label": "CHAPTER LXV",
-      "section": 459,
-      "paragraph": "p7198"
-    },
-    {
-      "label": "Beginning the World",
-      "section": 459,
-      "paragraph": "p7199"
-    },
-    {
-      "label": "CHAPTER LXVI",
-      "section": 463,
-      "paragraph": "p7269"
-    },
-    {
-      "label": "Down in Lincolnshire",
-      "section": 463,
-      "paragraph": "p7270"
-    },
-    {
-      "label": "CHAPTER LXVII",
-      "section": 465,
-      "paragraph": "p7282"
-    },
-    {
-      "label": "The Close of Esther’s Narrative",
-      "section": 465,
-      "paragraph": "p7283"
-    }
-  ],
-  "786": [
-    {
-      "label": "CHAPTER I THE ONE THING NEEDFUL",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "CHAPTER II MURDERING THE INNOCENTS",
-      "section": 0,
-      "paragraph": "p19"
-    },
-    {
-      "label": "CHAPTER III A LOOPHOLE",
-      "section": 3,
-      "paragraph": "p69"
-    },
-    {
-      "label": "CHAPTER IV MR. BOUNDERBY",
-      "section": 5,
-      "paragraph": "p101"
-    },
-    {
-      "label": "CHAPTER V THE KEYNOTE",
-      "section": 9,
-      "paragraph": "p162"
-    },
-    {
-      "label": "CHAPTER VI SLEARY’S HORSEMANSHIP",
-      "section": 11,
-      "paragraph": "p201"
-    },
-    {
-      "label": "CHAPTER VII MRS. SPARSIT",
-      "section": 18,
-      "paragraph": "p305"
-    },
-    {
-      "label": "CHAPTER VIII NEVER WONDER",
-      "section": 21,
-      "paragraph": "p359"
-    },
-    {
-      "label": "CHAPTER IX SISSY’S PROGRESS",
-      "section": 24,
-      "paragraph": "p407"
-    },
-    {
-      "label": "CHAPTER X STEPHEN BLACKPOOL",
-      "section": 28,
-      "paragraph": "p478"
-    },
-    {
-      "label": "CHAPTER XI NO WAY OUT",
-      "section": 30,
-      "paragraph": "p520"
-    },
-    {
-      "label": "CHAPTER XII THE OLD WOMAN",
-      "section": 34,
-      "paragraph": "p586"
-    },
-    {
-      "label": "CHAPTER XIII RACHAEL",
-      "section": 37,
-      "paragraph": "p624"
-    },
-    {
-      "label": "CHAPTER XIV THE GREAT MANUFACTURER",
-      "section": 41,
-      "paragraph": "p689"
-    },
-    {
-      "label": "CHAPTER XV FATHER AND DAUGHTER",
-      "section": 43,
-      "paragraph": "p742"
-    },
-    {
-      "label": "CHAPTER XVI HUSBAND AND WIFE",
-      "section": 47,
-      "paragraph": "p803"
-    },
-    {
-      "label": "CHAPTER I EFFECTS IN THE BANK",
-      "section": 49,
-      "paragraph": "p844"
-    },
-    {
-      "label": "CHAPTER II MR. JAMES HARTHOUSE",
-      "section": 56,
-      "paragraph": "p956"
-    },
-    {
-      "label": "CHAPTER III THE WHELP",
-      "section": 60,
-      "paragraph": "p1010"
-    },
-    {
-      "label": "CHAPTER IV MEN AND BROTHERS",
-      "section": 62,
-      "paragraph": "p1065"
-    },
-    {
-      "label": "CHAPTER V MEN AND MASTERS",
-      "section": 66,
-      "paragraph": "p1109"
-    },
-    {
-      "label": "CHAPTER VI FADING AWAY",
-      "section": 69,
-      "paragraph": "p1166"
-    },
-    {
-      "label": "CHAPTER VII GUNPOWDER",
-      "section": 75,
-      "paragraph": "p1273"
-    },
-    {
-      "label": "CHAPTER VIII EXPLOSION",
-      "section": 81,
-      "paragraph": "p1375"
-    },
-    {
-      "label": "CHAPTER IX HEARING THE LAST OF IT",
-      "section": 88,
-      "paragraph": "p1482"
-    },
-    {
-      "label": "CHAPTER X MRS. SPARSIT’S STAIRCASE",
-      "section": 92,
-      "paragraph": "p1541"
-    },
-    {
-      "label": "CHAPTER XI LOWER AND LOWER",
-      "section": 94,
-      "paragraph": "p1576"
-    },
-    {
-      "label": "CHAPTER XII DOWN",
-      "section": 98,
-      "paragraph": "p1644"
-    },
-    {
-      "label": "CHAPTER I ANOTHER THING NEEDFUL",
-      "section": 101,
-      "paragraph": "p1692"
-    },
-    {
-      "label": "CHAPTER II VERY RIDICULOUS",
-      "section": 104,
-      "paragraph": "p1753"
-    },
-    {
-      "label": "CHAPTER III VERY DECIDED",
-      "section": 108,
-      "paragraph": "p1840"
-    },
-    {
-      "label": "CHAPTER IV LOST",
-      "section": 112,
-      "paragraph": "p1909"
-    },
-    {
-      "label": "CHAPTER V FOUND",
-      "section": 117,
-      "paragraph": "p1982"
-    },
-    {
-      "label": "CHAPTER VI THE STARLIGHT",
-      "section": 121,
-      "paragraph": "p2045"
-    },
-    {
-      "label": "CHAPTER VII WHELP-HUNTING",
-      "section": 126,
-      "paragraph": "p2116"
-    },
-    {
-      "label": "CHAPTER VIII PHILOSOPHICAL",
-      "section": 132,
-      "paragraph": "p2195"
-    },
-    {
-      "label": "CHAPTER IX FINAL",
-      "section": 135,
-      "paragraph": "p2240"
-    }
-  ],
-  "550": [
-    {
-      "label": "CHAPTER I.",
-      "section": 0,
-      "paragraph": "p12"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 5,
-      "paragraph": "p33"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 9,
-      "paragraph": "p45"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 14,
-      "paragraph": "p88"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 17,
-      "paragraph": "p99"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 19,
-      "paragraph": "p109"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 24,
-      "paragraph": "p172"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 26,
-      "paragraph": "p209"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 31,
-      "paragraph": "p241"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 34,
-      "paragraph": "p281"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 42,
-      "paragraph": "p349"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 51,
-      "paragraph": "p445"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 54,
-      "paragraph": "p456"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 57,
-      "paragraph": "p508"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 63,
-      "paragraph": "p559"
-    },
-    {
-      "label": "PART II.",
-      "section": 64,
-      "paragraph": "p564"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 64,
-      "paragraph": "p565"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 71,
-      "paragraph": "p641"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 77,
-      "paragraph": "p686"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 79,
-      "paragraph": "p722"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 84,
-      "paragraph": "p781"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 85,
-      "paragraph": "p802"
-    },
-    {
-      "label": "CONCLUSION",
-      "section": 87,
-      "paragraph": "p830"
-    }
-  ],
-  "507": [
-    {
-      "label": "Chapter I The Workshop",
-      "section": 0,
-      "paragraph": "p12"
-    },
-    {
-      "label": "Chapter II The Preaching",
-      "section": 4,
-      "paragraph": "p80"
-    },
-    {
-      "label": "Chapter III After the Preaching",
-      "section": 13,
-      "paragraph": "p145"
-    },
-    {
-      "label": "Chapter IV Home and Its Sorrows",
-      "section": 16,
-      "paragraph": "p164"
-    },
-    {
-      "label": "Chapter V The Rector",
-      "section": 24,
-      "paragraph": "p246"
-    },
-    {
-      "label": "Chapter VI The Hall Farm",
-      "section": 33,
-      "paragraph": "p316"
-    },
-    {
-      "label": "Chapter VII The Dairy",
-      "section": 40,
-      "paragraph": "p365"
-    },
-    {
-      "label": "Chapter VIII A Vocation",
-      "section": 42,
-      "paragraph": "p397"
-    },
-    {
-      "label": "Chapter IX Hetty’s World",
-      "section": 46,
-      "paragraph": "p447"
-    },
-    {
-      "label": "Chapter X Dinah Visits Lisbeth",
-      "section": 50,
-      "paragraph": "p461"
-    },
-    {
-      "label": "Chapter XI In the Cottage",
-      "section": 56,
-      "paragraph": "p508"
-    },
-    {
-      "label": "Chapter XII In the Wood",
-      "section": 61,
-      "paragraph": "p560"
-    },
-    {
-      "label": "Chapter XIII Evening in the Wood",
-      "section": 66,
-      "paragraph": "p614"
-    },
-    {
-      "label": "Chapter XIV The Return Home",
-      "section": 69,
-      "paragraph": "p636"
-    },
-    {
-      "label": "Chapter XV The Two Bed-Chambers",
-      "section": 74,
-      "paragraph": "p689"
-    },
-    {
-      "label": "Chapter XVI Links",
-      "section": 80,
-      "paragraph": "p720"
-    },
-    {
-      "label": "Book Second",
-      "section": 87,
-      "paragraph": "p772"
-    },
-    {
-      "label": "Chapter XVII In Which the Story Pauses a Little",
-      "section": 87,
-      "paragraph": "p773"
-    },
-    {
-      "label": "Chapter XVIII Church",
-      "section": 91,
-      "paragraph": "p788"
-    },
-    {
-      "label": "Chapter XIX Adam on a Working Day",
-      "section": 103,
-      "paragraph": "p877"
-    },
-    {
-      "label": "Chapter XX Adam Visits the Hall Farm",
-      "section": 106,
-      "paragraph": "p887"
-    },
-    {
-      "label": "Chapter XXI The Night-School and the Schoolmaster",
-      "section": 115,
-      "paragraph": "p984"
-    },
-    {
-      "label": "Book Third",
-      "section": 123,
-      "paragraph": "p1035"
-    },
-    {
-      "label": "Chapter XXII Going to the Birthday Feast",
-      "section": 123,
-      "paragraph": "p1036"
-    },
-    {
-      "label": "Chapter XXIII Dinner-Time",
-      "section": 128,
-      "paragraph": "p1070"
-    },
-    {
-      "label": "Chapter XXIV The Health-Drinking",
-      "section": 131,
-      "paragraph": "p1103"
-    },
-    {
-      "label": "Chapter XXV The Games",
-      "section": 135,
-      "paragraph": "p1123"
-    },
-    {
-      "label": "Chapter XXVI The Dance",
-      "section": 139,
-      "paragraph": "p1173"
-    },
-    {
-      "label": "Book Fourth",
-      "section": 145,
-      "paragraph": "p1222"
-    },
-    {
-      "label": "Chapter XXVII A crisis",
-      "section": 145,
-      "paragraph": "p1223"
-    },
-    {
-      "label": "Chapter XXVIII A Dilemma",
-      "section": 151,
-      "paragraph": "p1261"
-    },
-    {
-      "label": "Chapter XXIX The Next Morning",
-      "section": 155,
-      "paragraph": "p1325"
-    },
-    {
-      "label": "Chapter XXX The Delivery of the Letter",
-      "section": 159,
-      "paragraph": "p1350"
-    },
-    {
-      "label": "Chapter XXXI In Hetty’s Bed-Chamber",
-      "section": 166,
-      "paragraph": "p1416"
-    },
-    {
-      "label": "Chapter XXXII Mrs. Poyser “Has Her Say Out”",
-      "section": 171,
-      "paragraph": "p1463"
-    },
-    {
-      "label": "Chapter XXXIII More Links",
-      "section": 176,
-      "paragraph": "p1512"
-    },
-    {
-      "label": "Chapter XXXIV The Betrothal",
-      "section": 179,
-      "paragraph": "p1529"
-    },
-    {
-      "label": "Chapter XXXV The Hidden Dread",
-      "section": 181,
-      "paragraph": "p1558"
-    },
-    {
-      "label": "Book Fifth",
-      "section": 184,
-      "paragraph": "p1577"
-    },
-    {
-      "label": "Chapter XXXVI The Journey of Hope",
-      "section": 184,
-      "paragraph": "p1578"
-    },
-    {
-      "label": "Chapter XXXVII The Journey in Despair",
-      "section": 189,
-      "paragraph": "p1619"
-    },
-    {
-      "label": "Chapter XXXVIII The Quest",
-      "section": 195,
-      "paragraph": "p1667"
-    },
-    {
-      "label": "Chapter XXXIX The Tidings",
-      "section": 202,
-      "paragraph": "p1745"
-    },
-    {
-      "label": "Chapter XL The Bitter Waters Spread",
-      "section": 206,
-      "paragraph": "p1794"
-    },
-    {
-      "label": "Chapter XLI The Eve of the Trial",
-      "section": 210,
-      "paragraph": "p1850"
-    },
-    {
-      "label": "Chapter XLII The Morning of the Trial",
-      "section": 213,
-      "paragraph": "p1884"
-    },
-    {
-      "label": "Chapter XLIII The Verdict",
-      "section": 215,
-      "paragraph": "p1911"
-    },
-    {
-      "label": "Chapter XLIV Arthur’s Return",
-      "section": 218,
-      "paragraph": "p1931"
-    },
-    {
-      "label": "Chapter XLV In the Prison",
-      "section": 222,
-      "paragraph": "p1956"
-    },
-    {
-      "label": "Chapter XLVI The Hours of Suspense",
-      "section": 228,
-      "paragraph": "p2024"
-    },
-    {
-      "label": "Chapter XLVII The Last Moment",
-      "section": 231,
-      "paragraph": "p2076"
-    },
-    {
-      "label": "Chapter XLVIII Another Meeting in the Wood",
-      "section": 231,
-      "paragraph": "p2086"
-    },
-    {
-      "label": "Book Sixth",
-      "section": 236,
-      "paragraph": "p2144"
-    },
-    {
-      "label": "Chapter XLIX At the Hall Farm",
-      "section": 236,
-      "paragraph": "p2145"
-    },
-    {
-      "label": "Chapter L In the Cottage",
-      "section": 241,
-      "paragraph": "p2209"
-    },
-    {
-      "label": "Chapter LI Sunday Morning",
-      "section": 247,
-      "paragraph": "p2256"
-    },
-    {
-      "label": "Chapter LII Adam and Dinah",
-      "section": 253,
-      "paragraph": "p2340"
-    },
-    {
-      "label": "Chapter LIII The Harvest Supper",
-      "section": 258,
-      "paragraph": "p2397"
-    },
-    {
-      "label": "Chapter LIV The Meeting on the Hill",
-      "section": 264,
-      "paragraph": "p2460"
-    },
-    {
-      "label": "Chapter LV Marriage Bells",
-      "section": 267,
-      "paragraph": "p2482"
-    },
-    {
-      "label": "Epilogue",
-      "section": 268,
-      "paragraph": "p2493"
-    }
-  ],
-  "394": [
-    {
-      "label": "CHAPTER I. OUR SOCIETY",
-      "section": 0,
-      "paragraph": "p15"
-    },
-    {
-      "label": "CHAPTER II. THE CAPTAIN",
-      "section": 5,
-      "paragraph": "p59"
-    },
-    {
-      "label": "CHAPTER III. A LOVE AFFAIR OF LONG AGO",
-      "section": 12,
-      "paragraph": "p119"
-    },
-    {
-      "label": "CHAPTER IV. A VISIT TO AN OLD BACHELOR",
-      "section": 16,
-      "paragraph": "p156"
-    },
-    {
-      "label": "CHAPTER V. OLD LETTERS",
-      "section": 21,
-      "paragraph": "p239"
-    },
-    {
-      "label": "CHAPTER VI. POOR PETER",
-      "section": 26,
-      "paragraph": "p264"
-    },
-    {
-      "label": "CHAPTER VII. VISITING",
-      "section": 32,
-      "paragraph": "p320"
-    },
-    {
-      "label": "CHAPTER VIII. “YOUR LADYSHIP”",
-      "section": 37,
-      "paragraph": "p363"
-    },
-    {
-      "label": "CHAPTER IX. SIGNOR BRUNONI",
-      "section": 44,
-      "paragraph": "p428"
-    },
-    {
-      "label": "CHAPTER X. THE PANIC",
-      "section": 49,
-      "paragraph": "p457"
-    },
-    {
-      "label": "CHAPTER XI. SAMUEL BROWN",
-      "section": 56,
-      "paragraph": "p502"
-    },
-    {
-      "label": "CHAPTER XII. ENGAGED TO BE MARRIED",
-      "section": 61,
-      "paragraph": "p530"
-    },
-    {
-      "label": "CHAPTER XIII. STOPPED PAYMENT",
-      "section": 65,
-      "paragraph": "p559"
-    },
-    {
-      "label": "CHAPTER XIV. FRIENDS IN NEED",
-      "section": 71,
-      "paragraph": "p612"
-    },
-    {
-      "label": "CHAPTER XV. A HAPPY RETURN",
-      "section": 80,
-      "paragraph": "p676"
-    },
-    {
-      "label": "CHAPTER XVI. PEACE TO CRANFORD",
-      "section": 86,
-      "paragraph": "p709"
-    }
-  ],
-  "4274": [
-    {
-      "label": "CHAPTER I.",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 5,
-      "paragraph": "p62"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 14,
-      "paragraph": "p170"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 17,
-      "paragraph": "p181"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 23,
-      "paragraph": "p211"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 29,
-      "paragraph": "p318"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 37,
-      "paragraph": "p411"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 41,
-      "paragraph": "p475"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 48,
-      "paragraph": "p549"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 52,
-      "paragraph": "p583"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 62,
-      "paragraph": "p734"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 71,
-      "paragraph": "p837"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 76,
-      "paragraph": "p903"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 81,
-      "paragraph": "p978"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 89,
-      "paragraph": "p1084"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 93,
-      "paragraph": "p1143"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 98,
-      "paragraph": "p1218"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 104,
-      "paragraph": "p1299"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 110,
-      "paragraph": "p1396"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 116,
-      "paragraph": "p1489"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 121,
-      "paragraph": "p1552"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 128,
-      "paragraph": "p1651"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 133,
-      "paragraph": "p1696"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 137,
-      "paragraph": "p1746"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 140,
-      "paragraph": "p1811"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 145,
-      "paragraph": "p1867"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 155,
-      "paragraph": "p1982"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 158,
-      "paragraph": "p2027"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 165,
-      "paragraph": "p2113"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 172,
-      "paragraph": "p2209"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 177,
-      "paragraph": "p2261"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 181,
-      "paragraph": "p2286"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 188,
-      "paragraph": "p2392"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 192,
-      "paragraph": "p2429"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 197,
-      "paragraph": "p2486"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 205,
-      "paragraph": "p2638"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 208,
-      "paragraph": "p2690"
-    },
-    {
-      "label": "CHAPTER XXXVIII.",
-      "section": 215,
-      "paragraph": "p2782"
-    },
-    {
-      "label": "CHAPTER XXXIX.",
-      "section": 220,
-      "paragraph": "p2845"
-    },
-    {
-      "label": "CHAPTER XL.",
-      "section": 227,
-      "paragraph": "p2933"
-    },
-    {
-      "label": "CHAPTER XLI.",
-      "section": 232,
-      "paragraph": "p3013"
-    },
-    {
-      "label": "CHAPTER XLII.",
-      "section": 238,
-      "paragraph": "p3091"
-    },
-    {
-      "label": "CHAPTER XLIII.",
-      "section": 242,
-      "paragraph": "p3157"
-    },
-    {
-      "label": "CHAPTER XLIV.",
-      "section": 248,
-      "paragraph": "p3220"
-    },
-    {
-      "label": "CHAPTER XLV.",
-      "section": 253,
-      "paragraph": "p3301"
-    },
-    {
-      "label": "CHAPTER XLVI.",
-      "section": 258,
-      "paragraph": "p3367"
-    },
-    {
-      "label": "CHAPTER XLVII.",
-      "section": 264,
-      "paragraph": "p3411"
-    },
-    {
-      "label": "CHAPTER XLVIII.",
-      "section": 270,
-      "paragraph": "p3486"
-    },
-    {
-      "label": "CHAPTER XLIX.",
-      "section": 275,
-      "paragraph": "p3566"
-    },
-    {
-      "label": "CHAPTER L.",
-      "section": 280,
-      "paragraph": "p3637"
-    },
-    {
-      "label": "CHAPTER LI.",
-      "section": 286,
-      "paragraph": "p3730"
-    },
-    {
-      "label": "CHAPTER LII.",
-      "section": 291,
-      "paragraph": "p3798"
-    },
-    {
-      "label": "CHAPTER LIII.",
-      "section": 298,
-      "paragraph": "p3924"
-    },
-    {
-      "label": "CHAPTER LIV.",
-      "section": 303,
-      "paragraph": "p3978"
-    },
-    {
-      "label": "CHAPTER LV.",
-      "section": 310,
-      "paragraph": "p4041"
-    },
-    {
-      "label": "CHAPTER LVI.",
-      "section": 315,
-      "paragraph": "p4115"
-    },
-    {
-      "label": "CHAPTER LVII.",
-      "section": 319,
-      "paragraph": "p4180"
-    },
-    {
-      "label": "CHAPTER LVIII.",
-      "section": 324,
-      "paragraph": "p4238"
-    },
-    {
-      "label": "CHAPTER LIX.",
-      "section": 329,
-      "paragraph": "p4320"
-    },
-    {
-      "label": "CHAPTER LX.",
-      "section": 334,
-      "paragraph": "p4378"
-    },
-    {
-      "label": "CONCLUDING REMARKS:",
-      "section": 341,
-      "paragraph": "p4486"
-    }
-  ],
-  "2153": [
-    {
-      "label": "CHAPTER I.",
-      "section": 1,
-      "paragraph": "p18"
-    },
-    {
-      "label": "A MYSTERIOUS DISAPPEARANCE.",
-      "section": 1,
-      "paragraph": "p19"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 5,
-      "paragraph": "p57"
-    },
-    {
-      "label": "A MANCHESTER TEA-PARTY.",
-      "section": 5,
-      "paragraph": "p58"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 9,
-      "paragraph": "p94"
-    },
-    {
-      "label": "JOHN BARTON'S GREAT TROUBLE.",
-      "section": 9,
-      "paragraph": "p95"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 13,
-      "paragraph": "p128"
-    },
-    {
-      "label": "OLD ALICE'S HISTORY.",
-      "section": 13,
-      "paragraph": "p129"
-    },
-    {
-      "label": "I.",
-      "section": 16,
-      "paragraph": "p165"
-    },
-    {
-      "label": "II.",
-      "section": 16,
-      "paragraph": "p167"
-    },
-    {
-      "label": "III.",
-      "section": 16,
-      "paragraph": "p169"
-    },
-    {
-      "label": "IV.",
-      "section": 17,
-      "paragraph": "p171"
-    },
-    {
-      "label": "V.",
-      "section": 17,
-      "paragraph": "p173"
-    },
-    {
-      "label": "VI.",
-      "section": 17,
-      "paragraph": "p175"
-    },
-    {
-      "label": "VII.",
-      "section": 17,
-      "paragraph": "p177"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 18,
-      "paragraph": "p189"
-    },
-    {
-      "label": "THE MILL ON FIRE—JEM WILSON TO THE RESCUE.",
-      "section": 18,
-      "paragraph": "p190"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 28,
-      "paragraph": "p334"
-    },
-    {
-      "label": "POVERTY AND DEATH.",
-      "section": 28,
-      "paragraph": "p335"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 37,
-      "paragraph": "p446"
-    },
-    {
-      "label": "JEM WILSON'S REPULSE.",
-      "section": 37,
-      "paragraph": "p447"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 41,
-      "paragraph": "p505"
-    },
-    {
-      "label": "MARGARET'S DEBUT AS A PUBLIC SINGER.",
-      "section": 41,
-      "paragraph": "p506"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 50,
-      "paragraph": "p629"
-    },
-    {
-      "label": "BARTON'S LONDON EXPERIENCES.",
-      "section": 50,
-      "paragraph": "p630"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 59,
-      "paragraph": "p725"
-    },
-    {
-      "label": "RETURN OF THE PRODIGAL.",
-      "section": 59,
-      "paragraph": "p726"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 66,
-      "paragraph": "p794"
-    },
-    {
-      "label": "MR. CARSON'S INTENTIONS REVEALED.",
-      "section": 66,
-      "paragraph": "p795"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 74,
-      "paragraph": "p884"
-    },
-    {
-      "label": "OLD ALICE'S BAIRN.",
-      "section": 74,
-      "paragraph": "p885"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 78,
-      "paragraph": "p958"
-    },
-    {
-      "label": "A TRAVELLER'S TALES.",
-      "section": 78,
-      "paragraph": "p959"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 84,
-      "paragraph": "p1040"
-    },
-    {
-      "label": "JEM'S INTERVIEW WITH POOR ESTHER.",
-      "section": 84,
-      "paragraph": "p1041"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 90,
-      "paragraph": "p1114"
-    },
-    {
-      "label": "A VIOLENT MEETING BETWEEN THE RIVALS.",
-      "section": 90,
-      "paragraph": "p1115"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 96,
-      "paragraph": "p1184"
-    },
-    {
-      "label": "MEETING BETWEEN MASTERS AND WORKMEN.",
-      "section": 96,
-      "paragraph": "p1185"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 102,
-      "paragraph": "p1251"
-    },
-    {
-      "label": "BARTON'S NIGHT-ERRAND.",
-      "section": 102,
-      "paragraph": "p1252"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 108,
-      "paragraph": "p1364"
-    },
-    {
-      "label": "MURDER.",
-      "section": 108,
-      "paragraph": "p1365"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 115,
-      "paragraph": "p1520"
-    },
-    {
-      "label": "JEM WILSON ARRESTED ON SUSPICION.",
-      "section": 115,
-      "paragraph": "p1521"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 121,
-      "paragraph": "p1630"
-    },
-    {
-      "label": "MARY'S DREAM—AND THE AWAKENING.",
-      "section": 121,
-      "paragraph": "p1631"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 125,
-      "paragraph": "p1687"
-    },
-    {
-      "label": "ESTHER'S MOTIVE IN SEEKING MARY.",
-      "section": 125,
-      "paragraph": "p1688"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 130,
-      "paragraph": "p1765"
-    },
-    {
-      "label": "MARY'S EFFORTS TO PROVE AN ALIBI.",
-      "section": 130,
-      "paragraph": "p1766"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 136,
-      "paragraph": "p1844"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 143,
-      "paragraph": "p1947"
-    },
-    {
-      "label": "WITH THE DYING.",
-      "section": 143,
-      "paragraph": "p1948"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 147,
-      "paragraph": "p2026"
-    },
-    {
-      "label": "MRS. WILSON'S DETERMINATION.",
-      "section": 147,
-      "paragraph": "p2027"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 152,
-      "paragraph": "p2090"
-    },
-    {
-      "label": "THE JOURNEY TO LIVERPOOL.",
-      "section": 152,
-      "paragraph": "p2091"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 153,
-      "paragraph": "p2139"
-    },
-    {
-      "label": "IN THE LIVERPOOL DOCKS.",
-      "section": 153,
-      "paragraph": "p2140"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 157,
-      "paragraph": "p2218"
-    },
-    {
-      "label": "\"JOHN CROPPER, AHOY!\"",
-      "section": 157,
-      "paragraph": "p2219"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 161,
-      "paragraph": "p2299"
-    },
-    {
-      "label": "A TRUE BILL AGAINST JEM.",
-      "section": 161,
-      "paragraph": "p2300"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 164,
-      "paragraph": "p2357"
-    },
-    {
-      "label": "JOB LEGH'S DECEPTION.",
-      "section": 164,
-      "paragraph": "p2358"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 167,
-      "paragraph": "p2417"
-    },
-    {
-      "label": "HOW MARY PASSED THE NIGHT.",
-      "section": 167,
-      "paragraph": "p2418"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 170,
-      "paragraph": "p2468"
-    },
-    {
-      "label": "THE TRIAL AND VERDICT—\"NOT GUILTY.\"",
-      "section": 170,
-      "paragraph": "p2469"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 180,
-      "paragraph": "p2591"
-    },
-    {
-      "label": "REQUIESCAT IN PACE.",
-      "section": 180,
-      "paragraph": "p2592"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 187,
-      "paragraph": "p2695"
-    },
-    {
-      "label": "THE RETURN HOME.",
-      "section": 187,
-      "paragraph": "p2696"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 194,
-      "paragraph": "p2804"
-    },
-    {
-      "label": "\"FORGIVE US OUR TRESPASSES.\"",
-      "section": 194,
-      "paragraph": "p2805"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 201,
-      "paragraph": "p2942"
-    },
-    {
-      "label": "JEM'S INTERVIEW WITH MR. DUNCOMBE.",
-      "section": 201,
-      "paragraph": "p2943"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 205,
-      "paragraph": "p2998"
-    },
-    {
-      "label": "DETAILS CONNECTED WITH THE MURDER.",
-      "section": 205,
-      "paragraph": "p2999"
-    },
-    {
-      "label": "CHAPTER XXXVIII.",
-      "section": 210,
-      "paragraph": "p3057"
-    },
-    {
-      "label": "CONCLUSION.",
-      "section": 210,
-      "paragraph": "p3058"
-    }
-  ],
-  "1028": [
-    {
-      "label": "CHAPTER I. INTRODUCTORY.",
-      "section": 0,
-      "paragraph": "p43"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 4,
-      "paragraph": "p82"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 7,
-      "paragraph": "p120"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 10,
-      "paragraph": "p157"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 14,
-      "paragraph": "p206"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 17,
-      "paragraph": "p246"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 20,
-      "paragraph": "p329"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 26,
-      "paragraph": "p374"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 29,
-      "paragraph": "p406"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 31,
-      "paragraph": "p421"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 35,
-      "paragraph": "p480"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 38,
-      "paragraph": "p548"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 43,
-      "paragraph": "p588"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 46,
-      "paragraph": "p605"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 49,
-      "paragraph": "p613"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 51,
-      "paragraph": "p641"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 54,
-      "paragraph": "p666"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 58,
-      "paragraph": "p781"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 63,
-      "paragraph": "p845"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 72,
-      "paragraph": "p928"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 77,
-      "paragraph": "p943"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 81,
-      "paragraph": "p966"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 88,
-      "paragraph": "p1062"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 95,
-      "paragraph": "p1162"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 101,
-      "paragraph": "p1290"
-    }
-  ],
-  "30486": [
-    {
-      "label": "CHAPTER I.",
-      "section": 0,
-      "paragraph": "p44"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 6,
-      "paragraph": "p137"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 14,
-      "paragraph": "p255"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 18,
-      "paragraph": "p324"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 24,
-      "paragraph": "p364"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 31,
-      "paragraph": "p512"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 41,
-      "paragraph": "p698"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 54,
-      "paragraph": "p858"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 62,
-      "paragraph": "p987"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 73,
-      "paragraph": "p1179"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 81,
-      "paragraph": "p1250"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 90,
-      "paragraph": "p1400"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 100,
-      "paragraph": "p1619"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 113,
-      "paragraph": "p1864"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 120,
-      "paragraph": "p1936"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 127,
-      "paragraph": "p2035"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 132,
-      "paragraph": "p2076"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 140,
-      "paragraph": "p2193"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 146,
-      "paragraph": "p2291"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 154,
-      "paragraph": "p2473"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 160,
-      "paragraph": "p2576"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 168,
-      "paragraph": "p2695"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 173,
-      "paragraph": "p2723"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 182,
-      "paragraph": "p2879"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 192,
-      "paragraph": "p3072"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 196,
-      "paragraph": "p3129"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 204,
-      "paragraph": "p3329"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 215,
-      "paragraph": "p3603"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 225,
-      "paragraph": "p3883"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 229,
-      "paragraph": "p3920"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 237,
-      "paragraph": "p4036"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 244,
-      "paragraph": "p4292"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 250,
-      "paragraph": "p4386"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 255,
-      "paragraph": "p4548"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 259,
-      "paragraph": "p4631"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 265,
-      "paragraph": "p4843"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 276,
-      "paragraph": "p5071"
-    },
-    {
-      "label": "THE END.",
-      "section": 283,
-      "paragraph": "p5183"
-    },
-    {
-      "label": "T. NELSON AND SONS PRINTERS AND PUBLISHERS",
-      "section": 283,
-      "paragraph": "p5186"
-    },
-    {
-      "label": "CONDENSED LIST.",
-      "section": 285,
-      "paragraph": "p5252"
-    },
-    {
-      "label": "THOMAS NELSON AND SONS.",
-      "section": 285,
-      "paragraph": "p5254"
-    }
-  ],
-  "767": [
-    {
-      "label": "CHAPTER I. THE PARSONAGE",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "CHAPTER II. FIRST LESSONS IN THE ART OF INSTRUCTION",
-      "section": 5,
-      "paragraph": "p60"
-    },
-    {
-      "label": "CHAPTER III. A FEW MORE LESSONS",
-      "section": 9,
-      "paragraph": "p105"
-    },
-    {
-      "label": "CHAPTER IV. THE GRANDMAMMA",
-      "section": 14,
-      "paragraph": "p159"
-    },
-    {
-      "label": "CHAPTER V. THE UNCLE",
-      "section": 18,
-      "paragraph": "p205"
-    },
-    {
-      "label": "CHAPTER VI. THE PARSONAGE AGAIN",
-      "section": 21,
-      "paragraph": "p233"
-    },
-    {
-      "label": "CHAPTER VII. HORTON LODGE",
-      "section": 24,
-      "paragraph": "p263"
-    },
-    {
-      "label": "CHAPTER VIII. THE “COMING OUT”",
-      "section": 31,
-      "paragraph": "p301"
-    },
-    {
-      "label": "CHAPTER IX. THE BALL",
-      "section": 32,
-      "paragraph": "p339"
-    },
-    {
-      "label": "CHAPTER X. THE CHURCH",
-      "section": 34,
-      "paragraph": "p376"
-    },
-    {
-      "label": "CHAPTER XI. THE COTTAGERS",
-      "section": 36,
-      "paragraph": "p413"
-    },
-    {
-      "label": "CHAPTER XII. THE SHOWER",
-      "section": 44,
-      "paragraph": "p478"
-    },
-    {
-      "label": "CHAPTER XIII. THE PRIMROSES",
-      "section": 46,
-      "paragraph": "p508"
-    },
-    {
-      "label": "CHAPTER XIV. THE RECTOR",
-      "section": 49,
-      "paragraph": "p539"
-    },
-    {
-      "label": "CHAPTER XV. THE WALK",
-      "section": 55,
-      "paragraph": "p622"
-    },
-    {
-      "label": "CHAPTER XVI. THE SUBSTITUTION",
-      "section": 58,
-      "paragraph": "p667"
-    },
-    {
-      "label": "CHAPTER XVII. CONFESSIONS",
-      "section": 60,
-      "paragraph": "p689"
-    },
-    {
-      "label": "CHAPTER XVIII. MIRTH AND MOURNING",
-      "section": 65,
-      "paragraph": "p722"
-    },
-    {
-      "label": "CHAPTER XIX. THE LETTER",
-      "section": 69,
-      "paragraph": "p777"
-    },
-    {
-      "label": "CHAPTER XX. THE FAREWELL",
-      "section": 71,
-      "paragraph": "p787"
-    },
-    {
-      "label": "CHAPTER XXI. THE SCHOOL",
-      "section": 73,
-      "paragraph": "p818"
-    },
-    {
-      "label": "CHAPTER XXII. THE VISIT",
-      "section": 76,
-      "paragraph": "p828"
-    },
-    {
-      "label": "CHAPTER XXIII. THE PARK",
-      "section": 80,
-      "paragraph": "p867"
-    },
-    {
-      "label": "CHAPTER XXIV. THE SANDS",
-      "section": 82,
-      "paragraph": "p884"
-    },
-    {
-      "label": "CHAPTER XXV. CONCLUSION",
-      "section": 84,
-      "paragraph": "p925"
-    }
-  ],
-  "969": [
-    {
-      "label": "CHAPTER I",
-      "section": 5,
-      "paragraph": "p41"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 10,
-      "paragraph": "p99"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 12,
-      "paragraph": "p136"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 17,
-      "paragraph": "p191"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 21,
-      "paragraph": "p247"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 23,
-      "paragraph": "p279"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 27,
-      "paragraph": "p332"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 33,
-      "paragraph": "p396"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 35,
-      "paragraph": "p429"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 41,
-      "paragraph": "p532"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 43,
-      "paragraph": "p581"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 45,
-      "paragraph": "p644"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 50,
-      "paragraph": "p728"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 52,
-      "paragraph": "p754"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 56,
-      "paragraph": "p800"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 59,
-      "paragraph": "p860"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 65,
-      "paragraph": "p959"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 69,
-      "paragraph": "p1025"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 75,
-      "paragraph": "p1089"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 78,
-      "paragraph": "p1143"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 82,
-      "paragraph": "p1197"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 85,
-      "paragraph": "p1237"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 92,
-      "paragraph": "p1358"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 94,
-      "paragraph": "p1388"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 98,
-      "paragraph": "p1464"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 104,
-      "paragraph": "p1508"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 105,
-      "paragraph": "p1515"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 108,
-      "paragraph": "p1568"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 110,
-      "paragraph": "p1587"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 113,
-      "paragraph": "p1642"
-    },
-    {
-      "label": "CHAPTER XXXI",
-      "section": 118,
-      "paragraph": "p1720"
-    },
-    {
-      "label": "CHAPTER XXXII",
-      "section": 124,
-      "paragraph": "p1817"
-    },
-    {
-      "label": "CHAPTER XXXIII",
-      "section": 131,
-      "paragraph": "p1930"
-    },
-    {
-      "label": "CHAPTER XXXIV",
-      "section": 137,
-      "paragraph": "p2049"
-    },
-    {
-      "label": "CHAPTER XXXV",
-      "section": 139,
-      "paragraph": "p2084"
-    },
-    {
-      "label": "CHAPTER XXXVI",
-      "section": 142,
-      "paragraph": "p2130"
-    },
-    {
-      "label": "CHAPTER XXXVII",
-      "section": 144,
-      "paragraph": "p2146"
-    },
-    {
-      "label": "CHAPTER XXXVIII",
-      "section": 149,
-      "paragraph": "p2221"
-    },
-    {
-      "label": "CHAPTER XXXIX",
-      "section": 153,
-      "paragraph": "p2284"
-    },
-    {
-      "label": "CHAPTER XL",
-      "section": 160,
-      "paragraph": "p2399"
-    },
-    {
-      "label": "CHAPTER XLI",
-      "section": 162,
-      "paragraph": "p2431"
-    },
-    {
-      "label": "CHAPTER XLII",
-      "section": 166,
-      "paragraph": "p2462"
-    },
-    {
-      "label": "CHAPTER XLIII",
-      "section": 168,
-      "paragraph": "p2509"
-    },
-    {
-      "label": "CHAPTER XLIV",
-      "section": 171,
-      "paragraph": "p2543"
-    },
-    {
-      "label": "CHAPTER XLV",
-      "section": 175,
-      "paragraph": "p2565"
-    },
-    {
-      "label": "CHAPTER XLVI",
-      "section": 183,
-      "paragraph": "p2664"
-    },
-    {
-      "label": "CHAPTER XLVII",
-      "section": 186,
-      "paragraph": "p2720"
-    },
-    {
-      "label": "CHAPTER XLVIII",
-      "section": 193,
-      "paragraph": "p2853"
-    },
-    {
-      "label": "CHAPTER XLIX",
-      "section": 196,
-      "paragraph": "p2882"
-    },
-    {
-      "label": "CHAPTER L",
-      "section": 201,
-      "paragraph": "p2943"
-    },
-    {
-      "label": "CHAPTER LI",
-      "section": 205,
-      "paragraph": "p2979"
-    },
-    {
-      "label": "CHAPTER LII",
-      "section": 209,
-      "paragraph": "p3041"
-    },
-    {
-      "label": "CHAPTER LIII",
-      "section": 212,
-      "paragraph": "p3075"
-    }
-  ],
-  "110": [
-    {
-      "label": "Faithfully presented by",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "Explanatory Note to the First Edition",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "Author’s Preface to the Fifth and Later Editions",
-      "section": 0,
-      "paragraph": "p19"
-    },
-    {
-      "label": "Phase the First: The Maiden",
-      "section": 1,
-      "paragraph": "p35"
-    },
-    {
-      "label": "I",
-      "section": 1,
-      "paragraph": "p37"
-    },
-    {
-      "label": "II",
-      "section": 4,
-      "paragraph": "p95"
-    },
-    {
-      "label": "III",
-      "section": 7,
-      "paragraph": "p138"
-    },
-    {
-      "label": "IV",
-      "section": 11,
-      "paragraph": "p184"
-    },
-    {
-      "label": "V",
-      "section": 16,
-      "paragraph": "p278"
-    },
-    {
-      "label": "VI",
-      "section": 20,
-      "paragraph": "p354"
-    },
-    {
-      "label": "VII",
-      "section": 23,
-      "paragraph": "p418"
-    },
-    {
-      "label": "VIII",
-      "section": 25,
-      "paragraph": "p459"
-    },
-    {
-      "label": "IX",
-      "section": 27,
-      "paragraph": "p520"
-    },
-    {
-      "label": "X",
-      "section": 30,
-      "paragraph": "p561"
-    },
-    {
-      "label": "XI",
-      "section": 34,
-      "paragraph": "p623"
-    },
-    {
-      "label": "End of Phase the First",
-      "section": 37,
-      "paragraph": "p686"
-    },
-    {
-      "label": "Phase the Second: Maiden No More",
-      "section": 37,
-      "paragraph": "p687"
-    },
-    {
-      "label": "XII",
-      "section": 37,
-      "paragraph": "p689"
-    },
-    {
-      "label": "XIII",
-      "section": 41,
-      "paragraph": "p773"
-    },
-    {
-      "label": "XIV",
-      "section": 43,
-      "paragraph": "p789"
-    },
-    {
-      "label": "XV",
-      "section": 49,
-      "paragraph": "p869"
-    },
-    {
-      "label": "End of Phase the Second",
-      "section": 51,
-      "paragraph": "p881"
-    },
-    {
-      "label": "Phase the Third: The Rally",
-      "section": 51,
-      "paragraph": "p882"
-    },
-    {
-      "label": "XVI",
-      "section": 51,
-      "paragraph": "p884"
-    },
-    {
-      "label": "XVII",
-      "section": 53,
-      "paragraph": "p910"
-    },
-    {
-      "label": "XVIII",
-      "section": 57,
-      "paragraph": "p958"
-    },
-    {
-      "label": "XIX",
-      "section": 60,
-      "paragraph": "p1009"
-    },
-    {
-      "label": "XX",
-      "section": 64,
-      "paragraph": "p1066"
-    },
-    {
-      "label": "XXI",
-      "section": 66,
-      "paragraph": "p1085"
-    },
-    {
-      "label": "XXII",
-      "section": 69,
-      "paragraph": "p1138"
-    },
-    {
-      "label": "XXIII",
-      "section": 70,
-      "paragraph": "p1175"
-    },
-    {
-      "label": "XXIV",
-      "section": 74,
-      "paragraph": "p1250"
-    },
-    {
-      "label": "End of Phase the Third",
-      "section": 76,
-      "paragraph": "p1274"
-    },
-    {
-      "label": "Phase the Fourth: The Consequence",
-      "section": 76,
-      "paragraph": "p1275"
-    },
-    {
-      "label": "XXV",
-      "section": 76,
-      "paragraph": "p1277"
-    },
-    {
-      "label": "XXVI",
-      "section": 80,
-      "paragraph": "p1329"
-    },
-    {
-      "label": "XXVII",
-      "section": 84,
-      "paragraph": "p1370"
-    },
-    {
-      "label": "XXVIII",
-      "section": 87,
-      "paragraph": "p1421"
-    },
-    {
-      "label": "XXIX",
-      "section": 89,
-      "paragraph": "p1467"
-    },
-    {
-      "label": "XXX",
-      "section": 92,
-      "paragraph": "p1521"
-    },
-    {
-      "label": "XXXI",
-      "section": 95,
-      "paragraph": "p1602"
-    },
-    {
-      "label": "XXXII",
-      "section": 100,
-      "paragraph": "p1690"
-    },
-    {
-      "label": "XXXIII",
-      "section": 103,
-      "paragraph": "p1746"
-    },
-    {
-      "label": "XXXIV",
-      "section": 108,
-      "paragraph": "p1816"
-    },
-    {
-      "label": "End of Phase the Fourth",
-      "section": 113,
-      "paragraph": "p1912"
-    },
-    {
-      "label": "Phase the Fifth: The Woman Pays",
-      "section": 113,
-      "paragraph": "p1913"
-    },
-    {
-      "label": "XXXV",
-      "section": 113,
-      "paragraph": "p1915"
-    },
-    {
-      "label": "XXXVI",
-      "section": 118,
-      "paragraph": "p2001"
-    },
-    {
-      "label": "XXXVII",
-      "section": 123,
-      "paragraph": "p2105"
-    },
-    {
-      "label": "XXXVIII",
-      "section": 128,
-      "paragraph": "p2154"
-    },
-    {
-      "label": "XXXIX",
-      "section": 130,
-      "paragraph": "p2195"
-    },
-    {
-      "label": "XL",
-      "section": 133,
-      "paragraph": "p2247"
-    },
-    {
-      "label": "XLI",
-      "section": 137,
-      "paragraph": "p2338"
-    },
-    {
-      "label": "XLII",
-      "section": 140,
-      "paragraph": "p2372"
-    },
-    {
-      "label": "XLIII",
-      "section": 143,
-      "paragraph": "p2419"
-    },
-    {
-      "label": "XLIV",
-      "section": 148,
-      "paragraph": "p2490"
-    },
-    {
-      "label": "End of Phase the Fifth",
-      "section": 153,
-      "paragraph": "p2532"
-    },
-    {
-      "label": "Phase the Sixth: The Convert",
-      "section": 153,
-      "paragraph": "p2533"
-    },
-    {
-      "label": "XLV",
-      "section": 153,
-      "paragraph": "p2535"
-    },
-    {
-      "label": "XLVI",
-      "section": 158,
-      "paragraph": "p2600"
-    },
-    {
-      "label": "XLVII",
-      "section": 163,
-      "paragraph": "p2736"
-    },
-    {
-      "label": "XLVIII",
-      "section": 167,
-      "paragraph": "p2794"
-    },
-    {
-      "label": "XLIX",
-      "section": 170,
-      "paragraph": "p2824"
-    },
-    {
-      "label": "L",
-      "section": 174,
-      "paragraph": "p2859"
-    },
-    {
-      "label": "LI",
-      "section": 178,
-      "paragraph": "p2914"
-    },
-    {
-      "label": "LII",
-      "section": 181,
-      "paragraph": "p2991"
-    },
-    {
-      "label": "End of Phase the Sixth",
-      "section": 185,
-      "paragraph": "p3048"
-    },
-    {
-      "label": "Phase the Seventh: Fulfilment",
-      "section": 185,
-      "paragraph": "p3049"
-    },
-    {
-      "label": "LIII",
-      "section": 185,
-      "paragraph": "p3051"
-    },
-    {
-      "label": "LIV",
-      "section": 187,
-      "paragraph": "p3088"
-    },
-    {
-      "label": "LV",
-      "section": 189,
-      "paragraph": "p3134"
-    },
-    {
-      "label": "LVI",
-      "section": 192,
-      "paragraph": "p3184"
-    },
-    {
-      "label": "LVII",
-      "section": 194,
-      "paragraph": "p3210"
-    },
-    {
-      "label": "LVIII",
-      "section": 197,
-      "paragraph": "p3257"
-    },
-    {
-      "label": "LIX",
-      "section": 200,
-      "paragraph": "p3319"
-    }
-  ],
-  "153": [
-    {
-      "label": "Part First AT MARYGREEN",
-      "section": 0,
-      "paragraph": "p19"
-    },
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p21"
-    },
-    {
-      "label": "II",
-      "section": 2,
-      "paragraph": "p45"
-    },
-    {
-      "label": "III",
-      "section": 6,
-      "paragraph": "p88"
-    },
-    {
-      "label": "IV",
-      "section": 9,
-      "paragraph": "p135"
-    },
-    {
-      "label": "V",
-      "section": 12,
-      "paragraph": "p185"
-    },
-    {
-      "label": "VI",
-      "section": 14,
-      "paragraph": "p205"
-    },
-    {
-      "label": "VII",
-      "section": 17,
-      "paragraph": "p274"
-    },
-    {
-      "label": "VIII",
-      "section": 21,
-      "paragraph": "p354"
-    },
-    {
-      "label": "IX",
-      "section": 24,
-      "paragraph": "p418"
-    },
-    {
-      "label": "X",
-      "section": 27,
-      "paragraph": "p485"
-    },
-    {
-      "label": "XI",
-      "section": 30,
-      "paragraph": "p553"
-    },
-    {
-      "label": "Part Second AT CHRISTMINSTER",
-      "section": 33,
-      "paragraph": "p598"
-    },
-    {
-      "label": "I",
-      "section": 33,
-      "paragraph": "p601"
-    },
-    {
-      "label": "II",
-      "section": 36,
-      "paragraph": "p643"
-    },
-    {
-      "label": "III",
-      "section": 40,
-      "paragraph": "p680"
-    },
-    {
-      "label": "IV",
-      "section": 43,
-      "paragraph": "p717"
-    },
-    {
-      "label": "V",
-      "section": 47,
-      "paragraph": "p782"
-    },
-    {
-      "label": "VI",
-      "section": 50,
-      "paragraph": "p813"
-    },
-    {
-      "label": "VII",
-      "section": 54,
-      "paragraph": "p879"
-    },
-    {
-      "label": "Part Third AT MELCHESTER",
-      "section": 58,
-      "paragraph": "p937"
-    },
-    {
-      "label": "I",
-      "section": 58,
-      "paragraph": "p939"
-    },
-    {
-      "label": "II",
-      "section": 62,
-      "paragraph": "p990"
-    },
-    {
-      "label": "III",
-      "section": 63,
-      "paragraph": "p1027"
-    },
-    {
-      "label": "IV",
-      "section": 66,
-      "paragraph": "p1081"
-    },
-    {
-      "label": "V",
-      "section": 70,
-      "paragraph": "p1177"
-    },
-    {
-      "label": "VI",
-      "section": 73,
-      "paragraph": "p1235"
-    },
-    {
-      "label": "VII",
-      "section": 78,
-      "paragraph": "p1311"
-    },
-    {
-      "label": "VIII",
-      "section": 81,
-      "paragraph": "p1370"
-    },
-    {
-      "label": "IX",
-      "section": 85,
-      "paragraph": "p1440"
-    },
-    {
-      "label": "X",
-      "section": 90,
-      "paragraph": "p1531"
-    },
-    {
-      "label": "Part Fourth AT SHASTON",
-      "section": 92,
-      "paragraph": "p1556"
-    },
-    {
-      "label": "I",
-      "section": 92,
-      "paragraph": "p1558"
-    },
-    {
-      "label": "II",
-      "section": 96,
-      "paragraph": "p1636"
-    },
-    {
-      "label": "III",
-      "section": 100,
-      "paragraph": "p1733"
-    },
-    {
-      "label": "IV",
-      "section": 105,
-      "paragraph": "p1828"
-    },
-    {
-      "label": "V",
-      "section": 110,
-      "paragraph": "p1924"
-    },
-    {
-      "label": "VI",
-      "section": 115,
-      "paragraph": "p2046"
-    },
-    {
-      "label": "Part Fifth AT ALDBRICKHAM AND ELSEWHERE",
-      "section": 119,
-      "paragraph": "p2127"
-    },
-    {
-      "label": "I",
-      "section": 119,
-      "paragraph": "p2129"
-    },
-    {
-      "label": "II",
-      "section": 121,
-      "paragraph": "p2172"
-    },
-    {
-      "label": "III",
-      "section": 126,
-      "paragraph": "p2269"
-    },
-    {
-      "label": "IV",
-      "section": 130,
-      "paragraph": "p2355"
-    },
-    {
-      "label": "V",
-      "section": 135,
-      "paragraph": "p2428"
-    },
-    {
-      "label": "VI",
-      "section": 139,
-      "paragraph": "p2514"
-    },
-    {
-      "label": "VII",
-      "section": 145,
-      "paragraph": "p2601"
-    },
-    {
-      "label": "VIII",
-      "section": 148,
-      "paragraph": "p2660"
-    },
-    {
-      "label": "Part Sixth AT CHRISTMINSTER AGAIN",
-      "section": 151,
-      "paragraph": "p2729"
-    },
-    {
-      "label": "I",
-      "section": 151,
-      "paragraph": "p2732"
-    },
-    {
-      "label": "II",
-      "section": 156,
-      "paragraph": "p2816"
-    },
-    {
-      "label": "III",
-      "section": 161,
-      "paragraph": "p2899"
-    },
-    {
-      "label": "IV",
-      "section": 167,
-      "paragraph": "p3057"
-    },
-    {
-      "label": "V",
-      "section": 171,
-      "paragraph": "p3129"
-    },
-    {
-      "label": "VI",
-      "section": 175,
-      "paragraph": "p3210"
-    },
-    {
-      "label": "VII",
-      "section": 179,
-      "paragraph": "p3289"
-    },
-    {
-      "label": "VIII",
-      "section": 182,
-      "paragraph": "p3360"
-    },
-    {
-      "label": "IX",
-      "section": 186,
-      "paragraph": "p3430"
-    },
-    {
-      "label": "X",
-      "section": 189,
-      "paragraph": "p3542"
-    },
-    {
-      "label": "XI",
-      "section": 191,
-      "paragraph": "p3574"
-    }
-  ],
-  "107": [
-    {
-      "label": "CHAPTER I Description of Farmer Oak—An Incident",
-      "section": 1,
-      "paragraph": "p18"
-    },
-    {
-      "label": "CHAPTER II NIGHT—THE FLOCK—AN INTERIOR—ANOTHER INTERIOR",
-      "section": 4,
-      "paragraph": "p49"
-    },
-    {
-      "label": "CHAPTER III A GIRL ON HORSEBACK—CONVERSATION",
-      "section": 7,
-      "paragraph": "p87"
-    },
-    {
-      "label": "CHAPTER IV GABRIEL’S RESOLVE—THE VISIT—THE MISTAKE",
-      "section": 11,
-      "paragraph": "p155"
-    },
-    {
-      "label": "CHAPTER V DEPARTURE OF BATHSHEBA—A PASTORAL TRAGEDY",
-      "section": 15,
-      "paragraph": "p247"
-    },
-    {
-      "label": "CHAPTER VI THE FAIR—THE JOURNEY—THE FIRE",
-      "section": 18,
-      "paragraph": "p269"
-    },
-    {
-      "label": "CHAPTER VII RECOGNITION—A TIMID GIRL",
-      "section": 22,
-      "paragraph": "p359"
-    },
-    {
-      "label": "CHAPTER VIII THE MALTHOUSE—THE CHAT—NEWS",
-      "section": 24,
-      "paragraph": "p403"
-    },
-    {
-      "label": "CHAPTER IX THE HOMESTEAD—A VISITOR—HALF-CONFIDENCES",
-      "section": 32,
-      "paragraph": "p581"
-    },
-    {
-      "label": "CHAPTER X MISTRESS AND MEN",
-      "section": 35,
-      "paragraph": "p646"
-    },
-    {
-      "label": "CHAPTER XI OUTSIDE THE BARRACKS—SNOW—A MEETING",
-      "section": 38,
-      "paragraph": "p736"
-    },
-    {
-      "label": "CHAPTER XII FARMERS—A RULE—AN EXCEPTION",
-      "section": 40,
-      "paragraph": "p805"
-    },
-    {
-      "label": "CHAPTER XIII SORTES SANCTORUM—THE VALENTINE",
-      "section": 42,
-      "paragraph": "p845"
-    },
-    {
-      "label": "CHAPTER XIV EFFECT OF THE LETTER—SUNRISE",
-      "section": 44,
-      "paragraph": "p900"
-    },
-    {
-      "label": "CHAPTER XV A MORNING MEETING—THE LETTER AGAIN",
-      "section": 46,
-      "paragraph": "p923"
-    },
-    {
-      "label": "CHAPTER XVI ALL SAINTS’ AND ALL SOULS’",
-      "section": 51,
-      "paragraph": "p1024"
-    },
-    {
-      "label": "CHAPTER XVII IN THE MARKET-PLACE",
-      "section": 52,
-      "paragraph": "p1046"
-    },
-    {
-      "label": "CHAPTER XVIII Boldwood in Meditation—Regret",
-      "section": 53,
-      "paragraph": "p1060"
-    },
-    {
-      "label": "CHAPTER XIX THE SHEEP-WASHING—THE OFFER",
-      "section": 55,
-      "paragraph": "p1080"
-    },
-    {
-      "label": "CHAPTER XX PERPLEXITY—GRINDING THE SHEARS—A QUARREL",
-      "section": 58,
-      "paragraph": "p1123"
-    },
-    {
-      "label": "CHAPTER XXI TROUBLES IN THE FOLD—A MESSAGE",
-      "section": 61,
-      "paragraph": "p1183"
-    },
-    {
-      "label": "CHAPTER XXII THE GREAT BARN AND THE SHEEP-SHEARERS",
-      "section": 64,
-      "paragraph": "p1264"
-    },
-    {
-      "label": "CHAPTER XXIII EVENTIDE—A SECOND DECLARATION",
-      "section": 69,
-      "paragraph": "p1327"
-    },
-    {
-      "label": "CHAPTER XXIV THE SAME NIGHT—THE FIR PLANTATION",
-      "section": 72,
-      "paragraph": "p1381"
-    },
-    {
-      "label": "CHAPTER XXV THE NEW ACQUAINTANCE DESCRIBED",
-      "section": 75,
-      "paragraph": "p1454"
-    },
-    {
-      "label": "CHAPTER XXVII HIVING THE BEES",
-      "section": 80,
-      "paragraph": "p1572"
-    },
-    {
-      "label": "CHAPTER XXVIII THE HOLLOW AMID THE FERNS",
-      "section": 82,
-      "paragraph": "p1610"
-    },
-    {
-      "label": "CHAPTER XXIX PARTICULARS OF A TWILIGHT WALK",
-      "section": 84,
-      "paragraph": "p1663"
-    },
-    {
-      "label": "CHAPTER XXX HOT CHEEKS AND TEARFUL EYES",
-      "section": 88,
-      "paragraph": "p1726"
-    },
-    {
-      "label": "CHAPTER XXXI BLAME—FURY",
-      "section": 90,
-      "paragraph": "p1776"
-    },
-    {
-      "label": "CHAPTER XXXII NIGHT—HORSES TRAMPING",
-      "section": 95,
-      "paragraph": "p1836"
-    },
-    {
-      "label": "CHAPTER XXXIII IN THE SUN—A HARBINGER",
-      "section": 98,
-      "paragraph": "p1927"
-    },
-    {
-      "label": "CHAPTER XXXIV HOME AGAIN—A TRICKSTER",
-      "section": 102,
-      "paragraph": "p2011"
-    },
-    {
-      "label": "CHAPTER XXXV AT AN UPPER WINDOW",
-      "section": 107,
-      "paragraph": "p2155"
-    },
-    {
-      "label": "CHAPTER XXXVI WEALTH IN JEOPARDY—THE REVEL",
-      "section": 108,
-      "paragraph": "p2192"
-    },
-    {
-      "label": "CHAPTER XXXVII THE STORM—THE TWO TOGETHER",
-      "section": 113,
-      "paragraph": "p2252"
-    },
-    {
-      "label": "CHAPTER XXXVIII RAIN—ONE SOLITARY MEETS ANOTHER",
-      "section": 116,
-      "paragraph": "p2312"
-    },
-    {
-      "label": "CHAPTER XXXIX COMING HOME—A CRY",
-      "section": 118,
-      "paragraph": "p2347"
-    },
-    {
-      "label": "CHAPTER XL ON CASTERBRIDGE HIGHWAY",
-      "section": 119,
-      "paragraph": "p2393"
-    },
-    {
-      "label": "CHAPTER XLI SUSPICION—FANNY IS SENT FOR",
-      "section": 123,
-      "paragraph": "p2442"
-    },
-    {
-      "label": "CHAPTER XLII JOSEPH AND HIS BURDEN—BUCK’S HEAD",
-      "section": 127,
-      "paragraph": "p2566"
-    },
-    {
-      "label": "CHAPTER XLIII FANNY’S REVENGE",
-      "section": 133,
-      "paragraph": "p2638"
-    },
-    {
-      "label": "CHAPTER XLIV UNDER A TREE—REACTION",
-      "section": 137,
-      "paragraph": "p2707"
-    },
-    {
-      "label": "CHAPTER XLV TROY’S ROMANTICISM",
-      "section": 141,
-      "paragraph": "p2776"
-    },
-    {
-      "label": "CHAPTER XLVI THE GURGOYLE: ITS DOINGS",
-      "section": 143,
-      "paragraph": "p2805"
-    },
-    {
-      "label": "CHAPTER XLVII ADVENTURES BY THE SHORE",
-      "section": 146,
-      "paragraph": "p2843"
-    },
-    {
-      "label": "CHAPTER XLVIII DOUBTS ARISE—DOUBTS LINGER",
-      "section": 148,
-      "paragraph": "p2851"
-    },
-    {
-      "label": "CHAPTER XLIX OAK’S ADVANCEMENT—A GREAT HOPE",
-      "section": 150,
-      "paragraph": "p2884"
-    },
-    {
-      "label": "CHAPTER L THE SHEEP FAIR—TROY TOUCHES HIS WIFE’S HAND",
-      "section": 153,
-      "paragraph": "p2921"
-    },
-    {
-      "label": "CHAPTER LI BATHSHEBA TALKS WITH HER OUTRIDER",
-      "section": 159,
-      "paragraph": "p2990"
-    },
-    {
-      "label": "CHAPTER LII CONVERGING COURSES",
-      "section": 163,
-      "paragraph": "p3060"
-    },
-    {
-      "label": "I",
-      "section": 163,
-      "paragraph": "p3061"
-    },
-    {
-      "label": "II",
-      "section": 163,
-      "paragraph": "p3065"
-    },
-    {
-      "label": "III",
-      "section": 163,
-      "paragraph": "p3076"
-    },
-    {
-      "label": "IV",
-      "section": 165,
-      "paragraph": "p3099"
-    },
-    {
-      "label": "V",
-      "section": 166,
-      "paragraph": "p3118"
-    },
-    {
-      "label": "VI",
-      "section": 166,
-      "paragraph": "p3128"
-    },
-    {
-      "label": "VII",
-      "section": 167,
-      "paragraph": "p3141"
-    },
-    {
-      "label": "CHAPTER LIII CONCURRITUR—HORÆ MOMENTO",
-      "section": 168,
-      "paragraph": "p3155"
-    },
-    {
-      "label": "CHAPTER LIV AFTER THE SHOCK",
-      "section": 173,
-      "paragraph": "p3280"
-    },
-    {
-      "label": "CHAPTER LV THE MARCH FOLLOWING—“BATHSHEBA BOLDWOOD”",
-      "section": 175,
-      "paragraph": "p3303"
-    },
-    {
-      "label": "CHAPTER LVI BEAUTY IN LONELINESS—AFTER ALL",
-      "section": 177,
-      "paragraph": "p3336"
-    },
-    {
-      "label": "CHAPTER LVII A FOGGY NIGHT AND MORNING—CONCLUSION",
-      "section": 181,
-      "paragraph": "p3420"
-    }
-  ],
-  "482": [
-    {
-      "label": "CHAPTER I.",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 2,
-      "paragraph": "p30"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 5,
-      "paragraph": "p81"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 9,
-      "paragraph": "p147"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 15,
-      "paragraph": "p216"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 18,
-      "paragraph": "p271"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 23,
-      "paragraph": "p346"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 27,
-      "paragraph": "p377"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 31,
-      "paragraph": "p440"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 35,
-      "paragraph": "p512"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 38,
-      "paragraph": "p566"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 40,
-      "paragraph": "p604"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 43,
-      "paragraph": "p657"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 48,
-      "paragraph": "p717"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 50,
-      "paragraph": "p755"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 54,
-      "paragraph": "p821"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 58,
-      "paragraph": "p873"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 62,
-      "paragraph": "p913"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 65,
-      "paragraph": "p970"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 70,
-      "paragraph": "p1039"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 73,
-      "paragraph": "p1087"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 75,
-      "paragraph": "p1121"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 78,
-      "paragraph": "p1179"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 81,
-      "paragraph": "p1218"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 85,
-      "paragraph": "p1265"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 90,
-      "paragraph": "p1342"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 94,
-      "paragraph": "p1410"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 98,
-      "paragraph": "p1478"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 101,
-      "paragraph": "p1529"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 105,
-      "paragraph": "p1586"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 109,
-      "paragraph": "p1638"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 111,
-      "paragraph": "p1675"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 113,
-      "paragraph": "p1708"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 118,
-      "paragraph": "p1796"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 123,
-      "paragraph": "p1838"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 128,
-      "paragraph": "p1903"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 130,
-      "paragraph": "p1936"
-    },
-    {
-      "label": "CHAPTER XXXVIII.",
-      "section": 134,
-      "paragraph": "p1972"
-    },
-    {
-      "label": "CHAPTER XXXIX.",
-      "section": 139,
-      "paragraph": "p2041"
-    },
-    {
-      "label": "CHAPTER XL.",
-      "section": 143,
-      "paragraph": "p2096"
-    },
-    {
-      "label": "CHAPTER XLI.",
-      "section": 146,
-      "paragraph": "p2137"
-    },
-    {
-      "label": "CHAPTER XLII.",
-      "section": 151,
-      "paragraph": "p2210"
-    },
-    {
-      "label": "CHAPTER XLIII.",
-      "section": 155,
-      "paragraph": "p2255"
-    },
-    {
-      "label": "CHAPTER XLIV.",
-      "section": 160,
-      "paragraph": "p2355"
-    },
-    {
-      "label": "CHAPTER XLV.",
-      "section": 163,
-      "paragraph": "p2386"
-    },
-    {
-      "label": "CHAPTER XLVI.",
-      "section": 167,
-      "paragraph": "p2466"
-    },
-    {
-      "label": "CHAPTER XLVII.",
-      "section": 171,
-      "paragraph": "p2541"
-    },
-    {
-      "label": "CHAPTER XLVIII.",
-      "section": 176,
-      "paragraph": "p2603"
-    }
-  ],
-  "2662": [
-    {
-      "label": "CHAPTER I. MELLSTOCK-LANE",
-      "section": 1,
-      "paragraph": "p24"
-    },
-    {
-      "label": "CHAPTER II. THE TRANTER’S",
-      "section": 2,
-      "paragraph": "p51"
-    },
-    {
-      "label": "CHAPTER III. THE ASSEMBLED QUIRE",
-      "section": 5,
-      "paragraph": "p95"
-    },
-    {
-      "label": "CHAPTER IV. GOING THE ROUNDS",
-      "section": 8,
-      "paragraph": "p142"
-    },
-    {
-      "label": "CHAPTER V. THE LISTENERS",
-      "section": 10,
-      "paragraph": "p181"
-    },
-    {
-      "label": "CHAPTER VI. CHRISTMAS MORNING",
-      "section": 13,
-      "paragraph": "p246"
-    },
-    {
-      "label": "CHAPTER VII. THE TRANTER’S PARTY",
-      "section": 16,
-      "paragraph": "p284"
-    },
-    {
-      "label": "CHAPTER VIII. THEY DANCE MORE WILDLY",
-      "section": 19,
-      "paragraph": "p329"
-    },
-    {
-      "label": "CHAPTER IX. DICK CALLS AT THE SCHOOL",
-      "section": 24,
-      "paragraph": "p372"
-    },
-    {
-      "label": "PART THE SECOND—SPRING",
-      "section": 25,
-      "paragraph": "p391"
-    },
-    {
-      "label": "CHAPTER I. PASSING BY THE SCHOOL",
-      "section": 25,
-      "paragraph": "p392"
-    },
-    {
-      "label": "CHAPTER II. A MEETING OF THE QUIRE",
-      "section": 25,
-      "paragraph": "p394"
-    },
-    {
-      "label": "CHAPTER III. A TURN IN THE DISCUSSION",
-      "section": 27,
-      "paragraph": "p440"
-    },
-    {
-      "label": "CHAPTER IV. THE INTERVIEW WITH THE VICAR",
-      "section": 29,
-      "paragraph": "p476"
-    },
-    {
-      "label": "CHAPTER V. RETURNING HOME WARD",
-      "section": 34,
-      "paragraph": "p566"
-    },
-    {
-      "label": "CHAPTER VI. YALBURY WOOD AND THE KEEPER’S HOUSE",
-      "section": 35,
-      "paragraph": "p599"
-    },
-    {
-      "label": "CHAPTER VII. DICK MAKES HIMSELF USEFUL",
-      "section": 40,
-      "paragraph": "p665"
-    },
-    {
-      "label": "CHAPTER VIII. DICK MEETS HIS FATHER",
-      "section": 42,
-      "paragraph": "p720"
-    },
-    {
-      "label": "PART THE THIRD—SUMMER",
-      "section": 45,
-      "paragraph": "p783"
-    },
-    {
-      "label": "CHAPTER I. DRIVING OUT OF BUDMOUTH",
-      "section": 45,
-      "paragraph": "p784"
-    },
-    {
-      "label": "CHAPTER II. FURTHER ALONG THE ROAD",
-      "section": 47,
-      "paragraph": "p842"
-    },
-    {
-      "label": "CHAPTER III. A CONFESSION",
-      "section": 49,
-      "paragraph": "p924"
-    },
-    {
-      "label": "CHAPTER IV. AN ARRANGEMENT",
-      "section": 52,
-      "paragraph": "p982"
-    },
-    {
-      "label": "PART THE FOURTH—AUTUMN",
-      "section": 53,
-      "paragraph": "p1014"
-    },
-    {
-      "label": "CHAPTER I. GOING NUTTING",
-      "section": 53,
-      "paragraph": "p1015"
-    },
-    {
-      "label": "CHAPTER II. HONEY-TAKING, AND AFTERWARDS",
-      "section": 56,
-      "paragraph": "p1066"
-    },
-    {
-      "label": "CHAPTER III. FANCY IN THE RAIN",
-      "section": 60,
-      "paragraph": "p1181"
-    },
-    {
-      "label": "CHAPTER IV. THE SPELL",
-      "section": 62,
-      "paragraph": "p1218"
-    },
-    {
-      "label": "CHAPTER V. AFTER GAINING HER POINT",
-      "section": 64,
-      "paragraph": "p1271"
-    },
-    {
-      "label": "CHAPTER VI. INTO TEMPTATION",
-      "section": 66,
-      "paragraph": "p1301"
-    },
-    {
-      "label": "CHAPTER VII. SECOND THOUGHTS",
-      "section": 68,
-      "paragraph": "p1341"
-    },
-    {
-      "label": "PART THE FIFTH: CONCLUSION",
-      "section": 70,
-      "paragraph": "p1384"
-    },
-    {
-      "label": "CHAPTER I. ‘THE KNOT THERE’S NO UNTYING’",
-      "section": 70,
-      "paragraph": "p1385"
-    },
-    {
-      "label": "CHAPTER II. UNDER THE GREENWOOD TREE",
-      "section": 75,
-      "paragraph": "p1523"
-    }
-  ],
-  "221": [
-    {
-      "label": "I.—The Adventure of the Empty House.",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "II.—The Adventure of the Norwood Builder.",
-      "section": 11,
-      "paragraph": "p122"
-    },
-    {
-      "label": "III.—The Adventure of the Dancing Men.",
-      "section": 23,
-      "paragraph": "p339"
-    },
-    {
-      "label": "IV.—The Adventure of the Solitary Cyclist.",
-      "section": 35,
-      "paragraph": "p558"
-    },
-    {
-      "label": "V.—The Adventure of the Priory School.",
-      "section": 45,
-      "paragraph": "p709"
-    },
-    {
-      "label": "VI.—The Adventure of Black Peter.",
-      "section": 60,
-      "paragraph": "p1060"
-    },
-    {
-      "label": "VII.—The Adventure of Charles Augustus Milverton.",
-      "section": 71,
-      "paragraph": "p1260"
-    },
-    {
-      "label": "VIII.—The Adventure of the Six Napoleons.",
-      "section": 79,
-      "paragraph": "p1387"
-    },
-    {
-      "label": "IX.—The Adventure of the Three Students.",
-      "section": 90,
-      "paragraph": "p1538"
-    },
-    {
-      "label": "X.—The Adventure of the Golden Pince-Nez.",
-      "section": 99,
-      "paragraph": "p1753"
-    },
-    {
-      "label": "XI.—The Adventure of the Missing Three-Quarter.",
-      "section": 111,
-      "paragraph": "p1938"
-    },
-    {
-      "label": "XII.—The Adventure of the Abbey Grange.",
-      "section": 122,
-      "paragraph": "p2151"
-    },
-    {
-      "label": "XIII.—The Adventure of the Second Stain.",
-      "section": 133,
-      "paragraph": "p2329"
-    }
-  ],
-  "834": [
-    {
-      "label": "I. Silver Blaze",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "II. The Adventure of the Cardboard Box",
-      "section": 13,
-      "paragraph": "p238"
-    },
-    {
-      "label": "III. The Yellow Face",
-      "section": 24,
-      "paragraph": "p372"
-    },
-    {
-      "label": "IV. The Stockbroker’s Clerk",
-      "section": 34,
-      "paragraph": "p525"
-    },
-    {
-      "label": "V. The “ Gloria Scott ”",
-      "section": 43,
-      "paragraph": "p717"
-    },
-    {
-      "label": "VI. The Musgrave Ritual",
-      "section": 53,
-      "paragraph": "p862"
-    },
-    {
-      "label": "VII. The Reigate Squires",
-      "section": 64,
-      "paragraph": "p1001"
-    },
-    {
-      "label": "VIII. The Crooked Man",
-      "section": 73,
-      "paragraph": "p1191"
-    },
-    {
-      "label": "IX. The Resident Patient",
-      "section": 82,
-      "paragraph": "p1320"
-    },
-    {
-      "label": "X. The Greek Interpreter",
-      "section": 91,
-      "paragraph": "p1498"
-    },
-    {
-      "label": "XI. The Naval Treaty",
-      "section": 100,
-      "paragraph": "p1680"
-    },
-    {
-      "label": "XII. The Final Problem",
-      "section": 117,
-      "paragraph": "p2058"
-    }
-  ],
-  "2097": [
-    {
-      "label": "Chapter I The Science of Deduction",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "Chapter II The Statement of the Case",
-      "section": 4,
-      "paragraph": "p61"
-    },
-    {
-      "label": "Chapter III In Quest of a Solution",
-      "section": 6,
-      "paragraph": "p102"
-    },
-    {
-      "label": "Chapter IV The Story of the Bald-Headed Man",
-      "section": 8,
-      "paragraph": "p131"
-    },
-    {
-      "label": "Chapter V The Tragedy of Pondicherry Lodge",
-      "section": 13,
-      "paragraph": "p172"
-    },
-    {
-      "label": "Chapter VI Sherlock Holmes Gives a Demonstration",
-      "section": 17,
-      "paragraph": "p231"
-    },
-    {
-      "label": "Chapter VII The Episode of the Barrel",
-      "section": 21,
-      "paragraph": "p308"
-    },
-    {
-      "label": "Chapter VIII The Baker Street Irregulars",
-      "section": 27,
-      "paragraph": "p388"
-    },
-    {
-      "label": "Chapter IX A Break in the Chain",
-      "section": 31,
-      "paragraph": "p471"
-    },
-    {
-      "label": "Chapter X The End of the Islander",
-      "section": 36,
-      "paragraph": "p570"
-    },
-    {
-      "label": "Chapter XI The Great Agra Treasure",
-      "section": 40,
-      "paragraph": "p619"
-    },
-    {
-      "label": "Chapter XII The Strange Story of Jonathan Small",
-      "section": 43,
-      "paragraph": "p661"
-    }
-  ],
-  "3289": [
-    {
-      "label": "Chapter I The Warning",
-      "section": 0,
-      "paragraph": "p9"
-    },
-    {
-      "label": "Chapter II Sherlock Holmes Discourses",
-      "section": 4,
-      "paragraph": "p88"
-    },
-    {
-      "label": "Chapter III The Tragedy of Birlstone",
-      "section": 7,
-      "paragraph": "p177"
-    },
-    {
-      "label": "Chapter IV Darkness",
-      "section": 12,
-      "paragraph": "p249"
-    },
-    {
-      "label": "Chapter V The People of the Drama",
-      "section": 17,
-      "paragraph": "p357"
-    },
-    {
-      "label": "Chapter VI A Dawning Light",
-      "section": 23,
-      "paragraph": "p492"
-    },
-    {
-      "label": "Chapter VII The Solution",
-      "section": 29,
-      "paragraph": "p586"
-    },
-    {
-      "label": "PART II The Scowrers",
-      "section": 37,
-      "paragraph": "p706"
-    },
-    {
-      "label": "Chapter I The Man",
-      "section": 37,
-      "paragraph": "p707"
-    },
-    {
-      "label": "Chapter II The Bodymaster",
-      "section": 41,
-      "paragraph": "p801"
-    },
-    {
-      "label": "Chapter III Lodge 341, Vermissa",
-      "section": 48,
-      "paragraph": "p1008"
-    },
-    {
-      "label": "Chapter IV The Valley of Fear",
-      "section": 56,
-      "paragraph": "p1147"
-    },
-    {
-      "label": "Chapter V The Darkest Hour",
-      "section": 61,
-      "paragraph": "p1243"
-    },
-    {
-      "label": "Chapter VI Danger",
-      "section": 67,
-      "paragraph": "p1343"
-    },
-    {
-      "label": "Chapter VII The Trapping of Birdy Edwards",
-      "section": 72,
-      "paragraph": "p1444"
-    },
-    {
-      "label": "Epilogue",
-      "section": 77,
-      "paragraph": "p1512"
-    }
-  ],
-  "139": [
-    {
-      "label": "CHAPTER I",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "\"There Are Heroisms All Round Us\"",
-      "section": 0,
-      "paragraph": "p15"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 3,
-      "paragraph": "p64"
-    },
-    {
-      "label": "\"Try Your Luck with Professor Challenger\"",
-      "section": 3,
-      "paragraph": "p65"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 6,
-      "paragraph": "p140"
-    },
-    {
-      "label": "\"He is a Perfectly Impossible Person\"",
-      "section": 6,
-      "paragraph": "p141"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 9,
-      "paragraph": "p212"
-    },
-    {
-      "label": "\"It's Just the very Biggest Thing in the World\"",
-      "section": 9,
-      "paragraph": "p213"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 16,
-      "paragraph": "p362"
-    },
-    {
-      "label": "\"Question!\"",
-      "section": 16,
-      "paragraph": "p363"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 22,
-      "paragraph": "p439"
-    },
-    {
-      "label": "\"I was the Flail of the Lord\"",
-      "section": 22,
-      "paragraph": "p440"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 26,
-      "paragraph": "p484"
-    },
-    {
-      "label": "\"To-morrow we Disappear into the Unknown\"",
-      "section": 26,
-      "paragraph": "p485"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 31,
-      "paragraph": "p522"
-    },
-    {
-      "label": "\"The Outlying Pickets of the New World\"",
-      "section": 31,
-      "paragraph": "p523"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 36,
-      "paragraph": "p577"
-    },
-    {
-      "label": "\"Who could have Foreseen it?\"",
-      "section": 36,
-      "paragraph": "p578"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 47,
-      "paragraph": "p727"
-    },
-    {
-      "label": "\"The most Wonderful Things have Happened\"",
-      "section": 47,
-      "paragraph": "p728"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 54,
-      "paragraph": "p805"
-    },
-    {
-      "label": "\"For once I was the Hero\"",
-      "section": 54,
-      "paragraph": "p806"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 61,
-      "paragraph": "p905"
-    },
-    {
-      "label": "\"It was Dreadful in the Forest\"",
-      "section": 61,
-      "paragraph": "p906"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 68,
-      "paragraph": "p949"
-    },
-    {
-      "label": "\"A Sight which I shall Never Forget\"",
-      "section": 68,
-      "paragraph": "p950"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 75,
-      "paragraph": "p1026"
-    },
-    {
-      "label": "\"Those Were the Real Conquests\"",
-      "section": 75,
-      "paragraph": "p1027"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 82,
-      "paragraph": "p1081"
-    },
-    {
-      "label": "\"Our Eyes have seen Great Wonders\"",
-      "section": 82,
-      "paragraph": "p1082"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 89,
-      "paragraph": "p1162"
-    },
-    {
-      "label": "\"A Procession! A Procession!\"",
-      "section": 89,
-      "paragraph": "p1163"
-    },
-    {
-      "label": "THE NEW WORLD GREAT MEETING AT THE QUEEN'S HALL SCENES OF UPROAR EXTRAORDINARY INCIDENT WHAT WAS IT? NOCTURNAL RIOT IN REGENT STREET (Special)",
-      "section": 90,
-      "paragraph": "p1168"
-    }
-  ],
-  "903": [
-    {
-      "label": "CHAPTER I. HOW THE BLACK SHEEP CAME FORTH FROM THE FOLD.",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "CHAPTER II. HOW ALLEYNE EDRICSON CAME OUT INTO THE WORLD.",
-      "section": 4,
-      "paragraph": "p68"
-    },
-    {
-      "label": "CHAPTER III. HOW HORDLE JOHN COZENED THE FULLER OF LYMINGTON.",
-      "section": 7,
-      "paragraph": "p112"
-    },
-    {
-      "label": "CHAPTER IV. HOW THE BAILIFF OF SOUTHAMPTON SLEW THE TWO MASTERLESS MEN.",
-      "section": 10,
-      "paragraph": "p145"
-    },
-    {
-      "label": "CHAPTER V. HOW A STRANGE COMPANY GATHERED AT THE “PIED MERLIN.”",
-      "section": 16,
-      "paragraph": "p212"
-    },
-    {
-      "label": "CHAPTER VI. HOW SAMKIN AYLWARD WAGERED HIS FEATHER-BED.",
-      "section": 23,
-      "paragraph": "p294"
-    },
-    {
-      "label": "CHAPTER VII. HOW THE THREE COMRADES JOURNEYED THROUGH THE WOODLANDS.",
-      "section": 29,
-      "paragraph": "p365"
-    },
-    {
-      "label": "CHAPTER VIII. THE THREE FRIENDS.",
-      "section": 34,
-      "paragraph": "p432"
-    },
-    {
-      "label": "CHAPTER IX. HOW STRANGE THINGS BEFELL IN MINSTEAD WOOD.",
-      "section": 39,
-      "paragraph": "p489"
-    },
-    {
-      "label": "CHAPTER X. HOW HORDLE JOHN FOUND A MAN WHOM HE MIGHT FOLLOW.",
-      "section": 48,
-      "paragraph": "p587"
-    },
-    {
-      "label": "CHAPTER XI. HOW A YOUNG SHEPHERD HAD A PERILOUS FLOCK.",
-      "section": 58,
-      "paragraph": "p683"
-    },
-    {
-      "label": "CHAPTER XII. HOW ALLEYNE LEARNED MORE THAN HE COULD TEACH.",
-      "section": 65,
-      "paragraph": "p782"
-    },
-    {
-      "label": "CHAPTER XIII. HOW THE WHITE COMPANY SET FORTH TO THE WARS.",
-      "section": 70,
-      "paragraph": "p824"
-    },
-    {
-      "label": "CHAPTER XIV. HOW SIR NIGEL SOUGHT FOR A WAYSIDE VENTURE.",
-      "section": 73,
-      "paragraph": "p863"
-    },
-    {
-      "label": "CHAPTER XV. HOW THE YELLOW COG SAILED FORTH FROM LEPE.",
-      "section": 79,
-      "paragraph": "p922"
-    },
-    {
-      "label": "CHAPTER XVI. HOW THE YELLOW COG FOUGHT THE TWO ROVER GALLEYS.",
-      "section": 85,
-      "paragraph": "p1009"
-    },
-    {
-      "label": "CHAPTER XVII. HOW THE YELLOW COG CROSSED THE BAR OF GIRONDE.",
-      "section": 89,
-      "paragraph": "p1056"
-    },
-    {
-      "label": "CHAPTER XVIII. HOW SIR NIGEL LORING PUT A PATCH UPON HIS EYE.",
-      "section": 93,
-      "paragraph": "p1107"
-    },
-    {
-      "label": "CHAPTER XIX. HOW THERE WAS STIR AT THE ABBEY OF ST. ANDREW'S.",
-      "section": 98,
-      "paragraph": "p1163"
-    },
-    {
-      "label": "CHAPTER XX. HOW ALLEYNE WON HIS PLACE IN AN HONORABLE GUILD.",
-      "section": 104,
-      "paragraph": "p1248"
-    },
-    {
-      "label": "CHAPTER XXI. HOW AGOSTINO PISANO RISKED HIS HEAD.",
-      "section": 108,
-      "paragraph": "p1349"
-    },
-    {
-      "label": "CHAPTER XXII. HOW THE BOWMEN HELD WASSAIL AT THE “ROSE DE GUIENNE.”",
-      "section": 114,
-      "paragraph": "p1410"
-    },
-    {
-      "label": "CHAPTER XXIV. HOW A CHAMPION CAME FORTH FROM THE EAST.",
-      "section": 122,
-      "paragraph": "p1535"
-    },
-    {
-      "label": "CHAPTER XXV. HOW SIR NIGEL WROTE TO TWYNHAM CASTLE.",
-      "section": 127,
-      "paragraph": "p1609"
-    },
-    {
-      "label": "CHAPTER XXVI. HOW THE THREE COMRADES GAINED A MIGHTY TREASURE",
-      "section": 130,
-      "paragraph": "p1677"
-    },
-    {
-      "label": "CHAPTER XXVII. HOW ROGER CLUB-FOOT WAS PASSED INTO PARADISE.",
-      "section": 137,
-      "paragraph": "p1755"
-    },
-    {
-      "label": "CHAPTER XXVIII. HOW THE COMRADES CAME OVER THE MARCHES OF FRANCE",
-      "section": 141,
-      "paragraph": "p1812"
-    },
-    {
-      "label": "CHAPTER XXIX. HOW THE BLESSED HOUR OF SIGHT CAME TO THE LADY TIPHAINE.",
-      "section": 148,
-      "paragraph": "p1887"
-    },
-    {
-      "label": "CHAPTER XXX. HOW THE BRUSHWOOD MEN CAME TO THE CHATEAU OF VILLEFRANCHE.",
-      "section": 153,
-      "paragraph": "p1957"
-    },
-    {
-      "label": "CHAPTER XXXI. HOW FIVE MEN HELD THE KEEP OF VILLEFRANCHE",
-      "section": 158,
-      "paragraph": "p2006"
-    },
-    {
-      "label": "CHAPTER XXXII. HOW THE COMPANY TOOK COUNSEL ROUND THE FALLEN TREE.",
-      "section": 163,
-      "paragraph": "p2072"
-    },
-    {
-      "label": "CHAPTER XXXIII. HOW THE ARMY MADE THE PASSAGE OF RONCESVALLES.",
-      "section": 166,
-      "paragraph": "p2125"
-    },
-    {
-      "label": "CHAPTER XXXIV. HOW THE COMPANY MADE SPORT IN THE VALE OF PAMPELUNA.",
-      "section": 170,
-      "paragraph": "p2152"
-    },
-    {
-      "label": "CHAPTER XXXV. HOW SIR NIGEL HAWKED AT AN EAGLE.",
-      "section": 175,
-      "paragraph": "p2241"
-    },
-    {
-      "label": "CHAPTER XXXVI. HOW SIR NIGEL TOOK THE PATCH FROM HIS EYE.",
-      "section": 182,
-      "paragraph": "p2329"
-    },
-    {
-      "label": "CHAPTER XXXVII. HOW THE WHITE COMPANY CAME TO BE DISBANDED.",
-      "section": 189,
-      "paragraph": "p2408"
-    },
-    {
-      "label": "CHAPTER XXXVIII. OF THE HOME-COMING TO HAMPSHIRE.",
-      "section": 193,
-      "paragraph": "p2452"
-    }
-  ],
-  "1013": [
-    {
-      "label": "I. Mr. Bedford Meets Mr. Cavor at Lympne",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "II. The First Making of Cavorite",
-      "section": 7,
-      "paragraph": "p114"
-    },
-    {
-      "label": "III. The Building of the sphere",
-      "section": 10,
-      "paragraph": "p159"
-    },
-    {
-      "label": "IV. Inside the Sphere",
-      "section": 14,
-      "paragraph": "p249"
-    },
-    {
-      "label": "V. The Journey to the Moon",
-      "section": 15,
-      "paragraph": "p293"
-    },
-    {
-      "label": "VI. The Landing on the Moon",
-      "section": 18,
-      "paragraph": "p337"
-    },
-    {
-      "label": "VII. Sunrise on the Moon",
-      "section": 20,
-      "paragraph": "p361"
-    },
-    {
-      "label": "VIII. A Lunar Morning",
-      "section": 22,
-      "paragraph": "p396"
-    },
-    {
-      "label": "IX. Prospecting Begins",
-      "section": 23,
-      "paragraph": "p417"
-    },
-    {
-      "label": "X. Lost Men in the Moon",
-      "section": 27,
-      "paragraph": "p488"
-    },
-    {
-      "label": "XI. The Mooncalf Pastures",
-      "section": 30,
-      "paragraph": "p543"
-    },
-    {
-      "label": "XII. The Selenite’s Face",
-      "section": 34,
-      "paragraph": "p608"
-    },
-    {
-      "label": "XIII. Mr. Cavor Makes Some Suggestions",
-      "section": 36,
-      "paragraph": "p649"
-    },
-    {
-      "label": "XIV. Experiments in intercourse",
-      "section": 39,
-      "paragraph": "p724"
-    },
-    {
-      "label": "XV. The Giddy Bridge",
-      "section": 41,
-      "paragraph": "p759"
-    },
-    {
-      "label": "XVI. Points of View",
-      "section": 46,
-      "paragraph": "p865"
-    },
-    {
-      "label": "XVII. The Fight in the Cave of the Moon Butchers",
-      "section": 49,
-      "paragraph": "p956"
-    },
-    {
-      "label": "XVIII. In the Sunlight",
-      "section": 54,
-      "paragraph": "p1025"
-    },
-    {
-      "label": "XIX. Mr. Bedford Alone",
-      "section": 57,
-      "paragraph": "p1099"
-    },
-    {
-      "label": "XX. Mr. Bedford in Infinite Space",
-      "section": 62,
-      "paragraph": "p1161"
-    },
-    {
-      "label": "XXI. Mr. Bedford at Littlestone",
-      "section": 65,
-      "paragraph": "p1181"
-    },
-    {
-      "label": "XXII. The Astonishing Communication of Mr. Julius Wendigee",
-      "section": 71,
-      "paragraph": "p1273"
-    },
-    {
-      "label": "XXIII. An Abstract of the Six Messages First Received from Mr. Cavor",
-      "section": 73,
-      "paragraph": "p1281"
-    },
-    {
-      "label": "XXIV. The Natural History of the Selenites",
-      "section": 76,
-      "paragraph": "p1301"
-    },
-    {
-      "label": "XXV. The Grand Lunar",
-      "section": 83,
-      "paragraph": "p1353"
-    },
-    {
-      "label": "XXVI. The Last Message Cavor sent to the Earth",
-      "section": 89,
-      "paragraph": "p1424"
-    }
-  ],
-  "780": [
-    {
-      "label": "CHAPTER I. OF PROGRESS AND THE SMALLWAYS FAMILY",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "1",
-      "section": 0,
-      "paragraph": "p9"
-    },
-    {
-      "label": "CHAPTER II. HOW BERT SMALLWAYS GOT INTO DIFFICULTIES",
-      "section": 10,
-      "paragraph": "p134"
-    },
-    {
-      "label": "CHAPTER III. THE BALLOON",
-      "section": 21,
-      "paragraph": "p331"
-    },
-    {
-      "label": "I",
-      "section": 21,
-      "paragraph": "p332"
-    },
-    {
-      "label": "CHAPTER IV. THE GERMAN AIR-FLEET",
-      "section": 31,
-      "paragraph": "p444"
-    },
-    {
-      "label": "1",
-      "section": 31,
-      "paragraph": "p445"
-    },
-    {
-      "label": "CHAPTER V. THE BATTLE OF THE NORTH ATLANTIC",
-      "section": 46,
-      "paragraph": "p704"
-    },
-    {
-      "label": "1",
-      "section": 46,
-      "paragraph": "p705"
-    },
-    {
-      "label": "CHAPTER VI. HOW WAR CAME TO NEW YORK",
-      "section": 56,
-      "paragraph": "p823"
-    },
-    {
-      "label": "1",
-      "section": 56,
-      "paragraph": "p824"
-    },
-    {
-      "label": "CHAPTER VII. THE “VATERLAND” IS DISABLED",
-      "section": 66,
-      "paragraph": "p904"
-    },
-    {
-      "label": "1",
-      "section": 66,
-      "paragraph": "p905"
-    },
-    {
-      "label": "CHAPTER VIII. A WORLD AT WAR",
-      "section": 77,
-      "paragraph": "p1054"
-    },
-    {
-      "label": "1",
-      "section": 77,
-      "paragraph": "p1055"
-    },
-    {
-      "label": "CHAPTER IX. ON GOAT ISLAND",
-      "section": 87,
-      "paragraph": "p1123"
-    },
-    {
-      "label": "1",
-      "section": 87,
-      "paragraph": "p1124"
-    },
-    {
-      "label": "CHAPTER X. THE WORLD UNDER THE WAR",
-      "section": 102,
-      "paragraph": "p1362"
-    },
-    {
-      "label": "1",
-      "section": 102,
-      "paragraph": "p1363"
-    },
-    {
-      "label": "CHAPTER XI. THE GREAT COLLAPSE",
-      "section": 110,
-      "paragraph": "p1524"
-    },
-    {
-      "label": "1",
-      "section": 110,
-      "paragraph": "p1525"
-    },
-    {
-      "label": "THE EPILOGUE",
-      "section": 118,
-      "paragraph": "p1575"
-    }
-  ],
-  "5230": [
-    {
-      "label": "CHAPTER I. THE STRANGE MAN’S ARRIVAL",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "CHAPTER II. MR. TEDDY HENFREY’S FIRST IMPRESSIONS",
-      "section": 3,
-      "paragraph": "p43"
-    },
-    {
-      "label": "CHAPTER III. THE THOUSAND AND ONE BOTTLES",
-      "section": 5,
-      "paragraph": "p89"
-    },
-    {
-      "label": "CHAPTER IV. MR. CUSS INTERVIEWS THE STRANGER",
-      "section": 7,
-      "paragraph": "p132"
-    },
-    {
-      "label": "CHAPTER V. THE BURGLARY AT THE VICARAGE",
-      "section": 10,
-      "paragraph": "p163"
-    },
-    {
-      "label": "CHAPTER VI. THE FURNITURE THAT WENT MAD",
-      "section": 11,
-      "paragraph": "p178"
-    },
-    {
-      "label": "CHAPTER VII. THE UNVEILING OF THE STRANGER",
-      "section": 13,
-      "paragraph": "p203"
-    },
-    {
-      "label": "CHAPTER VIII. IN TRANSIT",
-      "section": 17,
-      "paragraph": "p275"
-    },
-    {
-      "label": "CHAPTER IX. MR. THOMAS MARVEL",
-      "section": 17,
-      "paragraph": "p277"
-    },
-    {
-      "label": "CHAPTER X. MR. MARVEL’S VISIT TO IPING",
-      "section": 19,
-      "paragraph": "p349"
-    },
-    {
-      "label": "CHAPTER XI. IN THE “COACH AND HORSES”",
-      "section": 21,
-      "paragraph": "p357"
-    },
-    {
-      "label": "CHAPTER XII. THE INVISIBLE MAN LOSES HIS TEMPER",
-      "section": 22,
-      "paragraph": "p392"
-    },
-    {
-      "label": "CHAPTER XIII. MR. MARVEL DISCUSSES HIS RESIGNATION",
-      "section": 24,
-      "paragraph": "p444"
-    },
-    {
-      "label": "CHAPTER XIV. AT PORT STOWE",
-      "section": 25,
-      "paragraph": "p484"
-    },
-    {
-      "label": "CHAPTER XV. THE MAN WHO WAS RUNNING",
-      "section": 28,
-      "paragraph": "p553"
-    },
-    {
-      "label": "CHAPTER XVI. IN THE “JOLLY CRICKETERS”",
-      "section": 28,
-      "paragraph": "p565"
-    },
-    {
-      "label": "CHAPTER XVII. DR. KEMP’S VISITOR",
-      "section": 30,
-      "paragraph": "p601"
-    },
-    {
-      "label": "CHAPTER XVIII. THE INVISIBLE MAN SLEEPS",
-      "section": 34,
-      "paragraph": "p701"
-    },
-    {
-      "label": "CHAPTER XIX. CERTAIN FIRST PRINCIPLES",
-      "section": 35,
-      "paragraph": "p734"
-    },
-    {
-      "label": "CHAPTER XX. AT THE HOUSE IN GREAT PORTLAND STREET",
-      "section": 38,
-      "paragraph": "p778"
-    },
-    {
-      "label": "CHAPTER XXI. IN OXFORD STREET",
-      "section": 42,
-      "paragraph": "p834"
-    },
-    {
-      "label": "CHAPTER XXII. IN THE EMPORIUM",
-      "section": 45,
-      "paragraph": "p854"
-    },
-    {
-      "label": "CHAPTER XXIII. IN DRURY LANE",
-      "section": 47,
-      "paragraph": "p874"
-    },
-    {
-      "label": "CHAPTER XXIV. THE PLAN THAT FAILED",
-      "section": 52,
-      "paragraph": "p937"
-    },
-    {
-      "label": "CHAPTER XXV. THE HUNTING OF THE INVISIBLE MAN",
-      "section": 54,
-      "paragraph": "p981"
-    },
-    {
-      "label": "CHAPTER XXVI. THE WICKSTEED MURDER",
-      "section": 55,
-      "paragraph": "p1000"
-    },
-    {
-      "label": "CHAPTER XXVII. THE SIEGE OF KEMP’S HOUSE",
-      "section": 57,
-      "paragraph": "p1013"
-    },
-    {
-      "label": "CHAPTER XXVIII. THE HUNTER HUNTED",
-      "section": 61,
-      "paragraph": "p1104"
-    },
-    {
-      "label": "THE EPILOGUE",
-      "section": 64,
-      "paragraph": "p1134"
-    }
-  ],
-  "11696": [
-    {
-      "label": "BOOK I.",
-      "section": 0,
-      "paragraph": "p24"
-    },
-    {
-      "label": "CHAPTER THE FIRST — THE DISCOVERY OF THE FOOD.",
-      "section": 0,
-      "paragraph": "p27"
-    },
-    {
-      "label": "I.",
-      "section": 0,
-      "paragraph": "p29"
-    },
-    {
-      "label": "II.",
-      "section": 1,
-      "paragraph": "p42"
-    },
-    {
-      "label": "III.",
-      "section": 2,
-      "paragraph": "p59"
-    },
-    {
-      "label": "IV.",
-      "section": 3,
-      "paragraph": "p76"
-    },
-    {
-      "label": "CHAPTER THE SECOND. — THE EXPERIMENTAL FARM.",
-      "section": 3,
-      "paragraph": "p88"
-    },
-    {
-      "label": "I.",
-      "section": 3,
-      "paragraph": "p90"
-    },
-    {
-      "label": "II.",
-      "section": 6,
-      "paragraph": "p113"
-    },
-    {
-      "label": "“ALFRED NEWTON SKINNER.”",
-      "section": 6,
-      "paragraph": "p118"
-    },
-    {
-      "label": "III.",
-      "section": 8,
-      "paragraph": "p150"
-    },
-    {
-      "label": "IV.",
-      "section": 9,
-      "paragraph": "p198"
-    },
-    {
-      "label": "V.",
-      "section": 11,
-      "paragraph": "p214"
-    },
-    {
-      "label": "VI.",
-      "section": 12,
-      "paragraph": "p231"
-    },
-    {
-      "label": "VII.",
-      "section": 13,
-      "paragraph": "p247"
-    },
-    {
-      "label": "VIII.",
-      "section": 15,
-      "paragraph": "p261"
-    },
-    {
-      "label": "CHAPTER THE THIRD. — THE GIANT RATS.",
-      "section": 17,
-      "paragraph": "p311"
-    },
-    {
-      "label": "I.",
-      "section": 17,
-      "paragraph": "p313"
-    },
-    {
-      "label": "II.",
-      "section": 19,
-      "paragraph": "p351"
-    },
-    {
-      "label": "III.",
-      "section": 21,
-      "paragraph": "p432"
-    },
-    {
-      "label": "IV.",
-      "section": 22,
-      "paragraph": "p470"
-    },
-    {
-      "label": "V.",
-      "section": 25,
-      "paragraph": "p531"
-    },
-    {
-      "label": "VI.",
-      "section": 27,
-      "paragraph": "p562"
-    },
-    {
-      "label": "VII.",
-      "section": 29,
-      "paragraph": "p648"
-    },
-    {
-      "label": "VIII.",
-      "section": 30,
-      "paragraph": "p667"
-    },
-    {
-      "label": "CHAPTER THE FOURTH. — THE GIANT CHILDREN.",
-      "section": 31,
-      "paragraph": "p671"
-    },
-    {
-      "label": "I.",
-      "section": 31,
-      "paragraph": "p673"
-    },
-    {
-      "label": "II.",
-      "section": 32,
-      "paragraph": "p690"
-    },
-    {
-      "label": "III.",
-      "section": 35,
-      "paragraph": "p751"
-    },
-    {
-      "label": "IV.",
-      "section": 36,
-      "paragraph": "p791"
-    },
-    {
-      "label": "V.",
-      "section": 37,
-      "paragraph": "p840"
-    },
-    {
-      "label": "VI.",
-      "section": 39,
-      "paragraph": "p872"
-    },
-    {
-      "label": "CHAPTER THE FIFTH. — THE MINIMIFICENCE OF MR. BENSINGTON.",
-      "section": 41,
-      "paragraph": "p909"
-    },
-    {
-      "label": "I.",
-      "section": 41,
-      "paragraph": "p911"
-    },
-    {
-      "label": "II.",
-      "section": 43,
-      "paragraph": "p930"
-    },
-    {
-      "label": "III.",
-      "section": 46,
-      "paragraph": "p964"
-    },
-    {
-      "label": "BOOK II",
-      "section": 46,
-      "paragraph": "p970"
-    },
-    {
-      "label": "CHAPTER THE FIRST. — THE COMING OF THE FOOD.",
-      "section": 46,
-      "paragraph": "p972"
-    },
-    {
-      "label": "I.",
-      "section": 46,
-      "paragraph": "p974"
-    },
-    {
-      "label": "II.",
-      "section": 48,
-      "paragraph": "p985"
-    },
-    {
-      "label": "III.",
-      "section": 49,
-      "paragraph": "p999"
-    },
-    {
-      "label": "IV.",
-      "section": 49,
-      "paragraph": "p1004"
-    },
-    {
-      "label": "V.",
-      "section": 51,
-      "paragraph": "p1032"
-    },
-    {
-      "label": "VI.",
-      "section": 52,
-      "paragraph": "p1062"
-    },
-    {
-      "label": "VII.",
-      "section": 54,
-      "paragraph": "p1108"
-    },
-    {
-      "label": "CHAPTER THE SECOND. — THE BRAT GIGANTIC.",
-      "section": 54,
-      "paragraph": "p1121"
-    },
-    {
-      "label": "I.",
-      "section": 54,
-      "paragraph": "p1123"
-    },
-    {
-      "label": "II.",
-      "section": 57,
-      "paragraph": "p1152"
-    },
-    {
-      "label": "III.",
-      "section": 58,
-      "paragraph": "p1159"
-    },
-    {
-      "label": "IV.",
-      "section": 59,
-      "paragraph": "p1171"
-    },
-    {
-      "label": "V.",
-      "section": 60,
-      "paragraph": "p1197"
-    },
-    {
-      "label": "BOOK III.",
-      "section": 61,
-      "paragraph": "p1211"
-    },
-    {
-      "label": "CHAPTER THE FIRST. — THE ALTERED WORLD.",
-      "section": 61,
-      "paragraph": "p1213"
-    },
-    {
-      "label": "I.",
-      "section": 61,
-      "paragraph": "p1215"
-    },
-    {
-      "label": "II.",
-      "section": 64,
-      "paragraph": "p1244"
-    },
-    {
-      "label": "III.",
-      "section": 66,
-      "paragraph": "p1261"
-    },
-    {
-      "label": "IV.",
-      "section": 68,
-      "paragraph": "p1296"
-    },
-    {
-      "label": "V.",
-      "section": 70,
-      "paragraph": "p1322"
-    },
-    {
-      "label": "CHAPTER THE SECOND. — THE GIANT LOVERS.",
-      "section": 71,
-      "paragraph": "p1347"
-    },
-    {
-      "label": "I.",
-      "section": 71,
-      "paragraph": "p1349"
-    },
-    {
-      "label": "II.",
-      "section": 73,
-      "paragraph": "p1379"
-    },
-    {
-      "label": "III.",
-      "section": 75,
-      "paragraph": "p1422"
-    },
-    {
-      "label": "IV.",
-      "section": 76,
-      "paragraph": "p1437"
-    },
-    {
-      "label": "I.",
-      "section": 77,
-      "paragraph": "p1460"
-    },
-    {
-      "label": "V.",
-      "section": 77,
-      "paragraph": "p1492"
-    },
-    {
-      "label": "CHAPTER THE THIRD. — YOUNG CADDLES IN LONDON.",
-      "section": 79,
-      "paragraph": "p1539"
-    },
-    {
-      "label": "I.",
-      "section": 79,
-      "paragraph": "p1541"
-    },
-    {
-      "label": "II.",
-      "section": 80,
-      "paragraph": "p1565"
-    },
-    {
-      "label": "III.",
-      "section": 81,
-      "paragraph": "p1591"
-    },
-    {
-      "label": "T;",
-      "section": 82,
-      "paragraph": "p1598"
-    },
-    {
-      "label": "TU;",
-      "section": 82,
-      "paragraph": "p1600"
-    },
-    {
-      "label": "TUP;",
-      "section": 82,
-      "paragraph": "p1602"
-    },
-    {
-      "label": "TUPPER’S TONIC WINE FOR VIGOUR.",
-      "section": 82,
-      "paragraph": "p1604"
-    },
-    {
-      "label": "BEAUTY SOAP.",
-      "section": 82,
-      "paragraph": "p1606"
-    },
-    {
-      "label": "TANKER’S YELLOW PILLS.",
-      "section": 82,
-      "paragraph": "p1608"
-    },
-    {
-      "label": "T U P P....",
-      "section": 82,
-      "paragraph": "p1610"
-    },
-    {
-      "label": "IV.",
-      "section": 82,
-      "paragraph": "p1612"
-    },
-    {
-      "label": "CHAPTER THE FOURTH. — REDWOOD’S TWO DAYS.",
-      "section": 84,
-      "paragraph": "p1641"
-    },
-    {
-      "label": "I.",
-      "section": 84,
-      "paragraph": "p1643"
-    },
-    {
-      "label": "II.",
-      "section": 85,
-      "paragraph": "p1660"
-    },
-    {
-      "label": "III.",
-      "section": 88,
-      "paragraph": "p1704"
-    },
-    {
-      "label": "IV.",
-      "section": 89,
-      "paragraph": "p1766"
-    },
-    {
-      "label": "CHAPTER THE FIFTH. — THE GIANT LEAGUER.",
-      "section": 92,
-      "paragraph": "p1816"
-    },
-    {
-      "label": "I.",
-      "section": 92,
-      "paragraph": "p1818"
-    },
-    {
-      "label": "II.",
-      "section": 94,
-      "paragraph": "p1847"
-    },
-    {
-      "label": "III.",
-      "section": 95,
-      "paragraph": "p1889"
-    },
-    {
-      "label": "THE END.",
-      "section": 98,
-      "paragraph": "p1963"
-    }
-  ],
-  "159": [
-    {
-      "label": "I. IN THE DINGEY OF THE “LADY VAIN.”",
-      "section": 0,
-      "paragraph": "p13"
-    },
-    {
-      "label": "II. THE MAN WHO WAS GOING NOWHERE.",
-      "section": 2,
-      "paragraph": "p22"
-    },
-    {
-      "label": "III. THE STRANGE FACE.",
-      "section": 3,
-      "paragraph": "p49"
-    },
-    {
-      "label": "IV. AT THE SCHOONER’S RAIL.",
-      "section": 5,
-      "paragraph": "p84"
-    },
-    {
-      "label": "V. THE MAN WHO HAD NOWHERE TO GO.",
-      "section": 7,
-      "paragraph": "p106"
-    },
-    {
-      "label": "VI. THE EVIL-LOOKING BOATMEN.",
-      "section": 8,
-      "paragraph": "p134"
-    },
-    {
-      "label": "VII. THE LOCKED DOOR.",
-      "section": 10,
-      "paragraph": "p153"
-    },
-    {
-      "label": "VIII. THE CRYING OF THE PUMA.",
-      "section": 12,
-      "paragraph": "p177"
-    },
-    {
-      "label": "IX. THE THING IN THE FOREST.",
-      "section": 14,
-      "paragraph": "p204"
-    },
-    {
-      "label": "X. THE CRYING OF THE MAN.",
-      "section": 18,
-      "paragraph": "p233"
-    },
-    {
-      "label": "XI. THE HUNTING OF THE MAN.",
-      "section": 20,
-      "paragraph": "p261"
-    },
-    {
-      "label": "XII. THE SAYERS OF THE LAW.",
-      "section": 22,
-      "paragraph": "p288"
-    },
-    {
-      "label": "XIII. A PARLEY.",
-      "section": 26,
-      "paragraph": "p348"
-    },
-    {
-      "label": "XIV. DOCTOR MOREAU EXPLAINS.",
-      "section": 28,
-      "paragraph": "p394"
-    },
-    {
-      "label": "XV. CONCERNING THE BEAST FOLK.",
-      "section": 33,
-      "paragraph": "p443"
-    },
-    {
-      "label": "XVI. HOW THE BEAST FOLK TASTE BLOOD.",
-      "section": 35,
-      "paragraph": "p458"
-    },
-    {
-      "label": "XVII. A CATASTROPHE.",
-      "section": 41,
-      "paragraph": "p553"
-    },
-    {
-      "label": "XVIII. THE FINDING OF MOREAU.",
-      "section": 43,
-      "paragraph": "p579"
-    },
-    {
-      "label": "XIX. MONTGOMERY’S “BANK HOLIDAY.”",
-      "section": 45,
-      "paragraph": "p614"
-    },
-    {
-      "label": "XX. ALONE WITH THE BEAST FOLK.",
-      "section": 48,
-      "paragraph": "p657"
-    },
-    {
-      "label": "XXI. THE REVERSION OF THE BEAST FOLK.",
-      "section": 50,
-      "paragraph": "p694"
-    },
-    {
-      "label": "XXII. THE MAN ALONE.",
-      "section": 56,
-      "paragraph": "p751"
-    }
-  ],
-  "103": [
-    {
-      "label": "CHAPTER I. IN WHICH PHILEAS FOGG AND PASSEPARTOUT ACCEPT EACH OTHER, THE ONE AS MASTER, THE OTHER AS MAN",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "CHAPTER II. IN WHICH PASSEPARTOUT IS CONVINCED THAT HE HAS AT LAST FOUND HIS IDEAL",
-      "section": 2,
-      "paragraph": "p33"
-    },
-    {
-      "label": "CHAPTER III. IN WHICH A CONVERSATION TAKES PLACE WHICH SEEMS LIKELY TO COST PHILEAS FOGG DEAR",
-      "section": 4,
-      "paragraph": "p45"
-    },
-    {
-      "label": "CHAPTER IV. IN WHICH PHILEAS FOGG ASTOUNDS PASSEPARTOUT, HIS SERVANT",
-      "section": 6,
-      "paragraph": "p112"
-    },
-    {
-      "label": "CHAPTER V. IN WHICH A NEW SPECIES OF FUNDS, UNKNOWN TO THE MONEYED MEN, APPEARS ON ’CHANGE",
-      "section": 8,
-      "paragraph": "p156"
-    },
-    {
-      "label": "CHAPTER VI. IN WHICH FIX, THE DETECTIVE, BETRAYS A VERY NATURAL IMPATIENCE",
-      "section": 9,
-      "paragraph": "p170"
-    },
-    {
-      "label": "CHAPTER VII. WHICH ONCE MORE DEMONSTRATES THE USELESSNESS OF PASSPORTS AS AIDS TO DETECTIVES",
-      "section": 11,
-      "paragraph": "p208"
-    },
-    {
-      "label": "CHAPTER VIII. IN WHICH PASSEPARTOUT TALKS RATHER MORE, PERHAPS, THAN IS PRUDENT",
-      "section": 12,
-      "paragraph": "p248"
-    },
-    {
-      "label": "CHAPTER IX. IN WHICH THE RED SEA AND THE INDIAN OCEAN PROVE PROPITIOUS TO THE DESIGNS OF PHILEAS FOGG",
-      "section": 13,
-      "paragraph": "p308"
-    },
-    {
-      "label": "CHAPTER X. IN WHICH PASSEPARTOUT IS ONLY TOO GLAD TO GET OFF WITH THE LOSS OF HIS SHOES",
-      "section": 15,
-      "paragraph": "p339"
-    },
-    {
-      "label": "CHAPTER XI. IN WHICH PHILEAS FOGG SECURES A CURIOUS MEANS OF CONVEYANCE AT A FABULOUS PRICE",
-      "section": 17,
-      "paragraph": "p364"
-    },
-    {
-      "label": "CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN FORESTS, AND WHAT ENSUED",
-      "section": 21,
-      "paragraph": "p414"
-    },
-    {
-      "label": "CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE BRAVE",
-      "section": 23,
-      "paragraph": "p462"
-    },
-    {
-      "label": "CHAPTER XIV. IN WHICH PHILEAS FOGG DESCENDS THE WHOLE LENGTH OF THE BEAUTIFUL VALLEY OF THE GANGES WITHOUT EVER THINKING OF SEEING IT",
-      "section": 26,
-      "paragraph": "p511"
-    },
-    {
-      "label": "CHAPTER XV. IN WHICH THE BAG OF BANKNOTES DISGORGES SOME THOUSANDS OF POUNDS MORE",
-      "section": 29,
-      "paragraph": "p539"
-    },
-    {
-      "label": "CHAPTER XVI. IN WHICH FIX DOES NOT SEEM TO UNDERSTAND IN THE LEAST WHAT IS SAID TO HIM",
-      "section": 31,
-      "paragraph": "p616"
-    },
-    {
-      "label": "CHAPTER XVII. SHOWING WHAT HAPPENED ON THE VOYAGE FROM SINGAPORE TO HONG KONG",
-      "section": 33,
-      "paragraph": "p642"
-    },
-    {
-      "label": "CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BUSINESS",
-      "section": 36,
-      "paragraph": "p678"
-    },
-    {
-      "label": "CHAPTER XIX. IN WHICH PASSEPARTOUT TAKES A TOO GREAT INTEREST IN HIS MASTER, AND WHAT COMES OF IT",
-      "section": 37,
-      "paragraph": "p710"
-    },
-    {
-      "label": "CHAPTER XX. IN WHICH FIX COMES FACE TO FACE WITH PHILEAS FOGG",
-      "section": 40,
-      "paragraph": "p782"
-    },
-    {
-      "label": "CHAPTER XXI. IN WHICH THE MASTER OF THE “TANKADERE” RUNS GREAT RISK OF LOSING A REWARD OF TWO HUNDRED POUNDS",
-      "section": 43,
-      "paragraph": "p855"
-    },
-    {
-      "label": "CHAPTER XXII. IN WHICH PASSEPARTOUT FINDS OUT THAT, EVEN AT THE ANTIPODES, IT IS CONVENIENT TO HAVE SOME MONEY IN ONE’S POCKET",
-      "section": 46,
-      "paragraph": "p911"
-    },
-    {
-      "label": "CHAPTER XXIII. IN WHICH PASSEPARTOUT’S NOSE BECOMES OUTRAGEOUSLY LONG",
-      "section": 49,
-      "paragraph": "p943"
-    },
-    {
-      "label": "CHAPTER XXIV. DURING WHICH MR. FOGG AND PARTY CROSS THE PACIFIC OCEAN",
-      "section": 52,
-      "paragraph": "p997"
-    },
-    {
-      "label": "CHAPTER XXV. IN WHICH A SLIGHT GLIMPSE IS HAD OF SAN FRANCISCO",
-      "section": 54,
-      "paragraph": "p1034"
-    },
-    {
-      "label": "CHAPTER XXVI. IN WHICH PHILEAS FOGG AND PARTY TRAVEL BY THE PACIFIC RAILROAD",
-      "section": 57,
-      "paragraph": "p1085"
-    },
-    {
-      "label": "CHAPTER XXVII. IN WHICH PASSEPARTOUT UNDERGOES, AT A SPEED OF TWENTY MILES AN HOUR, A COURSE OF MORMON HISTORY",
-      "section": 59,
-      "paragraph": "p1111"
-    },
-    {
-      "label": "CHAPTER XXVIII. IN WHICH PASSEPARTOUT DOES NOT SUCCEED IN MAKING ANYBODY LISTEN TO REASON",
-      "section": 62,
-      "paragraph": "p1137"
-    },
-    {
-      "label": "CHAPTER XXIX. IN WHICH CERTAIN INCIDENTS ARE NARRATED WHICH ARE ONLY TO BE MET WITH ON AMERICAN RAILROADS",
-      "section": 65,
-      "paragraph": "p1213"
-    },
-    {
-      "label": "CHAPTER XXX. IN WHICH PHILEAS FOGG SIMPLY DOES HIS DUTY",
-      "section": 68,
-      "paragraph": "p1282"
-    },
-    {
-      "label": "CHAPTER XXXI. IN WHICH FIX, THE DETECTIVE, CONSIDERABLY FURTHERS THE INTERESTS OF PHILEAS FOGG",
-      "section": 71,
-      "paragraph": "p1350"
-    },
-    {
-      "label": "CHAPTER XXXII. IN WHICH PHILEAS FOGG ENGAGES IN A DIRECT STRUGGLE WITH BAD FORTUNE",
-      "section": 73,
-      "paragraph": "p1388"
-    },
-    {
-      "label": "CHAPTER XXXIII. IN WHICH PHILEAS FOGG SHOWS HIMSELF EQUAL TO THE OCCASION",
-      "section": 75,
-      "paragraph": "p1439"
-    },
-    {
-      "label": "CHAPTER XXXIV. IN WHICH PHILEAS FOGG AT LAST REACHES LONDON",
-      "section": 78,
-      "paragraph": "p1506"
-    },
-    {
-      "label": "CHAPTER XXXV. IN WHICH PHILEAS FOGG DOES NOT HAVE TO REPEAT HIS ORDERS TO PASSEPARTOUT TWICE",
-      "section": 80,
-      "paragraph": "p1530"
-    },
-    {
-      "label": "CHAPTER XXXVI. IN WHICH PHILEAS FOGG’S NAME IS ONCE MORE AT A PREMIUM ON ’CHANGE",
-      "section": 82,
-      "paragraph": "p1583"
-    },
-    {
-      "label": "CHAPTER XXXVII. IN WHICH IT IS SHOWN THAT PHILEAS FOGG GAINED NOTHING BY HIS TOUR AROUND THE WORLD, UNLESS IT WERE HAPPINESS",
-      "section": 83,
-      "paragraph": "p1614"
-    }
-  ],
-  "164": [
-    {
-      "label": "CHAPTER I A SHIFTING REEF",
-      "section": 0,
-      "paragraph": "p9"
-    },
-    {
-      "label": "CHAPTER II PRO AND CON",
-      "section": 3,
-      "paragraph": "p31"
-    },
-    {
-      "label": "CHAPTER III I FORM MY RESOLUTION",
-      "section": 5,
-      "paragraph": "p55"
-    },
-    {
-      "label": "CHAPTER IV NED LAND",
-      "section": 7,
-      "paragraph": "p100"
-    },
-    {
-      "label": "CHAPTER V AT A VENTURE",
-      "section": 9,
-      "paragraph": "p140"
-    },
-    {
-      "label": "CHAPTER VI AT FULL STEAM",
-      "section": 11,
-      "paragraph": "p175"
-    },
-    {
-      "label": "CHAPTER VII AN UNKNOWN SPECIES OF WHALE",
-      "section": 15,
-      "paragraph": "p253"
-    },
-    {
-      "label": "CHAPTER VIII MOBILIS IN MOBILI",
-      "section": 17,
-      "paragraph": "p322"
-    },
-    {
-      "label": "CHAPTER IX NED LAND’S TEMPERS",
-      "section": 20,
-      "paragraph": "p377"
-    },
-    {
-      "label": "CHAPTER X THE MAN OF THE SEAS",
-      "section": 21,
-      "paragraph": "p405"
-    },
-    {
-      "label": "CHAPTER XI ALL BY ELECTRICITY",
-      "section": 27,
-      "paragraph": "p517"
-    },
-    {
-      "label": "CHAPTER XII SOME FIGURES",
-      "section": 30,
-      "paragraph": "p555"
-    },
-    {
-      "label": "CHAPTER XIII THE BLACK RIVER",
-      "section": 32,
-      "paragraph": "p601"
-    },
-    {
-      "label": "CHAPTER XIV A NOTE OF INVITATION",
-      "section": 35,
-      "paragraph": "p642"
-    },
-    {
-      "label": "CHAPTER XV A WALK ON THE BOTTOM OF THE SEA",
-      "section": 38,
-      "paragraph": "p708"
-    },
-    {
-      "label": "CHAPTER XVI A SUBMARINE FOREST",
-      "section": 40,
-      "paragraph": "p741"
-    },
-    {
-      "label": "CHAPTER XVII FOUR THOUSAND LEAGUES UNDER THE PACIFIC",
-      "section": 43,
-      "paragraph": "p767"
-    },
-    {
-      "label": "CHAPTER XVIII VANIKORO",
-      "section": 46,
-      "paragraph": "p799"
-    },
-    {
-      "label": "CHAPTER XIX TORRES STRAITS",
-      "section": 49,
-      "paragraph": "p852"
-    },
-    {
-      "label": "CHAPTER XX A FEW DAYS ON LAND",
-      "section": 52,
-      "paragraph": "p906"
-    },
-    {
-      "label": "CHAPTER XXI CAPTAIN NEMO’S THUNDERBOLT",
-      "section": 55,
-      "paragraph": "p986"
-    },
-    {
-      "label": "CHAPTER XXII “ÆGRI SOMNIA”",
-      "section": 59,
-      "paragraph": "p1093"
-    },
-    {
-      "label": "CHAPTER XXIII THE CORAL KINGDOM",
-      "section": 62,
-      "paragraph": "p1138"
-    },
-    {
-      "label": "PART TWO",
-      "section": 65,
-      "paragraph": "p1202"
-    },
-    {
-      "label": "CHAPTER I THE INDIAN OCEAN",
-      "section": 65,
-      "paragraph": "p1203"
-    },
-    {
-      "label": "CHAPTER II A NOVEL PROPOSAL OF CAPTAIN NEMO’S",
-      "section": 68,
-      "paragraph": "p1235"
-    },
-    {
-      "label": "CHAPTER III A PEARL OF TEN MILLIONS",
-      "section": 71,
-      "paragraph": "p1296"
-    },
-    {
-      "label": "CHAPTER IV THE RED SEA",
-      "section": 75,
-      "paragraph": "p1362"
-    },
-    {
-      "label": "CHAPTER V THE ARABIAN TUNNEL",
-      "section": 79,
-      "paragraph": "p1442"
-    },
-    {
-      "label": "CHAPTER VI THE GRECIAN ARCHIPELAGO",
-      "section": 82,
-      "paragraph": "p1511"
-    },
-    {
-      "label": "CHAPTER VII THE MEDITERRANEAN IN FORTY-EIGHT HOURS",
-      "section": 86,
-      "paragraph": "p1619"
-    },
-    {
-      "label": "CHAPTER VIII VIGO BAY",
-      "section": 88,
-      "paragraph": "p1646"
-    },
-    {
-      "label": "CHAPTER IX A VANISHED CONTINENT",
-      "section": 92,
-      "paragraph": "p1712"
-    },
-    {
-      "label": "CHAPTER X THE SUBMARINE COAL-MINES",
-      "section": 96,
-      "paragraph": "p1766"
-    },
-    {
-      "label": "CHAPTER XI THE SARGASSO SEA",
-      "section": 99,
-      "paragraph": "p1814"
-    },
-    {
-      "label": "CHAPTER XII CACHALOTS AND WHALES",
-      "section": 101,
-      "paragraph": "p1830"
-    },
-    {
-      "label": "CHAPTER XIII THE ICEBERG",
-      "section": 104,
-      "paragraph": "p1902"
-    },
-    {
-      "label": "CHAPTER XIV THE SOUTH POLE",
-      "section": 108,
-      "paragraph": "p1944"
-    },
-    {
-      "label": "CHAPTER XV ACCIDENT OR INCIDENT?",
-      "section": 112,
-      "paragraph": "p1996"
-    },
-    {
-      "label": "CHAPTER XVI WANT OF AIR",
-      "section": 114,
-      "paragraph": "p2060"
-    },
-    {
-      "label": "CHAPTER XVII FROM CAPE HORN TO THE AMAZON",
-      "section": 119,
-      "paragraph": "p2109"
-    },
-    {
-      "label": "CHAPTER XVIII THE POULPS",
-      "section": 121,
-      "paragraph": "p2130"
-    },
-    {
-      "label": "CHAPTER XIX THE GULF STREAM",
-      "section": 124,
-      "paragraph": "p2196"
-    },
-    {
-      "label": "CHAPTER XX FROM LATITUDE 47° 24′ TO LONGITUDE 17° 28′",
-      "section": 128,
-      "paragraph": "p2237"
-    },
-    {
-      "label": "CHAPTER XXI A HECATOMB",
-      "section": 130,
-      "paragraph": "p2255"
-    },
-    {
-      "label": "CHAPTER XXII THE LAST WORDS OF CAPTAIN NEMO",
-      "section": 134,
-      "paragraph": "p2310"
-    },
-    {
-      "label": "CHAPTER XXIII CONCLUSION",
-      "section": 137,
-      "paragraph": "p2352"
-    }
-  ],
-  "18857": [
-    {
-      "label": "CHAPTER 1",
-      "section": 0,
-      "paragraph": "p50"
-    },
-    {
-      "label": "MY UNCLE MAKES A GREAT DISCOVERY",
-      "section": 0,
-      "paragraph": "p51"
-    },
-    {
-      "label": "CHAPTER 2",
-      "section": 3,
-      "paragraph": "p98"
-    },
-    {
-      "label": "THE MYSTERIOUS PARCHMENT",
-      "section": 3,
-      "paragraph": "p99"
-    },
-    {
-      "label": "CHAPTER 3",
-      "section": 4,
-      "paragraph": "p144"
-    },
-    {
-      "label": "AN ASTOUNDING DISCOVERY",
-      "section": 4,
-      "paragraph": "p145"
-    },
-    {
-      "label": "CHAPTER 4",
-      "section": 8,
-      "paragraph": "p231"
-    },
-    {
-      "label": "WE START ON THE JOURNEY",
-      "section": 8,
-      "paragraph": "p232"
-    },
-    {
-      "label": "CHAPTER 5",
-      "section": 9,
-      "paragraph": "p288"
-    },
-    {
-      "label": "FIRST LESSONS IN CLIMBING",
-      "section": 9,
-      "paragraph": "p289"
-    },
-    {
-      "label": "CHAPTER 6",
-      "section": 11,
-      "paragraph": "p316"
-    },
-    {
-      "label": "OUR VOYAGE TO ICELAND",
-      "section": 11,
-      "paragraph": "p317"
-    },
-    {
-      "label": "CHAPTER 7",
-      "section": 14,
-      "paragraph": "p355"
-    },
-    {
-      "label": "CONVERSATION AND DISCOVERY",
-      "section": 14,
-      "paragraph": "p356"
-    },
-    {
-      "label": "CHAPTER 8",
-      "section": 16,
-      "paragraph": "p418"
-    },
-    {
-      "label": "THE EIDER-DOWN HUNTER—OFF AT LAST",
-      "section": 16,
-      "paragraph": "p419"
-    },
-    {
-      "label": "CHAPTER 9",
-      "section": 19,
-      "paragraph": "p466"
-    },
-    {
-      "label": "OUR START—WE MEET WITH ADVENTURES BY THE WAY",
-      "section": 19,
-      "paragraph": "p467"
-    },
-    {
-      "label": "CHAPTER 10",
-      "section": 21,
-      "paragraph": "p516"
-    },
-    {
-      "label": "TRAVELING IN ICELAND",
-      "section": 21,
-      "paragraph": "p517"
-    },
-    {
-      "label": "CHAPTER 11",
-      "section": 24,
-      "paragraph": "p553"
-    },
-    {
-      "label": "WE REACH MOUNT SNEFFELS—THE \"REYKIR\"",
-      "section": 24,
-      "paragraph": "p554"
-    },
-    {
-      "label": "CHAPTER 12",
-      "section": 27,
-      "paragraph": "p605"
-    },
-    {
-      "label": "THE ASCENT OF MOUNT SNEFFELS",
-      "section": 27,
-      "paragraph": "p606"
-    },
-    {
-      "label": "CHAPTER 13",
-      "section": 30,
-      "paragraph": "p671"
-    },
-    {
-      "label": "THE SHADOW OF SCARTARIS",
-      "section": 30,
-      "paragraph": "p672"
-    },
-    {
-      "label": "CHAPTER 14",
-      "section": 34,
-      "paragraph": "p732"
-    },
-    {
-      "label": "THE REAL JOURNEY COMMENCES",
-      "section": 34,
-      "paragraph": "p733"
-    },
-    {
-      "label": "CHAPTER 15",
-      "section": 37,
-      "paragraph": "p789"
-    },
-    {
-      "label": "WE CONTINUE OUR DESCENT",
-      "section": 37,
-      "paragraph": "p790"
-    },
-    {
-      "label": "CHAPTER 16",
-      "section": 39,
-      "paragraph": "p853"
-    },
-    {
-      "label": "THE EASTERN TUNNEL",
-      "section": 39,
-      "paragraph": "p854"
-    },
-    {
-      "label": "CHAPTER 17",
-      "section": 42,
-      "paragraph": "p912"
-    },
-    {
-      "label": "DEEPER AND DEEPER—THE COAL MINE",
-      "section": 42,
-      "paragraph": "p913"
-    },
-    {
-      "label": "CHAPTER 18",
-      "section": 45,
-      "paragraph": "p959"
-    },
-    {
-      "label": "THE WRONG ROAD!",
-      "section": 45,
-      "paragraph": "p960"
-    },
-    {
-      "label": "CHAPTER 19",
-      "section": 47,
-      "paragraph": "p1013"
-    },
-    {
-      "label": "THE WESTERN GALLERY—A NEW ROUTE",
-      "section": 47,
-      "paragraph": "p1014"
-    },
-    {
-      "label": "CHAPTER 20",
-      "section": 49,
-      "paragraph": "p1041"
-    },
-    {
-      "label": "WATER, WHERE IS IT? A BITTER DISAPPOINTMENT",
-      "section": 49,
-      "paragraph": "p1042"
-    },
-    {
-      "label": "CHAPTER 21",
-      "section": 51,
-      "paragraph": "p1106"
-    },
-    {
-      "label": "UNDER THE OCEAN",
-      "section": 51,
-      "paragraph": "p1107"
-    },
-    {
-      "label": "CHAPTER 22",
-      "section": 53,
-      "paragraph": "p1142"
-    },
-    {
-      "label": "SUNDAY BELOW GROUND",
-      "section": 53,
-      "paragraph": "p1143"
-    },
-    {
-      "label": "CHAPTER 23",
-      "section": 55,
-      "paragraph": "p1213"
-    },
-    {
-      "label": "ALONE",
-      "section": 55,
-      "paragraph": "p1214"
-    },
-    {
-      "label": "CHAPTER 24",
-      "section": 57,
-      "paragraph": "p1240"
-    },
-    {
-      "label": "LOST!",
-      "section": 57,
-      "paragraph": "p1241"
-    },
-    {
-      "label": "CHAPTER 25",
-      "section": 59,
-      "paragraph": "p1275"
-    },
-    {
-      "label": "THE WHISPERING GALLERY",
-      "section": 59,
-      "paragraph": "p1276"
-    },
-    {
-      "label": "CHAPTER 26",
-      "section": 62,
-      "paragraph": "p1368"
-    },
-    {
-      "label": "A RAPID RECOVERY",
-      "section": 62,
-      "paragraph": "p1369"
-    },
-    {
-      "label": "CHAPTER 27",
-      "section": 64,
-      "paragraph": "p1422"
-    },
-    {
-      "label": "THE CENTRAL SEA",
-      "section": 64,
-      "paragraph": "p1423"
-    },
-    {
-      "label": "CHAPTER 28",
-      "section": 68,
-      "paragraph": "p1481"
-    },
-    {
-      "label": "LAUNCHING THE RAFT",
-      "section": 68,
-      "paragraph": "p1482"
-    },
-    {
-      "label": "CHAPTER 29",
-      "section": 70,
-      "paragraph": "p1564"
-    },
-    {
-      "label": "ON THE WATERS—A RAFT VOYAGE",
-      "section": 70,
-      "paragraph": "p1565"
-    },
-    {
-      "label": "CHAPTER 30",
-      "section": 74,
-      "paragraph": "p1638"
-    },
-    {
-      "label": "TERRIFIC SAURIAN COMBAT",
-      "section": 74,
-      "paragraph": "p1639"
-    },
-    {
-      "label": "CHAPTER 31",
-      "section": 79,
-      "paragraph": "p1719"
-    },
-    {
-      "label": "THE SEA MONSTER",
-      "section": 79,
-      "paragraph": "p1720"
-    },
-    {
-      "label": "CHAPTER 32",
-      "section": 81,
-      "paragraph": "p1775"
-    },
-    {
-      "label": "THE BATTLE OF THE ELEMENTS",
-      "section": 81,
-      "paragraph": "p1776"
-    },
-    {
-      "label": "CHAPTER 33",
-      "section": 84,
-      "paragraph": "p1843"
-    },
-    {
-      "label": "OUR ROUTE REVERSED",
-      "section": 84,
-      "paragraph": "p1844"
-    },
-    {
-      "label": "CHAPTER 34",
-      "section": 88,
-      "paragraph": "p1927"
-    },
-    {
-      "label": "A VOYAGE OF DISCOVERY",
-      "section": 88,
-      "paragraph": "p1928"
-    },
-    {
-      "label": "CHAPTER 35",
-      "section": 90,
-      "paragraph": "p1974"
-    },
-    {
-      "label": "DISCOVERY UPON DISCOVERY",
-      "section": 90,
-      "paragraph": "p1975"
-    },
-    {
-      "label": "CHAPTER 36",
-      "section": 93,
-      "paragraph": "p2013"
-    },
-    {
-      "label": "WHAT IS IT?",
-      "section": 93,
-      "paragraph": "p2014"
-    },
-    {
-      "label": "CHAPTER 37",
-      "section": 95,
-      "paragraph": "p2051"
-    },
-    {
-      "label": "THE MYSTERIOUS DAGGER",
-      "section": 95,
-      "paragraph": "p2052"
-    },
-    {
-      "label": "CHAPTER 38",
-      "section": 97,
-      "paragraph": "p2090"
-    },
-    {
-      "label": "NO OUTLET—BLASTING THE ROCK",
-      "section": 97,
-      "paragraph": "p2091"
-    },
-    {
-      "label": "CHAPTER 39",
-      "section": 100,
-      "paragraph": "p2147"
-    },
-    {
-      "label": "THE EXPLOSION AND ITS RESULTS",
-      "section": 100,
-      "paragraph": "p2148"
-    },
-    {
-      "label": "CHAPTER 40",
-      "section": 103,
-      "paragraph": "p2208"
-    },
-    {
-      "label": "THE APE GIGANS",
-      "section": 103,
-      "paragraph": "p2209"
-    },
-    {
-      "label": "CHAPTER 41",
-      "section": 106,
-      "paragraph": "p2274"
-    },
-    {
-      "label": "HUNGER",
-      "section": 106,
-      "paragraph": "p2275"
-    },
-    {
-      "label": "CHAPTER 42",
-      "section": 109,
-      "paragraph": "p2348"
-    },
-    {
-      "label": "THE VOLCANIC SHAFT",
-      "section": 109,
-      "paragraph": "p2349"
-    },
-    {
-      "label": "CHAPTER 43",
-      "section": 113,
-      "paragraph": "p2445"
-    },
-    {
-      "label": "DAYLIGHT AT LAST",
-      "section": 113,
-      "paragraph": "p2446"
-    },
-    {
-      "label": "CHAPTER 44",
-      "section": 116,
-      "paragraph": "p2525"
-    },
-    {
-      "label": "THE JOURNEY ENDED",
-      "section": 116,
-      "paragraph": "p2526"
-    }
-  ],
-  "1268": [
-    {
-      "label": "Chapter 1",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 3,
-      "paragraph": "p43"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 7,
-      "paragraph": "p94"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 10,
-      "paragraph": "p129"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 14,
-      "paragraph": "p187"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 18,
-      "paragraph": "p254"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 22,
-      "paragraph": "p301"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 26,
-      "paragraph": "p382"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 30,
-      "paragraph": "p474"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 34,
-      "paragraph": "p595"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 38,
-      "paragraph": "p654"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 43,
-      "paragraph": "p741"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 47,
-      "paragraph": "p815"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 52,
-      "paragraph": "p886"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 56,
-      "paragraph": "p960"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 60,
-      "paragraph": "p1009"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 64,
-      "paragraph": "p1070"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 68,
-      "paragraph": "p1143"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 72,
-      "paragraph": "p1226"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 76,
-      "paragraph": "p1267"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 79,
-      "paragraph": "p1332"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 83,
-      "paragraph": "p1386"
-    },
-    {
-      "label": "PART 2",
-      "section": 89,
-      "paragraph": "p1469"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 89,
-      "paragraph": "p1471"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 93,
-      "paragraph": "p1571"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 97,
-      "paragraph": "p1657"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 101,
-      "paragraph": "p1726"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 105,
-      "paragraph": "p1804"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 110,
-      "paragraph": "p1920"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 114,
-      "paragraph": "p2020"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 119,
-      "paragraph": "p2080"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 123,
-      "paragraph": "p2125"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 126,
-      "paragraph": "p2199"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 130,
-      "paragraph": "p2280"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 135,
-      "paragraph": "p2366"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 141,
-      "paragraph": "p2483"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 145,
-      "paragraph": "p2576"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 150,
-      "paragraph": "p2676"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 154,
-      "paragraph": "p2766"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 159,
-      "paragraph": "p2885"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 163,
-      "paragraph": "p2982"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 168,
-      "paragraph": "p3061"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 172,
-      "paragraph": "p3147"
-    },
-    {
-      "label": "PART 3",
-      "section": 177,
-      "paragraph": "p3239"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 177,
-      "paragraph": "p3241"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 182,
-      "paragraph": "p3335"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 186,
-      "paragraph": "p3418"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 191,
-      "paragraph": "p3513"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 196,
-      "paragraph": "p3609"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 200,
-      "paragraph": "p3679"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 204,
-      "paragraph": "p3768"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 208,
-      "paragraph": "p3870"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 210,
-      "paragraph": "p3896"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 214,
-      "paragraph": "p3992"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 217,
-      "paragraph": "p4053"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 221,
-      "paragraph": "p4110"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 225,
-      "paragraph": "p4206"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 230,
-      "paragraph": "p4302"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 234,
-      "paragraph": "p4357"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 240,
-      "paragraph": "p4495"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 244,
-      "paragraph": "p4576"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 248,
-      "paragraph": "p4665"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 254,
-      "paragraph": "p4772"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 260,
-      "paragraph": "p4854"
-    }
-  ],
-  "421": [
-    {
-      "label": "CHAPTER I",
-      "section": 2,
-      "paragraph": "p23"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 5,
-      "paragraph": "p47"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 7,
-      "paragraph": "p91"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 11,
-      "paragraph": "p154"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 15,
-      "paragraph": "p206"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 18,
-      "paragraph": "p252"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 20,
-      "paragraph": "p293"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 24,
-      "paragraph": "p338"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 27,
-      "paragraph": "p368"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 31,
-      "paragraph": "p459"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 35,
-      "paragraph": "p508"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 37,
-      "paragraph": "p551"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 41,
-      "paragraph": "p610"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 44,
-      "paragraph": "p659"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 49,
-      "paragraph": "p704"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 53,
-      "paragraph": "p757"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 56,
-      "paragraph": "p802"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 59,
-      "paragraph": "p853"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 64,
-      "paragraph": "p917"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 67,
-      "paragraph": "p966"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 71,
-      "paragraph": "p1018"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 75,
-      "paragraph": "p1068"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 79,
-      "paragraph": "p1117"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 83,
-      "paragraph": "p1179"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 88,
-      "paragraph": "p1254"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 92,
-      "paragraph": "p1308"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 97,
-      "paragraph": "p1403"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 101,
-      "paragraph": "p1454"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 104,
-      "paragraph": "p1494"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 108,
-      "paragraph": "p1564"
-    }
-  ],
-  "848": [
-    {
-      "label": "PROLOGUE—JOHN AMEND-ALL",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "BOOK I--THE TWO LADS",
-      "section": 7,
-      "paragraph": "p132"
-    },
-    {
-      "label": "CHAPTER I--AT THE SIGN OF THE SUN IN KETTLEY",
-      "section": 7,
-      "paragraph": "p133"
-    },
-    {
-      "label": "CHAPTER II--IN THE FEN",
-      "section": 11,
-      "paragraph": "p209"
-    },
-    {
-      "label": "CHAPTER III--THE FEN FERRY",
-      "section": 14,
-      "paragraph": "p266"
-    },
-    {
-      "label": "CHAPTER IV--A GREENWOOD COMPANY",
-      "section": 17,
-      "paragraph": "p338"
-    },
-    {
-      "label": "CHAPTER V--\"BLOODY AS THE HUNTER\"",
-      "section": 20,
-      "paragraph": "p395"
-    },
-    {
-      "label": "CHAPTER VI--TO THE DAY'S END",
-      "section": 24,
-      "paragraph": "p465"
-    },
-    {
-      "label": "CHAPTER VII--THE HOODED FACE",
-      "section": 27,
-      "paragraph": "p519"
-    },
-    {
-      "label": "BOOK II--THE MOAT HOUSE",
-      "section": 31,
-      "paragraph": "p601"
-    },
-    {
-      "label": "CHAPTER I--DICK ASKS QUESTIONS",
-      "section": 31,
-      "paragraph": "p602"
-    },
-    {
-      "label": "CHAPTER II--THE TWO OATHS",
-      "section": 35,
-      "paragraph": "p678"
-    },
-    {
-      "label": "CHAPTER III--THE ROOM OVER THE CHAPEL",
-      "section": 38,
-      "paragraph": "p748"
-    },
-    {
-      "label": "CHAPTER IV--THE PASSAGE",
-      "section": 41,
-      "paragraph": "p821"
-    },
-    {
-      "label": "CHAPTER V--HOW DICK CHANGED SIDES",
-      "section": 43,
-      "paragraph": "p857"
-    },
-    {
-      "label": "BOOK III--MY LORD FOXHAM",
-      "section": 47,
-      "paragraph": "p925"
-    },
-    {
-      "label": "CHAPTER I--THE HOUSE BY THE SHORE",
-      "section": 47,
-      "paragraph": "p926"
-    },
-    {
-      "label": "CHAPTER II--A SKIRMISH IN THE DARK",
-      "section": 51,
-      "paragraph": "p988"
-    },
-    {
-      "label": "CHAPTER III--ST. BRIDE'S CROSS",
-      "section": 54,
-      "paragraph": "p1036"
-    },
-    {
-      "label": "CHAPTER IV--THE GOOD HOPE",
-      "section": 55,
-      "paragraph": "p1062"
-    },
-    {
-      "label": "CHAPTER V--THE GOOD HOPE (continued)",
-      "section": 59,
-      "paragraph": "p1112"
-    },
-    {
-      "label": "CHAPTER VI--THE GOOD HOPE (concluded)",
-      "section": 61,
-      "paragraph": "p1146"
-    },
-    {
-      "label": "BOOK IV--THE DISGUISE",
-      "section": 64,
-      "paragraph": "p1189"
-    },
-    {
-      "label": "CHAPTER I--THE DEN",
-      "section": 64,
-      "paragraph": "p1190"
-    },
-    {
-      "label": "CHAPTER II--\"IN MINE ENEMIES' HOUSE\"",
-      "section": 67,
-      "paragraph": "p1244"
-    },
-    {
-      "label": "CHAPTER III--THE DEAD SPY",
-      "section": 71,
-      "paragraph": "p1312"
-    },
-    {
-      "label": "CHAPTER IV--IN THE ABBEY CHURCH",
-      "section": 75,
-      "paragraph": "p1376"
-    },
-    {
-      "label": "CHAPTER V--EARL RISINGHAM",
-      "section": 79,
-      "paragraph": "p1443"
-    },
-    {
-      "label": "CHAPTER VI--ARBLASTER AGAIN",
-      "section": 80,
-      "paragraph": "p1477"
-    },
-    {
-      "label": "BOOK V--CROOKBACK",
-      "section": 85,
-      "paragraph": "p1550"
-    },
-    {
-      "label": "CHAPTER I--THE SHRILL TRUMPET",
-      "section": 85,
-      "paragraph": "p1551"
-    },
-    {
-      "label": "CHAPTER II--THE BATTLE OF SHOREBY",
-      "section": 88,
-      "paragraph": "p1609"
-    },
-    {
-      "label": "CHAPTER III--THE BATTLE OF SHOREBY (Concluded)",
-      "section": 91,
-      "paragraph": "p1652"
-    },
-    {
-      "label": "CHAPTER IV--THE SACK OF SHOREBY",
-      "section": 93,
-      "paragraph": "p1680"
-    },
-    {
-      "label": "CHAPTER V--NIGHT IN THE WOODS: ALICIA RISINGHAM",
-      "section": 97,
-      "paragraph": "p1772"
-    },
-    {
-      "label": "CHAPTER VI--NIGHT IN THE WOODS (concluded): DICK AND JOAN",
-      "section": 101,
-      "paragraph": "p1838"
-    },
-    {
-      "label": "CHAPTER VII--DICK'S REVENGE",
-      "section": 105,
-      "paragraph": "p1911"
-    },
-    {
-      "label": "CHAPTER VIII--CONCLUSION",
-      "section": 107,
-      "paragraph": "p1948"
-    }
-  ],
-  "535": [
-    {
-      "label": "THE DONKEY, THE PACK, AND THE PACK-SADDLE",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "THE GREEN DONKEY-DRIVER",
-      "section": 2,
-      "paragraph": "p25"
-    },
-    {
-      "label": "I HAVE A GOAD",
-      "section": 6,
-      "paragraph": "p48"
-    },
-    {
-      "label": "UPPER GÉVAUDAN",
-      "section": 9,
-      "paragraph": "p78"
-    },
-    {
-      "label": "A CAMP IN THE DARK",
-      "section": 9,
-      "paragraph": "p81"
-    },
-    {
-      "label": "CHEYLARD AND LUC",
-      "section": 13,
-      "paragraph": "p127"
-    },
-    {
-      "label": "OUR LADY OF THE SNOWS",
-      "section": 15,
-      "paragraph": "p140"
-    },
-    {
-      "label": "FATHER APOLLINARIS",
-      "section": 15,
-      "paragraph": "p143"
-    },
-    {
-      "label": "THE MONKS",
-      "section": 17,
-      "paragraph": "p161"
-    },
-    {
-      "label": "THE BOARDERS",
-      "section": 20,
-      "paragraph": "p178"
-    },
-    {
-      "label": "UPPER GÉVAUDAN (continued)",
-      "section": 22,
-      "paragraph": "p210"
-    },
-    {
-      "label": "ACROSS THE GOULET",
-      "section": 22,
-      "paragraph": "p213"
-    },
-    {
-      "label": "A NIGHT AMONG THE PINES",
-      "section": 24,
-      "paragraph": "p220"
-    },
-    {
-      "label": "THE COUNTRY OF THE CAMISARDS",
-      "section": 26,
-      "paragraph": "p230"
-    },
-    {
-      "label": "ACROSS THE LOZÈRE",
-      "section": 26,
-      "paragraph": "p233"
-    },
-    {
-      "label": "PONT DE MONTVERT",
-      "section": 28,
-      "paragraph": "p243"
-    },
-    {
-      "label": "IN THE VALLEY OF THE TARN",
-      "section": 30,
-      "paragraph": "p265"
-    },
-    {
-      "label": "FLORAC",
-      "section": 34,
-      "paragraph": "p301"
-    },
-    {
-      "label": "IN THE VALLEY OF THE MIMENTE",
-      "section": 35,
-      "paragraph": "p306"
-    },
-    {
-      "label": "THE HEART OF THE COUNTRY",
-      "section": 37,
-      "paragraph": "p317"
-    },
-    {
-      "label": "THE LAST DAY",
-      "section": 40,
-      "paragraph": "p344"
-    },
-    {
-      "label": "FAREWELL, MODESTINE!",
-      "section": 42,
-      "paragraph": "p361"
-    }
-  ],
-  "86": [
-    {
-      "label": "CHAPTER I. CAMELOT",
-      "section": 3,
-      "paragraph": "p42"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 4,
-      "paragraph": "p48"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 7,
-      "paragraph": "p89"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 9,
-      "paragraph": "p107"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 10,
-      "paragraph": "p115"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 13,
-      "paragraph": "p168"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 16,
-      "paragraph": "p208"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 19,
-      "paragraph": "p227"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 21,
-      "paragraph": "p238"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 24,
-      "paragraph": "p250"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 26,
-      "paragraph": "p265"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 29,
-      "paragraph": "p316"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 32,
-      "paragraph": "p327"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 35,
-      "paragraph": "p356"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 37,
-      "paragraph": "p373"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 41,
-      "paragraph": "p438"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 44,
-      "paragraph": "p467"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 48,
-      "paragraph": "p535"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 52,
-      "paragraph": "p565"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 54,
-      "paragraph": "p584"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 57,
-      "paragraph": "p615"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 63,
-      "paragraph": "p700"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 68,
-      "paragraph": "p760"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 71,
-      "paragraph": "p817"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 76,
-      "paragraph": "p916"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 82,
-      "paragraph": "p1002"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 85,
-      "paragraph": "p1048"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 89,
-      "paragraph": "p1103"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 91,
-      "paragraph": "p1138"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 94,
-      "paragraph": "p1188"
-    },
-    {
-      "label": "CHAPTER XXXI",
-      "section": 99,
-      "paragraph": "p1267"
-    },
-    {
-      "label": "CHAPTER XXXII",
-      "section": 102,
-      "paragraph": "p1294"
-    },
-    {
-      "label": "CHAPTER XXXIII",
-      "section": 105,
-      "paragraph": "p1343"
-    },
-    {
-      "label": "CHAPTER XXXIV",
-      "section": 111,
-      "paragraph": "p1448"
-    },
-    {
-      "label": "CHAPTER XXXV",
-      "section": 116,
-      "paragraph": "p1525"
-    },
-    {
-      "label": "CHAPTER XXXVI",
-      "section": 119,
-      "paragraph": "p1548"
-    },
-    {
-      "label": "CHAPTER XXXVII",
-      "section": 121,
-      "paragraph": "p1569"
-    },
-    {
-      "label": "CHAPTER XXXVIII",
-      "section": 124,
-      "paragraph": "p1638"
-    },
-    {
-      "label": "CHAPTER XXXIX",
-      "section": 125,
-      "paragraph": "p1659"
-    },
-    {
-      "label": "CHAPTER XL",
-      "section": 130,
-      "paragraph": "p1720"
-    },
-    {
-      "label": "CHAPTER XLI",
-      "section": 133,
-      "paragraph": "p1754"
-    },
-    {
-      "label": "CHAPTER XLII",
-      "section": 135,
-      "paragraph": "p1774"
-    },
-    {
-      "label": "CHAPTER XLIII",
-      "section": 140,
-      "paragraph": "p1905"
-    },
-    {
-      "label": "CHAPTER XLIV",
-      "section": 146,
-      "paragraph": "p1986"
-    }
-  ],
-  "1837": [
-    {
-      "label": "CHAPTER I. The birth of the Prince and the Pauper.",
-      "section": 1,
-      "paragraph": "p200"
-    },
-    {
-      "label": "CHAPTER II. Tom’s early life.",
-      "section": 2,
-      "paragraph": "p202"
-    },
-    {
-      "label": "CHAPTER III. Tom’s meeting with the Prince.",
-      "section": 4,
-      "paragraph": "p218"
-    },
-    {
-      "label": "CHAPTER IV. The Prince’s troubles begin.",
-      "section": 7,
-      "paragraph": "p294"
-    },
-    {
-      "label": "CHAPTER V. Tom as a Patrician.",
-      "section": 8,
-      "paragraph": "p323"
-    },
-    {
-      "label": "CHAPTER VI. Tom receives instructions.",
-      "section": 12,
-      "paragraph": "p388"
-    },
-    {
-      "label": "CHAPTER VII. Tom’s first royal dinner.",
-      "section": 15,
-      "paragraph": "p446"
-    },
-    {
-      "label": "CHAPTER VIII. The Question of the Seal.",
-      "section": 17,
-      "paragraph": "p460"
-    },
-    {
-      "label": "CHAPTER IX. The river pageant.",
-      "section": 18,
-      "paragraph": "p487"
-    },
-    {
-      "label": "CHAPTER X. The Prince in the toils.",
-      "section": 19,
-      "paragraph": "p494"
-    },
-    {
-      "label": "CHAPTER XI. At Guildhall.",
-      "section": 22,
-      "paragraph": "p561"
-    },
-    {
-      "label": "CHAPTER XII. The Prince and his Deliverer.",
-      "section": 25,
-      "paragraph": "p588"
-    },
-    {
-      "label": "CHAPTER XIII. The disappearance of the Prince.",
-      "section": 30,
-      "paragraph": "p645"
-    },
-    {
-      "label": "CHAPTER XIV. ‘Le Roi est mort--vive le Roi.’",
-      "section": 32,
-      "paragraph": "p686"
-    },
-    {
-      "label": "CHAPTER XV. Tom as King.",
-      "section": 37,
-      "paragraph": "p765"
-    },
-    {
-      "label": "CHAPTER XVI. The State Dinner.",
-      "section": 42,
-      "paragraph": "p873"
-    },
-    {
-      "label": "CHAPTER XVII. Foo-foo the First.",
-      "section": 43,
-      "paragraph": "p885"
-    },
-    {
-      "label": "CHAPTER XVIII. The Prince with the Tramps.",
-      "section": 47,
-      "paragraph": "p960"
-    },
-    {
-      "label": "CHAPTER XIX. The Prince with the peasants.",
-      "section": 51,
-      "paragraph": "p1003"
-    },
-    {
-      "label": "CHAPTER XX. The Prince and the hermit.",
-      "section": 54,
-      "paragraph": "p1036"
-    },
-    {
-      "label": "CHAPTER XXI. Hendon to the rescue.",
-      "section": 56,
-      "paragraph": "p1073"
-    },
-    {
-      "label": "CHAPTER XXII. A Victim of Treachery.",
-      "section": 58,
-      "paragraph": "p1117"
-    },
-    {
-      "label": "CHAPTER XXIII. The Prince a prisoner.",
-      "section": 61,
-      "paragraph": "p1145"
-    },
-    {
-      "label": "CHAPTER XXIV. The Escape.",
-      "section": 62,
-      "paragraph": "p1175"
-    },
-    {
-      "label": "CHAPTER XXV. Hendon Hall.",
-      "section": 64,
-      "paragraph": "p1207"
-    },
-    {
-      "label": "CHAPTER XXVI. Disowned.",
-      "section": 67,
-      "paragraph": "p1274"
-    },
-    {
-      "label": "CHAPTER XXVII. In Prison.",
-      "section": 68,
-      "paragraph": "p1308"
-    },
-    {
-      "label": "CHAPTER XXVIII. The sacrifice.",
-      "section": 73,
-      "paragraph": "p1378"
-    },
-    {
-      "label": "CHAPTER XXIX. To London.",
-      "section": 75,
-      "paragraph": "p1394"
-    },
-    {
-      "label": "CHAPTER XXX. Tom’s progress.",
-      "section": 76,
-      "paragraph": "p1401"
-    },
-    {
-      "label": "CHAPTER XXXI. The Recognition procession.",
-      "section": 77,
-      "paragraph": "p1411"
-    },
-    {
-      "label": "CHAPTER XXXII. Coronation Day.",
-      "section": 79,
-      "paragraph": "p1440"
-    },
-    {
-      "label": "CHAPTER XXXIII. Edward as King.",
-      "section": 85,
-      "paragraph": "p1517"
-    }
-  ],
-  "245": [
-    {
-      "label": "CHAPTER 1",
-      "section": 2,
-      "paragraph": "p69"
-    },
-    {
-      "label": "The River and Its History",
-      "section": 2,
-      "paragraph": "p70"
-    },
-    {
-      "label": "CHAPTER 2",
-      "section": 5,
-      "paragraph": "p91"
-    },
-    {
-      "label": "The River and Its Explorers",
-      "section": 5,
-      "paragraph": "p92"
-    },
-    {
-      "label": "CHAPTER 3",
-      "section": 7,
-      "paragraph": "p113"
-    },
-    {
-      "label": "Frescoes from the Past",
-      "section": 7,
-      "paragraph": "p114"
-    },
-    {
-      "label": "CHAPTER 4",
-      "section": 14,
-      "paragraph": "p233"
-    },
-    {
-      "label": "The Boys' Ambition",
-      "section": 14,
-      "paragraph": "p234"
-    },
-    {
-      "label": "CHAPTER 5",
-      "section": 16,
-      "paragraph": "p241"
-    },
-    {
-      "label": "I Want to be a Cub-pilot",
-      "section": 16,
-      "paragraph": "p242"
-    },
-    {
-      "label": "CHAPTER 6",
-      "section": 18,
-      "paragraph": "p253"
-    },
-    {
-      "label": "A Cub-pilot's Experience",
-      "section": 18,
-      "paragraph": "p254"
-    },
-    {
-      "label": "CHAPTER 7",
-      "section": 21,
-      "paragraph": "p305"
-    },
-    {
-      "label": "A Daring Deed",
-      "section": 21,
-      "paragraph": "p306"
-    },
-    {
-      "label": "CHAPTER 8",
-      "section": 24,
-      "paragraph": "p351"
-    },
-    {
-      "label": "Perplexing Lessons",
-      "section": 24,
-      "paragraph": "p352"
-    },
-    {
-      "label": "CHAPTER 9",
-      "section": 27,
-      "paragraph": "p397"
-    },
-    {
-      "label": "Continued Perplexities",
-      "section": 27,
-      "paragraph": "p398"
-    },
-    {
-      "label": "CHAPTER 10",
-      "section": 30,
-      "paragraph": "p436"
-    },
-    {
-      "label": "Completing My Education",
-      "section": 30,
-      "paragraph": "p437"
-    },
-    {
-      "label": "CHAPTER 11",
-      "section": 33,
-      "paragraph": "p488"
-    },
-    {
-      "label": "The River Rises",
-      "section": 33,
-      "paragraph": "p489"
-    },
-    {
-      "label": "CHAPTER 12",
-      "section": 36,
-      "paragraph": "p518"
-    },
-    {
-      "label": "Sounding",
-      "section": 36,
-      "paragraph": "p519"
-    },
-    {
-      "label": "CHAPTER 13",
-      "section": 39,
-      "paragraph": "p554"
-    },
-    {
-      "label": "A Pilot's Needs",
-      "section": 39,
-      "paragraph": "p555"
-    },
-    {
-      "label": "CHAPTER 14",
-      "section": 43,
-      "paragraph": "p597"
-    },
-    {
-      "label": "Rank and Dignity of Piloting",
-      "section": 43,
-      "paragraph": "p598"
-    },
-    {
-      "label": "CHAPTER 15",
-      "section": 46,
-      "paragraph": "p630"
-    },
-    {
-      "label": "The Pilots' Monopoly",
-      "section": 46,
-      "paragraph": "p631"
-    },
-    {
-      "label": "CHAPTER 16",
-      "section": 51,
-      "paragraph": "p678"
-    },
-    {
-      "label": "Racing Days",
-      "section": 51,
-      "paragraph": "p679"
-    },
-    {
-      "label": "CHAPTER 17",
-      "section": 54,
-      "paragraph": "p693"
-    },
-    {
-      "label": "Cut-offs and Stephen",
-      "section": 54,
-      "paragraph": "p694"
-    },
-    {
-      "label": "CHAPTER 18",
-      "section": 57,
-      "paragraph": "p713"
-    },
-    {
-      "label": "I Take a Few Extra Lessons",
-      "section": 57,
-      "paragraph": "p714"
-    },
-    {
-      "label": "CHAPTER 19",
-      "section": 60,
-      "paragraph": "p764"
-    },
-    {
-      "label": "Brown and I Exchange Compliments",
-      "section": 60,
-      "paragraph": "p765"
-    },
-    {
-      "label": "CHAPTER 20",
-      "section": 62,
-      "paragraph": "p823"
-    },
-    {
-      "label": "A Catastrophe",
-      "section": 62,
-      "paragraph": "p824"
-    },
-    {
-      "label": "CHAPTER 21",
-      "section": 64,
-      "paragraph": "p842"
-    },
-    {
-      "label": "A Section in My Biography",
-      "section": 64,
-      "paragraph": "p843"
-    },
-    {
-      "label": "CHAPTER 22",
-      "section": 64,
-      "paragraph": "p848"
-    },
-    {
-      "label": "I Return to My Muttons",
-      "section": 64,
-      "paragraph": "p849"
-    },
-    {
-      "label": "CHAPTER 23",
-      "section": 68,
-      "paragraph": "p886"
-    },
-    {
-      "label": "Traveling Incognito",
-      "section": 68,
-      "paragraph": "p887"
-    },
-    {
-      "label": "CHAPTER 24",
-      "section": 69,
-      "paragraph": "p899"
-    },
-    {
-      "label": "My Incognito is Exploded",
-      "section": 69,
-      "paragraph": "p900"
-    },
-    {
-      "label": "CHAPTER 25",
-      "section": 72,
-      "paragraph": "p951"
-    },
-    {
-      "label": "From Cairo to Hickman",
-      "section": 72,
-      "paragraph": "p952"
-    },
-    {
-      "label": "CHAPTER 26",
-      "section": 74,
-      "paragraph": "p970"
-    },
-    {
-      "label": "Under Fire",
-      "section": 74,
-      "paragraph": "p971"
-    },
-    {
-      "label": "THE PILOT'S FIRST BATTLE",
-      "section": 75,
-      "paragraph": "p973"
-    },
-    {
-      "label": "CHAPTER 27",
-      "section": 78,
-      "paragraph": "p991"
-    },
-    {
-      "label": "Some Imported Articles",
-      "section": 78,
-      "paragraph": "p992"
-    },
-    {
-      "label": "CHAPTER 28",
-      "section": 79,
-      "paragraph": "p1013"
-    },
-    {
-      "label": "Uncle Mumford Unloads",
-      "section": 79,
-      "paragraph": "p1014"
-    },
-    {
-      "label": "CHAPTER 29",
-      "section": 83,
-      "paragraph": "p1040"
-    },
-    {
-      "label": "A Few Specimen Bricks",
-      "section": 83,
-      "paragraph": "p1041"
-    },
-    {
-      "label": "CHAPTER 30",
-      "section": 87,
-      "paragraph": "p1068"
-    },
-    {
-      "label": "Sketches by the Way",
-      "section": 87,
-      "paragraph": "p1069"
-    },
-    {
-      "label": "CHAPTER 31",
-      "section": 90,
-      "paragraph": "p1101"
-    },
-    {
-      "label": "A Thumb-print and What Came of It",
-      "section": 90,
-      "paragraph": "p1102"
-    },
-    {
-      "label": "CHAPTER 32",
-      "section": 97,
-      "paragraph": "p1180"
-    },
-    {
-      "label": "The Disposal of a Bonanza",
-      "section": 97,
-      "paragraph": "p1181"
-    },
-    {
-      "label": "CHAPTER 33",
-      "section": 98,
-      "paragraph": "p1232"
-    },
-    {
-      "label": "Refreshments and Ethics",
-      "section": 98,
-      "paragraph": "p1233"
-    },
-    {
-      "label": "CHAPTER 34",
-      "section": 100,
-      "paragraph": "p1245"
-    },
-    {
-      "label": "Tough Yarns",
-      "section": 100,
-      "paragraph": "p1246"
-    },
-    {
-      "label": "CHAPTER 35",
-      "section": 101,
-      "paragraph": "p1250"
-    },
-    {
-      "label": "Vicksburg During the Trouble",
-      "section": 101,
-      "paragraph": "p1251"
-    },
-    {
-      "label": "CHAPTER 36",
-      "section": 104,
-      "paragraph": "p1277"
-    },
-    {
-      "label": "The Professor's Yarn",
-      "section": 104,
-      "paragraph": "p1278"
-    },
-    {
-      "label": "CHAPTER 37",
-      "section": 107,
-      "paragraph": "p1321"
-    },
-    {
-      "label": "The End of the 'Gold Dust'",
-      "section": 107,
-      "paragraph": "p1322"
-    },
-    {
-      "label": "CHAPTER 38",
-      "section": 107,
-      "paragraph": "p1330"
-    },
-    {
-      "label": "The House Beautiful",
-      "section": 107,
-      "paragraph": "p1331"
-    },
-    {
-      "label": "CHAPTER 39",
-      "section": 109,
-      "paragraph": "p1339"
-    },
-    {
-      "label": "Manufactures and Miscreants",
-      "section": 109,
-      "paragraph": "p1340"
-    },
-    {
-      "label": "CHAPTER 40",
-      "section": 112,
-      "paragraph": "p1360"
-    },
-    {
-      "label": "Castles and Culture",
-      "section": 112,
-      "paragraph": "p1361"
-    },
-    {
-      "label": "CHAPTER 41",
-      "section": 114,
-      "paragraph": "p1383"
-    },
-    {
-      "label": "The Metropolis of the South",
-      "section": 114,
-      "paragraph": "p1384"
-    },
-    {
-      "label": "CHAPTER 42",
-      "section": 115,
-      "paragraph": "p1395"
-    },
-    {
-      "label": "Hygiene and Sentiment",
-      "section": 115,
-      "paragraph": "p1396"
-    },
-    {
-      "label": "CHAPTER 43",
-      "section": 116,
-      "paragraph": "p1408"
-    },
-    {
-      "label": "The Art of Inhumation",
-      "section": 116,
-      "paragraph": "p1409"
-    },
-    {
-      "label": "CHAPTER 44",
-      "section": 118,
-      "paragraph": "p1441"
-    },
-    {
-      "label": "City Sights",
-      "section": 118,
-      "paragraph": "p1442"
-    },
-    {
-      "label": "CHAPTER 45",
-      "section": 121,
-      "paragraph": "p1470"
-    },
-    {
-      "label": "Southern Sports",
-      "section": 121,
-      "paragraph": "p1471"
-    },
-    {
-      "label": "CHAPTER 46",
-      "section": 125,
-      "paragraph": "p1505"
-    },
-    {
-      "label": "Enchantments and Enchanters",
-      "section": 125,
-      "paragraph": "p1506"
-    },
-    {
-      "label": "CHAPTER 47",
-      "section": 126,
-      "paragraph": "p1516"
-    },
-    {
-      "label": "Uncle Remus and Mr. Cable",
-      "section": 126,
-      "paragraph": "p1517"
-    },
-    {
-      "label": "CHAPTER 48",
-      "section": 127,
-      "paragraph": "p1527"
-    },
-    {
-      "label": "Sugar and Postage",
-      "section": 127,
-      "paragraph": "p1528"
-    },
-    {
-      "label": "CHAPTER 49",
-      "section": 130,
-      "paragraph": "p1586"
-    },
-    {
-      "label": "Episodes in Pilot Life",
-      "section": 130,
-      "paragraph": "p1587"
-    },
-    {
-      "label": "CHAPTER 50",
-      "section": 133,
-      "paragraph": "p1603"
-    },
-    {
-      "label": "The 'Original Jacobs'",
-      "section": 133,
-      "paragraph": "p1604"
-    },
-    {
-      "label": "CHAPTER 51",
-      "section": 135,
-      "paragraph": "p1630"
-    },
-    {
-      "label": "Reminiscences",
-      "section": 135,
-      "paragraph": "p1631"
-    },
-    {
-      "label": "CHAPTER 52",
-      "section": 138,
-      "paragraph": "p1661"
-    },
-    {
-      "label": "A Burning Brand",
-      "section": 138,
-      "paragraph": "p1662"
-    },
-    {
-      "label": "CHAPTER 53",
-      "section": 143,
-      "paragraph": "p1707"
-    },
-    {
-      "label": "My Boyhood's Home",
-      "section": 143,
-      "paragraph": "p1708"
-    },
-    {
-      "label": "CHAPTER 54",
-      "section": 145,
-      "paragraph": "p1752"
-    },
-    {
-      "label": "Past and Present",
-      "section": 145,
-      "paragraph": "p1753"
-    },
-    {
-      "label": "CHAPTER 55",
-      "section": 149,
-      "paragraph": "p1782"
-    },
-    {
-      "label": "A Vendetta and Other Things",
-      "section": 149,
-      "paragraph": "p1783"
-    },
-    {
-      "label": "CHAPTER 56",
-      "section": 152,
-      "paragraph": "p1807"
-    },
-    {
-      "label": "A Question of Law",
-      "section": 152,
-      "paragraph": "p1808"
-    },
-    {
-      "label": "CHAPTER 57",
-      "section": 154,
-      "paragraph": "p1873"
-    },
-    {
-      "label": "An Archangel",
-      "section": 154,
-      "paragraph": "p1874"
-    },
-    {
-      "label": "CHAPTER 58",
-      "section": 157,
-      "paragraph": "p1896"
-    },
-    {
-      "label": "On the Upper River",
-      "section": 157,
-      "paragraph": "p1897"
-    },
-    {
-      "label": "CHAPTER 59",
-      "section": 159,
-      "paragraph": "p1924"
-    },
-    {
-      "label": "Legends and Scenery",
-      "section": 159,
-      "paragraph": "p1925"
-    },
-    {
-      "label": "CHAPTER 60",
-      "section": 162,
-      "paragraph": "p1965"
-    },
-    {
-      "label": "Speculations and Conclusions",
-      "section": 162,
-      "paragraph": "p1966"
-    }
-  ],
-  "3177": [
-    {
-      "label": "CHAPTER I.",
-      "section": 4,
-      "paragraph": "p393"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 5,
-      "paragraph": "p402"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 7,
-      "paragraph": "p428"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 10,
-      "paragraph": "p456"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 14,
-      "paragraph": "p496"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 16,
-      "paragraph": "p510"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 18,
-      "paragraph": "p529"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 22,
-      "paragraph": "p580"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 23,
-      "paragraph": "p595"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 25,
-      "paragraph": "p613"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 28,
-      "paragraph": "p642"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 32,
-      "paragraph": "p665"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 36,
-      "paragraph": "p704"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 37,
-      "paragraph": "p726"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 39,
-      "paragraph": "p744"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 41,
-      "paragraph": "p759"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 46,
-      "paragraph": "p797"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 47,
-      "paragraph": "p813"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 49,
-      "paragraph": "p822"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 50,
-      "paragraph": "p831"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 53,
-      "paragraph": "p857"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 57,
-      "paragraph": "p904"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 59,
-      "paragraph": "p916"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 61,
-      "paragraph": "p934"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 64,
-      "paragraph": "p968"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 66,
-      "paragraph": "p994"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 68,
-      "paragraph": "p1006"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 70,
-      "paragraph": "p1021"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 72,
-      "paragraph": "p1055"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 73,
-      "paragraph": "p1071"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 75,
-      "paragraph": "p1089"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 79,
-      "paragraph": "p1141"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 81,
-      "paragraph": "p1159"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 82,
-      "paragraph": "p1175"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 84,
-      "paragraph": "p1197"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 85,
-      "paragraph": "p1211"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 88,
-      "paragraph": "p1231"
-    },
-    {
-      "label": "CHAPTER XXXVIII.",
-      "section": 90,
-      "paragraph": "p1251"
-    },
-    {
-      "label": "CHAPTER XXXIX.",
-      "section": 92,
-      "paragraph": "p1265"
-    },
-    {
-      "label": "CHAPTER XL.",
-      "section": 94,
-      "paragraph": "p1282"
-    },
-    {
-      "label": "CHAPTER XLI.",
-      "section": 97,
-      "paragraph": "p1355"
-    },
-    {
-      "label": "CHAPTER XLII.",
-      "section": 100,
-      "paragraph": "p1375"
-    },
-    {
-      "label": "CHAPTER XLIII.",
-      "section": 102,
-      "paragraph": "p1402"
-    },
-    {
-      "label": "CHAPTER XLIV.",
-      "section": 105,
-      "paragraph": "p1434"
-    },
-    {
-      "label": "CHAPTER XLV.",
-      "section": 108,
-      "paragraph": "p1449"
-    },
-    {
-      "label": "CHAPTER XLVI.",
-      "section": 110,
-      "paragraph": "p1470"
-    },
-    {
-      "label": "CHAPTER XLVII.",
-      "section": 113,
-      "paragraph": "p1532"
-    },
-    {
-      "label": "CHAPTER XLVIII.",
-      "section": 117,
-      "paragraph": "p1611"
-    },
-    {
-      "label": "CHAPTER XLIX.",
-      "section": 120,
-      "paragraph": "p1645"
-    },
-    {
-      "label": "CHAPTER L.",
-      "section": 122,
-      "paragraph": "p1661"
-    },
-    {
-      "label": "CHAPTER LI.",
-      "section": 125,
-      "paragraph": "p1728"
-    },
-    {
-      "label": "CHAPTER LII.",
-      "section": 129,
-      "paragraph": "p1780"
-    },
-    {
-      "label": "CHAPTER LIII.",
-      "section": 132,
-      "paragraph": "p1798"
-    },
-    {
-      "label": "THE STORY OF THE OLD RAM.",
-      "section": 133,
-      "paragraph": "p1802"
-    },
-    {
-      "label": "CHAPTER LIV.",
-      "section": 135,
-      "paragraph": "p1820"
-    },
-    {
-      "label": "CHAPTER LV.",
-      "section": 137,
-      "paragraph": "p1840"
-    },
-    {
-      "label": "CHAPTER LVI.",
-      "section": 141,
-      "paragraph": "p1866"
-    },
-    {
-      "label": "CHAPTER LVII.",
-      "section": 143,
-      "paragraph": "p1879"
-    },
-    {
-      "label": "CHAPTER LVIII.",
-      "section": 144,
-      "paragraph": "p1902"
-    },
-    {
-      "label": "CHAPTER LIX.",
-      "section": 148,
-      "paragraph": "p1941"
-    },
-    {
-      "label": "CHAPTER LX.",
-      "section": 150,
-      "paragraph": "p1968"
-    },
-    {
-      "label": "CHAPTER LXI.",
-      "section": 152,
-      "paragraph": "p1978"
-    },
-    {
-      "label": "CHAPTER LXII.",
-      "section": 154,
-      "paragraph": "p1997"
-    },
-    {
-      "label": "CHAPTER LXIII.",
-      "section": 158,
-      "paragraph": "p2020"
-    },
-    {
-      "label": "CHAPTER LXIV.",
-      "section": 159,
-      "paragraph": "p2031"
-    },
-    {
-      "label": "CHAPTER LXV.",
-      "section": 162,
-      "paragraph": "p2048"
-    },
-    {
-      "label": "CHAPTER LXVI.",
-      "section": 165,
-      "paragraph": "p2075"
-    },
-    {
-      "label": "CHAPTER LXVII.",
-      "section": 167,
-      "paragraph": "p2104"
-    },
-    {
-      "label": "CHAPTER LXVIII.",
-      "section": 170,
-      "paragraph": "p2140"
-    },
-    {
-      "label": "CHAPTER LXIX.",
-      "section": 174,
-      "paragraph": "p2170"
-    },
-    {
-      "label": "CHAPTER LXX.",
-      "section": 176,
-      "paragraph": "p2186"
-    },
-    {
-      "label": "CHAPTER LXXI.",
-      "section": 179,
-      "paragraph": "p2215"
-    },
-    {
-      "label": "CHAPTER LXXII.",
-      "section": 181,
-      "paragraph": "p2231"
-    },
-    {
-      "label": "CHAPTER LXXIII.",
-      "section": 184,
-      "paragraph": "p2255"
-    },
-    {
-      "label": "CHAPTER LXXIV.",
-      "section": 187,
-      "paragraph": "p2279"
-    },
-    {
-      "label": "CHAPTER LXXV.",
-      "section": 189,
-      "paragraph": "p2296"
-    },
-    {
-      "label": "CHAPTER LXXVI.",
-      "section": 191,
-      "paragraph": "p2311"
-    },
-    {
-      "label": "CHAPTER LXXVII.",
-      "section": 193,
-      "paragraph": "p2325"
-    },
-    {
-      "label": "CHAPTER LXXIII.",
-      "section": 196,
-      "paragraph": "p2346"
-    },
-    {
-      "label": "CHAPTER LXXIX.",
-      "section": 198,
-      "paragraph": "p2367"
-    },
-    {
-      "label": "SEEMING PLOT FOR ASSASSINATION MISCARRIED.",
-      "section": 204,
-      "paragraph": "p2461"
-    }
-  ],
-  "3176": [
-    {
-      "label": "CHAPTER I.",
-      "section": 3,
-      "paragraph": "p70"
-    },
-    {
-      "label": "EXCURSION TO THE HOLY LAND, EGYPT, THE CRIMEA, GREECE, AND INTERMEDIATE POINTS OF INTEREST. BROOKLYN, February 1st, 1867",
-      "section": 4,
-      "paragraph": "p72"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 7,
-      "paragraph": "p116"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 8,
-      "paragraph": "p137"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 10,
-      "paragraph": "p175"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 13,
-      "paragraph": "p209"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 16,
-      "paragraph": "p235"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 19,
-      "paragraph": "p254"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 24,
-      "paragraph": "p309"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 27,
-      "paragraph": "p327"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 29,
-      "paragraph": "p348"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 33,
-      "paragraph": "p391"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 35,
-      "paragraph": "p405"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 39,
-      "paragraph": "p434"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 44,
-      "paragraph": "p483"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 47,
-      "paragraph": "p507"
-    },
-    {
-      "label": "STORY OF ABELARD AND HELOISE",
-      "section": 48,
-      "paragraph": "p514"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 52,
-      "paragraph": "p559"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 54,
-      "paragraph": "p567"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 58,
-      "paragraph": "p595"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 62,
-      "paragraph": "p625"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 68,
-      "paragraph": "p700"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 71,
-      "paragraph": "p725"
-    },
-    {
-      "label": "THE LEGEND.",
-      "section": 72,
-      "paragraph": "p737"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 75,
-      "paragraph": "p788"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 79,
-      "paragraph": "p812"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 85,
-      "paragraph": "p865"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 89,
-      "paragraph": "p889"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 93,
-      "paragraph": "p916"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 100,
-      "paragraph": "p968"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 105,
-      "paragraph": "p1052"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 109,
-      "paragraph": "p1092"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS.",
-      "section": 110,
-      "paragraph": "p1094"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS--CONTINUED.",
-      "section": 111,
-      "paragraph": "p1097"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS--CONTINUED.",
-      "section": 111,
-      "paragraph": "p1101"
-    },
-    {
-      "label": "ASCENT OF MOUNT VESUVIUS--CONTINUED.",
-      "section": 112,
-      "paragraph": "p1107"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 112,
-      "paragraph": "p1109"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS--CONTINUED.",
-      "section": 112,
-      "paragraph": "p1110"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS--CONTINUED.",
-      "section": 113,
-      "paragraph": "p1114"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS--CONTINUED.",
-      "section": 114,
-      "paragraph": "p1120"
-    },
-    {
-      "label": "ASCENT OF VESUVIUS--CONTINUED.",
-      "section": 114,
-      "paragraph": "p1124"
-    },
-    {
-      "label": "THE DESCENT.",
-      "section": 116,
-      "paragraph": "p1132"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 116,
-      "paragraph": "p1136"
-    },
-    {
-      "label": "THE BURIED CITY OF POMPEII",
-      "section": 116,
-      "paragraph": "p1137"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 120,
-      "paragraph": "p1162"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 126,
-      "paragraph": "p1205"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 130,
-      "paragraph": "p1230"
-    },
-    {
-      "label": "SLAVE GIRL MARKET REPORT.",
-      "section": 131,
-      "paragraph": "p1233"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 136,
-      "paragraph": "p1269"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 138,
-      "paragraph": "p1284"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 140,
-      "paragraph": "p1291"
-    },
-    {
-      "label": "CHAPTER XXXVIII.",
-      "section": 145,
-      "paragraph": "p1325"
-    },
-    {
-      "label": "CHAPTER XXXIX.",
-      "section": 148,
-      "paragraph": "p1348"
-    },
-    {
-      "label": "CHAPTER XL.",
-      "section": 150,
-      "paragraph": "p1364"
-    },
-    {
-      "label": "THE LEGEND OF THE SEVEN SLEEPERS.",
-      "section": 152,
-      "paragraph": "p1378"
-    },
-    {
-      "label": "CHAPTER XLI.",
-      "section": 154,
-      "paragraph": "p1387"
-    },
-    {
-      "label": "CHAPTER XLII.",
-      "section": 157,
-      "paragraph": "p1403"
-    },
-    {
-      "label": "“COME LIKE SPIRITS, SO DEPART.”",
-      "section": 157,
-      "paragraph": "p1405"
-    },
-    {
-      "label": "CHAPTER XLIII.",
-      "section": 160,
-      "paragraph": "p1426"
-    },
-    {
-      "label": "CHAPTER XLIV.",
-      "section": 162,
-      "paragraph": "p1441"
-    },
-    {
-      "label": "CHAPTER XLV.",
-      "section": 167,
-      "paragraph": "p1470"
-    },
-    {
-      "label": "CHAPTER XLVI.",
-      "section": 173,
-      "paragraph": "p1500"
-    },
-    {
-      "label": "CHAPTER XLVII.",
-      "section": 177,
-      "paragraph": "p1530"
-    },
-    {
-      "label": "CHAPTER XLVIII.",
-      "section": 182,
-      "paragraph": "p1569"
-    },
-    {
-      "label": "CHAPTER XLIX.",
-      "section": 187,
-      "paragraph": "p1596"
-    },
-    {
-      "label": "CHAPTER L.",
-      "section": 191,
-      "paragraph": "p1618"
-    },
-    {
-      "label": "CHAPTER LI.",
-      "section": 195,
-      "paragraph": "p1658"
-    },
-    {
-      "label": "CHAPTER LII.",
-      "section": 201,
-      "paragraph": "p1706"
-    },
-    {
-      "label": "CHAPTER LIII.",
-      "section": 204,
-      "paragraph": "p1729"
-    },
-    {
-      "label": "CHAPTER LIV.",
-      "section": 210,
-      "paragraph": "p1764"
-    },
-    {
-      "label": "CHAPTER LV.",
-      "section": 215,
-      "paragraph": "p1795"
-    },
-    {
-      "label": "CHAPTER LVI.",
-      "section": 223,
-      "paragraph": "p1842"
-    },
-    {
-      "label": "CHAPTER LVII.",
-      "section": 225,
-      "paragraph": "p1858"
-    },
-    {
-      "label": "CHAPTER LVIII.",
-      "section": 228,
-      "paragraph": "p1894"
-    },
-    {
-      "label": "CHAPTER LIX.",
-      "section": 235,
-      "paragraph": "p1927"
-    },
-    {
-      "label": "CHAPTER LX.",
-      "section": 236,
-      "paragraph": "p1947"
-    },
-    {
-      "label": "CHAPTER LXI.",
-      "section": 238,
-      "paragraph": "p1963"
-    },
-    {
-      "label": "CONCLUSION",
-      "section": 241,
-      "paragraph": "p1978"
-    }
-  ],
-  "11231": [
-    {
-      "label": "Bartleby, the Scrivener · source text",
-      "section": 0,
-      "paragraph": "p1"
-    }
-  ],
-  "1900": [
-    {
-      "label": "A ROMANCE OF THE SOUTH SEAS",
-      "section": 0,
-      "paragraph": "p2"
-    },
-    {
-      "label": "CHAPTER ONE",
-      "section": 8,
-      "paragraph": "p66"
-    },
-    {
-      "label": "CHAPTER TWO",
-      "section": 11,
-      "paragraph": "p90"
-    },
-    {
-      "label": "CHAPTER THREE",
-      "section": 15,
-      "paragraph": "p112"
-    },
-    {
-      "label": "CHAPTER FOUR",
-      "section": 16,
-      "paragraph": "p123"
-    },
-    {
-      "label": "CHAPTER FIVE",
-      "section": 22,
-      "paragraph": "p167"
-    },
-    {
-      "label": "CHAPTER SIX",
-      "section": 24,
-      "paragraph": "p186"
-    },
-    {
-      "label": "CHAPTER SEVEN",
-      "section": 28,
-      "paragraph": "p217"
-    },
-    {
-      "label": "CHAPTER EIGHT",
-      "section": 33,
-      "paragraph": "p265"
-    },
-    {
-      "label": "CHAPTER NINE",
-      "section": 37,
-      "paragraph": "p305"
-    },
-    {
-      "label": "CHAPTER TEN",
-      "section": 42,
-      "paragraph": "p351"
-    },
-    {
-      "label": "CHAPTER ELEVEN",
-      "section": 47,
-      "paragraph": "p397"
-    },
-    {
-      "label": "CHAPTER TWELVE",
-      "section": 54,
-      "paragraph": "p449"
-    },
-    {
-      "label": "CHAPTER THIRTEEN",
-      "section": 59,
-      "paragraph": "p495"
-    },
-    {
-      "label": "CHAPTER FOURTEEN",
-      "section": 63,
-      "paragraph": "p529"
-    },
-    {
-      "label": "CHAPTER FIFTEEN",
-      "section": 67,
-      "paragraph": "p569"
-    },
-    {
-      "label": "CHAPTER SIXTEEN",
-      "section": 70,
-      "paragraph": "p594"
-    },
-    {
-      "label": "CHAPTER SEVENTEEN",
-      "section": 72,
-      "paragraph": "p612"
-    },
-    {
-      "label": "CHAPTER EIGHTEEN",
-      "section": 77,
-      "paragraph": "p647"
-    },
-    {
-      "label": "CHAPTER NINETEEN",
-      "section": 83,
-      "paragraph": "p699"
-    },
-    {
-      "label": "CHAPTER TWENTY",
-      "section": 86,
-      "paragraph": "p724"
-    },
-    {
-      "label": "CHAPTER TWENTY-ONE",
-      "section": 88,
-      "paragraph": "p740"
-    },
-    {
-      "label": "CHAPTER TWENTY-TWO",
-      "section": 90,
-      "paragraph": "p758"
-    },
-    {
-      "label": "CHAPTER TWENTY-THREE",
-      "section": 93,
-      "paragraph": "p781"
-    },
-    {
-      "label": "CHAPTER TWENTY-FOUR",
-      "section": 96,
-      "paragraph": "p803"
-    },
-    {
-      "label": "CHAPTER TWENTY-FIVE",
-      "section": 102,
-      "paragraph": "p839"
-    },
-    {
-      "label": "CHAPTER TWENTY-SIX",
-      "section": 106,
-      "paragraph": "p864"
-    },
-    {
-      "label": "CHAPTER TWENTY-SEVEN",
-      "section": 112,
-      "paragraph": "p900"
-    },
-    {
-      "label": "CHAPTER TWENTY-EIGHT",
-      "section": 115,
-      "paragraph": "p918"
-    },
-    {
-      "label": "CHAPTER TWENTY-NINE",
-      "section": 117,
-      "paragraph": "p932"
-    },
-    {
-      "label": "CHAPTER THIRTY",
-      "section": 120,
-      "paragraph": "p955"
-    },
-    {
-      "label": "CHAPTER THIRTY-ONE",
-      "section": 125,
-      "paragraph": "p990"
-    },
-    {
-      "label": "CHAPTER THIRTY-TWO",
-      "section": 127,
-      "paragraph": "p1014"
-    },
-    {
-      "label": "CHAPTER THIRTY-THREE",
-      "section": 132,
-      "paragraph": "p1051"
-    },
-    {
-      "label": "CHAPTER THIRTY-FOUR",
-      "section": 134,
-      "paragraph": "p1070"
-    },
-    {
-      "label": "THE STORY OF TOBY",
-      "section": 139,
-      "paragraph": "p1104"
-    },
-    {
-      "label": "NOTE.",
-      "section": 146,
-      "paragraph": "p1170"
-    }
-  ],
-  "33": [
-    {
-      "label": "I. THE PRISON DOOR",
-      "section": 17,
-      "paragraph": "p66"
-    },
-    {
-      "label": "II. THE MARKET-PLACE",
-      "section": 17,
-      "paragraph": "p70"
-    },
-    {
-      "label": "III. THE RECOGNITION",
-      "section": 21,
-      "paragraph": "p93"
-    },
-    {
-      "label": "IV. THE INTERVIEW",
-      "section": 26,
-      "paragraph": "p128"
-    },
-    {
-      "label": "V. HESTER AT HER NEEDLE",
-      "section": 29,
-      "paragraph": "p162"
-    },
-    {
-      "label": "VI. PEARL",
-      "section": 33,
-      "paragraph": "p176"
-    },
-    {
-      "label": "VII. THE GOVERNOR’S HALL",
-      "section": 37,
-      "paragraph": "p204"
-    },
-    {
-      "label": "VIII. THE ELF-CHILD AND THE MINISTER",
-      "section": 40,
-      "paragraph": "p230"
-    },
-    {
-      "label": "IX. THE LEECH",
-      "section": 44,
-      "paragraph": "p274"
-    },
-    {
-      "label": "X. THE LEECH AND HIS PATIENT",
-      "section": 48,
-      "paragraph": "p294"
-    },
-    {
-      "label": "XI. THE INTERIOR OF A HEART",
-      "section": 52,
-      "paragraph": "p341"
-    },
-    {
-      "label": "XII. THE MINISTER’S VIGIL",
-      "section": 55,
-      "paragraph": "p352"
-    },
-    {
-      "label": "XIII. ANOTHER VIEW OF HESTER",
-      "section": 60,
-      "paragraph": "p406"
-    },
-    {
-      "label": "XIV. HESTER AND THE PHYSICIAN",
-      "section": 64,
-      "paragraph": "p418"
-    },
-    {
-      "label": "XV. HESTER AND PEARL",
-      "section": 67,
-      "paragraph": "p451"
-    },
-    {
-      "label": "XVI. A FOREST WALK",
-      "section": 69,
-      "paragraph": "p485"
-    },
-    {
-      "label": "XVII. THE PASTOR AND HIS PARISHIONER",
-      "section": 72,
-      "paragraph": "p523"
-    },
-    {
-      "label": "XVIII. A FLOOD OF SUNSHINE",
-      "section": 77,
-      "paragraph": "p577"
-    },
-    {
-      "label": "XIX. THE CHILD AT THE BROOKSIDE",
-      "section": 80,
-      "paragraph": "p600"
-    },
-    {
-      "label": "XX. THE MINISTER IN A MAZE",
-      "section": 83,
-      "paragraph": "p639"
-    },
-    {
-      "label": "XXI. THE NEW ENGLAND HOLIDAY",
-      "section": 88,
-      "paragraph": "p671"
-    },
-    {
-      "label": "XXII. THE PROCESSION",
-      "section": 91,
-      "paragraph": "p699"
-    },
-    {
-      "label": "XXIII. THE REVELATION OF THE SCARLET LETTER",
-      "section": 97,
-      "paragraph": "p730"
-    },
-    {
-      "label": "XXIV. CONCLUSION",
-      "section": 100,
-      "paragraph": "p769"
-    }
-  ],
-  "77": [
-    {
-      "label": "I. The Old Pyncheon Family",
-      "section": 3,
-      "paragraph": "p26"
-    },
-    {
-      "label": "II. The Little Shop-Window",
-      "section": 13,
-      "paragraph": "p65"
-    },
-    {
-      "label": "III. The First Customer",
-      "section": 18,
-      "paragraph": "p84"
-    },
-    {
-      "label": "IV. A Day Behind the Counter",
-      "section": 24,
-      "paragraph": "p137"
-    },
-    {
-      "label": "V. May and November",
-      "section": 29,
-      "paragraph": "p178"
-    },
-    {
-      "label": "VI. Maule’s Well",
-      "section": 36,
-      "paragraph": "p241"
-    },
-    {
-      "label": "VII. The Guest",
-      "section": 41,
-      "paragraph": "p289"
-    },
-    {
-      "label": "VIII. The Pyncheon of To-day",
-      "section": 48,
-      "paragraph": "p345"
-    },
-    {
-      "label": "IX. Clifford and Phœbe",
-      "section": 55,
-      "paragraph": "p402"
-    },
-    {
-      "label": "X. The Pyncheon Garden",
-      "section": 60,
-      "paragraph": "p421"
-    },
-    {
-      "label": "XI. The Arched Window",
-      "section": 65,
-      "paragraph": "p449"
-    },
-    {
-      "label": "XII. The Daguerreotypist",
-      "section": 70,
-      "paragraph": "p482"
-    },
-    {
-      "label": "XIII. Alice Pyncheon",
-      "section": 76,
-      "paragraph": "p524"
-    },
-    {
-      "label": "XIV. Phœbe’s Good-Bye",
-      "section": 86,
-      "paragraph": "p620"
-    },
-    {
-      "label": "XV. The Scowl and Smile",
-      "section": 91,
-      "paragraph": "p666"
-    },
-    {
-      "label": "XVI. Clifford’s Chamber",
-      "section": 97,
-      "paragraph": "p716"
-    },
-    {
-      "label": "XVII. The Flight of Two Owls",
-      "section": 102,
-      "paragraph": "p752"
-    },
-    {
-      "label": "XVIII. Governor Pyncheon",
-      "section": 108,
-      "paragraph": "p803"
-    },
-    {
-      "label": "XIX. Alice’s Posies",
-      "section": 115,
-      "paragraph": "p832"
-    },
-    {
-      "label": "XX. The Flower of Eden",
-      "section": 122,
-      "paragraph": "p895"
-    },
-    {
-      "label": "XXI. The Departure",
-      "section": 126,
-      "paragraph": "p946"
-    }
-  ],
-  "2081": [
-    {
-      "label": "I. OLD MOODIE",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "II. BLITHEDALE",
-      "section": 1,
-      "paragraph": "p24"
-    },
-    {
-      "label": "III. A KNOT OF DREAMERS",
-      "section": 3,
-      "paragraph": "p37"
-    },
-    {
-      "label": "IV. THE SUPPER-TABLE",
-      "section": 7,
-      "paragraph": "p68"
-    },
-    {
-      "label": "V. UNTIL BEDTIME",
-      "section": 11,
-      "paragraph": "p108"
-    },
-    {
-      "label": "VI. COVERDALE'S SICK-CHAMBER",
-      "section": 14,
-      "paragraph": "p132"
-    },
-    {
-      "label": "VII. THE CONVALESCENT",
-      "section": 18,
-      "paragraph": "p173"
-    },
-    {
-      "label": "VIII. A MODERN ARCADIA",
-      "section": 21,
-      "paragraph": "p207"
-    },
-    {
-      "label": "IX. HOLLINGSWORTH, ZENOBIA, PRISCILLA",
-      "section": 26,
-      "paragraph": "p244"
-    },
-    {
-      "label": "X. A VISITOR FROM TOWN",
-      "section": 31,
-      "paragraph": "p286"
-    },
-    {
-      "label": "XI. THE WOOD-PATH",
-      "section": 34,
-      "paragraph": "p327"
-    },
-    {
-      "label": "XII. COVERDALE'S HERMITAGE",
-      "section": 38,
-      "paragraph": "p364"
-    },
-    {
-      "label": "XIII. ZENOBIA'S LEGEND",
-      "section": 41,
-      "paragraph": "p390"
-    },
-    {
-      "label": "THE SILVERY VEIL",
-      "section": 41,
-      "paragraph": "p398"
-    },
-    {
-      "label": "XIV. ELIOT'S PULPIT",
-      "section": 45,
-      "paragraph": "p439"
-    },
-    {
-      "label": "XV. A CRISIS",
-      "section": 50,
-      "paragraph": "p483"
-    },
-    {
-      "label": "XVI. LEAVE-TAKINGS",
-      "section": 53,
-      "paragraph": "p523"
-    },
-    {
-      "label": "XVII. THE HOTEL",
-      "section": 57,
-      "paragraph": "p560"
-    },
-    {
-      "label": "XVIII. THE BOARDING-HOUSE",
-      "section": 60,
-      "paragraph": "p578"
-    },
-    {
-      "label": "XIX. ZENOBIA'S DRAWING-ROOM",
-      "section": 63,
-      "paragraph": "p594"
-    },
-    {
-      "label": "XX. THEY VANISH",
-      "section": 66,
-      "paragraph": "p621"
-    },
-    {
-      "label": "XXI. AN OLD ACQUAINTANCE",
-      "section": 68,
-      "paragraph": "p657"
-    },
-    {
-      "label": "XXII. FAUNTLEROY",
-      "section": 71,
-      "paragraph": "p686"
-    },
-    {
-      "label": "XXIII. A VILLAGE HALL",
-      "section": 76,
-      "paragraph": "p715"
-    },
-    {
-      "label": "XXIV. THE MASQUERADERS",
-      "section": 80,
-      "paragraph": "p743"
-    },
-    {
-      "label": "XXV. THE THREE TOGETHER",
-      "section": 84,
-      "paragraph": "p770"
-    },
-    {
-      "label": "XXVI. ZENOBIA AND COVERDALE",
-      "section": 87,
-      "paragraph": "p814"
-    },
-    {
-      "label": "XXVII. MIDNIGHT",
-      "section": 90,
-      "paragraph": "p845"
-    },
-    {
-      "label": "XXVIII. BLITHEDALE PASTURE",
-      "section": 94,
-      "paragraph": "p901"
-    },
-    {
-      "label": "XXIX. MILES COVERDALE'S CONFESSION",
-      "section": 97,
-      "paragraph": "p926"
-    }
-  ],
-  "976": [
-    {
-      "label": "THE WAYSIDE. INTRODUCTORY.",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "THE MINOTAUR.",
-      "section": 3,
-      "paragraph": "p22"
-    },
-    {
-      "label": "THE PYGMIES.",
-      "section": 16,
-      "paragraph": "p153"
-    },
-    {
-      "label": "THE DRAGON'S TEETH.",
-      "section": 25,
-      "paragraph": "p229"
-    },
-    {
-      "label": "CIRCE'S PALACE.",
-      "section": 39,
-      "paragraph": "p366"
-    },
-    {
-      "label": "THE POMEGRANATE SEEDS.",
-      "section": 53,
-      "paragraph": "p501"
-    },
-    {
-      "label": "THE GOLDEN FLEECE.",
-      "section": 68,
-      "paragraph": "p640"
-    }
-  ],
-  "432": [
-    {
-      "label": "New York Edition (1909)",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "Volume I",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "Volume II",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "Book First",
-      "section": 7,
-      "paragraph": "p27"
-    },
-    {
-      "label": "I",
-      "section": 7,
-      "paragraph": "p28"
-    },
-    {
-      "label": "II",
-      "section": 13,
-      "paragraph": "p81"
-    },
-    {
-      "label": "III",
-      "section": 17,
-      "paragraph": "p136"
-    },
-    {
-      "label": "Book Second",
-      "section": 20,
-      "paragraph": "p191"
-    },
-    {
-      "label": "I",
-      "section": 20,
-      "paragraph": "p192"
-    },
-    {
-      "label": "II",
-      "section": 29,
-      "paragraph": "p429"
-    },
-    {
-      "label": "Book Third",
-      "section": 36,
-      "paragraph": "p443"
-    },
-    {
-      "label": "I",
-      "section": 36,
-      "paragraph": "p444"
-    },
-    {
-      "label": "II",
-      "section": 41,
-      "paragraph": "p519"
-    },
-    {
-      "label": "Book Fourth",
-      "section": 49,
-      "paragraph": "p604"
-    },
-    {
-      "label": "I",
-      "section": 49,
-      "paragraph": "p605"
-    },
-    {
-      "label": "II",
-      "section": 54,
-      "paragraph": "p648"
-    },
-    {
-      "label": "Book Fifth",
-      "section": 63,
-      "paragraph": "p787"
-    },
-    {
-      "label": "I",
-      "section": 63,
-      "paragraph": "p788"
-    },
-    {
-      "label": "II",
-      "section": 68,
-      "paragraph": "p865"
-    },
-    {
-      "label": "III",
-      "section": 73,
-      "paragraph": "p891"
-    },
-    {
-      "label": "Book Sixth",
-      "section": 78,
-      "paragraph": "p965"
-    },
-    {
-      "label": "I",
-      "section": 78,
-      "paragraph": "p966"
-    },
-    {
-      "label": "II",
-      "section": 83,
-      "paragraph": "p1044"
-    },
-    {
-      "label": "III",
-      "section": 87,
-      "paragraph": "p1111"
-    },
-    {
-      "label": "Volume II",
-      "section": 93,
-      "paragraph": "p1237"
-    },
-    {
-      "label": "Book Seventh",
-      "section": 93,
-      "paragraph": "p1238"
-    },
-    {
-      "label": "I",
-      "section": 93,
-      "paragraph": "p1239"
-    },
-    {
-      "label": "II",
-      "section": 100,
-      "paragraph": "p1325"
-    },
-    {
-      "label": "III",
-      "section": 105,
-      "paragraph": "p1435"
-    },
-    {
-      "label": "Book Eighth",
-      "section": 110,
-      "paragraph": "p1532"
-    },
-    {
-      "label": "I",
-      "section": 110,
-      "paragraph": "p1533"
-    },
-    {
-      "label": "II",
-      "section": 114,
-      "paragraph": "p1583"
-    },
-    {
-      "label": "III",
-      "section": 120,
-      "paragraph": "p1625"
-    },
-    {
-      "label": "Book Ninth",
-      "section": 126,
-      "paragraph": "p1676"
-    },
-    {
-      "label": "I",
-      "section": 126,
-      "paragraph": "p1677"
-    },
-    {
-      "label": "II",
-      "section": 133,
-      "paragraph": "p1821"
-    },
-    {
-      "label": "III",
-      "section": 136,
-      "paragraph": "p1921"
-    },
-    {
-      "label": "Book Tenth",
-      "section": 140,
-      "paragraph": "p1954"
-    },
-    {
-      "label": "I",
-      "section": 140,
-      "paragraph": "p1955"
-    },
-    {
-      "label": "II",
-      "section": 148,
-      "paragraph": "p2111"
-    },
-    {
-      "label": "III",
-      "section": 153,
-      "paragraph": "p2144"
-    },
-    {
-      "label": "Book Eleventh",
-      "section": 156,
-      "paragraph": "p2177"
-    },
-    {
-      "label": "I",
-      "section": 156,
-      "paragraph": "p2179"
-    },
-    {
-      "label": "II",
-      "section": 162,
-      "paragraph": "p2281"
-    },
-    {
-      "label": "III",
-      "section": 168,
-      "paragraph": "p2457"
-    },
-    {
-      "label": "IV",
-      "section": 172,
-      "paragraph": "p2465"
-    },
-    {
-      "label": "Book Twelfth",
-      "section": 175,
-      "paragraph": "p2473"
-    },
-    {
-      "label": "I",
-      "section": 175,
-      "paragraph": "p2474"
-    },
-    {
-      "label": "II",
-      "section": 179,
-      "paragraph": "p2482"
-    },
-    {
-      "label": "III",
-      "section": 182,
-      "paragraph": "p2510"
-    },
-    {
-      "label": "IV",
-      "section": 186,
-      "paragraph": "p2582"
-    },
-    {
-      "label": "V",
-      "section": 191,
-      "paragraph": "p2645"
-    }
-  ],
-  "2870": [
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p12"
-    },
-    {
-      "label": "II",
-      "section": 1,
-      "paragraph": "p15"
-    },
-    {
-      "label": "III",
-      "section": 3,
-      "paragraph": "p27"
-    },
-    {
-      "label": "IV",
-      "section": 5,
-      "paragraph": "p31"
-    },
-    {
-      "label": "V",
-      "section": 7,
-      "paragraph": "p81"
-    },
-    {
-      "label": "VI",
-      "section": 10,
-      "paragraph": "p133"
-    },
-    {
-      "label": "VII",
-      "section": 13,
-      "paragraph": "p195"
-    },
-    {
-      "label": "VIII",
-      "section": 15,
-      "paragraph": "p233"
-    },
-    {
-      "label": "IX",
-      "section": 17,
-      "paragraph": "p289"
-    },
-    {
-      "label": "X",
-      "section": 19,
-      "paragraph": "p350"
-    },
-    {
-      "label": "XI",
-      "section": 21,
-      "paragraph": "p381"
-    },
-    {
-      "label": "XII",
-      "section": 24,
-      "paragraph": "p439"
-    },
-    {
-      "label": "XIII",
-      "section": 26,
-      "paragraph": "p512"
-    },
-    {
-      "label": "XIV",
-      "section": 27,
-      "paragraph": "p540"
-    },
-    {
-      "label": "XV",
-      "section": 31,
-      "paragraph": "p618"
-    },
-    {
-      "label": "XVI",
-      "section": 33,
-      "paragraph": "p627"
-    },
-    {
-      "label": "XVII",
-      "section": 35,
-      "paragraph": "p708"
-    },
-    {
-      "label": "XVIII",
-      "section": 37,
-      "paragraph": "p767"
-    },
-    {
-      "label": "XIX",
-      "section": 40,
-      "paragraph": "p845"
-    },
-    {
-      "label": "XX",
-      "section": 41,
-      "paragraph": "p870"
-    },
-    {
-      "label": "XXI",
-      "section": 44,
-      "paragraph": "p946"
-    },
-    {
-      "label": "XXII",
-      "section": 46,
-      "paragraph": "p1011"
-    },
-    {
-      "label": "XXIII",
-      "section": 48,
-      "paragraph": "p1036"
-    },
-    {
-      "label": "XXIV",
-      "section": 50,
-      "paragraph": "p1068"
-    },
-    {
-      "label": "XXV",
-      "section": 52,
-      "paragraph": "p1111"
-    },
-    {
-      "label": "XXVI",
-      "section": 55,
-      "paragraph": "p1152"
-    },
-    {
-      "label": "XXVII",
-      "section": 56,
-      "paragraph": "p1184"
-    },
-    {
-      "label": "XXVIII",
-      "section": 59,
-      "paragraph": "p1211"
-    },
-    {
-      "label": "XXIX",
-      "section": 61,
-      "paragraph": "p1262"
-    },
-    {
-      "label": "XXX",
-      "section": 64,
-      "paragraph": "p1333"
-    },
-    {
-      "label": "XXXI",
-      "section": 68,
-      "paragraph": "p1423"
-    },
-    {
-      "label": "XXXII",
-      "section": 70,
-      "paragraph": "p1461"
-    },
-    {
-      "label": "XXXIII",
-      "section": 72,
-      "paragraph": "p1478"
-    },
-    {
-      "label": "XXXIV",
-      "section": 73,
-      "paragraph": "p1508"
-    },
-    {
-      "label": "XXXV",
-      "section": 75,
-      "paragraph": "p1526"
-    }
-  ],
-  "208": [
-    {
-      "label": "IN TWO PARTS",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "The text is that of the first American appearance in book form, 1879.",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "PART I",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "PART II",
-      "section": 12,
-      "paragraph": "p265"
-    }
-  ],
-  "541": [
-    {
-      "label": "Book I",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "I.",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "II.",
-      "section": 3,
-      "paragraph": "p24"
-    },
-    {
-      "label": "III.",
-      "section": 5,
-      "paragraph": "p54"
-    },
-    {
-      "label": "IV.",
-      "section": 8,
-      "paragraph": "p92"
-    },
-    {
-      "label": "V.",
-      "section": 10,
-      "paragraph": "p113"
-    },
-    {
-      "label": "VI.",
-      "section": 14,
-      "paragraph": "p171"
-    },
-    {
-      "label": "VII.",
-      "section": 17,
-      "paragraph": "p194"
-    },
-    {
-      "label": "VIII.",
-      "section": 20,
-      "paragraph": "p238"
-    },
-    {
-      "label": "IX.",
-      "section": 23,
-      "paragraph": "p279"
-    },
-    {
-      "label": "X.",
-      "section": 28,
-      "paragraph": "p356"
-    },
-    {
-      "label": "XI.",
-      "section": 32,
-      "paragraph": "p450"
-    },
-    {
-      "label": "XII.",
-      "section": 36,
-      "paragraph": "p504"
-    },
-    {
-      "label": "XIII.",
-      "section": 41,
-      "paragraph": "p606"
-    },
-    {
-      "label": "XIV.",
-      "section": 43,
-      "paragraph": "p636"
-    },
-    {
-      "label": "XV.",
-      "section": 47,
-      "paragraph": "p670"
-    },
-    {
-      "label": "XVI.",
-      "section": 51,
-      "paragraph": "p733"
-    },
-    {
-      "label": "XVII.",
-      "section": 55,
-      "paragraph": "p793"
-    },
-    {
-      "label": "XVIII.",
-      "section": 59,
-      "paragraph": "p879"
-    },
-    {
-      "label": "Book II",
-      "section": 65,
-      "paragraph": "p1013"
-    },
-    {
-      "label": "XIX.",
-      "section": 65,
-      "paragraph": "p1014"
-    },
-    {
-      "label": "XX.",
-      "section": 69,
-      "paragraph": "p1065"
-    },
-    {
-      "label": "XXI.",
-      "section": 74,
-      "paragraph": "p1122"
-    },
-    {
-      "label": "XXII.",
-      "section": 80,
-      "paragraph": "p1179"
-    },
-    {
-      "label": "XXIII.",
-      "section": 83,
-      "paragraph": "p1222"
-    },
-    {
-      "label": "XXIV.",
-      "section": 88,
-      "paragraph": "p1306"
-    },
-    {
-      "label": "XXV.",
-      "section": 90,
-      "paragraph": "p1357"
-    },
-    {
-      "label": "XXVI.",
-      "section": 94,
-      "paragraph": "p1431"
-    },
-    {
-      "label": "XXVII.",
-      "section": 98,
-      "paragraph": "p1508"
-    },
-    {
-      "label": "XXVIII.",
-      "section": 101,
-      "paragraph": "p1538"
-    },
-    {
-      "label": "XXIX.",
-      "section": 105,
-      "paragraph": "p1576"
-    },
-    {
-      "label": "XXX.",
-      "section": 108,
-      "paragraph": "p1648"
-    },
-    {
-      "label": "XXXI.",
-      "section": 112,
-      "paragraph": "p1713"
-    },
-    {
-      "label": "XXXII.",
-      "section": 117,
-      "paragraph": "p1830"
-    },
-    {
-      "label": "XXXIII.",
-      "section": 121,
-      "paragraph": "p1911"
-    },
-    {
-      "label": "XXXIV.",
-      "section": 128,
-      "paragraph": "p2015"
-    },
-    {
-      "label": "A Note on the Text",
-      "section": 135,
-      "paragraph": "p2110"
-    }
-  ],
-  "284": [
-    {
-      "label": "Chapter 1",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 6,
-      "paragraph": "p144"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 11,
-      "paragraph": "p188"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 19,
-      "paragraph": "p263"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 24,
-      "paragraph": "p344"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 30,
-      "paragraph": "p406"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 36,
-      "paragraph": "p511"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 42,
-      "paragraph": "p578"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 49,
-      "paragraph": "p647"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 55,
-      "paragraph": "p716"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 60,
-      "paragraph": "p757"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 64,
-      "paragraph": "p800"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 70,
-      "paragraph": "p839"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 75,
-      "paragraph": "p921"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 85,
-      "paragraph": "p1029"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 91,
-      "paragraph": "p1106"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 98,
-      "paragraph": "p1155"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 104,
-      "paragraph": "p1249"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 110,
-      "paragraph": "p1304"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 115,
-      "paragraph": "p1353"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 120,
-      "paragraph": "p1392"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 126,
-      "paragraph": "p1455"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 130,
-      "paragraph": "p1501"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 136,
-      "paragraph": "p1563"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 141,
-      "paragraph": "p1611"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 148,
-      "paragraph": "p1708"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 152,
-      "paragraph": "p1751"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 156,
-      "paragraph": "p1804"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 163,
-      "paragraph": "p1864"
-    }
-  ],
-  "4517": [
-    {
-      "label": "I",
-      "section": 5,
-      "paragraph": "p70"
-    },
-    {
-      "label": "II",
-      "section": 9,
-      "paragraph": "p104"
-    },
-    {
-      "label": "III",
-      "section": 13,
-      "paragraph": "p187"
-    },
-    {
-      "label": "IV",
-      "section": 16,
-      "paragraph": "p211"
-    },
-    {
-      "label": "V",
-      "section": 21,
-      "paragraph": "p282"
-    },
-    {
-      "label": "VI",
-      "section": 24,
-      "paragraph": "p325"
-    },
-    {
-      "label": "VII",
-      "section": 26,
-      "paragraph": "p361"
-    },
-    {
-      "label": "VIII",
-      "section": 32,
-      "paragraph": "p490"
-    },
-    {
-      "label": "IX",
-      "section": 36,
-      "paragraph": "p544"
-    }
-  ],
-  "11052": [
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "II",
-      "section": 4,
-      "paragraph": "p99"
-    },
-    {
-      "label": "III",
-      "section": 8,
-      "paragraph": "p144"
-    },
-    {
-      "label": "IV",
-      "section": 11,
-      "paragraph": "p171"
-    },
-    {
-      "label": "V",
-      "section": 17,
-      "paragraph": "p272"
-    },
-    {
-      "label": "VI",
-      "section": 21,
-      "paragraph": "p323"
-    },
-    {
-      "label": "VII",
-      "section": 25,
-      "paragraph": "p339"
-    },
-    {
-      "label": "VIII",
-      "section": 28,
-      "paragraph": "p408"
-    },
-    {
-      "label": "IX",
-      "section": 32,
-      "paragraph": "p473"
-    },
-    {
-      "label": "X",
-      "section": 35,
-      "paragraph": "p564"
-    },
-    {
-      "label": "XI",
-      "section": 40,
-      "paragraph": "p658"
-    },
-    {
-      "label": "XII",
-      "section": 46,
-      "paragraph": "p738"
-    },
-    {
-      "label": "XIII",
-      "section": 51,
-      "paragraph": "p817"
-    },
-    {
-      "label": "XIV",
-      "section": 56,
-      "paragraph": "p896"
-    },
-    {
-      "label": "XV",
-      "section": 61,
-      "paragraph": "p952"
-    },
-    {
-      "label": "XVI",
-      "section": 66,
-      "paragraph": "p1050"
-    },
-    {
-      "label": "XVII",
-      "section": 71,
-      "paragraph": "p1094"
-    },
-    {
-      "label": "XVIII",
-      "section": 75,
-      "paragraph": "p1161"
-    },
-    {
-      "label": "XIX",
-      "section": 83,
-      "paragraph": "p1274"
-    },
-    {
-      "label": "XX",
-      "section": 86,
-      "paragraph": "p1314"
-    },
-    {
-      "label": "XXI",
-      "section": 92,
-      "paragraph": "p1432"
-    },
-    {
-      "label": "XXII",
-      "section": 98,
-      "paragraph": "p1488"
-    },
-    {
-      "label": "XXIII",
-      "section": 102,
-      "paragraph": "p1562"
-    },
-    {
-      "label": "XXIV",
-      "section": 104,
-      "paragraph": "p1585"
-    },
-    {
-      "label": "XXV",
-      "section": 109,
-      "paragraph": "p1688"
-    },
-    {
-      "label": "XXVI",
-      "section": 111,
-      "paragraph": "p1698"
-    },
-    {
-      "label": "XXVII",
-      "section": 116,
-      "paragraph": "p1740"
-    },
-    {
-      "label": "XXVIII",
-      "section": 119,
-      "paragraph": "p1762"
-    },
-    {
-      "label": "XXIX",
-      "section": 121,
-      "paragraph": "p1783"
-    },
-    {
-      "label": "XXX",
-      "section": 125,
-      "paragraph": "p1831"
-    },
-    {
-      "label": "XXXI",
-      "section": 128,
-      "paragraph": "p1895"
-    },
-    {
-      "label": "NEW YORK BEAUTY WEDS FRENCH NOBLEMAN MRS. UNDINE MARVELL CONFIDENT POPE WILL ANNUL PREVIOUS MARRIAGE MRS. MARVELL TALKS ABOUT HER CASE",
-      "section": 130,
-      "paragraph": "p1915"
-    },
-    {
-      "label": "XXXII",
-      "section": 131,
-      "paragraph": "p1936"
-    },
-    {
-      "label": "XXXIII",
-      "section": 134,
-      "paragraph": "p1975"
-    },
-    {
-      "label": "XXXIV",
-      "section": 136,
-      "paragraph": "p2003"
-    },
-    {
-      "label": "XXXV",
-      "section": 138,
-      "paragraph": "p2037"
-    },
-    {
-      "label": "XXXVI",
-      "section": 143,
-      "paragraph": "p2106"
-    },
-    {
-      "label": "XXXVII",
-      "section": 144,
-      "paragraph": "p2126"
-    },
-    {
-      "label": "XXXVIII",
-      "section": 148,
-      "paragraph": "p2150"
-    },
-    {
-      "label": "XXXIX",
-      "section": 153,
-      "paragraph": "p2194"
-    },
-    {
-      "label": "XL",
-      "section": 157,
-      "paragraph": "p2230"
-    },
-    {
-      "label": "XLI",
-      "section": 160,
-      "paragraph": "p2272"
-    },
-    {
-      "label": "XLII",
-      "section": 164,
-      "paragraph": "p2340"
-    },
-    {
-      "label": "XLIII",
-      "section": 166,
-      "paragraph": "p2375"
-    },
-    {
-      "label": "XLIV",
-      "section": 169,
-      "paragraph": "p2398"
-    },
-    {
-      "label": "XLV",
-      "section": 173,
-      "paragraph": "p2440"
-    },
-    {
-      "label": "XLVI",
-      "section": 176,
-      "paragraph": "p2500"
-    },
-    {
-      "label": "THE END",
-      "section": 182,
-      "paragraph": "p2571"
-    }
-  ],
-  "166": [
-    {
-      "label": "1917",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "II",
-      "section": 3,
-      "paragraph": "p52"
-    },
-    {
-      "label": "III",
-      "section": 7,
-      "paragraph": "p112"
-    },
-    {
-      "label": "IV",
-      "section": 10,
-      "paragraph": "p145"
-    },
-    {
-      "label": "V",
-      "section": 12,
-      "paragraph": "p174"
-    },
-    {
-      "label": "VI",
-      "section": 16,
-      "paragraph": "p237"
-    },
-    {
-      "label": "VII",
-      "section": 21,
-      "paragraph": "p298"
-    },
-    {
-      "label": "VIII",
-      "section": 26,
-      "paragraph": "p338"
-    },
-    {
-      "label": "IX",
-      "section": 31,
-      "paragraph": "p412"
-    },
-    {
-      "label": "X",
-      "section": 35,
-      "paragraph": "p455"
-    },
-    {
-      "label": "XI",
-      "section": 38,
-      "paragraph": "p496"
-    },
-    {
-      "label": "XII",
-      "section": 43,
-      "paragraph": "p558"
-    },
-    {
-      "label": "XIII",
-      "section": 48,
-      "paragraph": "p601"
-    },
-    {
-      "label": "XIV",
-      "section": 51,
-      "paragraph": "p619"
-    },
-    {
-      "label": "XV",
-      "section": 54,
-      "paragraph": "p672"
-    },
-    {
-      "label": "XVI",
-      "section": 61,
-      "paragraph": "p751"
-    },
-    {
-      "label": "XVII",
-      "section": 67,
-      "paragraph": "p841"
-    },
-    {
-      "label": "XVIII",
-      "section": 71,
-      "paragraph": "p891"
-    }
-  ],
-  "4368": [
-    {
-      "label": "The Offshore Pirate",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "II",
-      "section": 2,
-      "paragraph": "p63"
-    },
-    {
-      "label": "III",
-      "section": 3,
-      "paragraph": "p122"
-    },
-    {
-      "label": "IV",
-      "section": 6,
-      "paragraph": "p160"
-    },
-    {
-      "label": "V",
-      "section": 8,
-      "paragraph": "p237"
-    },
-    {
-      "label": "VI",
-      "section": 10,
-      "paragraph": "p282"
-    },
-    {
-      "label": "The Ice Palace",
-      "section": 14,
-      "paragraph": "p407"
-    },
-    {
-      "label": "II",
-      "section": 16,
-      "paragraph": "p477"
-    },
-    {
-      "label": "III",
-      "section": 18,
-      "paragraph": "p525"
-    },
-    {
-      "label": "IV",
-      "section": 21,
-      "paragraph": "p642"
-    },
-    {
-      "label": "V",
-      "section": 22,
-      "paragraph": "p687"
-    },
-    {
-      "label": "VI",
-      "section": 25,
-      "paragraph": "p741"
-    },
-    {
-      "label": "Head and Shoulders",
-      "section": 26,
-      "paragraph": "p753"
-    },
-    {
-      "label": "II",
-      "section": 29,
-      "paragraph": "p872"
-    },
-    {
-      "label": "III",
-      "section": 31,
-      "paragraph": "p943"
-    },
-    {
-      "label": "IV",
-      "section": 32,
-      "paragraph": "p1006"
-    },
-    {
-      "label": "V",
-      "section": 36,
-      "paragraph": "p1113"
-    },
-    {
-      "label": "The Cut-Glass Bowl",
-      "section": 37,
-      "paragraph": "p1137"
-    },
-    {
-      "label": "II",
-      "section": 39,
-      "paragraph": "p1185"
-    },
-    {
-      "label": "III",
-      "section": 41,
-      "paragraph": "p1239"
-    },
-    {
-      "label": "IV",
-      "section": 44,
-      "paragraph": "p1311"
-    },
-    {
-      "label": "Bernice Bobs Her Hair",
-      "section": 47,
-      "paragraph": "p1351"
-    },
-    {
-      "label": "II",
-      "section": 49,
-      "paragraph": "p1396"
-    },
-    {
-      "label": "III",
-      "section": 50,
-      "paragraph": "p1419"
-    },
-    {
-      "label": "IV",
-      "section": 53,
-      "paragraph": "p1517"
-    },
-    {
-      "label": "V",
-      "section": 54,
-      "paragraph": "p1551"
-    },
-    {
-      "label": "VI",
-      "section": 57,
-      "paragraph": "p1625"
-    },
-    {
-      "label": "Benediction",
-      "section": 59,
-      "paragraph": "p1661"
-    },
-    {
-      "label": "II",
-      "section": 59,
-      "paragraph": "p1675"
-    },
-    {
-      "label": "III",
-      "section": 63,
-      "paragraph": "p1774"
-    },
-    {
-      "label": "IV",
-      "section": 64,
-      "paragraph": "p1785"
-    },
-    {
-      "label": "V",
-      "section": 65,
-      "paragraph": "p1809"
-    },
-    {
-      "label": "VI",
-      "section": 65,
-      "paragraph": "p1817"
-    },
-    {
-      "label": "VII",
-      "section": 66,
-      "paragraph": "p1865"
-    },
-    {
-      "label": "Dalyrimple Goes Wrong",
-      "section": 66,
-      "paragraph": "p1876"
-    },
-    {
-      "label": "II",
-      "section": 67,
-      "paragraph": "p1879"
-    },
-    {
-      "label": "III",
-      "section": 68,
-      "paragraph": "p1913"
-    },
-    {
-      "label": "IV",
-      "section": 71,
-      "paragraph": "p1985"
-    },
-    {
-      "label": "V",
-      "section": 71,
-      "paragraph": "p1994"
-    },
-    {
-      "label": "VI",
-      "section": 72,
-      "paragraph": "p2023"
-    },
-    {
-      "label": "VII",
-      "section": 73,
-      "paragraph": "p2027"
-    },
-    {
-      "label": "VIII",
-      "section": 73,
-      "paragraph": "p2031"
-    },
-    {
-      "label": "The Four Fists",
-      "section": 75,
-      "paragraph": "p2073"
-    },
-    {
-      "label": "II",
-      "section": 76,
-      "paragraph": "p2108"
-    },
-    {
-      "label": "III",
-      "section": 77,
-      "paragraph": "p2124"
-    },
-    {
-      "label": "IV",
-      "section": 80,
-      "paragraph": "p2171"
-    }
-  ],
-  "71865": [
-    {
-      "label": "Mrs. Dalloway · source text",
-      "section": 0,
-      "paragraph": "p17"
-    }
-  ],
-  "4217": [
-    {
-      "label": "Chapter I",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "Chapter II",
-      "section": 23,
-      "paragraph": "p610"
-    },
-    {
-      "label": "Chapter III",
-      "section": 42,
-      "paragraph": "p898"
-    },
-    {
-      "label": "Chapter IV",
-      "section": 63,
-      "paragraph": "p1105"
-    },
-    {
-      "label": "Chapter V",
-      "section": 75,
-      "paragraph": "p1228"
-    }
-  ],
-  "4300": [
-    {
-      "label": "[ 1 ]",
-      "section": 0,
-      "paragraph": "p12"
-    },
-    {
-      "label": "[ 2 ]",
-      "section": 9,
-      "paragraph": "p381"
-    },
-    {
-      "label": "[ 3 ]",
-      "section": 16,
-      "paragraph": "p589"
-    },
-    {
-      "label": "[ 4 ]",
-      "section": 23,
-      "paragraph": "p691"
-    },
-    {
-      "label": "[ 5 ]",
-      "section": 31,
-      "paragraph": "p865"
-    },
-    {
-      "label": "[ 6 ]",
-      "section": 39,
-      "paragraph": "p1017"
-    },
-    {
-      "label": "[ 7 ]",
-      "section": 54,
-      "paragraph": "p1420"
-    },
-    {
-      "label": "[ 8 ]",
-      "section": 68,
-      "paragraph": "p1960"
-    },
-    {
-      "label": "[ 9 ]",
-      "section": 85,
-      "paragraph": "p2346"
-    },
-    {
-      "label": "[ 10 ]",
-      "section": 101,
-      "paragraph": "p2829"
-    },
-    {
-      "label": "[ 11 ]",
-      "section": 118,
-      "paragraph": "p3376"
-    },
-    {
-      "label": "[ 12 ]",
-      "section": 135,
-      "paragraph": "p4012"
-    },
-    {
-      "label": "[ 13 ]",
-      "section": 161,
-      "paragraph": "p4579"
-    },
-    {
-      "label": "[ 14 ]",
-      "section": 180,
-      "paragraph": "p4714"
-    },
-    {
-      "label": "[ 15 ]",
-      "section": 201,
-      "paragraph": "p4780"
-    },
-    {
-      "label": "[ 16 ]",
-      "section": 252,
-      "paragraph": "p6222"
-    },
-    {
-      "label": "[ 17 ]",
-      "section": 280,
-      "paragraph": "p6514"
-    },
-    {
-      "label": "[ 18 ]",
-      "section": 310,
-      "paragraph": "p7169"
-    }
-  ],
-  "2817": [
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p41"
-    },
-    {
-      "label": "II",
-      "section": 0,
-      "paragraph": "p45"
-    },
-    {
-      "label": "III",
-      "section": 0,
-      "paragraph": "p49"
-    },
-    {
-      "label": "IV",
-      "section": 0,
-      "paragraph": "p53"
-    },
-    {
-      "label": "V",
-      "section": 1,
-      "paragraph": "p56"
-    },
-    {
-      "label": "VI",
-      "section": 1,
-      "paragraph": "p61"
-    },
-    {
-      "label": "VII",
-      "section": 1,
-      "paragraph": "p64"
-    },
-    {
-      "label": "VIII",
-      "section": 1,
-      "paragraph": "p68"
-    },
-    {
-      "label": "IX",
-      "section": 1,
-      "paragraph": "p73"
-    },
-    {
-      "label": "X",
-      "section": 1,
-      "paragraph": "p75"
-    },
-    {
-      "label": "XI",
-      "section": 1,
-      "paragraph": "p78"
-    },
-    {
-      "label": "XII",
-      "section": 1,
-      "paragraph": "p81"
-    },
-    {
-      "label": "XIII",
-      "section": 1,
-      "paragraph": "p84"
-    },
-    {
-      "label": "XIV",
-      "section": 1,
-      "paragraph": "p87"
-    },
-    {
-      "label": "XV",
-      "section": 2,
-      "paragraph": "p92"
-    },
-    {
-      "label": "XVI",
-      "section": 2,
-      "paragraph": "p96"
-    },
-    {
-      "label": "XVII",
-      "section": 2,
-      "paragraph": "p98"
-    },
-    {
-      "label": "XVIII",
-      "section": 2,
-      "paragraph": "p101"
-    },
-    {
-      "label": "XIX",
-      "section": 2,
-      "paragraph": "p106"
-    },
-    {
-      "label": "XX",
-      "section": 2,
-      "paragraph": "p109"
-    },
-    {
-      "label": "XXI",
-      "section": 2,
-      "paragraph": "p114"
-    },
-    {
-      "label": "XXII",
-      "section": 2,
-      "paragraph": "p116"
-    },
-    {
-      "label": "XXIII",
-      "section": 2,
-      "paragraph": "p119"
-    },
-    {
-      "label": "XXIV",
-      "section": 2,
-      "paragraph": "p122"
-    },
-    {
-      "label": "XXV",
-      "section": 2,
-      "paragraph": "p127"
-    },
-    {
-      "label": "XXVI",
-      "section": 2,
-      "paragraph": "p130"
-    },
-    {
-      "label": "XXVII",
-      "section": 3,
-      "paragraph": "p133"
-    },
-    {
-      "label": "XXVIII",
-      "section": 3,
-      "paragraph": "p136"
-    },
-    {
-      "label": "XXIX",
-      "section": 3,
-      "paragraph": "p139"
-    },
-    {
-      "label": "XXX",
-      "section": 3,
-      "paragraph": "p143"
-    },
-    {
-      "label": "XXXI",
-      "section": 3,
-      "paragraph": "p146"
-    },
-    {
-      "label": "XXXII",
-      "section": 3,
-      "paragraph": "p149"
-    },
-    {
-      "label": "XXXIII",
-      "section": 3,
-      "paragraph": "p152"
-    },
-    {
-      "label": "XXXIV",
-      "section": 3,
-      "paragraph": "p156"
-    },
-    {
-      "label": "XXXV",
-      "section": 3,
-      "paragraph": "p160"
-    },
-    {
-      "label": "XXXVI",
-      "section": 3,
-      "paragraph": "p163"
-    }
-  ],
-  "2641": [
-    {
-      "label": "Chapter I The Bertolini",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "Chapter II In Santa Croce with No Baedeker",
-      "section": 5,
-      "paragraph": "p128"
-    },
-    {
-      "label": "Chapter III Music, Violets, and the Letter “S”",
-      "section": 12,
-      "paragraph": "p262"
-    },
-    {
-      "label": "Chapter V Possibilities of a Pleasant Outing",
-      "section": 19,
-      "paragraph": "p409"
-    },
-    {
-      "label": "Chapter VI The Reverend Arthur Beebe, the Reverend Cuthbert Eager, Mr. Emerson, Mr. George Emerson, Miss Eleanor Lavish, Miss Charlotte Bartlett, and Miss Lucy Honeychurch Drive Out in Carriages to See a View; Italians Drive Them.",
-      "section": 24,
-      "paragraph": "p529"
-    },
-    {
-      "label": "Chapter VII They Return",
-      "section": 29,
-      "paragraph": "p621"
-    },
-    {
-      "label": "PART TWO",
-      "section": 34,
-      "paragraph": "p749"
-    },
-    {
-      "label": "Chapter VIII Medieval",
-      "section": 34,
-      "paragraph": "p750"
-    },
-    {
-      "label": "Chapter IX Lucy As a Work of Art",
-      "section": 40,
-      "paragraph": "p897"
-    },
-    {
-      "label": "Chapter X Cecil as a Humourist",
-      "section": 46,
-      "paragraph": "p1066"
-    },
-    {
-      "label": "Chapter XI In Mrs. Vyse’s Well-Appointed Flat",
-      "section": 50,
-      "paragraph": "p1148"
-    },
-    {
-      "label": "Chapter XIII How Miss Bartlett’s Boiler Was So Tiresome",
-      "section": 56,
-      "paragraph": "p1318"
-    },
-    {
-      "label": "Chapter XIV How Lucy Faced the External Situation Bravely",
-      "section": 59,
-      "paragraph": "p1414"
-    },
-    {
-      "label": "Chapter XV The Disaster Within",
-      "section": 62,
-      "paragraph": "p1477"
-    },
-    {
-      "label": "Chapter XVI Lying to George",
-      "section": 68,
-      "paragraph": "p1624"
-    },
-    {
-      "label": "Chapter XVII Lying to Cecil",
-      "section": 72,
-      "paragraph": "p1719"
-    },
-    {
-      "label": "Chapter XVIII Lying to Mr. Beebe, Mrs. Honeychurch, Freddy, and The Servants",
-      "section": 74,
-      "paragraph": "p1775"
-    },
-    {
-      "label": "Chapter XIX Lying to Mr. Emerson",
-      "section": 81,
-      "paragraph": "p1936"
-    },
-    {
-      "label": "Chapter XX The End of the Middle Ages",
-      "section": 88,
-      "paragraph": "p2113"
-    }
-  ],
-  "2891": [
-    {
-      "label": "Chapter 1",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 1,
-      "paragraph": "p19"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 4,
-      "paragraph": "p76"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 8,
-      "paragraph": "p179"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 11,
-      "paragraph": "p212"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 18,
-      "paragraph": "p327"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 22,
-      "paragraph": "p425"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 26,
-      "paragraph": "p506"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 30,
-      "paragraph": "p618"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 32,
-      "paragraph": "p656"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 36,
-      "paragraph": "p735"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 42,
-      "paragraph": "p855"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 44,
-      "paragraph": "p873"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 47,
-      "paragraph": "p938"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 52,
-      "paragraph": "p1033"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 57,
-      "paragraph": "p1152"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 62,
-      "paragraph": "p1303"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 65,
-      "paragraph": "p1377"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 69,
-      "paragraph": "p1473"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 73,
-      "paragraph": "p1565"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 76,
-      "paragraph": "p1648"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 77,
-      "paragraph": "p1665"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 80,
-      "paragraph": "p1753"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 84,
-      "paragraph": "p1815"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 86,
-      "paragraph": "p1842"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 90,
-      "paragraph": "p1908"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 97,
-      "paragraph": "p2081"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 99,
-      "paragraph": "p2148"
-    },
-    {
-      "label": "M",
-      "section": 100,
-      "paragraph": "p2160"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 101,
-      "paragraph": "p2178"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 104,
-      "paragraph": "p2230"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 107,
-      "paragraph": "p2281"
-    },
-    {
-      "label": "Chapter 32",
-      "section": 109,
-      "paragraph": "p2310"
-    },
-    {
-      "label": "Chapter 33",
-      "section": 111,
-      "paragraph": "p2362"
-    },
-    {
-      "label": "Chapter 34",
-      "section": 115,
-      "paragraph": "p2435"
-    },
-    {
-      "label": "Chapter 35",
-      "section": 119,
-      "paragraph": "p2530"
-    },
-    {
-      "label": "Chapter 36",
-      "section": 121,
-      "paragraph": "p2573"
-    },
-    {
-      "label": "Chapter 37",
-      "section": 122,
-      "paragraph": "p2609"
-    },
-    {
-      "label": "Chapter 38",
-      "section": 126,
-      "paragraph": "p2777"
-    },
-    {
-      "label": "Chapter 39",
-      "section": 129,
-      "paragraph": "p2853"
-    },
-    {
-      "label": "Chapter 40",
-      "section": 130,
-      "paragraph": "p2870"
-    },
-    {
-      "label": "Chapter 41",
-      "section": 132,
-      "paragraph": "p2907"
-    },
-    {
-      "label": "Chapter 42",
-      "section": 136,
-      "paragraph": "p2959"
-    },
-    {
-      "label": "Chapter 43",
-      "section": 138,
-      "paragraph": "p3010"
-    },
-    {
-      "label": "Chapter 44",
-      "section": 140,
-      "paragraph": "p3047"
-    }
-  ],
-  "2781": [
-    {
-      "label": "TABLE OF CONTENTS:",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "HOW THE WHALE GOT HIS THROAT",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "HOW THE CAMEL GOT HIS HUMP",
-      "section": 1,
-      "paragraph": "p26"
-    },
-    {
-      "label": "NOW this is the next tale, and it tells how the Camel got his big hump.",
-      "section": 1,
-      "paragraph": "p27"
-    },
-    {
-      "label": "HOW THE RHINOCEROS GOT HIS SKIN",
-      "section": 3,
-      "paragraph": "p65"
-    },
-    {
-      "label": "HOW THE LEOPARD GOT HIS SPOTS",
-      "section": 4,
-      "paragraph": "p74"
-    },
-    {
-      "label": "THE ELEPHANT’S CHILD",
-      "section": 7,
-      "paragraph": "p128"
-    },
-    {
-      "label": "THE SING-SONG OF OLD MAN KANGAROO",
-      "section": 10,
-      "paragraph": "p191"
-    },
-    {
-      "label": "THE BEGINNING OF THE ARMADILLOS",
-      "section": 11,
-      "paragraph": "p239"
-    },
-    {
-      "label": "HOW THE FIRST LETTER WAS WRITTEN",
-      "section": 15,
-      "paragraph": "p312"
-    },
-    {
-      "label": "HOW THE ALPHABET WAS MADE",
-      "section": 20,
-      "paragraph": "p374"
-    },
-    {
-      "label": "THE CRAB THAT PLAYED WITH THE SEA",
-      "section": 24,
-      "paragraph": "p479"
-    },
-    {
-      "label": "THE CAT THAT WALKED BY HIMSELF",
-      "section": 29,
-      "paragraph": "p554"
-    },
-    {
-      "label": "THE BUTTERFLY THAT STAMPED",
-      "section": 34,
-      "paragraph": "p638"
-    }
-  ],
-  "1074": [
-    {
-      "label": "CHAPTER I",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 4,
-      "paragraph": "p51"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 8,
-      "paragraph": "p96"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 13,
-      "paragraph": "p217"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 16,
-      "paragraph": "p248"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 20,
-      "paragraph": "p297"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 27,
-      "paragraph": "p366"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 28,
-      "paragraph": "p386"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 32,
-      "paragraph": "p445"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 36,
-      "paragraph": "p483"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 40,
-      "paragraph": "p527"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 42,
-      "paragraph": "p557"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 47,
-      "paragraph": "p620"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 49,
-      "paragraph": "p654"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 53,
-      "paragraph": "p721"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 56,
-      "paragraph": "p783"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 60,
-      "paragraph": "p819"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 67,
-      "paragraph": "p888"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 70,
-      "paragraph": "p931"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 74,
-      "paragraph": "p1001"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 77,
-      "paragraph": "p1093"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 80,
-      "paragraph": "p1121"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 81,
-      "paragraph": "p1155"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 84,
-      "paragraph": "p1182"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 87,
-      "paragraph": "p1244"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 93,
-      "paragraph": "p1348"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 100,
-      "paragraph": "p1448"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 104,
-      "paragraph": "p1514"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 107,
-      "paragraph": "p1556"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 110,
-      "paragraph": "p1599"
-    },
-    {
-      "label": "CHAPTER XXXI",
-      "section": 113,
-      "paragraph": "p1682"
-    },
-    {
-      "label": "CHAPTER XXXII",
-      "section": 115,
-      "paragraph": "p1712"
-    },
-    {
-      "label": "CHAPTER XXXIII",
-      "section": 119,
-      "paragraph": "p1779"
-    },
-    {
-      "label": "CHAPTER XXXIV",
-      "section": 122,
-      "paragraph": "p1817"
-    },
-    {
-      "label": "CHAPTER XXXV",
-      "section": 124,
-      "paragraph": "p1884"
-    },
-    {
-      "label": "CHAPTER XXXVI",
-      "section": 127,
-      "paragraph": "p1937"
-    },
-    {
-      "label": "CHAPTER XXXVII",
-      "section": 132,
-      "paragraph": "p2010"
-    },
-    {
-      "label": "CHAPTER XXXVIII",
-      "section": 136,
-      "paragraph": "p2094"
-    },
-    {
-      "label": "CHAPTER XXXIX",
-      "section": 138,
-      "paragraph": "p2143"
-    }
-  ],
-  "1056": [
-    {
-      "label": "CHAPTER I.",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 5,
-      "paragraph": "p62"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 10,
-      "paragraph": "p100"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 13,
-      "paragraph": "p157"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 16,
-      "paragraph": "p170"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 19,
-      "paragraph": "p217"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 22,
-      "paragraph": "p262"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 28,
-      "paragraph": "p339"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 32,
-      "paragraph": "p372"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 36,
-      "paragraph": "p406"
-    },
-    {
-      "label": "CHAPTER XI.",
-      "section": 39,
-      "paragraph": "p446"
-    },
-    {
-      "label": "CHAPTER XII.",
-      "section": 42,
-      "paragraph": "p479"
-    },
-    {
-      "label": "CHAPTER XIII.",
-      "section": 45,
-      "paragraph": "p508"
-    },
-    {
-      "label": "CHAPTER XIV.",
-      "section": 50,
-      "paragraph": "p565"
-    },
-    {
-      "label": "CHAPTER XV.",
-      "section": 56,
-      "paragraph": "p626"
-    },
-    {
-      "label": "CHAPTER XVI.",
-      "section": 60,
-      "paragraph": "p680"
-    },
-    {
-      "label": "CHAPTER XVII.",
-      "section": 64,
-      "paragraph": "p752"
-    },
-    {
-      "label": "CHAPTER XVIII.",
-      "section": 67,
-      "paragraph": "p795"
-    },
-    {
-      "label": "CHAPTER XIX.",
-      "section": 69,
-      "paragraph": "p843"
-    },
-    {
-      "label": "CHAPTER XX.",
-      "section": 73,
-      "paragraph": "p901"
-    },
-    {
-      "label": "CHAPTER XXI.",
-      "section": 76,
-      "paragraph": "p924"
-    },
-    {
-      "label": "CHAPTER XXII.",
-      "section": 79,
-      "paragraph": "p979"
-    },
-    {
-      "label": "CHAPTER XXIII.",
-      "section": 82,
-      "paragraph": "p1038"
-    },
-    {
-      "label": "CHAPTER XXIV.",
-      "section": 85,
-      "paragraph": "p1050"
-    },
-    {
-      "label": "CHAPTER XXV.",
-      "section": 89,
-      "paragraph": "p1098"
-    },
-    {
-      "label": "CHAPTER XXVI.",
-      "section": 94,
-      "paragraph": "p1140"
-    },
-    {
-      "label": "CHAPTER XXVII.",
-      "section": 99,
-      "paragraph": "p1222"
-    },
-    {
-      "label": "CHAPTER XXVIII.",
-      "section": 106,
-      "paragraph": "p1291"
-    },
-    {
-      "label": "CHAPTER XXIX.",
-      "section": 109,
-      "paragraph": "p1312"
-    },
-    {
-      "label": "CHAPTER XXX.",
-      "section": 114,
-      "paragraph": "p1378"
-    },
-    {
-      "label": "CHAPTER XXXI.",
-      "section": 118,
-      "paragraph": "p1446"
-    },
-    {
-      "label": "CHAPTER XXXII.",
-      "section": 122,
-      "paragraph": "p1536"
-    },
-    {
-      "label": "CHAPTER XXXIII.",
-      "section": 125,
-      "paragraph": "p1584"
-    },
-    {
-      "label": "CHAPTER XXXIV.",
-      "section": 128,
-      "paragraph": "p1641"
-    },
-    {
-      "label": "CHAPTER XXXV.",
-      "section": 131,
-      "paragraph": "p1691"
-    },
-    {
-      "label": "CHAPTER XXXVI.",
-      "section": 133,
-      "paragraph": "p1718"
-    },
-    {
-      "label": "CHAPTER XXXVII.",
-      "section": 137,
-      "paragraph": "p1758"
-    },
-    {
-      "label": "CHAPTER XXXVIII.",
-      "section": 141,
-      "paragraph": "p1806"
-    },
-    {
-      "label": "CHAPTER XXXIX.",
-      "section": 143,
-      "paragraph": "p1823"
-    },
-    {
-      "label": "CHAPTER XL.",
-      "section": 147,
-      "paragraph": "p1881"
-    },
-    {
-      "label": "CHAPTER XLI.",
-      "section": 150,
-      "paragraph": "p1927"
-    },
-    {
-      "label": "CHAPTER XLII.",
-      "section": 153,
-      "paragraph": "p1961"
-    },
-    {
-      "label": "CHAPTER XLIII.",
-      "section": 157,
-      "paragraph": "p2026"
-    },
-    {
-      "label": "CHAPTER XLIV.",
-      "section": 162,
-      "paragraph": "p2060"
-    },
-    {
-      "label": "CHAPTER XLV.",
-      "section": 166,
-      "paragraph": "p2108"
-    },
-    {
-      "label": "CHAPTER XLVI.",
-      "section": 173,
-      "paragraph": "p2225"
-    }
-  ],
-  "1688": [
-    {
-      "label": "CHAPTER I. THE DESCENT",
-      "section": 0,
-      "paragraph": "p20"
-    },
-    {
-      "label": "CHAPTER II. JOHNNY UPRIGHT",
-      "section": 4,
-      "paragraph": "p82"
-    },
-    {
-      "label": "CHAPTER III. MY LODGING AND SOME OTHERS",
-      "section": 6,
-      "paragraph": "p105"
-    },
-    {
-      "label": "CHAPTER IV. A MAN AND THE ABYSS",
-      "section": 7,
-      "paragraph": "p121"
-    },
-    {
-      "label": "CHAPTER V. THOSE ON THE EDGE",
-      "section": 11,
-      "paragraph": "p173"
-    },
-    {
-      "label": "CHAPTER VI. FRYING-PAN ALLEY AND A GLIMPSE OF INFERNO",
-      "section": 13,
-      "paragraph": "p208"
-    },
-    {
-      "label": "CHAPTER VII. A WINNER OF THE VICTORIA CROSS",
-      "section": 16,
-      "paragraph": "p243"
-    },
-    {
-      "label": "CHAPTER VIII. THE CARTER AND THE CARPENTER",
-      "section": 18,
-      "paragraph": "p273"
-    },
-    {
-      "label": "CHAPTER IX. THE SPIKE",
-      "section": 23,
-      "paragraph": "p349"
-    },
-    {
-      "label": "CHAPTER X. CARRYING THE BANNER",
-      "section": 29,
-      "paragraph": "p421"
-    },
-    {
-      "label": "CHAPTER XI. THE PEG",
-      "section": 31,
-      "paragraph": "p442"
-    },
-    {
-      "label": "CHAPTER XII. CORONATION DAY",
-      "section": 36,
-      "paragraph": "p495"
-    },
-    {
-      "label": "CHAPTER XIII. DAN CULLEN, DOCKER",
-      "section": 41,
-      "paragraph": "p582"
-    },
-    {
-      "label": "CHAPTER XIV. HOPS AND HOPPERS",
-      "section": 43,
-      "paragraph": "p599"
-    },
-    {
-      "label": "CHAPTER XV. THE SEA WIFE",
-      "section": 46,
-      "paragraph": "p636"
-    },
-    {
-      "label": "CHAPTER XVI. PROPERTY VERSUS PERSON",
-      "section": 48,
-      "paragraph": "p654"
-    },
-    {
-      "label": "CHAPTER XVII. INEFFICIENCY",
-      "section": 49,
-      "paragraph": "p679"
-    },
-    {
-      "label": "CHAPTER XVIII. WAGES",
-      "section": 52,
-      "paragraph": "p703"
-    },
-    {
-      "label": "CHAPTER XIX. THE GHETTO",
-      "section": 54,
-      "paragraph": "p723"
-    },
-    {
-      "label": "CHAPTER XX. COFFEE-HOUSES AND DOSS-HOUSES",
-      "section": 59,
-      "paragraph": "p764"
-    },
-    {
-      "label": "CHAPTER XXI. THE PRECARIOUSNESS OF LIFE",
-      "section": 64,
-      "paragraph": "p808"
-    },
-    {
-      "label": "CHAPTER XXII. SUICIDE",
-      "section": 67,
-      "paragraph": "p847"
-    },
-    {
-      "label": "CHAPTER XXIII. THE CHILDREN",
-      "section": 70,
-      "paragraph": "p880"
-    },
-    {
-      "label": "CHAPTER XXIV. A VISION OF THE NIGHT",
-      "section": 73,
-      "paragraph": "p902"
-    },
-    {
-      "label": "CHAPTER XXV. THE HUNGER WAIL",
-      "section": 74,
-      "paragraph": "p912"
-    },
-    {
-      "label": "CHAPTER XXVI. DRINK, TEMPERANCE, AND THRIFT",
-      "section": 77,
-      "paragraph": "p945"
-    },
-    {
-      "label": "CHAPTER XXVII. THE MANAGEMENT",
-      "section": 80,
-      "paragraph": "p965"
-    },
-    {
-      "label": "CHALLENGE",
-      "section": 82,
-      "paragraph": "p981"
-    }
-  ],
-  "310": [
-    {
-      "label": "CHAPTER I",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 2,
-      "paragraph": "p31"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 4,
-      "paragraph": "p55"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 8,
-      "paragraph": "p84"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 11,
-      "paragraph": "p114"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 14,
-      "paragraph": "p141"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 17,
-      "paragraph": "p162"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 19,
-      "paragraph": "p185"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 23,
-      "paragraph": "p218"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 26,
-      "paragraph": "p245"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 29,
-      "paragraph": "p267"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 31,
-      "paragraph": "p288"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 34,
-      "paragraph": "p311"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 37,
-      "paragraph": "p336"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 39,
-      "paragraph": "p355"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 42,
-      "paragraph": "p378"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 46,
-      "paragraph": "p406"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 49,
-      "paragraph": "p433"
-    }
-  ],
-  "974": [
-    {
-      "label": "CHAPTER I",
-      "section": 0,
-      "paragraph": "p10"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 3,
-      "paragraph": "p27"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 14,
-      "paragraph": "p165"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 21,
-      "paragraph": "p257"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 28,
-      "paragraph": "p383"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 37,
-      "paragraph": "p470"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 48,
-      "paragraph": "p597"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 55,
-      "paragraph": "p701"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 66,
-      "paragraph": "p850"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 78,
-      "paragraph": "p1118"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 84,
-      "paragraph": "p1238"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 99,
-      "paragraph": "p1370"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 113,
-      "paragraph": "p1575"
-    }
-  ],
-  "2021": [
-    {
-      "label": "A TALE OF THE SEABOARD",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "“So foul a sky clears not without a storm.” —SHAKESPEARE",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "TO JOHN GALSWORTHY",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "AUTHOR’S NOTE",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "PART FIRST THE SILVER OF THE MINE",
-      "section": 3,
-      "paragraph": "p33"
-    },
-    {
-      "label": "PART SECOND THE ISABELS",
-      "section": 3,
-      "paragraph": "p34"
-    },
-    {
-      "label": "PART THIRD THE LIGHTHOUSE",
-      "section": 3,
-      "paragraph": "p35"
-    },
-    {
-      "label": "PART FIRST THE SILVER OF THE MINE",
-      "section": 3,
-      "paragraph": "p37"
-    },
-    {
-      "label": "CHAPTER ONE",
-      "section": 3,
-      "paragraph": "p38"
-    },
-    {
-      "label": "CHAPTER TWO",
-      "section": 5,
-      "paragraph": "p52"
-    },
-    {
-      "label": "CHAPTER THREE",
-      "section": 8,
-      "paragraph": "p70"
-    },
-    {
-      "label": "CHAPTER FOUR",
-      "section": 10,
-      "paragraph": "p94"
-    },
-    {
-      "label": "CHAPTER FIVE",
-      "section": 15,
-      "paragraph": "p142"
-    },
-    {
-      "label": "CHAPTER SIX",
-      "section": 19,
-      "paragraph": "p172"
-    },
-    {
-      "label": "CHAPTER SEVEN",
-      "section": 35,
-      "paragraph": "p285"
-    },
-    {
-      "label": "CHAPTER EIGHT",
-      "section": 39,
-      "paragraph": "p308"
-    },
-    {
-      "label": "PART SECOND THE ISABELS",
-      "section": 53,
-      "paragraph": "p431"
-    },
-    {
-      "label": "CHAPTER ONE",
-      "section": 53,
-      "paragraph": "p432"
-    },
-    {
-      "label": "CHAPTER TWO",
-      "section": 56,
-      "paragraph": "p449"
-    },
-    {
-      "label": "CHAPTER THREE",
-      "section": 59,
-      "paragraph": "p463"
-    },
-    {
-      "label": "CHAPTER FOUR",
-      "section": 62,
-      "paragraph": "p491"
-    },
-    {
-      "label": "CHAPTER FIVE",
-      "section": 67,
-      "paragraph": "p530"
-    },
-    {
-      "label": "CHAPTER SIX",
-      "section": 80,
-      "paragraph": "p691"
-    },
-    {
-      "label": "CHAPTER SEVEN",
-      "section": 86,
-      "paragraph": "p816"
-    },
-    {
-      "label": "CHAPTER EIGHT",
-      "section": 105,
-      "paragraph": "p1005"
-    },
-    {
-      "label": "PART THIRD THE LIGHTHOUSE",
-      "section": 118,
-      "paragraph": "p1100"
-    },
-    {
-      "label": "CHAPTER ONE",
-      "section": 118,
-      "paragraph": "p1101"
-    },
-    {
-      "label": "CHAPTER TWO",
-      "section": 124,
-      "paragraph": "p1153"
-    },
-    {
-      "label": "CHAPTER THREE",
-      "section": 131,
-      "paragraph": "p1216"
-    },
-    {
-      "label": "CHAPTER FOUR",
-      "section": 138,
-      "paragraph": "p1302"
-    },
-    {
-      "label": "CHAPTER FIVE",
-      "section": 147,
-      "paragraph": "p1364"
-    },
-    {
-      "label": "CHAPTER SIX",
-      "section": 150,
-      "paragraph": "p1385"
-    },
-    {
-      "label": "CHAPTER SEVEN",
-      "section": 153,
-      "paragraph": "p1407"
-    },
-    {
-      "label": "CHAPTER EIGHT",
-      "section": 157,
-      "paragraph": "p1440"
-    },
-    {
-      "label": "CHAPTER NINE",
-      "section": 167,
-      "paragraph": "p1586"
-    },
-    {
-      "label": "CHAPTER TEN",
-      "section": 180,
-      "paragraph": "p1775"
-    },
-    {
-      "label": "CHAPTER ELEVEN",
-      "section": 193,
-      "paragraph": "p1870"
-    },
-    {
-      "label": "CHAPTER TWELVE",
-      "section": 200,
-      "paragraph": "p1966"
-    },
-    {
-      "label": "CHAPTER THIRTEEN",
-      "section": 209,
-      "paragraph": "p2098"
-    }
-  ],
-  "1142": [
-    {
-      "label": "Far as the mariner on highest mast Can see all around upon the calmed vast, So wide was Neptune's hall . . . — KEATS",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "AUTHOR'S NOTE",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "I",
-      "section": 2,
-      "paragraph": "p19"
-    },
-    {
-      "label": "II",
-      "section": 8,
-      "paragraph": "p79"
-    },
-    {
-      "label": "III",
-      "section": 15,
-      "paragraph": "p199"
-    },
-    {
-      "label": "IV",
-      "section": 20,
-      "paragraph": "p252"
-    },
-    {
-      "label": "V",
-      "section": 29,
-      "paragraph": "p367"
-    },
-    {
-      "label": "VI",
-      "section": 36,
-      "paragraph": "p484"
-    }
-  ],
-  "525": [
-    {
-      "label": "Youth · source text",
-      "section": 0,
-      "paragraph": "p8"
-    }
-  ],
-  "18247": [
-    {
-      "label": "CHAPTER I.",
-      "section": 2,
-      "paragraph": "p24"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 7,
-      "paragraph": "p44"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 15,
-      "paragraph": "p80"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 20,
-      "paragraph": "p117"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 27,
-      "paragraph": "p163"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 34,
-      "paragraph": "p216"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 40,
-      "paragraph": "p263"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 47,
-      "paragraph": "p309"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 53,
-      "paragraph": "p335"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 61,
-      "paragraph": "p386"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 70,
-      "paragraph": "p441"
-    },
-    {
-      "label": "VOL. II.",
-      "section": 75,
-      "paragraph": "p465"
-    },
-    {
-      "label": "CHAPTER I.",
-      "section": 75,
-      "paragraph": "p466"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 83,
-      "paragraph": "p507"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 92,
-      "paragraph": "p560"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 100,
-      "paragraph": "p604"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 104,
-      "paragraph": "p633"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 108,
-      "paragraph": "p658"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 117,
-      "paragraph": "p712"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 121,
-      "paragraph": "p741"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 134,
-      "paragraph": "p811"
-    },
-    {
-      "label": "VOL. III.",
-      "section": 143,
-      "paragraph": "p855"
-    },
-    {
-      "label": "CHAPTER I.",
-      "section": 143,
-      "paragraph": "p856"
-    },
-    {
-      "label": "CHAPTER II.",
-      "section": 147,
-      "paragraph": "p877"
-    },
-    {
-      "label": "CHAPTER III.",
-      "section": 156,
-      "paragraph": "p933"
-    },
-    {
-      "label": "CHAPTER IV.",
-      "section": 166,
-      "paragraph": "p982"
-    },
-    {
-      "label": "CHAPTER V.",
-      "section": 175,
-      "paragraph": "p1032"
-    },
-    {
-      "label": "CHAPTER VI.",
-      "section": 180,
-      "paragraph": "p1062"
-    },
-    {
-      "label": "CHAPTER VII.",
-      "section": 187,
-      "paragraph": "p1097"
-    },
-    {
-      "label": "CHAPTER VIII.",
-      "section": 194,
-      "paragraph": "p1131"
-    },
-    {
-      "label": "CHAPTER IX.",
-      "section": 200,
-      "paragraph": "p1163"
-    },
-    {
-      "label": "CHAPTER X.",
-      "section": 207,
-      "paragraph": "p1194"
-    }
-  ],
-  "14522": [
-    {
-      "label": "WILDE",
-      "section": 0,
-      "paragraph": "p4"
-    },
-    {
-      "label": "An amusing chronicle of the tribulations of the Ghost of Canterville Chase when his ancestral halls became the home of the American Minister to the Court of St. James",
-      "section": 0,
-      "paragraph": "p5"
-    },
-    {
-      "label": "Illustrated by WALLACE GOLDSMITH",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "John W. Luce and Company Boston and London",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "1906",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p27"
-    },
-    {
-      "label": "II",
-      "section": 2,
-      "paragraph": "p50"
-    },
-    {
-      "label": "III",
-      "section": 3,
-      "paragraph": "p57"
-    },
-    {
-      "label": "IV",
-      "section": 6,
-      "paragraph": "p70"
-    },
-    {
-      "label": "V",
-      "section": 8,
-      "paragraph": "p81"
-    },
-    {
-      "label": "VI",
-      "section": 11,
-      "paragraph": "p118"
-    },
-    {
-      "label": "VII",
-      "section": 12,
-      "paragraph": "p133"
-    }
-  ],
-  "902": [
-    {
-      "label": "The Happy Prince.",
-      "section": 0,
-      "paragraph": "p18"
-    },
-    {
-      "label": "The Nightingale and the Rose.",
-      "section": 4,
-      "paragraph": "p106"
-    },
-    {
-      "label": "The Selfish Giant.",
-      "section": 8,
-      "paragraph": "p171"
-    },
-    {
-      "label": "WILL BE",
-      "section": 8,
-      "paragraph": "p180"
-    },
-    {
-      "label": "The Devoted Friend.",
-      "section": 10,
-      "paragraph": "p207"
-    },
-    {
-      "label": "The Remarkable Rocket.",
-      "section": 16,
-      "paragraph": "p323"
-    }
-  ],
-  "1257": [
-    {
-      "label": "Chapter I. THE THREE PRESENTS OF D’ARTAGNAN THE ELDER",
-      "section": 1,
-      "paragraph": "p21"
-    },
-    {
-      "label": "Chapter II. THE ANTECHAMBER OF M. DE TRÉVILLE",
-      "section": 8,
-      "paragraph": "p136"
-    },
-    {
-      "label": "Chapter III. THE AUDIENCE",
-      "section": 14,
-      "paragraph": "p200"
-    },
-    {
-      "label": "Chapter IV. THE SHOULDER OF ATHOS, THE BALDRIC OF PORTHOS AND THE HANDKERCHIEF OF ARAMIS",
-      "section": 19,
-      "paragraph": "p292"
-    },
-    {
-      "label": "Chapter V. THE KING’S MUSKETEERS AND THE CARDINAL’S GUARDS",
-      "section": 23,
-      "paragraph": "p369"
-    },
-    {
-      "label": "Chapter VI. HIS MAJESTY KING LOUIS XIII.",
-      "section": 28,
-      "paragraph": "p490"
-    },
-    {
-      "label": "Chapter VII. THE INTERIOR OF THE MUSKETEERS",
-      "section": 38,
-      "paragraph": "p680"
-    },
-    {
-      "label": "Chapter VIII. CONCERNING A COURT INTRIGUE",
-      "section": 42,
-      "paragraph": "p725"
-    },
-    {
-      "label": "Chapter IX. D’ARTAGNAN SHOWS HIMSELF",
-      "section": 46,
-      "paragraph": "p853"
-    },
-    {
-      "label": "Chapter X. A MOUSETRAP IN THE SEVENTEENTH CENTURY",
-      "section": 49,
-      "paragraph": "p973"
-    },
-    {
-      "label": "Chapter XI. IN WHICH THE PLOT THICKENS",
-      "section": 54,
-      "paragraph": "p1101"
-    },
-    {
-      "label": "Chapter XII. GEORGE VILLIERS, DUKE OF BUCKINGHAM",
-      "section": 62,
-      "paragraph": "p1323"
-    },
-    {
-      "label": "Chapter XIII. MONSIEUR BONACIEUX",
-      "section": 66,
-      "paragraph": "p1389"
-    },
-    {
-      "label": "Chapter XIV. THE MAN OF MEUNG",
-      "section": 70,
-      "paragraph": "p1501"
-    },
-    {
-      "label": "Chapter XV. MEN OF THE ROBE AND MEN OF THE SWORD",
-      "section": 75,
-      "paragraph": "p1687"
-    },
-    {
-      "label": "Chapter XVI. IN WHICH M. SÉGUIER, KEEPER OF THE SEALS, LOOKS MORE THAN ONCE FOR THE BELL",
-      "section": 78,
-      "paragraph": "p1774"
-    },
-    {
-      "label": "Chapter XVII. BONACIEUX AT HOME",
-      "section": 84,
-      "paragraph": "p1909"
-    },
-    {
-      "label": "Chapter XVIII. LOVER AND HUSBAND",
-      "section": 90,
-      "paragraph": "p2088"
-    },
-    {
-      "label": "Chapter XIX. PLAN OF CAMPAIGN",
-      "section": 93,
-      "paragraph": "p2229"
-    },
-    {
-      "label": "Chapter XX. THE JOURNEY",
-      "section": 97,
-      "paragraph": "p2374"
-    },
-    {
-      "label": "Chapter XXI. THE COUNTESS DE WINTER",
-      "section": 102,
-      "paragraph": "p2531"
-    },
-    {
-      "label": "Chapter XXII. THE BALLET OF LA MERLAISON",
-      "section": 107,
-      "paragraph": "p2633"
-    },
-    {
-      "label": "Chapter XXIII. THE RENDEZVOUS",
-      "section": 110,
-      "paragraph": "p2691"
-    },
-    {
-      "label": "Chapter XXIV. THE PAVILION",
-      "section": 115,
-      "paragraph": "p2853"
-    },
-    {
-      "label": "Chapter XXV. PORTHOS",
-      "section": 119,
-      "paragraph": "p2942"
-    },
-    {
-      "label": "Chapter XXVI. ARAMIS AND HIS THESIS",
-      "section": 129,
-      "paragraph": "p3179"
-    },
-    {
-      "label": "Chapter XXVII. THE WIFE OF ATHOS",
-      "section": 136,
-      "paragraph": "p3362"
-    },
-    {
-      "label": "Chapter XXVIII. THE RETURN",
-      "section": 145,
-      "paragraph": "p3610"
-    },
-    {
-      "label": "Chapter XXIX. HUNTING FOR THE EQUIPMENTS",
-      "section": 152,
-      "paragraph": "p3829"
-    },
-    {
-      "label": "Chapter XXX. D’ARTAGNAN AND THE ENGLISHMAN",
-      "section": 156,
-      "paragraph": "p3930"
-    },
-    {
-      "label": "Chapter XXXI. ENGLISH AND FRENCH",
-      "section": 159,
-      "paragraph": "p4022"
-    },
-    {
-      "label": "Chapter XXXII. A PROCURATOR’S DINNER",
-      "section": 163,
-      "paragraph": "p4111"
-    },
-    {
-      "label": "Chapter XXXIII. SOUBRETTE AND MISTRESS",
-      "section": 167,
-      "paragraph": "p4213"
-    },
-    {
-      "label": "Chapter XXXIV. IN WHICH THE EQUIPMENT OF ARAMIS AND PORTHOS IS TREATED OF",
-      "section": 172,
-      "paragraph": "p4357"
-    },
-    {
-      "label": "Chapter XXXV. A GASCON A MATCH FOR CUPID",
-      "section": 176,
-      "paragraph": "p4464"
-    },
-    {
-      "label": "Chapter XXXVI. DREAM OF VENGEANCE",
-      "section": 179,
-      "paragraph": "p4537"
-    },
-    {
-      "label": "Chapter XXXVII. MILADY’S SECRET",
-      "section": 183,
-      "paragraph": "p4672"
-    },
-    {
-      "label": "Chapter XXXVIII. HOW, WITHOUT INCOMMDING HIMSELF, ATHOS PROCURES HIS EQUIPMENT",
-      "section": 186,
-      "paragraph": "p4756"
-    },
-    {
-      "label": "Chapter XXXIX. A VISION",
-      "section": 190,
-      "paragraph": "p4903"
-    },
-    {
-      "label": "Chapter XL. A TERRIBLE VISION",
-      "section": 194,
-      "paragraph": "p5013"
-    },
-    {
-      "label": "Chapter XLI. THE SIEGE OF LA ROCHELLE",
-      "section": 198,
-      "paragraph": "p5093"
-    },
-    {
-      "label": "Chapter XLII. THE ANJOU WINE",
-      "section": 204,
-      "paragraph": "p5214"
-    },
-    {
-      "label": "Chapter XLIII. THE SIGN OF THE RED DOVECOT",
-      "section": 208,
-      "paragraph": "p5331"
-    },
-    {
-      "label": "Chapter XLIV. THE UTILITY OF STOVEPIPES",
-      "section": 212,
-      "paragraph": "p5414"
-    },
-    {
-      "label": "Chapter XLV. A CONJUGAL SCENE",
-      "section": 216,
-      "paragraph": "p5523"
-    },
-    {
-      "label": "Chapter XLVI. THE BASTION SAINT-GERVAIS",
-      "section": 218,
-      "paragraph": "p5596"
-    },
-    {
-      "label": "Chapter XLVII. THE COUNCIL OF THE MUSKETEERS",
-      "section": 221,
-      "paragraph": "p5697"
-    },
-    {
-      "label": "Chapter XLVIII. A FAMILY AFFAIR",
-      "section": 229,
-      "paragraph": "p5976"
-    },
-    {
-      "label": "Chapter XLIX. FATALITY",
-      "section": 236,
-      "paragraph": "p6155"
-    },
-    {
-      "label": "Chapter L. CHAT BETWEEN BROTHER AND SISTER",
-      "section": 240,
-      "paragraph": "p6237"
-    },
-    {
-      "label": "Chapter LI. OFFICER",
-      "section": 243,
-      "paragraph": "p6308"
-    },
-    {
-      "label": "Chapter LII. CAPTIVITY: THE FIRST DAY",
-      "section": 249,
-      "paragraph": "p6391"
-    },
-    {
-      "label": "Chapter LIII. CAPTIVITY: THE SECOND DAY",
-      "section": 252,
-      "paragraph": "p6453"
-    },
-    {
-      "label": "Chapter LIV. CAPTIVITY: THE THIRD DAY",
-      "section": 256,
-      "paragraph": "p6533"
-    },
-    {
-      "label": "Chapter LV. CAPTIVITY: THE FOURTH DAY",
-      "section": 260,
-      "paragraph": "p6629"
-    },
-    {
-      "label": "Chapter LVI. CAPTIVITY: THE FIFTH DAY",
-      "section": 264,
-      "paragraph": "p6719"
-    },
-    {
-      "label": "Chapter LVII. MEANS FOR CLASSICAL TRAGEDY",
-      "section": 272,
-      "paragraph": "p6867"
-    },
-    {
-      "label": "Chapter LVIII. ESCAPE",
-      "section": 275,
-      "paragraph": "p6954"
-    },
-    {
-      "label": "Chapter LIX. WHAT TOOK PLACE AT PORTSMOUTH AUGUST 23, 1628",
-      "section": 279,
-      "paragraph": "p7100"
-    },
-    {
-      "label": "Chapter LX. IN FRANCE",
-      "section": 284,
-      "paragraph": "p7247"
-    },
-    {
-      "label": "Chapter LXI. THE CARMELITE CONVENT AT BÉTHUNE",
-      "section": 286,
-      "paragraph": "p7298"
-    },
-    {
-      "label": "Chapter LXII. TWO VARIETIES OF DEMONS",
-      "section": 292,
-      "paragraph": "p7475"
-    },
-    {
-      "label": "Chapter LXIII. THE DROP OF WATER",
-      "section": 294,
-      "paragraph": "p7603"
-    },
-    {
-      "label": "Chapter LXIV. THE MAN IN THE RED CLOAK",
-      "section": 301,
-      "paragraph": "p7829"
-    },
-    {
-      "label": "Chapter LXV. TRIAL",
-      "section": 303,
-      "paragraph": "p7876"
-    },
-    {
-      "label": "Chapter LXVI. EXECUTION",
-      "section": 307,
-      "paragraph": "p7984"
-    },
-    {
-      "label": "Chapter LXVII. CONCLUSION",
-      "section": 309,
-      "paragraph": "p8045"
-    },
-    {
-      "label": "EPILOGUE",
-      "section": 313,
-      "paragraph": "p8177"
-    }
-  ],
-  "1184": [
-    {
-      "label": "Chapter 1. Marseilles—The Arrival",
-      "section": 0,
-      "paragraph": "p10"
-    },
-    {
-      "label": "Chapter 2. Father and Son",
-      "section": 5,
-      "paragraph": "p141"
-    },
-    {
-      "label": "Chapter 3. The Catalans",
-      "section": 8,
-      "paragraph": "p258"
-    },
-    {
-      "label": "Chapter 4. Conspiracy",
-      "section": 13,
-      "paragraph": "p355"
-    },
-    {
-      "label": "Chapter 5. The Marriage Feast",
-      "section": 16,
-      "paragraph": "p449"
-    },
-    {
-      "label": "Chapter 6. The Deputy Procureur du Roi",
-      "section": 24,
-      "paragraph": "p599"
-    },
-    {
-      "label": "Chapter 7. The Examination",
-      "section": 29,
-      "paragraph": "p696"
-    },
-    {
-      "label": "Chapter 8. The Château d’If",
-      "section": 34,
-      "paragraph": "p800"
-    },
-    {
-      "label": "Chapter 9. The Evening of the Betrothal",
-      "section": 38,
-      "paragraph": "p916"
-    },
-    {
-      "label": "Chapter 10. The King’s Closet at the Tuileries",
-      "section": 41,
-      "paragraph": "p981"
-    },
-    {
-      "label": "Chapter 11. The Corsican Ogre",
-      "section": 44,
-      "paragraph": "p1095"
-    },
-    {
-      "label": "Chapter 12. Father and Son",
-      "section": 48,
-      "paragraph": "p1195"
-    },
-    {
-      "label": "Chapter 13. The Hundred Days",
-      "section": 52,
-      "paragraph": "p1282"
-    },
-    {
-      "label": "Chapter 14. The Two Prisoners",
-      "section": 55,
-      "paragraph": "p1359"
-    },
-    {
-      "label": "Chapter 15. Number 34 and Number 27",
-      "section": 60,
-      "paragraph": "p1490"
-    },
-    {
-      "label": "Chapter 16. A Learned Italian",
-      "section": 67,
-      "paragraph": "p1627"
-    },
-    {
-      "label": "Chapter 17. The Abbé’s Chamber",
-      "section": 72,
-      "paragraph": "p1734"
-    },
-    {
-      "label": "Chapter 18. The Treasure",
-      "section": 83,
-      "paragraph": "p1998"
-    },
-    {
-      "label": "Chapter 19. The Third Attack",
-      "section": 89,
-      "paragraph": "p2114"
-    },
-    {
-      "label": "Chapter 20. The Cemetery of the Château d’If",
-      "section": 94,
-      "paragraph": "p2197"
-    },
-    {
-      "label": "Chapter 21. The Island of Tiboulen",
-      "section": 96,
-      "paragraph": "p2248"
-    },
-    {
-      "label": "Chapter 22. The Smugglers",
-      "section": 101,
-      "paragraph": "p2347"
-    },
-    {
-      "label": "Chapter 23. The Island of Monte Cristo",
-      "section": 105,
-      "paragraph": "p2382"
-    },
-    {
-      "label": "Chapter 24. The Secret Cave",
-      "section": 109,
-      "paragraph": "p2439"
-    },
-    {
-      "label": "Chapter 25. The Unknown",
-      "section": 113,
-      "paragraph": "p2504"
-    },
-    {
-      "label": "Chapter 26. The Pont du Gard Inn",
-      "section": 117,
-      "paragraph": "p2550"
-    },
-    {
-      "label": "Chapter 27. The Story",
-      "section": 125,
-      "paragraph": "p2705"
-    },
-    {
-      "label": "VOLUME TWO",
-      "section": 132,
-      "paragraph": "p2866"
-    },
-    {
-      "label": "Chapter 28. The Prison Register",
-      "section": 132,
-      "paragraph": "p2870"
-    },
-    {
-      "label": "Chapter 29. The House of Morrel & Son",
-      "section": 135,
-      "paragraph": "p2968"
-    },
-    {
-      "label": "Chapter 30. The Fifth of September",
-      "section": 141,
-      "paragraph": "p3105"
-    },
-    {
-      "label": "Chapter 31. Italy: Sinbad the Sailor",
-      "section": 148,
-      "paragraph": "p3257"
-    },
-    {
-      "label": "Chapter 32. The Waking",
-      "section": 160,
-      "paragraph": "p3502"
-    },
-    {
-      "label": "Chapter 33. Roman Bandits",
-      "section": 163,
-      "paragraph": "p3554"
-    },
-    {
-      "label": "Chapter 34. The Colosseum",
-      "section": 177,
-      "paragraph": "p3850"
-    },
-    {
-      "label": "Chapter 35. La Mazzolata",
-      "section": 192,
-      "paragraph": "p4133"
-    },
-    {
-      "label": "Chapter 36. The Carnival at Rome",
-      "section": 199,
-      "paragraph": "p4275"
-    },
-    {
-      "label": "Chapter 37. The Catacombs of Saint Sebastian",
-      "section": 207,
-      "paragraph": "p4448"
-    },
-    {
-      "label": "Chapter 38. The Rendezvous",
-      "section": 216,
-      "paragraph": "p4707"
-    },
-    {
-      "label": "Chapter 39. The Guests",
-      "section": 220,
-      "paragraph": "p4792"
-    },
-    {
-      "label": "Chapter 40. The Breakfast",
-      "section": 223,
-      "paragraph": "p4875"
-    },
-    {
-      "label": "Chapter 41. The Presentation",
-      "section": 235,
-      "paragraph": "p5170"
-    },
-    {
-      "label": "Chapter 42. Monsieur Bertuccio",
-      "section": 242,
-      "paragraph": "p5282"
-    },
-    {
-      "label": "Chapter 43. The House at Auteuil",
-      "section": 244,
-      "paragraph": "p5354"
-    },
-    {
-      "label": "Chapter 44. The Vendetta",
-      "section": 247,
-      "paragraph": "p5448"
-    },
-    {
-      "label": "Chapter 45. The Rain of Blood",
-      "section": 258,
-      "paragraph": "p5662"
-    },
-    {
-      "label": "Chapter 46. Unlimited Credit",
-      "section": 265,
-      "paragraph": "p5766"
-    },
-    {
-      "label": "Chapter 47. The Dappled Grays",
-      "section": 272,
-      "paragraph": "p5928"
-    },
-    {
-      "label": "VOLUME THREE",
-      "section": 279,
-      "paragraph": "p6045"
-    },
-    {
-      "label": "Chapter 48. Ideology",
-      "section": 279,
-      "paragraph": "p6048"
-    },
-    {
-      "label": "Chapter 49. Haydée",
-      "section": 285,
-      "paragraph": "p6130"
-    },
-    {
-      "label": "Chapter 50. The Morrel Family",
-      "section": 288,
-      "paragraph": "p6182"
-    },
-    {
-      "label": "Chapter 51. Pyramus and Thisbe",
-      "section": 292,
-      "paragraph": "p6280"
-    },
-    {
-      "label": "Chapter 52. Toxicology",
-      "section": 299,
-      "paragraph": "p6348"
-    },
-    {
-      "label": "Chapter 53. Robert le Diable",
-      "section": 307,
-      "paragraph": "p6499"
-    },
-    {
-      "label": "Chapter 54. A Flurry in Stocks",
-      "section": 315,
-      "paragraph": "p6737"
-    },
-    {
-      "label": "Chapter 55. Major Cavalcanti",
-      "section": 321,
-      "paragraph": "p6880"
-    },
-    {
-      "label": "Chapter 56. Andrea Cavalcanti",
-      "section": 326,
-      "paragraph": "p7109"
-    },
-    {
-      "label": "Chapter 57. In the Lucern Patch",
-      "section": 332,
-      "paragraph": "p7296"
-    },
-    {
-      "label": "Chapter 58. M. Noirtier de Villefort",
-      "section": 338,
-      "paragraph": "p7412"
-    },
-    {
-      "label": "Chapter 59. The Will",
-      "section": 342,
-      "paragraph": "p7515"
-    },
-    {
-      "label": "Chapter 60. The Telegraph",
-      "section": 346,
-      "paragraph": "p7645"
-    },
-    {
-      "label": "Chapter 61. How a Gardener May Get Rid of the Dormice that Eat His Peaches",
-      "section": 351,
-      "paragraph": "p7775"
-    },
-    {
-      "label": "Chapter 62. Ghosts",
-      "section": 355,
-      "paragraph": "p7945"
-    },
-    {
-      "label": "Chapter 63. The Dinner",
-      "section": 359,
-      "paragraph": "p8058"
-    },
-    {
-      "label": "Chapter 64. The Beggar",
-      "section": 363,
-      "paragraph": "p8188"
-    },
-    {
-      "label": "Chapter 65. A Conjugal Scene",
-      "section": 367,
-      "paragraph": "p8313"
-    },
-    {
-      "label": "Chapter 66. Matrimonial Projects",
-      "section": 372,
-      "paragraph": "p8414"
-    },
-    {
-      "label": "Chapter 67. The Office of the King’s Attorney",
-      "section": 377,
-      "paragraph": "p8565"
-    },
-    {
-      "label": "Chapter 68. A Summer Ball",
-      "section": 382,
-      "paragraph": "p8668"
-    },
-    {
-      "label": "Chapter 69. The Inquiry",
-      "section": 386,
-      "paragraph": "p8807"
-    },
-    {
-      "label": "Chapter 70. The Ball",
-      "section": 390,
-      "paragraph": "p8955"
-    },
-    {
-      "label": "Chapter 71. Bread and Salt",
-      "section": 394,
-      "paragraph": "p9105"
-    },
-    {
-      "label": "Chapter 72. Madame de Saint-Méran",
-      "section": 396,
-      "paragraph": "p9175"
-    },
-    {
-      "label": "Chapter 73. The Promise",
-      "section": 402,
-      "paragraph": "p9322"
-    },
-    {
-      "label": "VOLUME FOUR",
-      "section": 414,
-      "paragraph": "p9624"
-    },
-    {
-      "label": "Chapter 74. The Villefort Family Vault",
-      "section": 414,
-      "paragraph": "p9628"
-    },
-    {
-      "label": "Chapter 75. A Signed Statement",
-      "section": 418,
-      "paragraph": "p9710"
-    },
-    {
-      "label": "Chapter 76. Progress of Cavalcanti the Younger",
-      "section": 423,
-      "paragraph": "p9818"
-    },
-    {
-      "label": "Chapter 77. Haydée",
-      "section": 428,
-      "paragraph": "p9959"
-    },
-    {
-      "label": "Chapter 78. We hear From Yanina",
-      "section": 439,
-      "paragraph": "p10186"
-    },
-    {
-      "label": "Chapter 79. The Lemonade",
-      "section": 449,
-      "paragraph": "p10485"
-    },
-    {
-      "label": "Chapter 80. The Accusation",
-      "section": 454,
-      "paragraph": "p10677"
-    },
-    {
-      "label": "Chapter 81. The Room of the Retired Baker",
-      "section": 457,
-      "paragraph": "p10737"
-    },
-    {
-      "label": "Chapter 82. The Burglary",
-      "section": 464,
-      "paragraph": "p11074"
-    },
-    {
-      "label": "Chapter 83. The Hand of God",
-      "section": 470,
-      "paragraph": "p11274"
-    },
-    {
-      "label": "Chapter 84. Beauchamp",
-      "section": 473,
-      "paragraph": "p11357"
-    },
-    {
-      "label": "Chapter 85. The Journey",
-      "section": 476,
-      "paragraph": "p11437"
-    },
-    {
-      "label": "Chapter 86. The Trial",
-      "section": 481,
-      "paragraph": "p11586"
-    },
-    {
-      "label": "Chapter 87. The Challenge",
-      "section": 487,
-      "paragraph": "p11673"
-    },
-    {
-      "label": "Chapter 88. The Insult",
-      "section": 490,
-      "paragraph": "p11752"
-    },
-    {
-      "label": "Chapter 89. The Night",
-      "section": 494,
-      "paragraph": "p11879"
-    },
-    {
-      "label": "Chapter 90. The Meeting",
-      "section": 498,
-      "paragraph": "p11955"
-    },
-    {
-      "label": "Chapter 91. Mother and Son",
-      "section": 504,
-      "paragraph": "p12113"
-    },
-    {
-      "label": "Chapter 92. The Suicide",
-      "section": 506,
-      "paragraph": "p12166"
-    },
-    {
-      "label": "Chapter 93. Valentine",
-      "section": 511,
-      "paragraph": "p12274"
-    },
-    {
-      "label": "Chapter 94. Maximilian’s Avowal",
-      "section": 514,
-      "paragraph": "p12349"
-    },
-    {
-      "label": "Chapter 95. Father and Daughter",
-      "section": 519,
-      "paragraph": "p12505"
-    },
-    {
-      "label": "VOLUME FIVE",
-      "section": 524,
-      "paragraph": "p12576"
-    },
-    {
-      "label": "Chapter 96. The Contract",
-      "section": 524,
-      "paragraph": "p12580"
-    },
-    {
-      "label": "Chapter 97. The Departure for Belgium",
-      "section": 529,
-      "paragraph": "p12722"
-    },
-    {
-      "label": "Chapter 98. The Bell and Bottle Tavern",
-      "section": 532,
-      "paragraph": "p12808"
-    },
-    {
-      "label": "Chapter 99. The Law",
-      "section": 538,
-      "paragraph": "p12916"
-    },
-    {
-      "label": "Chapter 100. The Apparition",
-      "section": 542,
-      "paragraph": "p13024"
-    },
-    {
-      "label": "Chapter 101. Locusta",
-      "section": 545,
-      "paragraph": "p13088"
-    },
-    {
-      "label": "Chapter 102. Valentine",
-      "section": 548,
-      "paragraph": "p13154"
-    },
-    {
-      "label": "Chapter 103. Maximilian",
-      "section": 551,
-      "paragraph": "p13207"
-    },
-    {
-      "label": "Chapter 104. Danglars’ Signature",
-      "section": 554,
-      "paragraph": "p13306"
-    },
-    {
-      "label": "Chapter 105. The Cemetery of Père-Lachaise",
-      "section": 559,
-      "paragraph": "p13476"
-    },
-    {
-      "label": "Chapter 106. Dividing the Proceeds",
-      "section": 566,
-      "paragraph": "p13623"
-    },
-    {
-      "label": "Chapter 107. The Lions’ Den",
-      "section": 573,
-      "paragraph": "p13768"
-    },
-    {
-      "label": "Chapter 108. The Judge",
-      "section": 577,
-      "paragraph": "p13860"
-    },
-    {
-      "label": "Chapter 109. The Assizes",
-      "section": 581,
-      "paragraph": "p13974"
-    },
-    {
-      "label": "Chapter 110. The Indictment",
-      "section": 584,
-      "paragraph": "p14067"
-    },
-    {
-      "label": "Chapter 111. Expiation",
-      "section": 587,
-      "paragraph": "p14145"
-    },
-    {
-      "label": "Chapter 112. The Departure",
-      "section": 591,
-      "paragraph": "p14234"
-    },
-    {
-      "label": "Chapter 113. The Past",
-      "section": 598,
-      "paragraph": "p14363"
-    },
-    {
-      "label": "Chapter 114. Peppino",
-      "section": 604,
-      "paragraph": "p14516"
-    },
-    {
-      "label": "Chapter 115. Luigi Vampa’s Bill of Fare",
-      "section": 609,
-      "paragraph": "p14621"
-    },
-    {
-      "label": "Chapter 116. The Pardon",
-      "section": 612,
-      "paragraph": "p14711"
-    },
-    {
-      "label": "Chapter 117. The Fifth of October",
-      "section": 614,
-      "paragraph": "p14795"
-    }
-  ],
-  "965": [
-    {
-      "label": "Chapter 1. A Grateful People",
-      "section": 0,
-      "paragraph": "p3"
-    },
-    {
-      "label": "Chapter 2. The Two Brothers",
-      "section": 4,
-      "paragraph": "p81"
-    },
-    {
-      "label": "Chapter 3. The Pupil of John de Witt",
-      "section": 8,
-      "paragraph": "p202"
-    },
-    {
-      "label": "Chapter 4. The Murderers",
-      "section": 12,
-      "paragraph": "p337"
-    },
-    {
-      "label": "Chapter 5. The Tulip-fancier and his Neighbour",
-      "section": 16,
-      "paragraph": "p482"
-    },
-    {
-      "label": "Chapter 6. The Hatred of a Tulip-fancier",
-      "section": 21,
-      "paragraph": "p521"
-    },
-    {
-      "label": "Chapter 7. The Happy Man makes Acquaintance with Misfortune",
-      "section": 24,
-      "paragraph": "p565"
-    },
-    {
-      "label": "Chapter 8. An Invasion",
-      "section": 28,
-      "paragraph": "p684"
-    },
-    {
-      "label": "Chapter 9. The Family Cell",
-      "section": 32,
-      "paragraph": "p769"
-    },
-    {
-      "label": "Chapter 10. The Jailer’s Daughter",
-      "section": 34,
-      "paragraph": "p817"
-    },
-    {
-      "label": "Chapter 11. Cornelius van Baerle’s Will",
-      "section": 36,
-      "paragraph": "p895"
-    },
-    {
-      "label": "Chapter 12. The Execution",
-      "section": 41,
-      "paragraph": "p1009"
-    },
-    {
-      "label": "Chapter 13. What was going on all this Time in the Mind of one of the Spectators",
-      "section": 43,
-      "paragraph": "p1046"
-    },
-    {
-      "label": "Chapter 14. The Pigeons of Dort",
-      "section": 45,
-      "paragraph": "p1087"
-    },
-    {
-      "label": "Chapter 15. The Little Grated Window",
-      "section": 47,
-      "paragraph": "p1142"
-    },
-    {
-      "label": "Chapter 16. Master and Pupil",
-      "section": 50,
-      "paragraph": "p1228"
-    },
-    {
-      "label": "Chapter 17. The First Bulb",
-      "section": 53,
-      "paragraph": "p1308"
-    },
-    {
-      "label": "Chapter 18. Rosa’s Lover",
-      "section": 56,
-      "paragraph": "p1412"
-    },
-    {
-      "label": "Chapter 19. The Maid and the Flower",
-      "section": 59,
-      "paragraph": "p1526"
-    },
-    {
-      "label": "Chapter 20. The Events which took place during those Eight Days",
-      "section": 62,
-      "paragraph": "p1595"
-    },
-    {
-      "label": "Chapter 21. The Second Bulb",
-      "section": 66,
-      "paragraph": "p1711"
-    },
-    {
-      "label": "Chapter 22. The Opening of the Flower",
-      "section": 69,
-      "paragraph": "p1842"
-    },
-    {
-      "label": "Chapter 23. The Rival",
-      "section": 71,
-      "paragraph": "p1930"
-    },
-    {
-      "label": "Chapter 24. The Black Tulip changes Masters",
-      "section": 74,
-      "paragraph": "p2003"
-    },
-    {
-      "label": "Chapter 25. The President van Systens",
-      "section": 76,
-      "paragraph": "p2065"
-    },
-    {
-      "label": "Chapter 26. A Member of the Horticultural Society",
-      "section": 79,
-      "paragraph": "p2165"
-    },
-    {
-      "label": "Chapter 27. The Third Bulb",
-      "section": 82,
-      "paragraph": "p2298"
-    },
-    {
-      "label": "Chapter 28. The Hymn of the Flowers",
-      "section": 86,
-      "paragraph": "p2414"
-    },
-    {
-      "label": "Chapter 29. In which Van Baerle, before leaving Loewestein, settles Accounts with Gryphus",
-      "section": 89,
-      "paragraph": "p2508"
-    },
-    {
-      "label": "Chapter 30. Wherein the Reader begins to guess the Kind of Execution that was awaiting Van Baerle",
-      "section": 92,
-      "paragraph": "p2596"
-    },
-    {
-      "label": "Chapter 31. Haarlem",
-      "section": 93,
-      "paragraph": "p2665"
-    },
-    {
-      "label": "Chapter 32. A Last Request",
-      "section": 96,
-      "paragraph": "p2712"
-    },
-    {
-      "label": "Chapter 33. Conclusion",
-      "section": 98,
-      "paragraph": "p2771"
-    }
-  ],
-  "2600": [
-    {
-      "label": "CHAPTER I",
-      "section": 1,
-      "paragraph": "p387"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 3,
-      "paragraph": "p430"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 5,
-      "paragraph": "p449"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 7,
-      "paragraph": "p481"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 9,
-      "paragraph": "p519"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 12,
-      "paragraph": "p578"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 14,
-      "paragraph": "p622"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 15,
-      "paragraph": "p656"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 17,
-      "paragraph": "p680"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 20,
-      "paragraph": "p737"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 22,
-      "paragraph": "p768"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 23,
-      "paragraph": "p786"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 25,
-      "paragraph": "p818"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 26,
-      "paragraph": "p853"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 28,
-      "paragraph": "p894"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 30,
-      "paragraph": "p942"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 33,
-      "paragraph": "p993"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 34,
-      "paragraph": "p1023"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 37,
-      "paragraph": "p1061"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 38,
-      "paragraph": "p1108"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 41,
-      "paragraph": "p1155"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 45,
-      "paragraph": "p1236"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 47,
-      "paragraph": "p1264"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 49,
-      "paragraph": "p1280"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 51,
-      "paragraph": "p1324"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 55,
-      "paragraph": "p1370"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 58,
-      "paragraph": "p1421"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 60,
-      "paragraph": "p1456"
-    },
-    {
-      "label": "BOOK TWO: 1805",
-      "section": 65,
-      "paragraph": "p1554"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 65,
-      "paragraph": "p1555"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 67,
-      "paragraph": "p1595"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 70,
-      "paragraph": "p1682"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 73,
-      "paragraph": "p1744"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 78,
-      "paragraph": "p1874"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 79,
-      "paragraph": "p1917"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 81,
-      "paragraph": "p1947"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 83,
-      "paragraph": "p1998"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 87,
-      "paragraph": "p2069"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 90,
-      "paragraph": "p2094"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 93,
-      "paragraph": "p2139"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 94,
-      "paragraph": "p2169"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 96,
-      "paragraph": "p2233"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 99,
-      "paragraph": "p2297"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 101,
-      "paragraph": "p2313"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 103,
-      "paragraph": "p2366"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 105,
-      "paragraph": "p2380"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 107,
-      "paragraph": "p2406"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 109,
-      "paragraph": "p2421"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 112,
-      "paragraph": "p2446"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 115,
-      "paragraph": "p2487"
-    },
-    {
-      "label": "BOOK THREE: 1805",
-      "section": 118,
-      "paragraph": "p2558"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 118,
-      "paragraph": "p2559"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 123,
-      "paragraph": "p2597"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 127,
-      "paragraph": "p2650"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 131,
-      "paragraph": "p2722"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 135,
-      "paragraph": "p2777"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 138,
-      "paragraph": "p2827"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 140,
-      "paragraph": "p2891"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 144,
-      "paragraph": "p2960"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 147,
-      "paragraph": "p2995"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 150,
-      "paragraph": "p3034"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 152,
-      "paragraph": "p3070"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 154,
-      "paragraph": "p3103"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 157,
-      "paragraph": "p3140"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 160,
-      "paragraph": "p3184"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 163,
-      "paragraph": "p3212"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 166,
-      "paragraph": "p3259"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 168,
-      "paragraph": "p3285"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 170,
-      "paragraph": "p3331"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 174,
-      "paragraph": "p3377"
-    },
-    {
-      "label": "BOOK FOUR: 1806",
-      "section": 176,
-      "paragraph": "p3421"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 176,
-      "paragraph": "p3422"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 180,
-      "paragraph": "p3518"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 183,
-      "paragraph": "p3555"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 185,
-      "paragraph": "p3576"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 188,
-      "paragraph": "p3613"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 189,
-      "paragraph": "p3640"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 192,
-      "paragraph": "p3679"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 193,
-      "paragraph": "p3708"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 196,
-      "paragraph": "p3748"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 197,
-      "paragraph": "p3766"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 199,
-      "paragraph": "p3785"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 200,
-      "paragraph": "p3819"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 201,
-      "paragraph": "p3848"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 203,
-      "paragraph": "p3883"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 204,
-      "paragraph": "p3910"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 206,
-      "paragraph": "p3945"
-    },
-    {
-      "label": "BOOK FIVE: 1806 - 07",
-      "section": 208,
-      "paragraph": "p3995"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 208,
-      "paragraph": "p3996"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 209,
-      "paragraph": "p4015"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 212,
-      "paragraph": "p4067"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 216,
-      "paragraph": "p4123"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 218,
-      "paragraph": "p4136"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 219,
-      "paragraph": "p4151"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 221,
-      "paragraph": "p4177"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 221,
-      "paragraph": "p4200"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 224,
-      "paragraph": "p4235"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 226,
-      "paragraph": "p4259"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 229,
-      "paragraph": "p4279"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 233,
-      "paragraph": "p4347"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 235,
-      "paragraph": "p4376"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 237,
-      "paragraph": "p4426"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 238,
-      "paragraph": "p4443"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 240,
-      "paragraph": "p4462"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 242,
-      "paragraph": "p4503"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 244,
-      "paragraph": "p4542"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 245,
-      "paragraph": "p4563"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 248,
-      "paragraph": "p4596"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 249,
-      "paragraph": "p4632"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 252,
-      "paragraph": "p4676"
-    },
-    {
-      "label": "BOOK SIX: 1808 - 10",
-      "section": 252,
-      "paragraph": "p4679"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 252,
-      "paragraph": "p4680"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 253,
-      "paragraph": "p4700"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 255,
-      "paragraph": "p4726"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 256,
-      "paragraph": "p4737"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 257,
-      "paragraph": "p4763"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 260,
-      "paragraph": "p4805"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 261,
-      "paragraph": "p4820"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 263,
-      "paragraph": "p4841"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 265,
-      "paragraph": "p4854"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 266,
-      "paragraph": "p4864"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 268,
-      "paragraph": "p4880"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 270,
-      "paragraph": "p4901"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 271,
-      "paragraph": "p4917"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 273,
-      "paragraph": "p4961"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 275,
-      "paragraph": "p5008"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 276,
-      "paragraph": "p5029"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 278,
-      "paragraph": "p5044"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 279,
-      "paragraph": "p5059"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 281,
-      "paragraph": "p5083"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 282,
-      "paragraph": "p5090"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 284,
-      "paragraph": "p5115"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 285,
-      "paragraph": "p5141"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 287,
-      "paragraph": "p5176"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 290,
-      "paragraph": "p5241"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 292,
-      "paragraph": "p5257"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 293,
-      "paragraph": "p5267"
-    },
-    {
-      "label": "BOOK SEVEN: 1810 - 11",
-      "section": 295,
-      "paragraph": "p5281"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 295,
-      "paragraph": "p5282"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 297,
-      "paragraph": "p5305"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 298,
-      "paragraph": "p5322"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 299,
-      "paragraph": "p5344"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 302,
-      "paragraph": "p5392"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 305,
-      "paragraph": "p5419"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 308,
-      "paragraph": "p5467"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 312,
-      "paragraph": "p5541"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 314,
-      "paragraph": "p5556"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 316,
-      "paragraph": "p5605"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 320,
-      "paragraph": "p5695"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 322,
-      "paragraph": "p5738"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 323,
-      "paragraph": "p5782"
-    },
-    {
-      "label": "BOOK EIGHT: 1811 - 12",
-      "section": 325,
-      "paragraph": "p5799"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 325,
-      "paragraph": "p5800"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 327,
-      "paragraph": "p5817"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 328,
-      "paragraph": "p5826"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 331,
-      "paragraph": "p5878"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 332,
-      "paragraph": "p5918"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 335,
-      "paragraph": "p5946"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 336,
-      "paragraph": "p5961"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 338,
-      "paragraph": "p5988"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 340,
-      "paragraph": "p6018"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 342,
-      "paragraph": "p6042"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 344,
-      "paragraph": "p6060"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 345,
-      "paragraph": "p6077"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 347,
-      "paragraph": "p6095"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 348,
-      "paragraph": "p6123"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 350,
-      "paragraph": "p6152"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 353,
-      "paragraph": "p6227"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 355,
-      "paragraph": "p6285"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 356,
-      "paragraph": "p6322"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 358,
-      "paragraph": "p6349"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 360,
-      "paragraph": "p6386"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 362,
-      "paragraph": "p6425"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 364,
-      "paragraph": "p6469"
-    },
-    {
-      "label": "BOOK NINE: 1812",
-      "section": 365,
-      "paragraph": "p6506"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 365,
-      "paragraph": "p6507"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 367,
-      "paragraph": "p6528"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 369,
-      "paragraph": "p6547"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 371,
-      "paragraph": "p6569"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 373,
-      "paragraph": "p6600"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 374,
-      "paragraph": "p6620"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 378,
-      "paragraph": "p6668"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 379,
-      "paragraph": "p6697"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 382,
-      "paragraph": "p6727"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 386,
-      "paragraph": "p6747"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 388,
-      "paragraph": "p6759"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 390,
-      "paragraph": "p6779"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 392,
-      "paragraph": "p6802"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 393,
-      "paragraph": "p6829"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 395,
-      "paragraph": "p6849"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 397,
-      "paragraph": "p6861"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 398,
-      "paragraph": "p6870"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 400,
-      "paragraph": "p6881"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 402,
-      "paragraph": "p6906"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 404,
-      "paragraph": "p6923"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 407,
-      "paragraph": "p7009"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 410,
-      "paragraph": "p7040"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 413,
-      "paragraph": "p7072"
-    },
-    {
-      "label": "BOOK TEN: 1812",
-      "section": 414,
-      "paragraph": "p7089"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 414,
-      "paragraph": "p7090"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 416,
-      "paragraph": "p7114"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 419,
-      "paragraph": "p7161"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 420,
-      "paragraph": "p7186"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 425,
-      "paragraph": "p7290"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 429,
-      "paragraph": "p7328"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 431,
-      "paragraph": "p7356"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 432,
-      "paragraph": "p7380"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 437,
-      "paragraph": "p7449"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 439,
-      "paragraph": "p7481"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 442,
-      "paragraph": "p7528"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 443,
-      "paragraph": "p7565"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 444,
-      "paragraph": "p7574"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 446,
-      "paragraph": "p7621"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 448,
-      "paragraph": "p7676"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 451,
-      "paragraph": "p7719"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 453,
-      "paragraph": "p7744"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 455,
-      "paragraph": "p7798"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 458,
-      "paragraph": "p7839"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 461,
-      "paragraph": "p7859"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 462,
-      "paragraph": "p7894"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 465,
-      "paragraph": "p7933"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 467,
-      "paragraph": "p7981"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 468,
-      "paragraph": "p7992"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 469,
-      "paragraph": "p8009"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 473,
-      "paragraph": "p8064"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 475,
-      "paragraph": "p8105"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 476,
-      "paragraph": "p8134"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 478,
-      "paragraph": "p8146"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 479,
-      "paragraph": "p8182"
-    },
-    {
-      "label": "CHAPTER XXXI",
-      "section": 481,
-      "paragraph": "p8203"
-    },
-    {
-      "label": "CHAPTER XXXII",
-      "section": 485,
-      "paragraph": "p8293"
-    },
-    {
-      "label": "CHAPTER XXXIII",
-      "section": 486,
-      "paragraph": "p8304"
-    },
-    {
-      "label": "CHAPTER XXXIV",
-      "section": 487,
-      "paragraph": "p8317"
-    },
-    {
-      "label": "CHAPTER XXXV",
-      "section": 490,
-      "paragraph": "p8361"
-    },
-    {
-      "label": "CHAPTER XXXVI",
-      "section": 492,
-      "paragraph": "p8402"
-    },
-    {
-      "label": "CHAPTER XXXVII",
-      "section": 494,
-      "paragraph": "p8431"
-    },
-    {
-      "label": "CHAPTER XXXVIII",
-      "section": 496,
-      "paragraph": "p8453"
-    },
-    {
-      "label": "CHAPTER XXXIX",
-      "section": 498,
-      "paragraph": "p8473"
-    },
-    {
-      "label": "BOOK ELEVEN: 1812",
-      "section": 499,
-      "paragraph": "p8482"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 499,
-      "paragraph": "p8483"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 501,
-      "paragraph": "p8501"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 503,
-      "paragraph": "p8511"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 504,
-      "paragraph": "p8519"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 505,
-      "paragraph": "p8539"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 507,
-      "paragraph": "p8547"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 508,
-      "paragraph": "p8571"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 510,
-      "paragraph": "p8610"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 511,
-      "paragraph": "p8640"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 513,
-      "paragraph": "p8655"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 515,
-      "paragraph": "p8686"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 516,
-      "paragraph": "p8705"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 518,
-      "paragraph": "p8716"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 519,
-      "paragraph": "p8753"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 521,
-      "paragraph": "p8785"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 523,
-      "paragraph": "p8813"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 525,
-      "paragraph": "p8871"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 527,
-      "paragraph": "p8929"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 529,
-      "paragraph": "p8960"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 531,
-      "paragraph": "p8986"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 533,
-      "paragraph": "p8998"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 534,
-      "paragraph": "p9020"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 535,
-      "paragraph": "p9053"
-    },
-    {
-      "label": "CHAPTER XXIV",
-      "section": 537,
-      "paragraph": "p9099"
-    },
-    {
-      "label": "CHAPTER XXV",
-      "section": 539,
-      "paragraph": "p9120"
-    },
-    {
-      "label": "CHAPTER XXVI",
-      "section": 544,
-      "paragraph": "p9194"
-    },
-    {
-      "label": "CHAPTER XXVII",
-      "section": 547,
-      "paragraph": "p9219"
-    },
-    {
-      "label": "CHAPTER XXVIII",
-      "section": 549,
-      "paragraph": "p9248"
-    },
-    {
-      "label": "CHAPTER XXIX",
-      "section": 550,
-      "paragraph": "p9284"
-    },
-    {
-      "label": "CHAPTER XXX",
-      "section": 555,
-      "paragraph": "p9358"
-    },
-    {
-      "label": "CHAPTER XXXI",
-      "section": 556,
-      "paragraph": "p9383"
-    },
-    {
-      "label": "CHAPTER XXXII",
-      "section": 558,
-      "paragraph": "p9421"
-    },
-    {
-      "label": "CHAPTER XXXIII",
-      "section": 561,
-      "paragraph": "p9463"
-    },
-    {
-      "label": "CHAPTER XXXIV",
-      "section": 565,
-      "paragraph": "p9507"
-    },
-    {
-      "label": "BOOK TWELVE: 1812",
-      "section": 567,
-      "paragraph": "p9546"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 567,
-      "paragraph": "p9547"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 569,
-      "paragraph": "p9575"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 570,
-      "paragraph": "p9590"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 571,
-      "paragraph": "p9623"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 574,
-      "paragraph": "p9646"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 576,
-      "paragraph": "p9687"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 578,
-      "paragraph": "p9704"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 580,
-      "paragraph": "p9733"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 582,
-      "paragraph": "p9765"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 583,
-      "paragraph": "p9776"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 585,
-      "paragraph": "p9808"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 587,
-      "paragraph": "p9828"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 590,
-      "paragraph": "p9882"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 591,
-      "paragraph": "p9895"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 594,
-      "paragraph": "p9945"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 596,
-      "paragraph": "p9991"
-    },
-    {
-      "label": "BOOK THIRTEEN: 1812",
-      "section": 599,
-      "paragraph": "p10039"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 599,
-      "paragraph": "p10040"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 601,
-      "paragraph": "p10046"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 602,
-      "paragraph": "p10060"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 603,
-      "paragraph": "p10070"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 604,
-      "paragraph": "p10093"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 605,
-      "paragraph": "p10099"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 607,
-      "paragraph": "p10122"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 608,
-      "paragraph": "p10141"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 609,
-      "paragraph": "p10148"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 611,
-      "paragraph": "p10167"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 612,
-      "paragraph": "p10190"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 614,
-      "paragraph": "p10224"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 616,
-      "paragraph": "p10232"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 618,
-      "paragraph": "p10263"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 620,
-      "paragraph": "p10289"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 621,
-      "paragraph": "p10298"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 623,
-      "paragraph": "p10326"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 624,
-      "paragraph": "p10347"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 625,
-      "paragraph": "p10359"
-    },
-    {
-      "label": "BOOK FOURTEEN: 1812",
-      "section": 626,
-      "paragraph": "p10372"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 626,
-      "paragraph": "p10373"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 628,
-      "paragraph": "p10388"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 629,
-      "paragraph": "p10405"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 630,
-      "paragraph": "p10417"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 632,
-      "paragraph": "p10457"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 634,
-      "paragraph": "p10488"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 635,
-      "paragraph": "p10516"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 637,
-      "paragraph": "p10555"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 638,
-      "paragraph": "p10580"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 640,
-      "paragraph": "p10625"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 642,
-      "paragraph": "p10673"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 644,
-      "paragraph": "p10696"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 645,
-      "paragraph": "p10711"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 647,
-      "paragraph": "p10726"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 648,
-      "paragraph": "p10739"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 649,
-      "paragraph": "p10765"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 650,
-      "paragraph": "p10772"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 651,
-      "paragraph": "p10780"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 652,
-      "paragraph": "p10795"
-    },
-    {
-      "label": "BOOK FIFTEEN: 1812 - 13",
-      "section": 654,
-      "paragraph": "p10826"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 654,
-      "paragraph": "p10827"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 656,
-      "paragraph": "p10849"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 657,
-      "paragraph": "p10873"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 658,
-      "paragraph": "p10896"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 660,
-      "paragraph": "p10915"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 661,
-      "paragraph": "p10933"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 663,
-      "paragraph": "p10955"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 664,
-      "paragraph": "p10978"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 666,
-      "paragraph": "p11032"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 667,
-      "paragraph": "p11063"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 670,
-      "paragraph": "p11092"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 671,
-      "paragraph": "p11106"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 672,
-      "paragraph": "p11116"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 675,
-      "paragraph": "p11148"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 676,
-      "paragraph": "p11158"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 678,
-      "paragraph": "p11183"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 679,
-      "paragraph": "p11215"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 682,
-      "paragraph": "p11272"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 684,
-      "paragraph": "p11332"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 686,
-      "paragraph": "p11342"
-    },
-    {
-      "label": "FIRST EPILOGUE: 1813 - 20",
-      "section": 686,
-      "paragraph": "p11364"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 686,
-      "paragraph": "p11365"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 688,
-      "paragraph": "p11383"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 689,
-      "paragraph": "p11395"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 691,
-      "paragraph": "p11412"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 692,
-      "paragraph": "p11433"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 694,
-      "paragraph": "p11448"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 696,
-      "paragraph": "p11495"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 698,
-      "paragraph": "p11510"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 700,
-      "paragraph": "p11536"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 702,
-      "paragraph": "p11591"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 705,
-      "paragraph": "p11613"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 707,
-      "paragraph": "p11650"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 709,
-      "paragraph": "p11684"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 711,
-      "paragraph": "p11707"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 713,
-      "paragraph": "p11760"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 716,
-      "paragraph": "p11794"
-    },
-    {
-      "label": "SECOND EPILOGUE",
-      "section": 718,
-      "paragraph": "p11841"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 718,
-      "paragraph": "p11842"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 721,
-      "paragraph": "p11867"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 723,
-      "paragraph": "p11881"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 724,
-      "paragraph": "p11891"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 727,
-      "paragraph": "p11924"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 729,
-      "paragraph": "p11944"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 731,
-      "paragraph": "p11965"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 732,
-      "paragraph": "p11989"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 735,
-      "paragraph": "p12020"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 737,
-      "paragraph": "p12048"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 740,
-      "paragraph": "p12083"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 741,
-      "paragraph": "p12094"
-    }
-  ],
-  "1399": [
-    {
-      "label": "Chapter 1",
-      "section": 0,
-      "paragraph": "p8"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 1,
-      "paragraph": "p24"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 2,
-      "paragraph": "p60"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 5,
-      "paragraph": "p90"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 7,
-      "paragraph": "p135"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 11,
-      "paragraph": "p213"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 12,
-      "paragraph": "p223"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 14,
-      "paragraph": "p238"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 15,
-      "paragraph": "p270"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 18,
-      "paragraph": "p334"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 22,
-      "paragraph": "p422"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 24,
-      "paragraph": "p470"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 25,
-      "paragraph": "p489"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 26,
-      "paragraph": "p510"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 30,
-      "paragraph": "p581"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 31,
-      "paragraph": "p602"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 32,
-      "paragraph": "p612"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 33,
-      "paragraph": "p652"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 36,
-      "paragraph": "p723"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 39,
-      "paragraph": "p778"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 41,
-      "paragraph": "p818"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 42,
-      "paragraph": "p845"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 44,
-      "paragraph": "p871"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 46,
-      "paragraph": "p899"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 48,
-      "paragraph": "p930"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 50,
-      "paragraph": "p1001"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 52,
-      "paragraph": "p1015"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 53,
-      "paragraph": "p1029"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 54,
-      "paragraph": "p1066"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 56,
-      "paragraph": "p1073"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 57,
-      "paragraph": "p1087"
-    },
-    {
-      "label": "Chapter 32",
-      "section": 59,
-      "paragraph": "p1110"
-    },
-    {
-      "label": "Chapter 33",
-      "section": 60,
-      "paragraph": "p1130"
-    },
-    {
-      "label": "Chapter 34",
-      "section": 62,
-      "paragraph": "p1157"
-    },
-    {
-      "label": "PART TWO",
-      "section": 64,
-      "paragraph": "p1187"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 64,
-      "paragraph": "p1188"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 65,
-      "paragraph": "p1222"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 67,
-      "paragraph": "p1259"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 69,
-      "paragraph": "p1293"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 71,
-      "paragraph": "p1318"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 72,
-      "paragraph": "p1345"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 75,
-      "paragraph": "p1401"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 78,
-      "paragraph": "p1479"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 79,
-      "paragraph": "p1494"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 81,
-      "paragraph": "p1527"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 82,
-      "paragraph": "p1529"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 83,
-      "paragraph": "p1544"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 84,
-      "paragraph": "p1549"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 87,
-      "paragraph": "p1617"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 89,
-      "paragraph": "p1662"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 91,
-      "paragraph": "p1697"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 93,
-      "paragraph": "p1742"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 95,
-      "paragraph": "p1780"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 96,
-      "paragraph": "p1789"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 98,
-      "paragraph": "p1827"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 99,
-      "paragraph": "p1870"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 102,
-      "paragraph": "p1908"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 104,
-      "paragraph": "p1951"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 106,
-      "paragraph": "p1980"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 109,
-      "paragraph": "p2020"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 111,
-      "paragraph": "p2042"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 113,
-      "paragraph": "p2061"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 115,
-      "paragraph": "p2090"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 117,
-      "paragraph": "p2125"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 119,
-      "paragraph": "p2173"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 120,
-      "paragraph": "p2183"
-    },
-    {
-      "label": "Chapter 32",
-      "section": 122,
-      "paragraph": "p2223"
-    },
-    {
-      "label": "Chapter 33",
-      "section": 124,
-      "paragraph": "p2276"
-    },
-    {
-      "label": "Chapter 34",
-      "section": 126,
-      "paragraph": "p2298"
-    },
-    {
-      "label": "Chapter 35",
-      "section": 129,
-      "paragraph": "p2360"
-    },
-    {
-      "label": "PART THREE",
-      "section": 132,
-      "paragraph": "p2427"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 132,
-      "paragraph": "p2428"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 133,
-      "paragraph": "p2438"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 135,
-      "paragraph": "p2457"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 138,
-      "paragraph": "p2517"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 140,
-      "paragraph": "p2567"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 143,
-      "paragraph": "p2597"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 145,
-      "paragraph": "p2636"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 147,
-      "paragraph": "p2645"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 149,
-      "paragraph": "p2676"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 151,
-      "paragraph": "p2701"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 153,
-      "paragraph": "p2754"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 154,
-      "paragraph": "p2770"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 156,
-      "paragraph": "p2788"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 160,
-      "paragraph": "p2805"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 161,
-      "paragraph": "p2816"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 163,
-      "paragraph": "p2845"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 165,
-      "paragraph": "p2865"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 168,
-      "paragraph": "p2904"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 170,
-      "paragraph": "p2939"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 171,
-      "paragraph": "p2945"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 172,
-      "paragraph": "p2956"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 175,
-      "paragraph": "p3023"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 178,
-      "paragraph": "p3064"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 180,
-      "paragraph": "p3087"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 182,
-      "paragraph": "p3093"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 183,
-      "paragraph": "p3117"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 185,
-      "paragraph": "p3136"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 188,
-      "paragraph": "p3195"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 191,
-      "paragraph": "p3230"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 193,
-      "paragraph": "p3244"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 195,
-      "paragraph": "p3269"
-    },
-    {
-      "label": "Chapter 32",
-      "section": 197,
-      "paragraph": "p3298"
-    },
-    {
-      "label": "PART FOUR",
-      "section": 199,
-      "paragraph": "p3331"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 199,
-      "paragraph": "p3332"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 200,
-      "paragraph": "p3341"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 201,
-      "paragraph": "p3352"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 203,
-      "paragraph": "p3417"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 205,
-      "paragraph": "p3453"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 207,
-      "paragraph": "p3500"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 209,
-      "paragraph": "p3529"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 211,
-      "paragraph": "p3564"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 213,
-      "paragraph": "p3609"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 216,
-      "paragraph": "p3658"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 218,
-      "paragraph": "p3699"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 219,
-      "paragraph": "p3715"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 221,
-      "paragraph": "p3762"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 223,
-      "paragraph": "p3802"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 225,
-      "paragraph": "p3837"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 226,
-      "paragraph": "p3864"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 228,
-      "paragraph": "p3901"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 232,
-      "paragraph": "p3960"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 234,
-      "paragraph": "p3977"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 237,
-      "paragraph": "p4030"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 238,
-      "paragraph": "p4048"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 240,
-      "paragraph": "p4086"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 242,
-      "paragraph": "p4130"
-    },
-    {
-      "label": "PART FIVE",
-      "section": 244,
-      "paragraph": "p4166"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 244,
-      "paragraph": "p4167"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 247,
-      "paragraph": "p4209"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 250,
-      "paragraph": "p4264"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 251,
-      "paragraph": "p4284"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 254,
-      "paragraph": "p4325"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 255,
-      "paragraph": "p4358"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 256,
-      "paragraph": "p4370"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 259,
-      "paragraph": "p4410"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 260,
-      "paragraph": "p4419"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 262,
-      "paragraph": "p4437"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 263,
-      "paragraph": "p4451"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 266,
-      "paragraph": "p4477"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 267,
-      "paragraph": "p4490"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 268,
-      "paragraph": "p4503"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 270,
-      "paragraph": "p4517"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 272,
-      "paragraph": "p4541"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 273,
-      "paragraph": "p4573"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 275,
-      "paragraph": "p4612"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 277,
-      "paragraph": "p4630"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 279,
-      "paragraph": "p4650"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 282,
-      "paragraph": "p4707"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 284,
-      "paragraph": "p4722"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 286,
-      "paragraph": "p4750"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 287,
-      "paragraph": "p4764"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 289,
-      "paragraph": "p4807"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 291,
-      "paragraph": "p4834"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 292,
-      "paragraph": "p4877"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 294,
-      "paragraph": "p4903"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 296,
-      "paragraph": "p4925"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 299,
-      "paragraph": "p4969"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 300,
-      "paragraph": "p4997"
-    },
-    {
-      "label": "Chapter 32",
-      "section": 302,
-      "paragraph": "p5022"
-    },
-    {
-      "label": "Chapter 33",
-      "section": 304,
-      "paragraph": "p5051"
-    },
-    {
-      "label": "PART SIX",
-      "section": 307,
-      "paragraph": "p5125"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 307,
-      "paragraph": "p5126"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 308,
-      "paragraph": "p5150"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 311,
-      "paragraph": "p5222"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 313,
-      "paragraph": "p5270"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 314,
-      "paragraph": "p5276"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 316,
-      "paragraph": "p5308"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 318,
-      "paragraph": "p5352"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 320,
-      "paragraph": "p5416"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 322,
-      "paragraph": "p5451"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 324,
-      "paragraph": "p5486"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 327,
-      "paragraph": "p5528"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 330,
-      "paragraph": "p5594"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 332,
-      "paragraph": "p5613"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 333,
-      "paragraph": "p5631"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 335,
-      "paragraph": "p5681"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 337,
-      "paragraph": "p5739"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 340,
-      "paragraph": "p5759"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 342,
-      "paragraph": "p5800"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 343,
-      "paragraph": "p5836"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 346,
-      "paragraph": "p5865"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 348,
-      "paragraph": "p5908"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 350,
-      "paragraph": "p5942"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 354,
-      "paragraph": "p6004"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 356,
-      "paragraph": "p6052"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 358,
-      "paragraph": "p6086"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 359,
-      "paragraph": "p6096"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 361,
-      "paragraph": "p6109"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 362,
-      "paragraph": "p6122"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 364,
-      "paragraph": "p6146"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 366,
-      "paragraph": "p6188"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 369,
-      "paragraph": "p6247"
-    },
-    {
-      "label": "Chapter 32",
-      "section": 370,
-      "paragraph": "p6268"
-    },
-    {
-      "label": "PART SEVEN",
-      "section": 372,
-      "paragraph": "p6309"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 372,
-      "paragraph": "p6310"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 374,
-      "paragraph": "p6326"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 376,
-      "paragraph": "p6379"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 378,
-      "paragraph": "p6407"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 380,
-      "paragraph": "p6441"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 381,
-      "paragraph": "p6454"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 382,
-      "paragraph": "p6478"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 384,
-      "paragraph": "p6512"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 385,
-      "paragraph": "p6547"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 387,
-      "paragraph": "p6565"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 389,
-      "paragraph": "p6616"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 390,
-      "paragraph": "p6642"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 392,
-      "paragraph": "p6663"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 394,
-      "paragraph": "p6693"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 397,
-      "paragraph": "p6733"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 398,
-      "paragraph": "p6751"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 399,
-      "paragraph": "p6775"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 402,
-      "paragraph": "p6806"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 403,
-      "paragraph": "p6835"
-    },
-    {
-      "label": "Chapter 20",
-      "section": 404,
-      "paragraph": "p6864"
-    },
-    {
-      "label": "Chapter 21",
-      "section": 406,
-      "paragraph": "p6895"
-    },
-    {
-      "label": "Chapter 22",
-      "section": 409,
-      "paragraph": "p6949"
-    },
-    {
-      "label": "Chapter 23",
-      "section": 410,
-      "paragraph": "p6963"
-    },
-    {
-      "label": "Chapter 24",
-      "section": 412,
-      "paragraph": "p6984"
-    },
-    {
-      "label": "Chapter 25",
-      "section": 414,
-      "paragraph": "p7036"
-    },
-    {
-      "label": "Chapter 26",
-      "section": 417,
-      "paragraph": "p7105"
-    },
-    {
-      "label": "Chapter 27",
-      "section": 419,
-      "paragraph": "p7130"
-    },
-    {
-      "label": "Chapter 28",
-      "section": 420,
-      "paragraph": "p7159"
-    },
-    {
-      "label": "Chapter 29",
-      "section": 422,
-      "paragraph": "p7199"
-    },
-    {
-      "label": "Chapter 30",
-      "section": 423,
-      "paragraph": "p7217"
-    },
-    {
-      "label": "Chapter 31",
-      "section": 425,
-      "paragraph": "p7226"
-    },
-    {
-      "label": "PART EIGHT",
-      "section": 427,
-      "paragraph": "p7249"
-    },
-    {
-      "label": "Chapter 1",
-      "section": 427,
-      "paragraph": "p7250"
-    },
-    {
-      "label": "Chapter 2",
-      "section": 429,
-      "paragraph": "p7274"
-    },
-    {
-      "label": "Chapter 3",
-      "section": 430,
-      "paragraph": "p7312"
-    },
-    {
-      "label": "Chapter 4",
-      "section": 432,
-      "paragraph": "p7331"
-    },
-    {
-      "label": "Chapter 5",
-      "section": 433,
-      "paragraph": "p7346"
-    },
-    {
-      "label": "Chapter 6",
-      "section": 434,
-      "paragraph": "p7364"
-    },
-    {
-      "label": "Chapter 7",
-      "section": 435,
-      "paragraph": "p7394"
-    },
-    {
-      "label": "Chapter 8",
-      "section": 436,
-      "paragraph": "p7406"
-    },
-    {
-      "label": "Chapter 9",
-      "section": 437,
-      "paragraph": "p7419"
-    },
-    {
-      "label": "Chapter 10",
-      "section": 438,
-      "paragraph": "p7434"
-    },
-    {
-      "label": "Chapter 11",
-      "section": 440,
-      "paragraph": "p7449"
-    },
-    {
-      "label": "Chapter 12",
-      "section": 441,
-      "paragraph": "p7470"
-    },
-    {
-      "label": "Chapter 13",
-      "section": 443,
-      "paragraph": "p7494"
-    },
-    {
-      "label": "Chapter 14",
-      "section": 445,
-      "paragraph": "p7515"
-    },
-    {
-      "label": "Chapter 15",
-      "section": 447,
-      "paragraph": "p7559"
-    },
-    {
-      "label": "Chapter 16",
-      "section": 449,
-      "paragraph": "p7597"
-    },
-    {
-      "label": "Chapter 17",
-      "section": 451,
-      "paragraph": "p7624"
-    },
-    {
-      "label": "Chapter 18",
-      "section": 452,
-      "paragraph": "p7647"
-    },
-    {
-      "label": "Chapter 19",
-      "section": 453,
-      "paragraph": "p7673"
-    }
-  ],
-  "2554": [
-    {
-      "label": "CHAPTER I",
-      "section": 1,
-      "paragraph": "p34"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 5,
-      "paragraph": "p87"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 12,
-      "paragraph": "p143"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 16,
-      "paragraph": "p187"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 21,
-      "paragraph": "p240"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 26,
-      "paragraph": "p317"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 32,
-      "paragraph": "p380"
-    },
-    {
-      "label": "PART II",
-      "section": 39,
-      "paragraph": "p470"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 39,
-      "paragraph": "p471"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 48,
-      "paragraph": "p646"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 53,
-      "paragraph": "p716"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 60,
-      "paragraph": "p839"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 65,
-      "paragraph": "p918"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 70,
-      "paragraph": "p1035"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 80,
-      "paragraph": "p1246"
-    },
-    {
-      "label": "PART III",
-      "section": 89,
-      "paragraph": "p1401"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 89,
-      "paragraph": "p1402"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 96,
-      "paragraph": "p1492"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 102,
-      "paragraph": "p1578"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 109,
-      "paragraph": "p1716"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 114,
-      "paragraph": "p1843"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 123,
-      "paragraph": "p2009"
-    },
-    {
-      "label": "PART IV",
-      "section": 128,
-      "paragraph": "p2079"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 128,
-      "paragraph": "p2080"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 134,
-      "paragraph": "p2211"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 140,
-      "paragraph": "p2322"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 144,
-      "paragraph": "p2382"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 153,
-      "paragraph": "p2595"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 161,
-      "paragraph": "p2699"
-    },
-    {
-      "label": "PART V",
-      "section": 165,
-      "paragraph": "p2806"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 165,
-      "paragraph": "p2807"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 173,
-      "paragraph": "p2900"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 179,
-      "paragraph": "p2941"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 185,
-      "paragraph": "p3021"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 194,
-      "paragraph": "p3192"
-    },
-    {
-      "label": "PART VI",
-      "section": 200,
-      "paragraph": "p3303"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 200,
-      "paragraph": "p3304"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 205,
-      "paragraph": "p3375"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 212,
-      "paragraph": "p3451"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 217,
-      "paragraph": "p3534"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 221,
-      "paragraph": "p3573"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 228,
-      "paragraph": "p3702"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 235,
-      "paragraph": "p3766"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 240,
-      "paragraph": "p3845"
-    },
-    {
-      "label": "EPILOGUE",
-      "section": 245,
-      "paragraph": "p3932"
-    },
-    {
-      "label": "I",
-      "section": 245,
-      "paragraph": "p3933"
-    },
-    {
-      "label": "II",
-      "section": 249,
-      "paragraph": "p3954"
-    }
-  ],
-  "28054": [
-    {
-      "label": "Book I. The History Of A Family",
-      "section": 0,
-      "paragraph": "p15"
-    },
-    {
-      "label": "Chapter I. Fyodor Pavlovitch Karamazov",
-      "section": 0,
-      "paragraph": "p16"
-    },
-    {
-      "label": "Chapter II. He Gets Rid Of His Eldest Son",
-      "section": 2,
-      "paragraph": "p21"
-    },
-    {
-      "label": "Chapter III. The Second Marriage And The Second Family",
-      "section": 4,
-      "paragraph": "p26"
-    },
-    {
-      "label": "Chapter IV. The Third Son, Alyosha",
-      "section": 6,
-      "paragraph": "p40"
-    },
-    {
-      "label": "Chapter V. Elders",
-      "section": 10,
-      "paragraph": "p56"
-    },
-    {
-      "label": "Book II. An Unfortunate Gathering",
-      "section": 14,
-      "paragraph": "p74"
-    },
-    {
-      "label": "Chapter I. They Arrive At The Monastery",
-      "section": 14,
-      "paragraph": "p75"
-    },
-    {
-      "label": "Chapter II. The Old Buffoon",
-      "section": 16,
-      "paragraph": "p120"
-    },
-    {
-      "label": "Chapter III. Peasant Women Who Have Faith",
-      "section": 21,
-      "paragraph": "p162"
-    },
-    {
-      "label": "Chapter IV. A Lady Of Little Faith",
-      "section": 25,
-      "paragraph": "p217"
-    },
-    {
-      "label": "Chapter V. So Be It! So Be It!",
-      "section": 29,
-      "paragraph": "p272"
-    },
-    {
-      "label": "Chapter VI. Why Is Such A Man Alive?",
-      "section": 32,
-      "paragraph": "p310"
-    },
-    {
-      "label": "Chapter VII. A Young Man Bent On A Career",
-      "section": 37,
-      "paragraph": "p380"
-    },
-    {
-      "label": "Chapter VIII. The Scandalous Scene",
-      "section": 42,
-      "paragraph": "p449"
-    },
-    {
-      "label": "Book III. The Sensualists",
-      "section": 46,
-      "paragraph": "p505"
-    },
-    {
-      "label": "Chapter I. In The Servants’ Quarters",
-      "section": 46,
-      "paragraph": "p506"
-    },
-    {
-      "label": "Chapter II. Lizaveta",
-      "section": 49,
-      "paragraph": "p521"
-    },
-    {
-      "label": "Chapter III. The Confession Of A Passionate Heart—In Verse",
-      "section": 51,
-      "paragraph": "p528"
-    },
-    {
-      "label": "Chapter IV. The Confession Of A Passionate Heart—In Anecdote",
-      "section": 55,
-      "paragraph": "p576"
-    },
-    {
-      "label": "Chapter V. The Confession Of A Passionate Heart—“Heels Up”",
-      "section": 59,
-      "paragraph": "p610"
-    },
-    {
-      "label": "Chapter VI. Smerdyakov",
-      "section": 63,
-      "paragraph": "p683"
-    },
-    {
-      "label": "Chapter VII. The Controversy",
-      "section": 66,
-      "paragraph": "p716"
-    },
-    {
-      "label": "Chapter VIII. Over The Brandy",
-      "section": 68,
-      "paragraph": "p758"
-    },
-    {
-      "label": "Chapter IX. The Sensualists",
-      "section": 72,
-      "paragraph": "p840"
-    },
-    {
-      "label": "Chapter X. Both Together",
-      "section": 75,
-      "paragraph": "p922"
-    },
-    {
-      "label": "Chapter XI. Another Reputation Ruined",
-      "section": 81,
-      "paragraph": "p1011"
-    },
-    {
-      "label": "PART II",
-      "section": 85,
-      "paragraph": "p1054"
-    },
-    {
-      "label": "Book IV. Lacerations",
-      "section": 85,
-      "paragraph": "p1055"
-    },
-    {
-      "label": "Chapter I. Father Ferapont",
-      "section": 85,
-      "paragraph": "p1056"
-    },
-    {
-      "label": "Chapter II. At His Father’s",
-      "section": 90,
-      "paragraph": "p1124"
-    },
-    {
-      "label": "Chapter III. A Meeting With The Schoolboys",
-      "section": 92,
-      "paragraph": "p1168"
-    },
-    {
-      "label": "Chapter IV. At The Hohlakovs’",
-      "section": 95,
-      "paragraph": "p1214"
-    },
-    {
-      "label": "Chapter V. A Laceration In The Drawing-Room",
-      "section": 98,
-      "paragraph": "p1284"
-    },
-    {
-      "label": "Chapter VI. A Laceration In The Cottage",
-      "section": 103,
-      "paragraph": "p1349"
-    },
-    {
-      "label": "Chapter VII. And In The Open Air",
-      "section": 107,
-      "paragraph": "p1407"
-    },
-    {
-      "label": "Book V. Pro And Contra",
-      "section": 113,
-      "paragraph": "p1453"
-    },
-    {
-      "label": "Chapter I. The Engagement",
-      "section": 113,
-      "paragraph": "p1454"
-    },
-    {
-      "label": "Chapter II. Smerdyakov With A Guitar",
-      "section": 119,
-      "paragraph": "p1552"
-    },
-    {
-      "label": "Chapter III. The Brothers Make Friends",
-      "section": 122,
-      "paragraph": "p1620"
-    },
-    {
-      "label": "Chapter IV. Rebellion",
-      "section": 127,
-      "paragraph": "p1689"
-    },
-    {
-      "label": "Chapter V. The Grand Inquisitor",
-      "section": 131,
-      "paragraph": "p1723"
-    },
-    {
-      "label": "Chapter VI. For Awhile A Very Obscure One",
-      "section": 140,
-      "paragraph": "p1780"
-    },
-    {
-      "label": "Chapter VII. “It’s Always Worth While Speaking To A Clever Man”",
-      "section": 146,
-      "paragraph": "p1848"
-    },
-    {
-      "label": "Book VI. The Russian Monk",
-      "section": 150,
-      "paragraph": "p1891"
-    },
-    {
-      "label": "Chapter I. Father Zossima And His Visitors",
-      "section": 150,
-      "paragraph": "p1892"
-    },
-    {
-      "label": "Chapter II. The Duel",
-      "section": 157,
-      "paragraph": "p1949"
-    },
-    {
-      "label": "Chapter III. Conversations And Exhortations Of Father Zossima",
-      "section": 168,
-      "paragraph": "p2112"
-    },
-    {
-      "label": "PART III",
-      "section": 176,
-      "paragraph": "p2162"
-    },
-    {
-      "label": "Book VII. Alyosha",
-      "section": 176,
-      "paragraph": "p2163"
-    },
-    {
-      "label": "Chapter I. The Breath Of Corruption",
-      "section": 176,
-      "paragraph": "p2164"
-    },
-    {
-      "label": "Chapter II. A Critical Moment",
-      "section": 183,
-      "paragraph": "p2220"
-    },
-    {
-      "label": "Chapter III. An Onion",
-      "section": 186,
-      "paragraph": "p2264"
-    },
-    {
-      "label": "Chapter IV. Cana Of Galilee",
-      "section": 195,
-      "paragraph": "p2407"
-    },
-    {
-      "label": "Book VIII. Mitya",
-      "section": 198,
-      "paragraph": "p2438"
-    },
-    {
-      "label": "Chapter I. Kuzma Samsonov",
-      "section": 198,
-      "paragraph": "p2439"
-    },
-    {
-      "label": "Chapter II. Lyagavy",
-      "section": 204,
-      "paragraph": "p2490"
-    },
-    {
-      "label": "Chapter III. Gold-Mines",
-      "section": 208,
-      "paragraph": "p2544"
-    },
-    {
-      "label": "Chapter IV. In The Dark",
-      "section": 215,
-      "paragraph": "p2634"
-    },
-    {
-      "label": "Chapter V. A Sudden Resolution",
-      "section": 218,
-      "paragraph": "p2670"
-    },
-    {
-      "label": "Chapter VI. “I Am Coming, Too!”",
-      "section": 226,
-      "paragraph": "p2861"
-    },
-    {
-      "label": "Chapter VII. The First And Rightful Lover",
-      "section": 230,
-      "paragraph": "p2951"
-    },
-    {
-      "label": "Chapter VIII. Delirium",
-      "section": 239,
-      "paragraph": "p3178"
-    },
-    {
-      "label": "Book IX. The Preliminary Investigation",
-      "section": 246,
-      "paragraph": "p3316"
-    },
-    {
-      "label": "Chapter I. The Beginning Of Perhotin’s Official Career",
-      "section": 246,
-      "paragraph": "p3317"
-    },
-    {
-      "label": "Chapter II. The Alarm",
-      "section": 250,
-      "paragraph": "p3364"
-    },
-    {
-      "label": "Chapter III. The Sufferings Of A Soul, The First Ordeal",
-      "section": 254,
-      "paragraph": "p3390"
-    },
-    {
-      "label": "Chapter IV. The Second Ordeal",
-      "section": 259,
-      "paragraph": "p3452"
-    },
-    {
-      "label": "Chapter V. The Third Ordeal",
-      "section": 262,
-      "paragraph": "p3516"
-    },
-    {
-      "label": "Chapter VI. The Prosecutor Catches Mitya",
-      "section": 268,
-      "paragraph": "p3658"
-    },
-    {
-      "label": "Chapter VII. Mitya’s Great Secret. Received With Hisses",
-      "section": 272,
-      "paragraph": "p3736"
-    },
-    {
-      "label": "Chapter VIII. The Evidence Of The Witnesses. The Babe",
-      "section": 278,
-      "paragraph": "p3846"
-    },
-    {
-      "label": "Chapter IX. They Carry Mitya Away",
-      "section": 283,
-      "paragraph": "p3914"
-    },
-    {
-      "label": "PART IV",
-      "section": 285,
-      "paragraph": "p3952"
-    },
-    {
-      "label": "Book X. The Boys",
-      "section": 285,
-      "paragraph": "p3953"
-    },
-    {
-      "label": "Chapter I. Kolya Krassotkin",
-      "section": 285,
-      "paragraph": "p3954"
-    },
-    {
-      "label": "Chapter II. Children",
-      "section": 288,
-      "paragraph": "p3967"
-    },
-    {
-      "label": "Chapter III. The Schoolboy",
-      "section": 291,
-      "paragraph": "p4027"
-    },
-    {
-      "label": "Chapter IV. The Lost Dog",
-      "section": 295,
-      "paragraph": "p4161"
-    },
-    {
-      "label": "Chapter V. By Ilusha’s Bedside",
-      "section": 298,
-      "paragraph": "p4198"
-    },
-    {
-      "label": "Chapter VI. Precocity",
-      "section": 306,
-      "paragraph": "p4322"
-    },
-    {
-      "label": "Chapter VII. Ilusha",
-      "section": 310,
-      "paragraph": "p4395"
-    },
-    {
-      "label": "Book XI. Ivan",
-      "section": 312,
-      "paragraph": "p4443"
-    },
-    {
-      "label": "Chapter I. At Grushenka’s",
-      "section": 312,
-      "paragraph": "p4444"
-    },
-    {
-      "label": "Chapter II. The Injured Foot",
-      "section": 317,
-      "paragraph": "p4511"
-    },
-    {
-      "label": "Chapter III. A Little Demon",
-      "section": 323,
-      "paragraph": "p4555"
-    },
-    {
-      "label": "Chapter IV. A Hymn And A Secret",
-      "section": 326,
-      "paragraph": "p4653"
-    },
-    {
-      "label": "Chapter V. Not You, Not You!",
-      "section": 333,
-      "paragraph": "p4751"
-    },
-    {
-      "label": "Chapter VI. The First Interview With Smerdyakov",
-      "section": 336,
-      "paragraph": "p4837"
-    },
-    {
-      "label": "Chapter VII. The Second Visit To Smerdyakov",
-      "section": 342,
-      "paragraph": "p4922"
-    },
-    {
-      "label": "Chapter VIII. The Third And Last Interview With Smerdyakov",
-      "section": 347,
-      "paragraph": "p4990"
-    },
-    {
-      "label": "Chapter IX. The Devil. Ivan’s Nightmare",
-      "section": 355,
-      "paragraph": "p5143"
-    },
-    {
-      "label": "Chapter X. “It Was He Who Said That”",
-      "section": 364,
-      "paragraph": "p5255"
-    },
-    {
-      "label": "Book XII. A Judicial Error",
-      "section": 367,
-      "paragraph": "p5294"
-    },
-    {
-      "label": "Chapter I. The Fatal Day",
-      "section": 367,
-      "paragraph": "p5295"
-    },
-    {
-      "label": "Chapter II. Dangerous Witnesses",
-      "section": 371,
-      "paragraph": "p5318"
-    },
-    {
-      "label": "Chapter III. The Medical Experts And A Pound Of Nuts",
-      "section": 376,
-      "paragraph": "p5382"
-    },
-    {
-      "label": "Chapter IV. Fortune Smiles On Mitya",
-      "section": 379,
-      "paragraph": "p5406"
-    },
-    {
-      "label": "Chapter V. A Sudden Catastrophe",
-      "section": 384,
-      "paragraph": "p5468"
-    },
-    {
-      "label": "Chapter VI. The Prosecutor’s Speech. Sketches Of Character",
-      "section": 390,
-      "paragraph": "p5521"
-    },
-    {
-      "label": "Chapter VII. An Historical Survey",
-      "section": 395,
-      "paragraph": "p5545"
-    },
-    {
-      "label": "Chapter VIII. A Treatise On Smerdyakov",
-      "section": 397,
-      "paragraph": "p5559"
-    },
-    {
-      "label": "Chapter IX. The Galloping Troika. The End Of The Prosecutor’s Speech.",
-      "section": 402,
-      "paragraph": "p5584"
-    },
-    {
-      "label": "Chapter X. The Speech For The Defense. An Argument That Cuts Both Ways",
-      "section": 408,
-      "paragraph": "p5658"
-    },
-    {
-      "label": "Chapter XI. There Was No Money. There Was No Robbery",
-      "section": 410,
-      "paragraph": "p5670"
-    },
-    {
-      "label": "Chapter XII. And There Was No Murder Either",
-      "section": 413,
-      "paragraph": "p5688"
-    },
-    {
-      "label": "Chapter XIII. A Corrupter Of Thought",
-      "section": 418,
-      "paragraph": "p5707"
-    },
-    {
-      "label": "Chapter XIV. The Peasants Stand Firm",
-      "section": 422,
-      "paragraph": "p5730"
-    },
-    {
-      "label": "EPILOGUE",
-      "section": 426,
-      "paragraph": "p5784"
-    },
-    {
-      "label": "Chapter I. Plans For Mitya’s Escape",
-      "section": 426,
-      "paragraph": "p5785"
-    },
-    {
-      "label": "Chapter II. For A Moment The Lie Becomes Truth",
-      "section": 428,
-      "paragraph": "p5814"
-    },
-    {
-      "label": "Chapter III. Ilusha’s Funeral. The Speech At The Stone",
-      "section": 432,
-      "paragraph": "p5872"
-    }
-  ],
-  "2638": [
-    {
-      "label": "PART I",
-      "section": 0,
-      "paragraph": "p6"
-    },
-    {
-      "label": "I.",
-      "section": 0,
-      "paragraph": "p7"
-    },
-    {
-      "label": "II.",
-      "section": 5,
-      "paragraph": "p95"
-    },
-    {
-      "label": "III.",
-      "section": 10,
-      "paragraph": "p181"
-    },
-    {
-      "label": "IV.",
-      "section": 17,
-      "paragraph": "p299"
-    },
-    {
-      "label": "V.",
-      "section": 24,
-      "paragraph": "p362"
-    },
-    {
-      "label": "VI.",
-      "section": 33,
-      "paragraph": "p525"
-    },
-    {
-      "label": "VII.",
-      "section": 38,
-      "paragraph": "p559"
-    },
-    {
-      "label": "VIII.",
-      "section": 45,
-      "paragraph": "p722"
-    },
-    {
-      "label": "IX.",
-      "section": 52,
-      "paragraph": "p882"
-    },
-    {
-      "label": "X.",
-      "section": 56,
-      "paragraph": "p972"
-    },
-    {
-      "label": "XI.",
-      "section": 60,
-      "paragraph": "p1042"
-    },
-    {
-      "label": "XII.",
-      "section": 63,
-      "paragraph": "p1115"
-    },
-    {
-      "label": "XIII.",
-      "section": 68,
-      "paragraph": "p1191"
-    },
-    {
-      "label": "XIV.",
-      "section": 73,
-      "paragraph": "p1280"
-    },
-    {
-      "label": "XV.",
-      "section": 78,
-      "paragraph": "p1362"
-    },
-    {
-      "label": "XVI.",
-      "section": 83,
-      "paragraph": "p1433"
-    },
-    {
-      "label": "PART II",
-      "section": 89,
-      "paragraph": "p1542"
-    },
-    {
-      "label": "I.",
-      "section": 89,
-      "paragraph": "p1543"
-    },
-    {
-      "label": "II.",
-      "section": 94,
-      "paragraph": "p1598"
-    },
-    {
-      "label": "III.",
-      "section": 101,
-      "paragraph": "p1740"
-    },
-    {
-      "label": "I.",
-      "section": 108,
-      "paragraph": "p1854"
-    },
-    {
-      "label": "IV.",
-      "section": 109,
-      "paragraph": "p1878"
-    },
-    {
-      "label": "V.",
-      "section": 112,
-      "paragraph": "p1929"
-    },
-    {
-      "label": "VI.",
-      "section": 118,
-      "paragraph": "p1984"
-    },
-    {
-      "label": "VII.",
-      "section": 125,
-      "paragraph": "p2128"
-    },
-    {
-      "label": "VIII.",
-      "section": 130,
-      "paragraph": "p2204"
-    },
-    {
-      "label": "IX.",
-      "section": 137,
-      "paragraph": "p2302"
-    },
-    {
-      "label": "X.",
-      "section": 143,
-      "paragraph": "p2373"
-    },
-    {
-      "label": "XI.",
-      "section": 150,
-      "paragraph": "p2502"
-    },
-    {
-      "label": "XII.",
-      "section": 157,
-      "paragraph": "p2594"
-    },
-    {
-      "label": "PART III",
-      "section": 160,
-      "paragraph": "p2704"
-    },
-    {
-      "label": "I.",
-      "section": 160,
-      "paragraph": "p2705"
-    },
-    {
-      "label": "II.",
-      "section": 168,
-      "paragraph": "p2805"
-    },
-    {
-      "label": "III.",
-      "section": 175,
-      "paragraph": "p2931"
-    },
-    {
-      "label": "IV.",
-      "section": 184,
-      "paragraph": "p3072"
-    },
-    {
-      "label": "V.",
-      "section": 191,
-      "paragraph": "p3190"
-    },
-    {
-      "label": "VI.",
-      "section": 198,
-      "paragraph": "p3295"
-    },
-    {
-      "label": "VII.",
-      "section": 208,
-      "paragraph": "p3399"
-    },
-    {
-      "label": "VIII.",
-      "section": 216,
-      "paragraph": "p3539"
-    },
-    {
-      "label": "IX.",
-      "section": 223,
-      "paragraph": "p3700"
-    },
-    {
-      "label": "X.",
-      "section": 230,
-      "paragraph": "p3848"
-    },
-    {
-      "label": "PART IV",
-      "section": 234,
-      "paragraph": "p3910"
-    },
-    {
-      "label": "I.",
-      "section": 234,
-      "paragraph": "p3911"
-    },
-    {
-      "label": "II.",
-      "section": 240,
-      "paragraph": "p4002"
-    },
-    {
-      "label": "III.",
-      "section": 245,
-      "paragraph": "p4098"
-    },
-    {
-      "label": "IV.",
-      "section": 251,
-      "paragraph": "p4198"
-    },
-    {
-      "label": "V.",
-      "section": 257,
-      "paragraph": "p4311"
-    },
-    {
-      "label": "VI.",
-      "section": 266,
-      "paragraph": "p4494"
-    },
-    {
-      "label": "VII.",
-      "section": 274,
-      "paragraph": "p4622"
-    },
-    {
-      "label": "VIII.",
-      "section": 284,
-      "paragraph": "p4748"
-    },
-    {
-      "label": "IX.",
-      "section": 294,
-      "paragraph": "p4919"
-    },
-    {
-      "label": "X.",
-      "section": 300,
-      "paragraph": "p4998"
-    },
-    {
-      "label": "XI.",
-      "section": 307,
-      "paragraph": "p5091"
-    },
-    {
-      "label": "XII.",
-      "section": 315,
-      "paragraph": "p5247"
-    }
-  ],
-  "600": [
-    {
-      "label": "PART I Underground",
-      "section": 0,
-      "paragraph": "p9"
-    },
-    {
-      "label": "I",
-      "section": 0,
-      "paragraph": "p10"
-    },
-    {
-      "label": "II",
-      "section": 1,
-      "paragraph": "p21"
-    },
-    {
-      "label": "III",
-      "section": 3,
-      "paragraph": "p26"
-    },
-    {
-      "label": "IV",
-      "section": 5,
-      "paragraph": "p34"
-    },
-    {
-      "label": "V",
-      "section": 5,
-      "paragraph": "p37"
-    },
-    {
-      "label": "VI",
-      "section": 6,
-      "paragraph": "p39"
-    },
-    {
-      "label": "VII",
-      "section": 6,
-      "paragraph": "p42"
-    },
-    {
-      "label": "VIII",
-      "section": 7,
-      "paragraph": "p45"
-    },
-    {
-      "label": "IX",
-      "section": 9,
-      "paragraph": "p52"
-    },
-    {
-      "label": "X",
-      "section": 10,
-      "paragraph": "p56"
-    },
-    {
-      "label": "XI",
-      "section": 11,
-      "paragraph": "p62"
-    },
-    {
-      "label": "PART II À Propos of the Wet Snow",
-      "section": 13,
-      "paragraph": "p77"
-    },
-    {
-      "label": "I",
-      "section": 13,
-      "paragraph": "p79"
-    },
-    {
-      "label": "II",
-      "section": 19,
-      "paragraph": "p109"
-    },
-    {
-      "label": "III",
-      "section": 20,
-      "paragraph": "p116"
-    },
-    {
-      "label": "IV",
-      "section": 25,
-      "paragraph": "p157"
-    },
-    {
-      "label": "V",
-      "section": 29,
-      "paragraph": "p257"
-    },
-    {
-      "label": "VI",
-      "section": 32,
-      "paragraph": "p284"
-    },
-    {
-      "label": "VII",
-      "section": 36,
-      "paragraph": "p405"
-    },
-    {
-      "label": "VIII",
-      "section": 38,
-      "paragraph": "p419"
-    },
-    {
-      "label": "IX",
-      "section": 42,
-      "paragraph": "p466"
-    },
-    {
-      "label": "X",
-      "section": 45,
-      "paragraph": "p502"
-    }
-  ],
-  "1081": [
-    {
-      "label": "CHAPTER I",
-      "section": 5,
-      "paragraph": "p41"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 11,
-      "paragraph": "p53"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 22,
-      "paragraph": "p206"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 32,
-      "paragraph": "p393"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 47,
-      "paragraph": "p683"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 57,
-      "paragraph": "p839"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 64,
-      "paragraph": "p953"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 73,
-      "paragraph": "p1076"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 80,
-      "paragraph": "p1110"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 84,
-      "paragraph": "p1163"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 89,
-      "paragraph": "p1199"
-    },
-    {
-      "label": "PART II",
-      "section": 102,
-      "paragraph": "p1245"
-    },
-    {
-      "label": "CHAPTER I",
-      "section": 102,
-      "paragraph": "p1246"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 117,
-      "paragraph": "p1342"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 120,
-      "paragraph": "p1412"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 138,
-      "paragraph": "p1688"
-    }
-  ],
-  "1237": [
-    {
-      "label": "Father Goriot · source text",
-      "section": 0,
-      "paragraph": "p6"
-    }
-  ],
-  "2413": [
-    {
-      "label": "Part I",
-      "section": 0,
-      "paragraph": "p11"
-    },
-    {
-      "label": "Chapter One",
-      "section": 0,
-      "paragraph": "p12"
-    },
-    {
-      "label": "Chapter Two",
-      "section": 4,
-      "paragraph": "p67"
-    },
-    {
-      "label": "Chapter Three",
-      "section": 8,
-      "paragraph": "p105"
-    },
-    {
-      "label": "Chapter Four",
-      "section": 11,
-      "paragraph": "p132"
-    },
-    {
-      "label": "Chapter Five",
-      "section": 13,
-      "paragraph": "p151"
-    },
-    {
-      "label": "Chapter Six",
-      "section": 15,
-      "paragraph": "p162"
-    },
-    {
-      "label": "Chapter Seven",
-      "section": 17,
-      "paragraph": "p180"
-    },
-    {
-      "label": "Chapter Eight",
-      "section": 20,
-      "paragraph": "p207"
-    },
-    {
-      "label": "Chapter Nine",
-      "section": 25,
-      "paragraph": "p286"
-    },
-    {
-      "label": "Part II",
-      "section": 30,
-      "paragraph": "p333"
-    },
-    {
-      "label": "Chapter One",
-      "section": 30,
-      "paragraph": "p334"
-    },
-    {
-      "label": "Chapter Two",
-      "section": 34,
-      "paragraph": "p387"
-    },
-    {
-      "label": "Chapter Three",
-      "section": 38,
-      "paragraph": "p436"
-    },
-    {
-      "label": "Chapter Four",
-      "section": 42,
-      "paragraph": "p508"
-    },
-    {
-      "label": "Chapter Five",
-      "section": 44,
-      "paragraph": "p533"
-    },
-    {
-      "label": "Chapter Six",
-      "section": 48,
-      "paragraph": "p609"
-    },
-    {
-      "label": "Chapter Seven",
-      "section": 54,
-      "paragraph": "p747"
-    },
-    {
-      "label": "Chapter Eight",
-      "section": 58,
-      "paragraph": "p817"
-    },
-    {
-      "label": "Chapter Nine",
-      "section": 68,
-      "paragraph": "p998"
-    },
-    {
-      "label": "Chapter Ten",
-      "section": 73,
-      "paragraph": "p1111"
-    },
-    {
-      "label": "Chapter Eleven",
-      "section": 77,
-      "paragraph": "p1186"
-    },
-    {
-      "label": "Chapter Twelve",
-      "section": 83,
-      "paragraph": "p1269"
-    },
-    {
-      "label": "Chapter Thirteen",
-      "section": 89,
-      "paragraph": "p1415"
-    },
-    {
-      "label": "Chapter Fourteen",
-      "section": 94,
-      "paragraph": "p1504"
-    },
-    {
-      "label": "Chapter Fifteen",
-      "section": 98,
-      "paragraph": "p1562"
-    },
-    {
-      "label": "Part III",
-      "section": 102,
-      "paragraph": "p1625"
-    },
-    {
-      "label": "Chapter One",
-      "section": 102,
-      "paragraph": "p1626"
-    },
-    {
-      "label": "Chapter Two",
-      "section": 109,
-      "paragraph": "p1781"
-    },
-    {
-      "label": "Chapter Three",
-      "section": 113,
-      "paragraph": "p1874"
-    },
-    {
-      "label": "Chapter Four",
-      "section": 114,
-      "paragraph": "p1895"
-    },
-    {
-      "label": "Chapter Five",
-      "section": 115,
-      "paragraph": "p1929"
-    },
-    {
-      "label": "Chapter Six",
-      "section": 123,
-      "paragraph": "p2080"
-    },
-    {
-      "label": "Chapter Seven",
-      "section": 131,
-      "paragraph": "p2264"
-    },
-    {
-      "label": "Chapter Eight",
-      "section": 137,
-      "paragraph": "p2419"
-    },
-    {
-      "label": "Chapter Nine",
-      "section": 145,
-      "paragraph": "p2615"
-    },
-    {
-      "label": "Chapter Ten",
-      "section": 148,
-      "paragraph": "p2707"
-    },
-    {
-      "label": "Chapter Eleven",
-      "section": 151,
-      "paragraph": "p2751"
-    }
-  ],
-  "2527": [
-    {
-      "label": "BOOK I",
-      "section": 0,
-      "paragraph": "p9"
-    },
-    {
-      "label": "MAY 4.",
-      "section": 0,
-      "paragraph": "p10"
-    },
-    {
-      "label": "BOOK II.",
-      "section": 24,
-      "paragraph": "p189"
-    },
-    {
-      "label": "OCTOBER 20.",
-      "section": 24,
-      "paragraph": "p190"
-    }
-  ],
-  "2446": [
-    {
-      "label": "ACT I",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "ACT II",
-      "section": 8,
-      "paragraph": "p303"
-    },
-    {
-      "label": "ACT III",
-      "section": 17,
-      "paragraph": "p633"
-    },
-    {
-      "label": "ACT IV",
-      "section": 26,
-      "paragraph": "p990"
-    },
-    {
-      "label": "ACT V",
-      "section": 35,
-      "paragraph": "p1228"
-    }
-  ],
-  "2467": [
-    {
-      "label": "ACT I",
-      "section": 0,
-      "paragraph": "p11"
-    },
-    {
-      "label": "ACT II",
-      "section": 13,
-      "paragraph": "p466"
-    },
-    {
-      "label": "ACT III",
-      "section": 24,
-      "paragraph": "p890"
-    }
-  ],
-  "4093": [
-    {
-      "label": "PLAY IN FOUR ACTS.",
-      "section": 4,
-      "paragraph": "p32"
-    },
-    {
-      "label": "ACT FIRST.",
-      "section": 4,
-      "paragraph": "p38"
-    },
-    {
-      "label": "ACT SECOND.",
-      "section": 16,
-      "paragraph": "p1071"
-    },
-    {
-      "label": "ACT THIRD.",
-      "section": 27,
-      "paragraph": "p2096"
-    },
-    {
-      "label": "ACT FOURTH.",
-      "section": 34,
-      "paragraph": "p2775"
-    }
-  ],
-  "1531": [
-    {
-      "label": "ACT I",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "SCENE I. Venice. A street.",
-      "section": 0,
-      "paragraph": "p15"
-    },
-    {
-      "label": "SCENE II. Venice. Another street.",
-      "section": 2,
-      "paragraph": "p67"
-    },
-    {
-      "label": "SCENE III. Venice. A council chamber.",
-      "section": 3,
-      "paragraph": "p107"
-    },
-    {
-      "label": "ACT II",
-      "section": 8,
-      "paragraph": "p205"
-    },
-    {
-      "label": "SCENE I. A seaport in Cyprus. A Platform.",
-      "section": 8,
-      "paragraph": "p206"
-    },
-    {
-      "label": "SCENE II. A street.",
-      "section": 11,
-      "paragraph": "p314"
-    },
-    {
-      "label": "SCENE III. A Hall in the Castle.",
-      "section": 11,
-      "paragraph": "p318"
-    },
-    {
-      "label": "ACT III",
-      "section": 15,
-      "paragraph": "p451"
-    },
-    {
-      "label": "SCENE I. Cyprus. Before the Castle.",
-      "section": 15,
-      "paragraph": "p452"
-    },
-    {
-      "label": "SCENE II. Cyprus. A Room in the Castle.",
-      "section": 16,
-      "paragraph": "p489"
-    },
-    {
-      "label": "SCENE III. Cyprus. The Garden of the Castle.",
-      "section": 16,
-      "paragraph": "p496"
-    },
-    {
-      "label": "SCENE IV. Cyprus. Before the Castle.",
-      "section": 22,
-      "paragraph": "p676"
-    },
-    {
-      "label": "ACT IV",
-      "section": 24,
-      "paragraph": "p783"
-    },
-    {
-      "label": "SCENE I. Cyprus. Before the Castle.",
-      "section": 24,
-      "paragraph": "p784"
-    },
-    {
-      "label": "SCENE II. Cyprus. A Room in the Castle.",
-      "section": 27,
-      "paragraph": "p954"
-    },
-    {
-      "label": "SCENE III. Cyprus. Another Room in the Castle.",
-      "section": 30,
-      "paragraph": "p1074"
-    },
-    {
-      "label": "ACT V",
-      "section": 32,
-      "paragraph": "p1126"
-    },
-    {
-      "label": "SCENE I. Cyprus. A Street.",
-      "section": 32,
-      "paragraph": "p1127"
-    },
-    {
-      "label": "SCENE II. Cyprus. A Bedchamber in the castle.",
-      "section": 33,
-      "paragraph": "p1225"
-    }
-  ],
-  "1515": [
-    {
-      "label": "ACT I",
-      "section": 0,
-      "paragraph": "p14"
-    },
-    {
-      "label": "SCENE I. Venice. A street.",
-      "section": 0,
-      "paragraph": "p15"
-    },
-    {
-      "label": "SCENE II. Belmont. A room in Portia’s house.",
-      "section": 2,
-      "paragraph": "p53"
-    },
-    {
-      "label": "SCENE III. Venice. A public place.",
-      "section": 4,
-      "paragraph": "p87"
-    },
-    {
-      "label": "ACT II",
-      "section": 6,
-      "paragraph": "p139"
-    },
-    {
-      "label": "SCENE I. Belmont. A room in Portia’s house.",
-      "section": 6,
-      "paragraph": "p140"
-    },
-    {
-      "label": "SCENE II. Venice. A street.",
-      "section": 6,
-      "paragraph": "p150"
-    },
-    {
-      "label": "SCENE III. The same. A room in Shylock’s house.",
-      "section": 9,
-      "paragraph": "p220"
-    },
-    {
-      "label": "SCENE IV. The same. A street.",
-      "section": 9,
-      "paragraph": "p228"
-    },
-    {
-      "label": "SCENE V. The same. Before Shylock’s house.",
-      "section": 9,
-      "paragraph": "p254"
-    },
-    {
-      "label": "SCENE VI. The same.",
-      "section": 10,
-      "paragraph": "p275"
-    },
-    {
-      "label": "SCENE VII. Belmont. A room in Portia’s house.",
-      "section": 11,
-      "paragraph": "p307"
-    },
-    {
-      "label": "SCENE VIII. Venice. A street.",
-      "section": 12,
-      "paragraph": "p321"
-    },
-    {
-      "label": "SCENE IX. Belmont. A room in Portia’s house.",
-      "section": 12,
-      "paragraph": "p335"
-    },
-    {
-      "label": "ACT III",
-      "section": 13,
-      "paragraph": "p361"
-    },
-    {
-      "label": "SCENE I. Venice. A street.",
-      "section": 13,
-      "paragraph": "p362"
-    },
-    {
-      "label": "SCENE II. Belmont. A room in Portia’s house.",
-      "section": 15,
-      "paragraph": "p409"
-    },
-    {
-      "label": "SCENE III. Venice. A street.",
-      "section": 18,
-      "paragraph": "p466"
-    },
-    {
-      "label": "SCENE IV. Belmont. A room in Portia’s house.",
-      "section": 19,
-      "paragraph": "p479"
-    },
-    {
-      "label": "SCENE V. The same. A garden.",
-      "section": 19,
-      "paragraph": "p498"
-    },
-    {
-      "label": "ACT IV",
-      "section": 21,
-      "paragraph": "p531"
-    },
-    {
-      "label": "SCENE I. Venice. A court of justice.",
-      "section": 21,
-      "paragraph": "p532"
-    },
-    {
-      "label": "SCENE II. The same. A street.",
-      "section": 26,
-      "paragraph": "p680"
-    },
-    {
-      "label": "ACT V",
-      "section": 26,
-      "paragraph": "p691"
-    },
-    {
-      "label": "SCENE I. Belmont. The avenue to Portia’s house.",
-      "section": 26,
-      "paragraph": "p692"
-    }
-  ],
-  "1228": [
-    {
-      "label": "CHAPTER I. VARIATION UNDER DOMESTICATION.",
-      "section": 0,
-      "paragraph": "p19"
-    },
-    {
-      "label": "CHAPTER 2. VARIATION UNDER NATURE.",
-      "section": 0,
-      "paragraph": "p21"
-    },
-    {
-      "label": "CHAPTER 3. STRUGGLE FOR EXISTENCE.",
-      "section": 0,
-      "paragraph": "p23"
-    },
-    {
-      "label": "CHAPTER 4. NATURAL SELECTION.",
-      "section": 0,
-      "paragraph": "p25"
-    },
-    {
-      "label": "CHAPTER 5. LAWS OF VARIATION.",
-      "section": 0,
-      "paragraph": "p27"
-    },
-    {
-      "label": "CHAPTER 6. DIFFICULTIES ON THEORY.",
-      "section": 0,
-      "paragraph": "p29"
-    },
-    {
-      "label": "CHAPTER 7. INSTINCT.",
-      "section": 1,
-      "paragraph": "p31"
-    },
-    {
-      "label": "CHAPTER 8. HYBRIDISM.",
-      "section": 1,
-      "paragraph": "p33"
-    },
-    {
-      "label": "CHAPTER 9. ON THE IMPERFECTION OF THE GEOLOGICAL RECORD.",
-      "section": 1,
-      "paragraph": "p35"
-    },
-    {
-      "label": "CHAPTER 10. ON THE GEOLOGICAL SUCCESSION OF ORGANIC BEINGS.",
-      "section": 1,
-      "paragraph": "p37"
-    },
-    {
-      "label": "CHAPTER 11. GEOGRAPHICAL DISTRIBUTION.",
-      "section": 1,
-      "paragraph": "p39"
-    },
-    {
-      "label": "CHAPTER 12. GEOGRAPHICAL DISTRIBUTION—_continued_.",
-      "section": 1,
-      "paragraph": "p41"
-    },
-    {
-      "label": "CHAPTER 13. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIMENTARY ORGANS.",
-      "section": 1,
-      "paragraph": "p43"
-    },
-    {
-      "label": "CHAPTER 14. RECAPITULATION AND CONCLUSION.",
-      "section": 1,
-      "paragraph": "p45"
-    },
-    {
-      "label": "CHAPTER I. VARIATION UNDER DOMESTICATION.",
-      "section": 4,
-      "paragraph": "p59"
-    },
-    {
-      "label": "CHAPTER II. VARIATION UNDER NATURE.",
-      "section": 17,
-      "paragraph": "p107"
-    },
-    {
-      "label": "CHAPTER III. STRUGGLE FOR EXISTENCE.",
-      "section": 22,
-      "paragraph": "p132"
-    },
-    {
-      "label": "CHAPTER IV. NATURAL SELECTION.",
-      "section": 30,
-      "paragraph": "p161"
-    },
-    {
-      "label": "CHAPTER V. LAWS OF VARIATION.",
-      "section": 49,
-      "paragraph": "p233"
-    },
-    {
-      "label": "CHAPTER VI. DIFFICULTIES ON THEORY.",
-      "section": 64,
-      "paragraph": "p285"
-    },
-    {
-      "label": "CHAPTER VII. INSTINCT.",
-      "section": 78,
-      "paragraph": "p350"
-    },
-    {
-      "label": "CHAPTER VIII. HYBRIDISM.",
-      "section": 92,
-      "paragraph": "p402"
-    },
-    {
-      "label": "CHAPTER IX. ON THE IMPERFECTION OF THE GEOLOGICAL RECORD.",
-      "section": 104,
-      "paragraph": "p458"
-    },
-    {
-      "label": "CHAPTER X. ON THE GEOLOGICAL SUCCESSION OF ORGANIC BEINGS.",
-      "section": 116,
-      "paragraph": "p511"
-    },
-    {
-      "label": "CHAPTER XI. GEOGRAPHICAL DISTRIBUTION.",
-      "section": 128,
-      "paragraph": "p563"
-    },
-    {
-      "label": "CHAPTER XII. GEOGRAPHICAL DISTRIBUTION—_continued_.",
-      "section": 141,
-      "paragraph": "p610"
-    },
-    {
-      "label": "CHAPTER XIII. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIMENTARY ORGANS.",
-      "section": 151,
-      "paragraph": "p642"
-    },
-    {
-      "label": "CHAPTER XIV. RECAPITULATION AND CONCLUSION.",
-      "section": 169,
-      "paragraph": "p708"
-    },
-    {
-      "label": "INDEX.",
-      "section": 180,
-      "paragraph": "p758"
-    }
-  ],
-  "944": [
-    {
-      "label": "CHAPTER I",
-      "section": 1,
-      "paragraph": "p13"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 9,
-      "paragraph": "p55"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 18,
-      "paragraph": "p100"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 28,
-      "paragraph": "p148"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 37,
-      "paragraph": "p187"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 50,
-      "paragraph": "p250"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 58,
-      "paragraph": "p293"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 67,
-      "paragraph": "p339"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 85,
-      "paragraph": "p414"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 98,
-      "paragraph": "p478"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 111,
-      "paragraph": "p528"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 122,
-      "paragraph": "p589"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 132,
-      "paragraph": "p638"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 142,
-      "paragraph": "p681"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 153,
-      "paragraph": "p720"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 165,
-      "paragraph": "p772"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 182,
-      "paragraph": "p840"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 197,
-      "paragraph": "p904"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 211,
-      "paragraph": "p962"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 221,
-      "paragraph": "p1004"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 235,
-      "paragraph": "p1079"
-    }
-  ],
-  "14474": [
-    {
-      "label": "LECTURE I.",
-      "section": 0,
-      "paragraph": "p34"
-    },
-    {
-      "label": "A CANDLE: THE FLAME—ITS SOURCES—STRUCTURE—MOBILITY—BRIGHTNESS.",
-      "section": 0,
-      "paragraph": "p35"
-    },
-    {
-      "label": "LECTURE II.",
-      "section": 7,
-      "paragraph": "p66"
-    },
-    {
-      "label": "A CANDLE: BRIGHTNESS OF THE FLAME—AIR NECESSARY FOR COMBUSTION—PRODUCTION OF WATER.",
-      "section": 7,
-      "paragraph": "p67"
-    },
-    {
-      "label": "LECTURE III.",
-      "section": 12,
-      "paragraph": "p87"
-    },
-    {
-      "label": "PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN.",
-      "section": 12,
-      "paragraph": "p88"
-    },
-    {
-      "label": "LECTURE IV.",
-      "section": 19,
-      "paragraph": "p123"
-    },
-    {
-      "label": "HYDROGEN IN THE CANDLE—BURNS INTO WATER—THE OTHER PART OF WATER—OXYGEN.",
-      "section": 19,
-      "paragraph": "p124"
-    },
-    {
-      "label": "LECTURE V.",
-      "section": 25,
-      "paragraph": "p155"
-    },
-    {
-      "label": "OXYGEN PRESENT IN THE AIR—NATURE OF THE ATMOSPHERE—ITS PROPERTIES—OTHER PRODUCTS FROM THE CANDLE—CARBONIC ACID—ITS PROPERTIES.",
-      "section": 25,
-      "paragraph": "p156"
-    },
-    {
-      "label": "LECTURE VI.",
-      "section": 33,
-      "paragraph": "p196"
-    },
-    {
-      "label": "CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CANDLE—CONCLUSION.",
-      "section": 33,
-      "paragraph": "p197"
-    },
-    {
-      "label": "SUGAR.",
-      "section": 38,
-      "paragraph": "p218"
-    },
-    {
-      "label": "LECTURE ON PLATINUM.",
-      "section": 40,
-      "paragraph": "p224"
-    }
-  ],
-  "2376": [
-    {
-      "label": "Chapter I. A Slave Among Slaves",
-      "section": 4,
-      "paragraph": "p33"
-    },
-    {
-      "label": "Chapter II. Boyhood Days",
-      "section": 10,
-      "paragraph": "p54"
-    },
-    {
-      "label": "Chapter III. The Struggle For An Education",
-      "section": 15,
-      "paragraph": "p81"
-    },
-    {
-      "label": "Chapter IV. Helping Others",
-      "section": 21,
-      "paragraph": "p118"
-    },
-    {
-      "label": "Chapter V. The Reconstruction Period",
-      "section": 27,
-      "paragraph": "p153"
-    },
-    {
-      "label": "Chapter VI. Black Race And Red Race",
-      "section": 30,
-      "paragraph": "p168"
-    },
-    {
-      "label": "Chapter VII. Early Days At Tuskegee",
-      "section": 34,
-      "paragraph": "p194"
-    },
-    {
-      "label": "Chapter VIII. Teaching School In A Stable And A Hen-House",
-      "section": 37,
-      "paragraph": "p217"
-    },
-    {
-      "label": "Chapter IX. Anxious Days And Sleepless Nights",
-      "section": 42,
-      "paragraph": "p250"
-    },
-    {
-      "label": "Chapter X. A Harder Task Than Making Bricks Without Straw",
-      "section": 46,
-      "paragraph": "p278"
-    },
-    {
-      "label": "Chapter XI. Making Their Beds Before They Could Lie On Them",
-      "section": 51,
-      "paragraph": "p312"
-    },
-    {
-      "label": "Chapter XII. Raising Money",
-      "section": 55,
-      "paragraph": "p332"
-    },
-    {
-      "label": "Chapter XIII. Two Thousand Miles For A Five-Minute Speech",
-      "section": 61,
-      "paragraph": "p377"
-    },
-    {
-      "label": "Chapter XIV. The Atlanta Exposition Address",
-      "section": 67,
-      "paragraph": "p416"
-    },
-    {
-      "label": "Chapter XV. The Secret Of Success In Public Speaking",
-      "section": 73,
-      "paragraph": "p464"
-    },
-    {
-      "label": "Chapter XVI. Europe",
-      "section": 82,
-      "paragraph": "p524"
-    },
-    {
-      "label": "Chapter XVII. Last Words",
-      "section": 89,
-      "paragraph": "p583"
-    }
-  ],
-  "2397": [
-    {
-      "label": "CHAPTER I",
-      "section": 0,
-      "paragraph": "p19"
-    },
-    {
-      "label": "CHAPTER II",
-      "section": 2,
-      "paragraph": "p34"
-    },
-    {
-      "label": "CHAPTER III",
-      "section": 5,
-      "paragraph": "p55"
-    },
-    {
-      "label": "CHAPTER IV",
-      "section": 6,
-      "paragraph": "p64"
-    },
-    {
-      "label": "CHAPTER V",
-      "section": 8,
-      "paragraph": "p74"
-    },
-    {
-      "label": "CHAPTER VI",
-      "section": 9,
-      "paragraph": "p81"
-    },
-    {
-      "label": "CHAPTER VII",
-      "section": 10,
-      "paragraph": "p101"
-    },
-    {
-      "label": "CHAPTER VIII",
-      "section": 12,
-      "paragraph": "p122"
-    },
-    {
-      "label": "CHAPTER IX",
-      "section": 13,
-      "paragraph": "p128"
-    },
-    {
-      "label": "CHAPTER X",
-      "section": 15,
-      "paragraph": "p138"
-    },
-    {
-      "label": "CHAPTER XI",
-      "section": 16,
-      "paragraph": "p144"
-    },
-    {
-      "label": "CHAPTER XII",
-      "section": 18,
-      "paragraph": "p158"
-    },
-    {
-      "label": "CHAPTER XIII",
-      "section": 18,
-      "paragraph": "p169"
-    },
-    {
-      "label": "CHAPTER XIV",
-      "section": 20,
-      "paragraph": "p180"
-    },
-    {
-      "label": "CHAPTER XV",
-      "section": 24,
-      "paragraph": "p206"
-    },
-    {
-      "label": "CHAPTER XVI",
-      "section": 25,
-      "paragraph": "p221"
-    },
-    {
-      "label": "CHAPTER XVII",
-      "section": 26,
-      "paragraph": "p227"
-    },
-    {
-      "label": "CHAPTER XVIII",
-      "section": 27,
-      "paragraph": "p236"
-    },
-    {
-      "label": "CHAPTER XIX",
-      "section": 29,
-      "paragraph": "p255"
-    },
-    {
-      "label": "CHAPTER XX",
-      "section": 31,
-      "paragraph": "p272"
-    },
-    {
-      "label": "CHAPTER XXI",
-      "section": 34,
-      "paragraph": "p292"
-    },
-    {
-      "label": "CHAPTER XXII",
-      "section": 39,
-      "paragraph": "p326"
-    },
-    {
-      "label": "CHAPTER XXIII",
-      "section": 44,
-      "paragraph": "p358"
-    },
-    {
-      "label": "II. LETTERS(1887-1901)",
-      "section": 47,
-      "paragraph": "p383"
-    },
-    {
-      "label": "III: A SUPPLEMENTARY ACCOUNT OF HELEN KELLER'S LIFE AND EDUCATION",
-      "section": 94,
-      "paragraph": "p793"
-    },
-    {
-      "label": "CHAPTER I. The Writing of the Book",
-      "section": 94,
-      "paragraph": "p794"
-    },
-    {
-      "label": "CHAPTER II. PERSONALITY",
-      "section": 95,
-      "paragraph": "p804"
-    },
-    {
-      "label": "CHAPTER III. EDUCATION",
-      "section": 102,
-      "paragraph": "p859"
-    },
-    {
-      "label": "CHAPTER IV. SPEECH",
-      "section": 146,
-      "paragraph": "p1200"
-    },
-    {
-      "label": "CHAPTER V. LITERARY STYLE",
-      "section": 151,
-      "paragraph": "p1231"
-    }
-  ],
-  "11030": [
-    {
-      "label": "I. Childhood",
-      "section": 1,
-      "paragraph": "p66"
-    },
-    {
-      "label": "II. The New Master And Mistress.",
-      "section": 3,
-      "paragraph": "p74"
-    },
-    {
-      "label": "III. The Slaves’ New Year’s Day.",
-      "section": 6,
-      "paragraph": "p99"
-    },
-    {
-      "label": "IV. The Slave Who Dared To Feel Like A Man.",
-      "section": 7,
-      "paragraph": "p109"
-    },
-    {
-      "label": "V. The Trials Of Girlhood.",
-      "section": 13,
-      "paragraph": "p173"
-    },
-    {
-      "label": "VI. The Jealous Mistress.",
-      "section": 14,
-      "paragraph": "p181"
-    },
-    {
-      "label": "VII. The Lover.",
-      "section": 18,
-      "paragraph": "p207"
-    },
-    {
-      "label": "VIII. What Slaves Are Taught To Think Of The North.",
-      "section": 21,
-      "paragraph": "p238"
-    },
-    {
-      "label": "IX. Sketches Of Neighboring Slaveholders.",
-      "section": 22,
-      "paragraph": "p247"
-    },
-    {
-      "label": "X. A Perilous Passage In The Slave Girl’s Life.",
-      "section": 26,
-      "paragraph": "p272"
-    },
-    {
-      "label": "XI. The New Tie To Life.",
-      "section": 29,
-      "paragraph": "p285"
-    },
-    {
-      "label": "XII. Fear Of Insurrection.",
-      "section": 31,
-      "paragraph": "p304"
-    },
-    {
-      "label": "XIII. The Church And Slavery.",
-      "section": 33,
-      "paragraph": "p324"
-    },
-    {
-      "label": "XIV. Another Link To Life.",
-      "section": 38,
-      "paragraph": "p361"
-    },
-    {
-      "label": "XV. Continued Persecutions.",
-      "section": 39,
-      "paragraph": "p374"
-    },
-    {
-      "label": "XVI. Scenes At The Plantation.",
-      "section": 42,
-      "paragraph": "p416"
-    },
-    {
-      "label": "XVII. The Flight.",
-      "section": 47,
-      "paragraph": "p441"
-    },
-    {
-      "label": "XVIII. Months Of Peril.",
-      "section": 49,
-      "paragraph": "p455"
-    },
-    {
-      "label": "XIX. The Children Sold.",
-      "section": 53,
-      "paragraph": "p470"
-    },
-    {
-      "label": "XX. New Perils.",
-      "section": 55,
-      "paragraph": "p487"
-    },
-    {
-      "label": "XXI. The Loophole Of Retreat.",
-      "section": 58,
-      "paragraph": "p503"
-    },
-    {
-      "label": "XXII. Christmas Festivities.",
-      "section": 60,
-      "paragraph": "p510"
-    },
-    {
-      "label": "XXIII. Still In Prison.",
-      "section": 61,
-      "paragraph": "p517"
-    },
-    {
-      "label": "XXIV. The Candidate For Congress.",
-      "section": 62,
-      "paragraph": "p530"
-    },
-    {
-      "label": "XXV. Competition In Cunning.",
-      "section": 64,
-      "paragraph": "p540"
-    },
-    {
-      "label": "XXVI. Important Era In My Brother’s Life.",
-      "section": 66,
-      "paragraph": "p560"
-    },
-    {
-      "label": "XXVII. New Destination For The Children.",
-      "section": 69,
-      "paragraph": "p576"
-    },
-    {
-      "label": "XXVIII. Aunt Nancy.",
-      "section": 73,
-      "paragraph": "p593"
-    },
-    {
-      "label": "XXIX. Preparations For Escape.",
-      "section": 75,
-      "paragraph": "p605"
-    },
-    {
-      "label": "XXX. Northward Bound.",
-      "section": 79,
-      "paragraph": "p632"
-    },
-    {
-      "label": "XXXI. Incidents In Philadelphia.",
-      "section": 81,
-      "paragraph": "p643"
-    },
-    {
-      "label": "XXXII. The Meeting Of Mother And Daughter.",
-      "section": 84,
-      "paragraph": "p662"
-    },
-    {
-      "label": "XXXIII. A Home Found.",
-      "section": 86,
-      "paragraph": "p672"
-    },
-    {
-      "label": "XXXIV. The Old Enemy Again.",
-      "section": 87,
-      "paragraph": "p678"
-    },
-    {
-      "label": "XXXV. Prejudice Against Color.",
-      "section": 89,
-      "paragraph": "p689"
-    },
-    {
-      "label": "XXXVI. The Hairbreadth Escape.",
-      "section": 90,
-      "paragraph": "p697"
-    },
-    {
-      "label": "XXXVII. A Visit To England",
-      "section": 92,
-      "paragraph": "p714"
-    },
-    {
-      "label": "XXXVIII. Renewed Invitations To Go South.",
-      "section": 94,
-      "paragraph": "p722"
-    },
-    {
-      "label": "XXXIX. The Confession.",
-      "section": 95,
-      "paragraph": "p730"
-    },
-    {
-      "label": "XL. The Fugitive Slave Law.",
-      "section": 96,
-      "paragraph": "p737"
-    },
-    {
-      "label": "XLI. Free At Last.",
-      "section": 99,
-      "paragraph": "p753"
-    }
-  ],
-  "3420": [
-    {
-      "label": "CHAPTER 1.",
-      "section": 7,
-      "paragraph": "p77"
-    },
-    {
-      "label": "THE RIGHTS AND INVOLVED DUTIES OF MANKIND CONSIDERED.",
-      "section": 7,
-      "paragraph": "p78"
-    },
-    {
-      "label": "CHAPTER 2.",
-      "section": 11,
-      "paragraph": "p110"
-    },
-    {
-      "label": "THE PREVAILING OPINION OF A SEXUAL CHARACTER DISCUSSED.",
-      "section": 11,
-      "paragraph": "p111"
-    },
-    {
-      "label": "CHAPTER 3.",
-      "section": 22,
-      "paragraph": "p188"
-    },
-    {
-      "label": "THE SAME SUBJECT CONTINUED.",
-      "section": 22,
-      "paragraph": "p189"
-    },
-    {
-      "label": "CHAPTER 4.",
-      "section": 30,
-      "paragraph": "p242"
-    },
-    {
-      "label": "OBSERVATIONS ON THE STATE OF DEGRADATION TO WHICH WOMAN IS REDUCED BY VARIOUS CAUSES.",
-      "section": 30,
-      "paragraph": "p243"
-    },
-    {
-      "label": "CHAPTER 5.",
-      "section": 44,
-      "paragraph": "p330"
-    },
-    {
-      "label": "ANIMADVERSIONS ON SOME OF THE WRITERS WHO HAVE RENDERED WOMEN OBJECTS OF PITY, BORDERING ON CONTEMPT.",
-      "section": 44,
-      "paragraph": "p331"
-    },
-    {
-      "label": "SECTION 5.1.",
-      "section": 44,
-      "paragraph": "p333"
-    },
-    {
-      "label": "SECTION 5.2.",
-      "section": 52,
-      "paragraph": "p399"
-    },
-    {
-      "label": "SECTION 5.3.",
-      "section": 54,
-      "paragraph": "p417"
-    },
-    {
-      "label": "SECTION 5.4.",
-      "section": 57,
-      "paragraph": "p441"
-    },
-    {
-      "label": "SECTION 5.5.",
-      "section": 60,
-      "paragraph": "p468"
-    },
-    {
-      "label": "CHAPTER 6.",
-      "section": 65,
-      "paragraph": "p504"
-    },
-    {
-      "label": "THE EFFECT WHICH AN EARLY ASSOCIATION OF IDEAS HAS UPON THE CHARACTER.",
-      "section": 65,
-      "paragraph": "p505"
-    },
-    {
-      "label": "CHAPTER 7.",
-      "section": 69,
-      "paragraph": "p526"
-    },
-    {
-      "label": "MODESTY COMPREHENSIVELY CONSIDERED AND NOT AS A SEXUAL VIRTUE.",
-      "section": 69,
-      "paragraph": "p527"
-    },
-    {
-      "label": "CHAPTER 8.",
-      "section": 74,
-      "paragraph": "p570"
-    },
-    {
-      "label": "MORALITY UNDERMINED BY SEXUAL NOTIONS OF THE IMPORTANCE OF A GOOD REPUTATION.",
-      "section": 74,
-      "paragraph": "p571"
-    },
-    {
-      "label": "CHAPTER 9.",
-      "section": 79,
-      "paragraph": "p605"
-    },
-    {
-      "label": "OF THE PERNICIOUS EFFECTS WHICH ARISE FROM THE UNNATURAL DISTINCTIONS ESTABLISHED IN SOCIETY.",
-      "section": 79,
-      "paragraph": "p606"
-    },
-    {
-      "label": "CHAPTER 10.",
-      "section": 84,
-      "paragraph": "p640"
-    },
-    {
-      "label": "PARENTAL AFFECTION.",
-      "section": 84,
-      "paragraph": "p641"
-    },
-    {
-      "label": "CHAPTER 11.",
-      "section": 86,
-      "paragraph": "p650"
-    },
-    {
-      "label": "DUTY TO PARENTS.",
-      "section": 86,
-      "paragraph": "p651"
-    },
-    {
-      "label": "CHAPTER 12.",
-      "section": 89,
-      "paragraph": "p672"
-    },
-    {
-      "label": "ON NATIONAL EDUCATION.",
-      "section": 89,
-      "paragraph": "p673"
-    },
-    {
-      "label": "CHAPTER 13.",
-      "section": 102,
-      "paragraph": "p758"
-    },
-    {
-      "label": "SOME INSTANCES OF THE FOLLY WHICH THE IGNORANCE OF WOMEN GENERATES; WITH CONCLUDING REFLECTIONS ON THE MORAL IMPROVEMENT THAT A REVOLUTION IN FEMALE MANNERS MIGHT NATURALLY BE EXPECTED TO PRODUCE.",
-      "section": 102,
-      "paragraph": "p759"
-    },
-    {
-      "label": "SECTION 13.1.",
-      "section": 102,
-      "paragraph": "p761"
-    },
-    {
-      "label": "SECTION 13.2.",
-      "section": 104,
-      "paragraph": "p785"
-    },
-    {
-      "label": "SECTION 13.3.",
-      "section": 106,
-      "paragraph": "p803"
-    },
-    {
-      "label": "SECTION 13.4.",
-      "section": 107,
-      "paragraph": "p817"
-    },
-    {
-      "label": "SECTION 13.5.",
-      "section": 108,
-      "paragraph": "p822"
-    },
-    {
-      "label": "SECTION 13.6.",
-      "section": 109,
-      "paragraph": "p832"
-    }
-  ],
-  "1022": [
-    {
-      "label": "Walking · source text",
-      "section": 0,
-      "paragraph": "p3"
-    }
-  ]
+// Generated chapter index. One row per source heading.
+function chapters(rows: [string, number, string][]) {
+  return rows.map(([label, section, paragraph]) => ({label, section, paragraph}));
+}
+export const v30ReadingChapters = {
+  "946": chapters([
+    ["I", 0, "p5"],
+    ["II", 0, "p11"],
+    ["III", 1, "p19"],
+    ["IV", 1, "p24"],
+    ["V", 2, "p31"],
+    ["VI", 3, "p38"],
+    ["VII", 3, "p44"],
+    ["VIII", 4, "p49"],
+    ["IX", 4, "p54"],
+    ["X", 5, "p59"],
+    ["XI", 5, "p64"],
+    ["XII", 6, "p69"],
+    ["XIII", 7, "p77"],
+    ["XIV", 7, "p82"],
+    ["XV", 8, "p88"],
+    ["XVI", 9, "p93"],
+    ["XVII", 9, "p99"],
+    ["XVIII", 10, "p105"],
+    ["XIX", 11, "p110"],
+    ["XX", 11, "p116"],
+    ["XXI", 12, "p121"],
+    ["XXII", 12, "p125"],
+    ["XXIII", 13, "p130"],
+    ["XXIV", 14, "p135"],
+    ["XXV", 16, "p142"],
+    ["XXVI", 17, "p147"],
+    ["XXVII", 17, "p152"],
+    ["XXVIII", 18, "p157"],
+    ["XXIX", 18, "p163"],
+    ["XXX", 18, "p168"],
+    ["XXXI", 19, "p173"],
+    ["XXXII", 19, "p178"],
+    ["XXXIII", 19, "p183"],
+    ["XXXIV", 19, "p188"],
+    ["XXXV", 20, "p193"],
+    ["XXXVI", 20, "p198"],
+    ["XXXVII", 20, "p203"],
+    ["XXXVIII", 20, "p208"],
+    ["XXXIX", 21, "p213"],
+    ["XL", 21, "p218"],
+    ["XLI", 21, "p222"],
+    ["CONCLUSION", 22, "p227"],
+  ]),
+  "1212": chapters([
+    ["LETTER the FIRST From ISABEL to LAURA", 0, "p16"],
+    ["LETTER 2nd LAURA to ISABEL", 0, "p20"],
+    ["LETTER 3rd LAURA to MARIANNE", 0, "p23"],
+    ["LETTER 4th LAURA to MARIANNE", 1, "p30"],
+    ["LETTER 5th LAURA to MARIANNE", 1, "p36"],
+    ["LETTER 6th LAURA to MARIANNE", 2, "p48"],
+    ["LETTER 7th LAURA to MARIANNE", 2, "p56"],
+    ["LETTER 8th LAURA to MARIANNE, in continuation", 3, "p74"],
+    ["LETTER the 9th From the same to the same", 4, "p83"],
+    ["LETTER 10th LAURA in continuation", 5, "p92"],
+    ["LETTER 11th LAURA in continuation", 6, "p96"],
+    ["LETTER the 12th LAURA in continuation", 6, "p100"],
+    ["LETTER the 13th LAURA in continuation", 7, "p107"],
+    ["LETTER the 14th LAURA in continuation", 9, "p127"],
+    ["LETTER the 15th LAURA in continuation.", 12, "p140"],
+    ["LESLEY CASTLE AN UNFINISHED NOVEL IN LETTERS", 13, "p154"],
+    ["LESLEY CASTLE", 13, "p162"],
+    ["LETTER the FIRST is from Miss MARGARET LESLEY to Miss CHARLOTTE LUTTERELL", 13, "p163"],
+    ["LETTER the SECOND From Miss C. LUTTERELL to Miss M. LESLEY in answer.", 14, "p167"],
+    ["LETTER the THIRD From Miss MARGARET LESLEY to Miss C. LUTTERELL", 15, "p176"],
+    ["LETTER the FOURTH From Miss C. LUTTERELL to Miss M. LESLEY", 16, "p180"],
+    ["LETTER the FIFTH Miss MARGARET LESLEY to Miss CHARLOTTE LUTTERELL", 17, "p188"],
+    ["LETTER the SIXTH LADY LESLEY to Miss CHARLOTTE LUTTERELL", 17, "p192"],
+    ["LETTER the SEVENTH From Miss C. LUTTERELL to Miss M. LESLEY", 19, "p226"],
+    ["LETTER the EIGHTH Miss LUTTERELL to Mrs MARLOWE", 20, "p232"],
+    ["LETTER the NINTH Mrs MARLOWE to Miss LUTTERELL", 21, "p236"],
+    ["LETTER the TENTH From Miss MARGARET LESLEY to Miss CHARLOTTE LUTTERELL", 22, "p243"],
+    ["THE HISTORY OF ENGLAND", 23, "p249"],
+    ["FROM THE REIGN OF HENRY THE 4TH TO THE DEATH OF CHARLES THE 1ST", 23, "p250"],
+    ["THE HISTORY OF ENGLAND", 23, "p255"],
+    ["A COLLECTION OF LETTERS", 27, "p290"],
+    ["To Miss COOPER", 27, "p291"],
+    ["A COLLECTION OF LETTERS", 27, "p295"],
+    ["LETTER the FIRST From a MOTHER to her FREIND.", 27, "p296"],
+    ["LETTER the SECOND From a YOUNG LADY crossed in Love to her freind", 28, "p300"],
+    ["LETTER the THIRD From a YOUNG LADY in distressed Circumstances to her freind", 29, "p317"],
+    ["LETTER the FOURTH From a YOUNG LADY rather impertinent to her freind", 31, "p333"],
+    ["LETTER the FIFTH From a YOUNG LADY very much in love to her Freind", 32, "p350"],
+    ["SCRAPS", 36, "p405"],
+    ["THE FEMALE PHILOSOPHER", 36, "p410"],
+    ["A LETTER", 36, "p411"],
+    ["THE FIRST ACT OF A COMEDY", 37, "p415"],
+    ["A LETTER from a YOUNG LADY, whose feelings being too strong for her Judgement led her into the commission of Errors which her Heart disapproved.", 37, "p454"],
+    ["A TOUR THROUGH WALES— in a LETTER from a YOUNG LADY—", 38, "p457"],
+    ["A TALE.", 38, "p461"],
+  ]),
+  "1023": chapters([
+    ["CHAPTER I", 1, "p16"],
+    ["In Chancery", 1, "p17"],
+    ["CHAPTER II", 4, "p46"],
+    ["In Fashion", 4, "p47"],
+    ["CHAPTER III", 8, "p83"],
+    ["A Progress", 8, "p84"],
+    ["Jarndyce and Jarndyce", 14, "p182"],
+    ["CHAPTER IV", 18, "p258"],
+    ["Telescopic Philanthropy", 18, "p259"],
+    ["CHAPTER V", 25, "p369"],
+    ["A Morning Adventure", 25, "p370"],
+    ["CHAPTER VI", 32, "p470"],
+    ["Quite at Home", 32, "p471"],
+    ["CHAPTER VII", 43, "p632"],
+    ["The Ghost’s Walk", 43, "p633"],
+    ["CHAPTER VIII", 49, "p706"],
+    ["Covering a Multitude of Sins", 49, "p707"],
+    ["CHAPTER IX", 59, "p827"],
+    ["Signs and Tokens", 59, "p828"],
+    ["CHAPTER X", 67, "p941"],
+    ["The Law-Writer", 67, "p942"],
+    ["CHAPTER XI", 73, "p1014"],
+    ["Our Dear Brother", 73, "p1015"],
+    ["CHAPTER XII", 80, "p1117"],
+    ["On the Watch", 80, "p1118"],
+    ["CHAPTER XIII", 88, "p1236"],
+    ["Esther’s Narrative", 88, "p1237"],
+    ["CHAPTER XIV", 96, "p1371"],
+    ["Deportment", 96, "p1372"],
+    ["CHAPTER XV", 107, "p1542"],
+    ["Bell Yard", 107, "p1543"],
+    ["CHAPTER XVI", 115, "p1665"],
+    ["Tom-all-Alone’s", 115, "p1666"],
+    ["CHAPTER XVII", 119, "p1741"],
+    ["Esther’s Narrative", 119, "p1742"],
+    ["CHAPTER XVIII", 127, "p1871"],
+    ["Lady Dedlock", 127, "p1872"],
+    ["CHAPTER XIX", 136, "p1989"],
+    ["Moving On", 136, "p1990"],
+    ["CHAPTER XX", 143, "p2102"],
+    ["A New Lodger", 143, "p2103"],
+    ["CHAPTER XXI", 151, "p2229"],
+    ["The Smallweed Family", 151, "p2230"],
+    ["CHAPTER XXII", 160, "p2399"],
+    ["Mr. Bucket", 160, "p2400"],
+    ["CHAPTER XXIII", 167, "p2540"],
+    ["Esther’s Narrative", 167, "p2541"],
+    ["CHAPTER XXIV", 177, "p2704"],
+    ["An Appeal Case", 177, "p2705"],
+    ["CHAPTER XXV", 187, "p2861"],
+    ["Mrs. Snagsby Sees It All", 187, "p2862"],
+    ["CHAPTER XXVI", 192, "p2922"],
+    ["Sharpshooters", 192, "p2923"],
+    ["CHAPTER XXVII", 199, "p3062"],
+    ["More Old Soldiers Than One", 199, "p3063"],
+    ["CHAPTER XXVIII", 205, "p3182"],
+    ["The Ironmaster", 205, "p3183"],
+    ["CHAPTER XXIX", 212, "p3272"],
+    ["The Young Man", 212, "p3273"],
+    ["CHAPTER XXX", 217, "p3355"],
+    ["Esther’s Narrative", 217, "p3356"],
+    ["CHAPTER XXXI", 225, "p3475"],
+    ["Nurse and Patient", 225, "p3476"],
+    ["CHAPTER XXXII", 234, "p3617"],
+    ["The Appointed Time", 234, "p3618"],
+    ["CHAPTER XXXIII", 241, "p3752"],
+    ["Interlopers", 241, "p3753"],
+    ["CHAPTER XXXIV", 249, "p3880"],
+    ["A Turn of the Screw", 249, "p3881"],
+    ["CHAPTER XXXV", 257, "p4032"],
+    ["Esther’s Narrative", 257, "p4033"],
+    ["CHAPTER XXXVI", 265, "p4153"],
+    ["Chesney Wold", 265, "p4154"],
+    ["CHAPTER XXXVII", 273, "p4236"],
+    ["Jarndyce and Jarndyce", 273, "p4237"],
+    ["CHAPTER XXXVIII", 283, "p4392"],
+    ["A Struggle", 283, "p4393"],
+    ["CHAPTER XXXIX", 289, "p4482"],
+    ["Attorney and Client", 289, "p4483"],
+    ["CHAPTER XL", 297, "p4575"],
+    ["National and Domestic", 297, "p4576"],
+    ["CHAPTER XLI", 303, "p4676"],
+    ["In Mr. Tulkinghorn’s Room", 303, "p4677"],
+    ["Lady Dedlock", 304, "p4684"],
+    ["CHAPTER XLII", 308, "p4767"],
+    ["In Mr. Tulkinghorn’s Chambers", 308, "p4768"],
+    ["CHAPTER XLIII", 312, "p4850"],
+    ["Esther’s Narrative", 312, "p4851"],
+    ["CHAPTER XLIV", 320, "p4982"],
+    ["The Letter and the Answer", 320, "p4983"],
+    ["CHAPTER XLV", 324, "p5042"],
+    ["In Trust", 324, "p5043"],
+    ["CHAPTER XLVI", 331, "p5145"],
+    ["Stop Him!", 331, "p5146"],
+    ["CHAPTER XLVII", 336, "p5236"],
+    ["Jo’s Will", 336, "p5237"],
+    ["CHAPTER XLVIII", 344, "p5378"],
+    ["Closing In", 344, "p5379"],
+    ["CHAPTER XLIX", 352, "p5517"],
+    ["Dutiful Friendship", 352, "p5518"],
+    ["CHAPTER L", 359, "p5634"],
+    ["Esther’s Narrative", 359, "p5635"],
+    ["CHAPTER LI", 365, "p5711"],
+    ["Enlightened", 365, "p5712"],
+    ["CHAPTER LII", 371, "p5814"],
+    ["Obstinacy", 371, "p5815"],
+    ["CHAPTER LIII", 377, "p5919"],
+    ["The Track", 377, "p5920"],
+    ["CHAPTER LIV", 383, "p6032"],
+    ["Springing a Mine", 383, "p6033"],
+    ["CHAPTER LV", 394, "p6195"],
+    ["Flight", 394, "p6196"],
+    ["CHAPTER LVI", 403, "p6310"],
+    ["Pursuit", 403, "p6311"],
+    ["CHAPTER LVII", 407, "p6367"],
+    ["Esther’s Narrative", 407, "p6368"],
+    ["CHAPTER LVIII", 417, "p6511"],
+    ["A Wintry Day and Night", 417, "p6512"],
+    ["CHAPTER LIX", 424, "p6619"],
+    ["Esther’s Narrative", 424, "p6620"],
+    ["CHAPTER LX", 432, "p6735"],
+    ["Perspective", 432, "p6736"],
+    ["CHAPTER LXI", 439, "p6864"],
+    ["A Discovery", 439, "p6865"],
+    ["CHAPTER LXII", 444, "p6948"],
+    ["Another Discovery", 444, "p6949"],
+    ["CHAPTER LXIII", 449, "p7043"],
+    ["Steel and Iron", 449, "p7044"],
+    ["CHAPTER LXIV", 453, "p7111"],
+    ["Esther’s Narrative", 453, "p7112"],
+    ["CHAPTER LXV", 459, "p7198"],
+    ["Beginning the World", 459, "p7199"],
+    ["CHAPTER LXVI", 463, "p7269"],
+    ["Down in Lincolnshire", 463, "p7270"],
+    ["CHAPTER LXVII", 465, "p7282"],
+    ["The Close of Esther’s Narrative", 465, "p7283"],
+  ]),
+  "786": chapters([
+    ["CHAPTER I THE ONE THING NEEDFUL", 0, "p14"],
+    ["CHAPTER II MURDERING THE INNOCENTS", 0, "p19"],
+    ["CHAPTER III A LOOPHOLE", 3, "p69"],
+    ["CHAPTER IV MR. BOUNDERBY", 5, "p101"],
+    ["CHAPTER V THE KEYNOTE", 9, "p162"],
+    ["CHAPTER VI SLEARY’S HORSEMANSHIP", 11, "p201"],
+    ["CHAPTER VII MRS. SPARSIT", 18, "p305"],
+    ["CHAPTER VIII NEVER WONDER", 21, "p359"],
+    ["CHAPTER IX SISSY’S PROGRESS", 24, "p407"],
+    ["CHAPTER X STEPHEN BLACKPOOL", 28, "p478"],
+    ["CHAPTER XI NO WAY OUT", 30, "p520"],
+    ["CHAPTER XII THE OLD WOMAN", 34, "p586"],
+    ["CHAPTER XIII RACHAEL", 37, "p624"],
+    ["CHAPTER XIV THE GREAT MANUFACTURER", 41, "p689"],
+    ["CHAPTER XV FATHER AND DAUGHTER", 43, "p742"],
+    ["CHAPTER XVI HUSBAND AND WIFE", 47, "p803"],
+    ["CHAPTER I EFFECTS IN THE BANK", 49, "p844"],
+    ["CHAPTER II MR. JAMES HARTHOUSE", 56, "p956"],
+    ["CHAPTER III THE WHELP", 60, "p1010"],
+    ["CHAPTER IV MEN AND BROTHERS", 62, "p1065"],
+    ["CHAPTER V MEN AND MASTERS", 66, "p1109"],
+    ["CHAPTER VI FADING AWAY", 69, "p1166"],
+    ["CHAPTER VII GUNPOWDER", 75, "p1273"],
+    ["CHAPTER VIII EXPLOSION", 81, "p1375"],
+    ["CHAPTER IX HEARING THE LAST OF IT", 88, "p1482"],
+    ["CHAPTER X MRS. SPARSIT’S STAIRCASE", 92, "p1541"],
+    ["CHAPTER XI LOWER AND LOWER", 94, "p1576"],
+    ["CHAPTER XII DOWN", 98, "p1644"],
+    ["CHAPTER I ANOTHER THING NEEDFUL", 101, "p1692"],
+    ["CHAPTER II VERY RIDICULOUS", 104, "p1753"],
+    ["CHAPTER III VERY DECIDED", 108, "p1840"],
+    ["CHAPTER IV LOST", 112, "p1909"],
+    ["CHAPTER V FOUND", 117, "p1982"],
+    ["CHAPTER VI THE STARLIGHT", 121, "p2045"],
+    ["CHAPTER VII WHELP-HUNTING", 126, "p2116"],
+    ["CHAPTER VIII PHILOSOPHICAL", 132, "p2195"],
+    ["CHAPTER IX FINAL", 135, "p2240"],
+  ]),
+  "550": chapters([
+    ["CHAPTER I.", 0, "p12"],
+    ["CHAPTER II.", 5, "p33"],
+    ["CHAPTER III.", 9, "p45"],
+    ["CHAPTER IV.", 14, "p88"],
+    ["CHAPTER V.", 17, "p99"],
+    ["CHAPTER VI.", 19, "p109"],
+    ["CHAPTER VII.", 24, "p172"],
+    ["CHAPTER VIII.", 26, "p209"],
+    ["CHAPTER IX.", 31, "p241"],
+    ["CHAPTER X.", 34, "p281"],
+    ["CHAPTER XI.", 42, "p349"],
+    ["CHAPTER XII.", 51, "p445"],
+    ["CHAPTER XIII.", 54, "p456"],
+    ["CHAPTER XIV.", 57, "p508"],
+    ["CHAPTER XV.", 63, "p559"],
+    ["PART II.", 64, "p564"],
+    ["CHAPTER XVI.", 64, "p565"],
+    ["CHAPTER XVII.", 71, "p641"],
+    ["CHAPTER XVIII.", 77, "p686"],
+    ["CHAPTER XIX.", 79, "p722"],
+    ["CHAPTER XX.", 84, "p781"],
+    ["CHAPTER XXI.", 85, "p802"],
+    ["CONCLUSION", 87, "p830"],
+  ]),
+  "507": chapters([
+    ["Chapter I The Workshop", 0, "p12"],
+    ["Chapter II The Preaching", 4, "p80"],
+    ["Chapter III After the Preaching", 13, "p145"],
+    ["Chapter IV Home and Its Sorrows", 16, "p164"],
+    ["Chapter V The Rector", 24, "p246"],
+    ["Chapter VI The Hall Farm", 33, "p316"],
+    ["Chapter VII The Dairy", 40, "p365"],
+    ["Chapter VIII A Vocation", 42, "p397"],
+    ["Chapter IX Hetty’s World", 46, "p447"],
+    ["Chapter X Dinah Visits Lisbeth", 50, "p461"],
+    ["Chapter XI In the Cottage", 56, "p508"],
+    ["Chapter XII In the Wood", 61, "p560"],
+    ["Chapter XIII Evening in the Wood", 66, "p614"],
+    ["Chapter XIV The Return Home", 69, "p636"],
+    ["Chapter XV The Two Bed-Chambers", 74, "p689"],
+    ["Chapter XVI Links", 80, "p720"],
+    ["Book Second", 87, "p772"],
+    ["Chapter XVII In Which the Story Pauses a Little", 87, "p773"],
+    ["Chapter XVIII Church", 91, "p788"],
+    ["Chapter XIX Adam on a Working Day", 103, "p877"],
+    ["Chapter XX Adam Visits the Hall Farm", 106, "p887"],
+    ["Chapter XXI The Night-School and the Schoolmaster", 115, "p984"],
+    ["Book Third", 123, "p1035"],
+    ["Chapter XXII Going to the Birthday Feast", 123, "p1036"],
+    ["Chapter XXIII Dinner-Time", 128, "p1070"],
+    ["Chapter XXIV The Health-Drinking", 131, "p1103"],
+    ["Chapter XXV The Games", 135, "p1123"],
+    ["Chapter XXVI The Dance", 139, "p1173"],
+    ["Book Fourth", 145, "p1222"],
+    ["Chapter XXVII A crisis", 145, "p1223"],
+    ["Chapter XXVIII A Dilemma", 151, "p1261"],
+    ["Chapter XXIX The Next Morning", 155, "p1325"],
+    ["Chapter XXX The Delivery of the Letter", 159, "p1350"],
+    ["Chapter XXXI In Hetty’s Bed-Chamber", 166, "p1416"],
+    ["Chapter XXXII Mrs. Poyser “Has Her Say Out”", 171, "p1463"],
+    ["Chapter XXXIII More Links", 176, "p1512"],
+    ["Chapter XXXIV The Betrothal", 179, "p1529"],
+    ["Chapter XXXV The Hidden Dread", 181, "p1558"],
+    ["Book Fifth", 184, "p1577"],
+    ["Chapter XXXVI The Journey of Hope", 184, "p1578"],
+    ["Chapter XXXVII The Journey in Despair", 189, "p1619"],
+    ["Chapter XXXVIII The Quest", 195, "p1667"],
+    ["Chapter XXXIX The Tidings", 202, "p1745"],
+    ["Chapter XL The Bitter Waters Spread", 206, "p1794"],
+    ["Chapter XLI The Eve of the Trial", 210, "p1850"],
+    ["Chapter XLII The Morning of the Trial", 213, "p1884"],
+    ["Chapter XLIII The Verdict", 215, "p1911"],
+    ["Chapter XLIV Arthur’s Return", 218, "p1931"],
+    ["Chapter XLV In the Prison", 222, "p1956"],
+    ["Chapter XLVI The Hours of Suspense", 228, "p2024"],
+    ["Chapter XLVII The Last Moment", 231, "p2076"],
+    ["Chapter XLVIII Another Meeting in the Wood", 231, "p2086"],
+    ["Book Sixth", 236, "p2144"],
+    ["Chapter XLIX At the Hall Farm", 236, "p2145"],
+    ["Chapter L In the Cottage", 241, "p2209"],
+    ["Chapter LI Sunday Morning", 247, "p2256"],
+    ["Chapter LII Adam and Dinah", 253, "p2340"],
+    ["Chapter LIII The Harvest Supper", 258, "p2397"],
+    ["Chapter LIV The Meeting on the Hill", 264, "p2460"],
+    ["Chapter LV Marriage Bells", 267, "p2482"],
+    ["Epilogue", 268, "p2493"],
+  ]),
+  "394": chapters([
+    ["CHAPTER I. OUR SOCIETY", 0, "p15"],
+    ["CHAPTER II. THE CAPTAIN", 5, "p59"],
+    ["CHAPTER III. A LOVE AFFAIR OF LONG AGO", 12, "p119"],
+    ["CHAPTER IV. A VISIT TO AN OLD BACHELOR", 16, "p156"],
+    ["CHAPTER V. OLD LETTERS", 21, "p239"],
+    ["CHAPTER VI. POOR PETER", 26, "p264"],
+    ["CHAPTER VII. VISITING", 32, "p320"],
+    ["CHAPTER VIII. “YOUR LADYSHIP”", 37, "p363"],
+    ["CHAPTER IX. SIGNOR BRUNONI", 44, "p428"],
+    ["CHAPTER X. THE PANIC", 49, "p457"],
+    ["CHAPTER XI. SAMUEL BROWN", 56, "p502"],
+    ["CHAPTER XII. ENGAGED TO BE MARRIED", 61, "p530"],
+    ["CHAPTER XIII. STOPPED PAYMENT", 65, "p559"],
+    ["CHAPTER XIV. FRIENDS IN NEED", 71, "p612"],
+    ["CHAPTER XV. A HAPPY RETURN", 80, "p676"],
+    ["CHAPTER XVI. PEACE TO CRANFORD", 86, "p709"],
+  ]),
+  "4274": chapters([
+    ["CHAPTER I.", 0, "p14"],
+    ["CHAPTER II.", 5, "p62"],
+    ["CHAPTER III.", 14, "p170"],
+    ["CHAPTER IV.", 17, "p181"],
+    ["CHAPTER V.", 23, "p211"],
+    ["CHAPTER VI.", 29, "p318"],
+    ["CHAPTER VII.", 37, "p411"],
+    ["CHAPTER VIII.", 41, "p475"],
+    ["CHAPTER IX.", 48, "p549"],
+    ["CHAPTER X.", 52, "p583"],
+    ["CHAPTER XI.", 62, "p734"],
+    ["CHAPTER XII.", 71, "p837"],
+    ["CHAPTER XIII.", 76, "p903"],
+    ["CHAPTER XIV.", 81, "p978"],
+    ["CHAPTER XV.", 89, "p1084"],
+    ["CHAPTER XVI.", 93, "p1143"],
+    ["CHAPTER XVII.", 98, "p1218"],
+    ["CHAPTER XVIII.", 104, "p1299"],
+    ["CHAPTER XIX.", 110, "p1396"],
+    ["CHAPTER XX.", 116, "p1489"],
+    ["CHAPTER XXI.", 121, "p1552"],
+    ["CHAPTER XXII.", 128, "p1651"],
+    ["CHAPTER XXIII.", 133, "p1696"],
+    ["CHAPTER XXIV.", 137, "p1746"],
+    ["CHAPTER XXV.", 140, "p1811"],
+    ["CHAPTER XXVI.", 145, "p1867"],
+    ["CHAPTER XXVII.", 155, "p1982"],
+    ["CHAPTER XXVIII.", 158, "p2027"],
+    ["CHAPTER XXIX.", 165, "p2113"],
+    ["CHAPTER XXX.", 172, "p2209"],
+    ["CHAPTER XXXI.", 177, "p2261"],
+    ["CHAPTER XXXII.", 181, "p2286"],
+    ["CHAPTER XXXIII.", 188, "p2392"],
+    ["CHAPTER XXXIV.", 192, "p2429"],
+    ["CHAPTER XXXV.", 197, "p2486"],
+    ["CHAPTER XXXVI.", 205, "p2638"],
+    ["CHAPTER XXXVII.", 208, "p2690"],
+    ["CHAPTER XXXVIII.", 215, "p2782"],
+    ["CHAPTER XXXIX.", 220, "p2845"],
+    ["CHAPTER XL.", 227, "p2933"],
+    ["CHAPTER XLI.", 232, "p3013"],
+    ["CHAPTER XLII.", 238, "p3091"],
+    ["CHAPTER XLIII.", 242, "p3157"],
+    ["CHAPTER XLIV.", 248, "p3220"],
+    ["CHAPTER XLV.", 253, "p3301"],
+    ["CHAPTER XLVI.", 258, "p3367"],
+    ["CHAPTER XLVII.", 264, "p3411"],
+    ["CHAPTER XLVIII.", 270, "p3486"],
+    ["CHAPTER XLIX.", 275, "p3566"],
+    ["CHAPTER L.", 280, "p3637"],
+    ["CHAPTER LI.", 286, "p3730"],
+    ["CHAPTER LII.", 291, "p3798"],
+    ["CHAPTER LIII.", 298, "p3924"],
+    ["CHAPTER LIV.", 303, "p3978"],
+    ["CHAPTER LV.", 310, "p4041"],
+    ["CHAPTER LVI.", 315, "p4115"],
+    ["CHAPTER LVII.", 319, "p4180"],
+    ["CHAPTER LVIII.", 324, "p4238"],
+    ["CHAPTER LIX.", 329, "p4320"],
+    ["CHAPTER LX.", 334, "p4378"],
+    ["CONCLUDING REMARKS:", 341, "p4486"],
+  ]),
+  "2153": chapters([
+    ["CHAPTER I.", 1, "p18"],
+    ["A MYSTERIOUS DISAPPEARANCE.", 1, "p19"],
+    ["CHAPTER II.", 5, "p57"],
+    ["A MANCHESTER TEA-PARTY.", 5, "p58"],
+    ["CHAPTER III.", 9, "p94"],
+    ["JOHN BARTON'S GREAT TROUBLE.", 9, "p95"],
+    ["CHAPTER IV.", 13, "p128"],
+    ["OLD ALICE'S HISTORY.", 13, "p129"],
+    ["I.", 16, "p165"],
+    ["II.", 16, "p167"],
+    ["III.", 16, "p169"],
+    ["IV.", 17, "p171"],
+    ["V.", 17, "p173"],
+    ["VI.", 17, "p175"],
+    ["VII.", 17, "p177"],
+    ["CHAPTER V.", 18, "p189"],
+    ["THE MILL ON FIRE—JEM WILSON TO THE RESCUE.", 18, "p190"],
+    ["CHAPTER VI.", 28, "p334"],
+    ["POVERTY AND DEATH.", 28, "p335"],
+    ["CHAPTER VII.", 37, "p446"],
+    ["JEM WILSON'S REPULSE.", 37, "p447"],
+    ["CHAPTER VIII.", 41, "p505"],
+    ["MARGARET'S DEBUT AS A PUBLIC SINGER.", 41, "p506"],
+    ["CHAPTER IX.", 50, "p629"],
+    ["BARTON'S LONDON EXPERIENCES.", 50, "p630"],
+    ["CHAPTER X.", 59, "p725"],
+    ["RETURN OF THE PRODIGAL.", 59, "p726"],
+    ["CHAPTER XI.", 66, "p794"],
+    ["MR. CARSON'S INTENTIONS REVEALED.", 66, "p795"],
+    ["CHAPTER XII.", 74, "p884"],
+    ["OLD ALICE'S BAIRN.", 74, "p885"],
+    ["CHAPTER XIII.", 78, "p958"],
+    ["A TRAVELLER'S TALES.", 78, "p959"],
+    ["CHAPTER XIV.", 84, "p1040"],
+    ["JEM'S INTERVIEW WITH POOR ESTHER.", 84, "p1041"],
+    ["CHAPTER XV.", 90, "p1114"],
+    ["A VIOLENT MEETING BETWEEN THE RIVALS.", 90, "p1115"],
+    ["CHAPTER XVI.", 96, "p1184"],
+    ["MEETING BETWEEN MASTERS AND WORKMEN.", 96, "p1185"],
+    ["CHAPTER XVII.", 102, "p1251"],
+    ["BARTON'S NIGHT-ERRAND.", 102, "p1252"],
+    ["CHAPTER XVIII.", 108, "p1364"],
+    ["MURDER.", 108, "p1365"],
+    ["CHAPTER XIX.", 115, "p1520"],
+    ["JEM WILSON ARRESTED ON SUSPICION.", 115, "p1521"],
+    ["CHAPTER XX.", 121, "p1630"],
+    ["MARY'S DREAM—AND THE AWAKENING.", 121, "p1631"],
+    ["CHAPTER XXI.", 125, "p1687"],
+    ["ESTHER'S MOTIVE IN SEEKING MARY.", 125, "p1688"],
+    ["CHAPTER XXII.", 130, "p1765"],
+    ["MARY'S EFFORTS TO PROVE AN ALIBI.", 130, "p1766"],
+    ["CHAPTER XXIII.", 136, "p1844"],
+    ["CHAPTER XXIV.", 143, "p1947"],
+    ["WITH THE DYING.", 143, "p1948"],
+    ["CHAPTER XXV.", 147, "p2026"],
+    ["MRS. WILSON'S DETERMINATION.", 147, "p2027"],
+    ["CHAPTER XXVI.", 152, "p2090"],
+    ["THE JOURNEY TO LIVERPOOL.", 152, "p2091"],
+    ["CHAPTER XXVII.", 153, "p2139"],
+    ["IN THE LIVERPOOL DOCKS.", 153, "p2140"],
+    ["CHAPTER XXVIII.", 157, "p2218"],
+    ["\"JOHN CROPPER, AHOY!\"", 157, "p2219"],
+    ["CHAPTER XXIX.", 161, "p2299"],
+    ["A TRUE BILL AGAINST JEM.", 161, "p2300"],
+    ["CHAPTER XXX.", 164, "p2357"],
+    ["JOB LEGH'S DECEPTION.", 164, "p2358"],
+    ["CHAPTER XXXI.", 167, "p2417"],
+    ["HOW MARY PASSED THE NIGHT.", 167, "p2418"],
+    ["CHAPTER XXXII.", 170, "p2468"],
+    ["THE TRIAL AND VERDICT—\"NOT GUILTY.\"", 170, "p2469"],
+    ["CHAPTER XXXIII.", 180, "p2591"],
+    ["REQUIESCAT IN PACE.", 180, "p2592"],
+    ["CHAPTER XXXIV.", 187, "p2695"],
+    ["THE RETURN HOME.", 187, "p2696"],
+    ["CHAPTER XXXV.", 194, "p2804"],
+    ["\"FORGIVE US OUR TRESPASSES.\"", 194, "p2805"],
+    ["CHAPTER XXXVI.", 201, "p2942"],
+    ["JEM'S INTERVIEW WITH MR. DUNCOMBE.", 201, "p2943"],
+    ["CHAPTER XXXVII.", 205, "p2998"],
+    ["DETAILS CONNECTED WITH THE MURDER.", 205, "p2999"],
+    ["CHAPTER XXXVIII.", 210, "p3057"],
+    ["CONCLUSION.", 210, "p3058"],
+  ]),
+  "1028": chapters([
+    ["CHAPTER I. INTRODUCTORY.", 0, "p43"],
+    ["CHAPTER II.", 4, "p82"],
+    ["CHAPTER III.", 7, "p120"],
+    ["CHAPTER IV.", 10, "p157"],
+    ["CHAPTER V.", 14, "p206"],
+    ["CHAPTER VI.", 17, "p246"],
+    ["CHAPTER VII.", 20, "p329"],
+    ["CHAPTER VIII.", 26, "p374"],
+    ["CHAPTER IX.", 29, "p406"],
+    ["CHAPTER X.", 31, "p421"],
+    ["CHAPTER XI.", 35, "p480"],
+    ["CHAPTER XII.", 38, "p548"],
+    ["CHAPTER XIII.", 43, "p588"],
+    ["CHAPTER XIV.", 46, "p605"],
+    ["CHAPTER XV.", 49, "p613"],
+    ["CHAPTER XVI.", 51, "p641"],
+    ["CHAPTER XVII.", 54, "p666"],
+    ["CHAPTER XVIII.", 58, "p781"],
+    ["CHAPTER XIX.", 63, "p845"],
+    ["CHAPTER XX.", 72, "p928"],
+    ["CHAPTER XXI.", 77, "p943"],
+    ["CHAPTER XXII", 81, "p966"],
+    ["CHAPTER XXIII", 88, "p1062"],
+    ["CHAPTER XXIV.", 95, "p1162"],
+    ["CHAPTER XXV.", 101, "p1290"],
+  ]),
+  "30486": chapters([
+    ["CHAPTER I.", 0, "p44"],
+    ["CHAPTER II.", 6, "p137"],
+    ["CHAPTER III.", 14, "p255"],
+    ["CHAPTER IV.", 18, "p324"],
+    ["CHAPTER V.", 24, "p364"],
+    ["CHAPTER VI.", 31, "p512"],
+    ["CHAPTER VII.", 41, "p698"],
+    ["CHAPTER VIII.", 54, "p858"],
+    ["CHAPTER IX.", 62, "p987"],
+    ["CHAPTER X.", 73, "p1179"],
+    ["CHAPTER XI.", 81, "p1250"],
+    ["CHAPTER XII.", 90, "p1400"],
+    ["CHAPTER XIII.", 100, "p1619"],
+    ["CHAPTER XIV.", 113, "p1864"],
+    ["CHAPTER XV.", 120, "p1936"],
+    ["CHAPTER XVI.", 127, "p2035"],
+    ["CHAPTER XVII.", 132, "p2076"],
+    ["CHAPTER XVIII.", 140, "p2193"],
+    ["CHAPTER XIX.", 146, "p2291"],
+    ["CHAPTER XX.", 154, "p2473"],
+    ["CHAPTER XXI.", 160, "p2576"],
+    ["CHAPTER XXII.", 168, "p2695"],
+    ["CHAPTER XXIII.", 173, "p2723"],
+    ["CHAPTER XXIV.", 182, "p2879"],
+    ["CHAPTER XXV.", 192, "p3072"],
+    ["CHAPTER XXVI.", 196, "p3129"],
+    ["CHAPTER XXVII.", 204, "p3329"],
+    ["CHAPTER XXVIII.", 215, "p3603"],
+    ["CHAPTER XXIX.", 225, "p3883"],
+    ["CHAPTER XXX.", 229, "p3920"],
+    ["CHAPTER XXXI.", 237, "p4036"],
+    ["CHAPTER XXXII.", 244, "p4292"],
+    ["CHAPTER XXXIII.", 250, "p4386"],
+    ["CHAPTER XXXIV.", 255, "p4548"],
+    ["CHAPTER XXXV.", 259, "p4631"],
+    ["CHAPTER XXXVI.", 265, "p4843"],
+    ["CHAPTER XXXVII.", 276, "p5071"],
+    ["THE END.", 283, "p5183"],
+    ["T. NELSON AND SONS PRINTERS AND PUBLISHERS", 283, "p5186"],
+    ["CONDENSED LIST.", 285, "p5252"],
+    ["THOMAS NELSON AND SONS.", 285, "p5254"],
+  ]),
+  "767": chapters([
+    ["CHAPTER I. THE PARSONAGE", 0, "p8"],
+    ["CHAPTER II. FIRST LESSONS IN THE ART OF INSTRUCTION", 5, "p60"],
+    ["CHAPTER III. A FEW MORE LESSONS", 9, "p105"],
+    ["CHAPTER IV. THE GRANDMAMMA", 14, "p159"],
+    ["CHAPTER V. THE UNCLE", 18, "p205"],
+    ["CHAPTER VI. THE PARSONAGE AGAIN", 21, "p233"],
+    ["CHAPTER VII. HORTON LODGE", 24, "p263"],
+    ["CHAPTER VIII. THE “COMING OUT”", 31, "p301"],
+    ["CHAPTER IX. THE BALL", 32, "p339"],
+    ["CHAPTER X. THE CHURCH", 34, "p376"],
+    ["CHAPTER XI. THE COTTAGERS", 36, "p413"],
+    ["CHAPTER XII. THE SHOWER", 44, "p478"],
+    ["CHAPTER XIII. THE PRIMROSES", 46, "p508"],
+    ["CHAPTER XIV. THE RECTOR", 49, "p539"],
+    ["CHAPTER XV. THE WALK", 55, "p622"],
+    ["CHAPTER XVI. THE SUBSTITUTION", 58, "p667"],
+    ["CHAPTER XVII. CONFESSIONS", 60, "p689"],
+    ["CHAPTER XVIII. MIRTH AND MOURNING", 65, "p722"],
+    ["CHAPTER XIX. THE LETTER", 69, "p777"],
+    ["CHAPTER XX. THE FAREWELL", 71, "p787"],
+    ["CHAPTER XXI. THE SCHOOL", 73, "p818"],
+    ["CHAPTER XXII. THE VISIT", 76, "p828"],
+    ["CHAPTER XXIII. THE PARK", 80, "p867"],
+    ["CHAPTER XXIV. THE SANDS", 82, "p884"],
+    ["CHAPTER XXV. CONCLUSION", 84, "p925"],
+  ]),
+  "969": chapters([
+    ["CHAPTER I", 5, "p41"],
+    ["CHAPTER II", 10, "p99"],
+    ["CHAPTER III", 12, "p136"],
+    ["CHAPTER IV", 17, "p191"],
+    ["CHAPTER V", 21, "p247"],
+    ["CHAPTER VI", 23, "p279"],
+    ["CHAPTER VII", 27, "p332"],
+    ["CHAPTER VIII", 33, "p396"],
+    ["CHAPTER IX", 35, "p429"],
+    ["CHAPTER X", 41, "p532"],
+    ["CHAPTER XI", 43, "p581"],
+    ["CHAPTER XII", 45, "p644"],
+    ["CHAPTER XIII", 50, "p728"],
+    ["CHAPTER XIV", 52, "p754"],
+    ["CHAPTER XV", 56, "p800"],
+    ["CHAPTER XVI", 59, "p860"],
+    ["CHAPTER XVII", 65, "p959"],
+    ["CHAPTER XVIII", 69, "p1025"],
+    ["CHAPTER XIX", 75, "p1089"],
+    ["CHAPTER XX", 78, "p1143"],
+    ["CHAPTER XXI", 82, "p1197"],
+    ["CHAPTER XXII", 85, "p1237"],
+    ["CHAPTER XXIII", 92, "p1358"],
+    ["CHAPTER XXIV", 94, "p1388"],
+    ["CHAPTER XXV", 98, "p1464"],
+    ["CHAPTER XXVI", 104, "p1508"],
+    ["CHAPTER XXVII", 105, "p1515"],
+    ["CHAPTER XXVIII", 108, "p1568"],
+    ["CHAPTER XXIX", 110, "p1587"],
+    ["CHAPTER XXX", 113, "p1642"],
+    ["CHAPTER XXXI", 118, "p1720"],
+    ["CHAPTER XXXII", 124, "p1817"],
+    ["CHAPTER XXXIII", 131, "p1930"],
+    ["CHAPTER XXXIV", 137, "p2049"],
+    ["CHAPTER XXXV", 139, "p2084"],
+    ["CHAPTER XXXVI", 142, "p2130"],
+    ["CHAPTER XXXVII", 144, "p2146"],
+    ["CHAPTER XXXVIII", 149, "p2221"],
+    ["CHAPTER XXXIX", 153, "p2284"],
+    ["CHAPTER XL", 160, "p2399"],
+    ["CHAPTER XLI", 162, "p2431"],
+    ["CHAPTER XLII", 166, "p2462"],
+    ["CHAPTER XLIII", 168, "p2509"],
+    ["CHAPTER XLIV", 171, "p2543"],
+    ["CHAPTER XLV", 175, "p2565"],
+    ["CHAPTER XLVI", 183, "p2664"],
+    ["CHAPTER XLVII", 186, "p2720"],
+    ["CHAPTER XLVIII", 193, "p2853"],
+    ["CHAPTER XLIX", 196, "p2882"],
+    ["CHAPTER L", 201, "p2943"],
+    ["CHAPTER LI", 205, "p2979"],
+    ["CHAPTER LII", 209, "p3041"],
+    ["CHAPTER LIII", 212, "p3075"],
+  ]),
+  "110": chapters([
+    ["Faithfully presented by", 0, "p3"],
+    ["Explanatory Note to the First Edition", 0, "p14"],
+    ["Author’s Preface to the Fifth and Later Editions", 0, "p19"],
+    ["Phase the First: The Maiden", 1, "p35"],
+    ["I", 1, "p37"],
+    ["II", 4, "p95"],
+    ["III", 7, "p138"],
+    ["IV", 11, "p184"],
+    ["V", 16, "p278"],
+    ["VI", 20, "p354"],
+    ["VII", 23, "p418"],
+    ["VIII", 25, "p459"],
+    ["IX", 27, "p520"],
+    ["X", 30, "p561"],
+    ["XI", 34, "p623"],
+    ["End of Phase the First", 37, "p686"],
+    ["Phase the Second: Maiden No More", 37, "p687"],
+    ["XII", 37, "p689"],
+    ["XIII", 41, "p773"],
+    ["XIV", 43, "p789"],
+    ["XV", 49, "p869"],
+    ["End of Phase the Second", 51, "p881"],
+    ["Phase the Third: The Rally", 51, "p882"],
+    ["XVI", 51, "p884"],
+    ["XVII", 53, "p910"],
+    ["XVIII", 57, "p958"],
+    ["XIX", 60, "p1009"],
+    ["XX", 64, "p1066"],
+    ["XXI", 66, "p1085"],
+    ["XXII", 69, "p1138"],
+    ["XXIII", 70, "p1175"],
+    ["XXIV", 74, "p1250"],
+    ["End of Phase the Third", 76, "p1274"],
+    ["Phase the Fourth: The Consequence", 76, "p1275"],
+    ["XXV", 76, "p1277"],
+    ["XXVI", 80, "p1329"],
+    ["XXVII", 84, "p1370"],
+    ["XXVIII", 87, "p1421"],
+    ["XXIX", 89, "p1467"],
+    ["XXX", 92, "p1521"],
+    ["XXXI", 95, "p1602"],
+    ["XXXII", 100, "p1690"],
+    ["XXXIII", 103, "p1746"],
+    ["XXXIV", 108, "p1816"],
+    ["End of Phase the Fourth", 113, "p1912"],
+    ["Phase the Fifth: The Woman Pays", 113, "p1913"],
+    ["XXXV", 113, "p1915"],
+    ["XXXVI", 118, "p2001"],
+    ["XXXVII", 123, "p2105"],
+    ["XXXVIII", 128, "p2154"],
+    ["XXXIX", 130, "p2195"],
+    ["XL", 133, "p2247"],
+    ["XLI", 137, "p2338"],
+    ["XLII", 140, "p2372"],
+    ["XLIII", 143, "p2419"],
+    ["XLIV", 148, "p2490"],
+    ["End of Phase the Fifth", 153, "p2532"],
+    ["Phase the Sixth: The Convert", 153, "p2533"],
+    ["XLV", 153, "p2535"],
+    ["XLVI", 158, "p2600"],
+    ["XLVII", 163, "p2736"],
+    ["XLVIII", 167, "p2794"],
+    ["XLIX", 170, "p2824"],
+    ["L", 174, "p2859"],
+    ["LI", 178, "p2914"],
+    ["LII", 181, "p2991"],
+    ["End of Phase the Sixth", 185, "p3048"],
+    ["Phase the Seventh: Fulfilment", 185, "p3049"],
+    ["LIII", 185, "p3051"],
+    ["LIV", 187, "p3088"],
+    ["LV", 189, "p3134"],
+    ["LVI", 192, "p3184"],
+    ["LVII", 194, "p3210"],
+    ["LVIII", 197, "p3257"],
+    ["LIX", 200, "p3319"],
+  ]),
+  "153": chapters([
+    ["Part First AT MARYGREEN", 0, "p19"],
+    ["I", 0, "p21"],
+    ["II", 2, "p45"],
+    ["III", 6, "p88"],
+    ["IV", 9, "p135"],
+    ["V", 12, "p185"],
+    ["VI", 14, "p205"],
+    ["VII", 17, "p274"],
+    ["VIII", 21, "p354"],
+    ["IX", 24, "p418"],
+    ["X", 27, "p485"],
+    ["XI", 30, "p553"],
+    ["Part Second AT CHRISTMINSTER", 33, "p598"],
+    ["I", 33, "p601"],
+    ["II", 36, "p643"],
+    ["III", 40, "p680"],
+    ["IV", 43, "p717"],
+    ["V", 47, "p782"],
+    ["VI", 50, "p813"],
+    ["VII", 54, "p879"],
+    ["Part Third AT MELCHESTER", 58, "p937"],
+    ["I", 58, "p939"],
+    ["II", 62, "p990"],
+    ["III", 63, "p1027"],
+    ["IV", 66, "p1081"],
+    ["V", 70, "p1177"],
+    ["VI", 73, "p1235"],
+    ["VII", 78, "p1311"],
+    ["VIII", 81, "p1370"],
+    ["IX", 85, "p1440"],
+    ["X", 90, "p1531"],
+    ["Part Fourth AT SHASTON", 92, "p1556"],
+    ["I", 92, "p1558"],
+    ["II", 96, "p1636"],
+    ["III", 100, "p1733"],
+    ["IV", 105, "p1828"],
+    ["V", 110, "p1924"],
+    ["VI", 115, "p2046"],
+    ["Part Fifth AT ALDBRICKHAM AND ELSEWHERE", 119, "p2127"],
+    ["I", 119, "p2129"],
+    ["II", 121, "p2172"],
+    ["III", 126, "p2269"],
+    ["IV", 130, "p2355"],
+    ["V", 135, "p2428"],
+    ["VI", 139, "p2514"],
+    ["VII", 145, "p2601"],
+    ["VIII", 148, "p2660"],
+    ["Part Sixth AT CHRISTMINSTER AGAIN", 151, "p2729"],
+    ["I", 151, "p2732"],
+    ["II", 156, "p2816"],
+    ["III", 161, "p2899"],
+    ["IV", 167, "p3057"],
+    ["V", 171, "p3129"],
+    ["VI", 175, "p3210"],
+    ["VII", 179, "p3289"],
+    ["VIII", 182, "p3360"],
+    ["IX", 186, "p3430"],
+    ["X", 189, "p3542"],
+    ["XI", 191, "p3574"],
+  ]),
+  "107": chapters([
+    ["CHAPTER I Description of Farmer Oak—An Incident", 1, "p18"],
+    ["CHAPTER II NIGHT—THE FLOCK—AN INTERIOR—ANOTHER INTERIOR", 4, "p49"],
+    ["CHAPTER III A GIRL ON HORSEBACK—CONVERSATION", 7, "p87"],
+    ["CHAPTER IV GABRIEL’S RESOLVE—THE VISIT—THE MISTAKE", 11, "p155"],
+    ["CHAPTER V DEPARTURE OF BATHSHEBA—A PASTORAL TRAGEDY", 15, "p247"],
+    ["CHAPTER VI THE FAIR—THE JOURNEY—THE FIRE", 18, "p269"],
+    ["CHAPTER VII RECOGNITION—A TIMID GIRL", 22, "p359"],
+    ["CHAPTER VIII THE MALTHOUSE—THE CHAT—NEWS", 24, "p403"],
+    ["CHAPTER IX THE HOMESTEAD—A VISITOR—HALF-CONFIDENCES", 32, "p581"],
+    ["CHAPTER X MISTRESS AND MEN", 35, "p646"],
+    ["CHAPTER XI OUTSIDE THE BARRACKS—SNOW—A MEETING", 38, "p736"],
+    ["CHAPTER XII FARMERS—A RULE—AN EXCEPTION", 40, "p805"],
+    ["CHAPTER XIII SORTES SANCTORUM—THE VALENTINE", 42, "p845"],
+    ["CHAPTER XIV EFFECT OF THE LETTER—SUNRISE", 44, "p900"],
+    ["CHAPTER XV A MORNING MEETING—THE LETTER AGAIN", 46, "p923"],
+    ["CHAPTER XVI ALL SAINTS’ AND ALL SOULS’", 51, "p1024"],
+    ["CHAPTER XVII IN THE MARKET-PLACE", 52, "p1046"],
+    ["CHAPTER XVIII Boldwood in Meditation—Regret", 53, "p1060"],
+    ["CHAPTER XIX THE SHEEP-WASHING—THE OFFER", 55, "p1080"],
+    ["CHAPTER XX PERPLEXITY—GRINDING THE SHEARS—A QUARREL", 58, "p1123"],
+    ["CHAPTER XXI TROUBLES IN THE FOLD—A MESSAGE", 61, "p1183"],
+    ["CHAPTER XXII THE GREAT BARN AND THE SHEEP-SHEARERS", 64, "p1264"],
+    ["CHAPTER XXIII EVENTIDE—A SECOND DECLARATION", 69, "p1327"],
+    ["CHAPTER XXIV THE SAME NIGHT—THE FIR PLANTATION", 72, "p1381"],
+    ["CHAPTER XXV THE NEW ACQUAINTANCE DESCRIBED", 75, "p1454"],
+    ["CHAPTER XXVII HIVING THE BEES", 80, "p1572"],
+    ["CHAPTER XXVIII THE HOLLOW AMID THE FERNS", 82, "p1610"],
+    ["CHAPTER XXIX PARTICULARS OF A TWILIGHT WALK", 84, "p1663"],
+    ["CHAPTER XXX HOT CHEEKS AND TEARFUL EYES", 88, "p1726"],
+    ["CHAPTER XXXI BLAME—FURY", 90, "p1776"],
+    ["CHAPTER XXXII NIGHT—HORSES TRAMPING", 95, "p1836"],
+    ["CHAPTER XXXIII IN THE SUN—A HARBINGER", 98, "p1927"],
+    ["CHAPTER XXXIV HOME AGAIN—A TRICKSTER", 102, "p2011"],
+    ["CHAPTER XXXV AT AN UPPER WINDOW", 107, "p2155"],
+    ["CHAPTER XXXVI WEALTH IN JEOPARDY—THE REVEL", 108, "p2192"],
+    ["CHAPTER XXXVII THE STORM—THE TWO TOGETHER", 113, "p2252"],
+    ["CHAPTER XXXVIII RAIN—ONE SOLITARY MEETS ANOTHER", 116, "p2312"],
+    ["CHAPTER XXXIX COMING HOME—A CRY", 118, "p2347"],
+    ["CHAPTER XL ON CASTERBRIDGE HIGHWAY", 119, "p2393"],
+    ["CHAPTER XLI SUSPICION—FANNY IS SENT FOR", 123, "p2442"],
+    ["CHAPTER XLII JOSEPH AND HIS BURDEN—BUCK’S HEAD", 127, "p2566"],
+    ["CHAPTER XLIII FANNY’S REVENGE", 133, "p2638"],
+    ["CHAPTER XLIV UNDER A TREE—REACTION", 137, "p2707"],
+    ["CHAPTER XLV TROY’S ROMANTICISM", 141, "p2776"],
+    ["CHAPTER XLVI THE GURGOYLE: ITS DOINGS", 143, "p2805"],
+    ["CHAPTER XLVII ADVENTURES BY THE SHORE", 146, "p2843"],
+    ["CHAPTER XLVIII DOUBTS ARISE—DOUBTS LINGER", 148, "p2851"],
+    ["CHAPTER XLIX OAK’S ADVANCEMENT—A GREAT HOPE", 150, "p2884"],
+    ["CHAPTER L THE SHEEP FAIR—TROY TOUCHES HIS WIFE’S HAND", 153, "p2921"],
+    ["CHAPTER LI BATHSHEBA TALKS WITH HER OUTRIDER", 159, "p2990"],
+    ["CHAPTER LII CONVERGING COURSES", 163, "p3060"],
+    ["I", 163, "p3061"],
+    ["II", 163, "p3065"],
+    ["III", 163, "p3076"],
+    ["IV", 165, "p3099"],
+    ["V", 166, "p3118"],
+    ["VI", 166, "p3128"],
+    ["VII", 167, "p3141"],
+    ["CHAPTER LIII CONCURRITUR—HORÆ MOMENTO", 168, "p3155"],
+    ["CHAPTER LIV AFTER THE SHOCK", 173, "p3280"],
+    ["CHAPTER LV THE MARCH FOLLOWING—“BATHSHEBA BOLDWOOD”", 175, "p3303"],
+    ["CHAPTER LVI BEAUTY IN LONELINESS—AFTER ALL", 177, "p3336"],
+    ["CHAPTER LVII A FOGGY NIGHT AND MORNING—CONCLUSION", 181, "p3420"],
+  ]),
+  "482": chapters([
+    ["CHAPTER I.", 0, "p5"],
+    ["CHAPTER II.", 2, "p30"],
+    ["CHAPTER III.", 5, "p81"],
+    ["CHAPTER IV.", 9, "p147"],
+    ["CHAPTER V.", 15, "p216"],
+    ["CHAPTER VI.", 18, "p271"],
+    ["CHAPTER VII.", 23, "p346"],
+    ["CHAPTER VIII.", 27, "p377"],
+    ["CHAPTER IX.", 31, "p440"],
+    ["CHAPTER X.", 35, "p512"],
+    ["CHAPTER XI.", 38, "p566"],
+    ["CHAPTER XII.", 40, "p604"],
+    ["CHAPTER XIII.", 43, "p657"],
+    ["CHAPTER XIV.", 48, "p717"],
+    ["CHAPTER XV.", 50, "p755"],
+    ["CHAPTER XVI.", 54, "p821"],
+    ["CHAPTER XVII.", 58, "p873"],
+    ["CHAPTER XVIII.", 62, "p913"],
+    ["CHAPTER XIX.", 65, "p970"],
+    ["CHAPTER XX.", 70, "p1039"],
+    ["CHAPTER XXI.", 73, "p1087"],
+    ["CHAPTER XXII.", 75, "p1121"],
+    ["CHAPTER XXIII.", 78, "p1179"],
+    ["CHAPTER XXIV.", 81, "p1218"],
+    ["CHAPTER XXV.", 85, "p1265"],
+    ["CHAPTER XXVI.", 90, "p1342"],
+    ["CHAPTER XXVII.", 94, "p1410"],
+    ["CHAPTER XXVIII.", 98, "p1478"],
+    ["CHAPTER XXIX.", 101, "p1529"],
+    ["CHAPTER XXX.", 105, "p1586"],
+    ["CHAPTER XXXI.", 109, "p1638"],
+    ["CHAPTER XXXII.", 111, "p1675"],
+    ["CHAPTER XXXIII.", 113, "p1708"],
+    ["CHAPTER XXXIV.", 118, "p1796"],
+    ["CHAPTER XXXV.", 123, "p1838"],
+    ["CHAPTER XXXVI.", 128, "p1903"],
+    ["CHAPTER XXXVII.", 130, "p1936"],
+    ["CHAPTER XXXVIII.", 134, "p1972"],
+    ["CHAPTER XXXIX.", 139, "p2041"],
+    ["CHAPTER XL.", 143, "p2096"],
+    ["CHAPTER XLI.", 146, "p2137"],
+    ["CHAPTER XLII.", 151, "p2210"],
+    ["CHAPTER XLIII.", 155, "p2255"],
+    ["CHAPTER XLIV.", 160, "p2355"],
+    ["CHAPTER XLV.", 163, "p2386"],
+    ["CHAPTER XLVI.", 167, "p2466"],
+    ["CHAPTER XLVII.", 171, "p2541"],
+    ["CHAPTER XLVIII.", 176, "p2603"],
+  ]),
+  "2662": chapters([
+    ["CHAPTER I. MELLSTOCK-LANE", 1, "p24"],
+    ["CHAPTER II. THE TRANTER’S", 2, "p51"],
+    ["CHAPTER III. THE ASSEMBLED QUIRE", 5, "p95"],
+    ["CHAPTER IV. GOING THE ROUNDS", 8, "p142"],
+    ["CHAPTER V. THE LISTENERS", 10, "p181"],
+    ["CHAPTER VI. CHRISTMAS MORNING", 13, "p246"],
+    ["CHAPTER VII. THE TRANTER’S PARTY", 16, "p284"],
+    ["CHAPTER VIII. THEY DANCE MORE WILDLY", 19, "p329"],
+    ["CHAPTER IX. DICK CALLS AT THE SCHOOL", 24, "p372"],
+    ["PART THE SECOND—SPRING", 25, "p391"],
+    ["CHAPTER I. PASSING BY THE SCHOOL", 25, "p392"],
+    ["CHAPTER II. A MEETING OF THE QUIRE", 25, "p394"],
+    ["CHAPTER III. A TURN IN THE DISCUSSION", 27, "p440"],
+    ["CHAPTER IV. THE INTERVIEW WITH THE VICAR", 29, "p476"],
+    ["CHAPTER V. RETURNING HOME WARD", 34, "p566"],
+    ["CHAPTER VI. YALBURY WOOD AND THE KEEPER’S HOUSE", 35, "p599"],
+    ["CHAPTER VII. DICK MAKES HIMSELF USEFUL", 40, "p665"],
+    ["CHAPTER VIII. DICK MEETS HIS FATHER", 42, "p720"],
+    ["PART THE THIRD—SUMMER", 45, "p783"],
+    ["CHAPTER I. DRIVING OUT OF BUDMOUTH", 45, "p784"],
+    ["CHAPTER II. FURTHER ALONG THE ROAD", 47, "p842"],
+    ["CHAPTER III. A CONFESSION", 49, "p924"],
+    ["CHAPTER IV. AN ARRANGEMENT", 52, "p982"],
+    ["PART THE FOURTH—AUTUMN", 53, "p1014"],
+    ["CHAPTER I. GOING NUTTING", 53, "p1015"],
+    ["CHAPTER II. HONEY-TAKING, AND AFTERWARDS", 56, "p1066"],
+    ["CHAPTER III. FANCY IN THE RAIN", 60, "p1181"],
+    ["CHAPTER IV. THE SPELL", 62, "p1218"],
+    ["CHAPTER V. AFTER GAINING HER POINT", 64, "p1271"],
+    ["CHAPTER VI. INTO TEMPTATION", 66, "p1301"],
+    ["CHAPTER VII. SECOND THOUGHTS", 68, "p1341"],
+    ["PART THE FIFTH: CONCLUSION", 70, "p1384"],
+    ["CHAPTER I. ‘THE KNOT THERE’S NO UNTYING’", 70, "p1385"],
+    ["CHAPTER II. UNDER THE GREENWOOD TREE", 75, "p1523"],
+  ]),
+  "221": chapters([
+    ["I.—The Adventure of the Empty House.", 0, "p7"],
+    ["II.—The Adventure of the Norwood Builder.", 11, "p122"],
+    ["III.—The Adventure of the Dancing Men.", 23, "p339"],
+    ["IV.—The Adventure of the Solitary Cyclist.", 35, "p558"],
+    ["V.—The Adventure of the Priory School.", 45, "p709"],
+    ["VI.—The Adventure of Black Peter.", 60, "p1060"],
+    ["VII.—The Adventure of Charles Augustus Milverton.", 71, "p1260"],
+    ["VIII.—The Adventure of the Six Napoleons.", 79, "p1387"],
+    ["IX.—The Adventure of the Three Students.", 90, "p1538"],
+    ["X.—The Adventure of the Golden Pince-Nez.", 99, "p1753"],
+    ["XI.—The Adventure of the Missing Three-Quarter.", 111, "p1938"],
+    ["XII.—The Adventure of the Abbey Grange.", 122, "p2151"],
+    ["XIII.—The Adventure of the Second Stain.", 133, "p2329"],
+  ]),
+  "834": chapters([
+    ["I. Silver Blaze", 0, "p6"],
+    ["II. The Adventure of the Cardboard Box", 13, "p238"],
+    ["III. The Yellow Face", 24, "p372"],
+    ["IV. The Stockbroker’s Clerk", 34, "p525"],
+    ["V. The “ Gloria Scott ”", 43, "p717"],
+    ["VI. The Musgrave Ritual", 53, "p862"],
+    ["VII. The Reigate Squires", 64, "p1001"],
+    ["VIII. The Crooked Man", 73, "p1191"],
+    ["IX. The Resident Patient", 82, "p1320"],
+    ["X. The Greek Interpreter", 91, "p1498"],
+    ["XI. The Naval Treaty", 100, "p1680"],
+    ["XII. The Final Problem", 117, "p2058"],
+  ]),
+  "2097": chapters([
+    ["Chapter I The Science of Deduction", 0, "p5"],
+    ["Chapter II The Statement of the Case", 4, "p61"],
+    ["Chapter III In Quest of a Solution", 6, "p102"],
+    ["Chapter IV The Story of the Bald-Headed Man", 8, "p131"],
+    ["Chapter V The Tragedy of Pondicherry Lodge", 13, "p172"],
+    ["Chapter VI Sherlock Holmes Gives a Demonstration", 17, "p231"],
+    ["Chapter VII The Episode of the Barrel", 21, "p308"],
+    ["Chapter VIII The Baker Street Irregulars", 27, "p388"],
+    ["Chapter IX A Break in the Chain", 31, "p471"],
+    ["Chapter X The End of the Islander", 36, "p570"],
+    ["Chapter XI The Great Agra Treasure", 40, "p619"],
+    ["Chapter XII The Strange Story of Jonathan Small", 43, "p661"],
+  ]),
+  "3289": chapters([
+    ["Chapter I The Warning", 0, "p9"],
+    ["Chapter II Sherlock Holmes Discourses", 4, "p88"],
+    ["Chapter III The Tragedy of Birlstone", 7, "p177"],
+    ["Chapter IV Darkness", 12, "p249"],
+    ["Chapter V The People of the Drama", 17, "p357"],
+    ["Chapter VI A Dawning Light", 23, "p492"],
+    ["Chapter VII The Solution", 29, "p586"],
+    ["PART II The Scowrers", 37, "p706"],
+    ["Chapter I The Man", 37, "p707"],
+    ["Chapter II The Bodymaster", 41, "p801"],
+    ["Chapter III Lodge 341, Vermissa", 48, "p1008"],
+    ["Chapter IV The Valley of Fear", 56, "p1147"],
+    ["Chapter V The Darkest Hour", 61, "p1243"],
+    ["Chapter VI Danger", 67, "p1343"],
+    ["Chapter VII The Trapping of Birdy Edwards", 72, "p1444"],
+    ["Epilogue", 77, "p1512"],
+  ]),
+  "139": chapters([
+    ["CHAPTER I", 0, "p14"],
+    ["\"There Are Heroisms All Round Us\"", 0, "p15"],
+    ["CHAPTER II", 3, "p64"],
+    ["\"Try Your Luck with Professor Challenger\"", 3, "p65"],
+    ["CHAPTER III", 6, "p140"],
+    ["\"He is a Perfectly Impossible Person\"", 6, "p141"],
+    ["CHAPTER IV", 9, "p212"],
+    ["\"It's Just the very Biggest Thing in the World\"", 9, "p213"],
+    ["CHAPTER V", 16, "p362"],
+    ["\"Question!\"", 16, "p363"],
+    ["CHAPTER VI", 22, "p439"],
+    ["\"I was the Flail of the Lord\"", 22, "p440"],
+    ["CHAPTER VII", 26, "p484"],
+    ["\"To-morrow we Disappear into the Unknown\"", 26, "p485"],
+    ["CHAPTER VIII", 31, "p522"],
+    ["\"The Outlying Pickets of the New World\"", 31, "p523"],
+    ["CHAPTER IX", 36, "p577"],
+    ["\"Who could have Foreseen it?\"", 36, "p578"],
+    ["CHAPTER X", 47, "p727"],
+    ["\"The most Wonderful Things have Happened\"", 47, "p728"],
+    ["CHAPTER XI", 54, "p805"],
+    ["\"For once I was the Hero\"", 54, "p806"],
+    ["CHAPTER XII", 61, "p905"],
+    ["\"It was Dreadful in the Forest\"", 61, "p906"],
+    ["CHAPTER XIII", 68, "p949"],
+    ["\"A Sight which I shall Never Forget\"", 68, "p950"],
+    ["CHAPTER XIV", 75, "p1026"],
+    ["\"Those Were the Real Conquests\"", 75, "p1027"],
+    ["CHAPTER XV", 82, "p1081"],
+    ["\"Our Eyes have seen Great Wonders\"", 82, "p1082"],
+    ["CHAPTER XVI", 89, "p1162"],
+    ["\"A Procession! A Procession!\"", 89, "p1163"],
+    ["THE NEW WORLD GREAT MEETING AT THE QUEEN'S HALL SCENES OF UPROAR EXTRAORDINARY INCIDENT WHAT WAS IT? NOCTURNAL RIOT IN REGENT STREET (Special)", 90, "p1168"],
+  ]),
+  "903": chapters([
+    ["CHAPTER I. HOW THE BLACK SHEEP CAME FORTH FROM THE FOLD.", 0, "p5"],
+    ["CHAPTER II. HOW ALLEYNE EDRICSON CAME OUT INTO THE WORLD.", 4, "p68"],
+    ["CHAPTER III. HOW HORDLE JOHN COZENED THE FULLER OF LYMINGTON.", 7, "p112"],
+    ["CHAPTER IV. HOW THE BAILIFF OF SOUTHAMPTON SLEW THE TWO MASTERLESS MEN.", 10, "p145"],
+    ["CHAPTER V. HOW A STRANGE COMPANY GATHERED AT THE “PIED MERLIN.”", 16, "p212"],
+    ["CHAPTER VI. HOW SAMKIN AYLWARD WAGERED HIS FEATHER-BED.", 23, "p294"],
+    ["CHAPTER VII. HOW THE THREE COMRADES JOURNEYED THROUGH THE WOODLANDS.", 29, "p365"],
+    ["CHAPTER VIII. THE THREE FRIENDS.", 34, "p432"],
+    ["CHAPTER IX. HOW STRANGE THINGS BEFELL IN MINSTEAD WOOD.", 39, "p489"],
+    ["CHAPTER X. HOW HORDLE JOHN FOUND A MAN WHOM HE MIGHT FOLLOW.", 48, "p587"],
+    ["CHAPTER XI. HOW A YOUNG SHEPHERD HAD A PERILOUS FLOCK.", 58, "p683"],
+    ["CHAPTER XII. HOW ALLEYNE LEARNED MORE THAN HE COULD TEACH.", 65, "p782"],
+    ["CHAPTER XIII. HOW THE WHITE COMPANY SET FORTH TO THE WARS.", 70, "p824"],
+    ["CHAPTER XIV. HOW SIR NIGEL SOUGHT FOR A WAYSIDE VENTURE.", 73, "p863"],
+    ["CHAPTER XV. HOW THE YELLOW COG SAILED FORTH FROM LEPE.", 79, "p922"],
+    ["CHAPTER XVI. HOW THE YELLOW COG FOUGHT THE TWO ROVER GALLEYS.", 85, "p1009"],
+    ["CHAPTER XVII. HOW THE YELLOW COG CROSSED THE BAR OF GIRONDE.", 89, "p1056"],
+    ["CHAPTER XVIII. HOW SIR NIGEL LORING PUT A PATCH UPON HIS EYE.", 93, "p1107"],
+    ["CHAPTER XIX. HOW THERE WAS STIR AT THE ABBEY OF ST. ANDREW'S.", 98, "p1163"],
+    ["CHAPTER XX. HOW ALLEYNE WON HIS PLACE IN AN HONORABLE GUILD.", 104, "p1248"],
+    ["CHAPTER XXI. HOW AGOSTINO PISANO RISKED HIS HEAD.", 108, "p1349"],
+    ["CHAPTER XXII. HOW THE BOWMEN HELD WASSAIL AT THE “ROSE DE GUIENNE.”", 114, "p1410"],
+    ["CHAPTER XXIV. HOW A CHAMPION CAME FORTH FROM THE EAST.", 122, "p1535"],
+    ["CHAPTER XXV. HOW SIR NIGEL WROTE TO TWYNHAM CASTLE.", 127, "p1609"],
+    ["CHAPTER XXVI. HOW THE THREE COMRADES GAINED A MIGHTY TREASURE", 130, "p1677"],
+    ["CHAPTER XXVII. HOW ROGER CLUB-FOOT WAS PASSED INTO PARADISE.", 137, "p1755"],
+    ["CHAPTER XXVIII. HOW THE COMRADES CAME OVER THE MARCHES OF FRANCE", 141, "p1812"],
+    ["CHAPTER XXIX. HOW THE BLESSED HOUR OF SIGHT CAME TO THE LADY TIPHAINE.", 148, "p1887"],
+    ["CHAPTER XXX. HOW THE BRUSHWOOD MEN CAME TO THE CHATEAU OF VILLEFRANCHE.", 153, "p1957"],
+    ["CHAPTER XXXI. HOW FIVE MEN HELD THE KEEP OF VILLEFRANCHE", 158, "p2006"],
+    ["CHAPTER XXXII. HOW THE COMPANY TOOK COUNSEL ROUND THE FALLEN TREE.", 163, "p2072"],
+    ["CHAPTER XXXIII. HOW THE ARMY MADE THE PASSAGE OF RONCESVALLES.", 166, "p2125"],
+    ["CHAPTER XXXIV. HOW THE COMPANY MADE SPORT IN THE VALE OF PAMPELUNA.", 170, "p2152"],
+    ["CHAPTER XXXV. HOW SIR NIGEL HAWKED AT AN EAGLE.", 175, "p2241"],
+    ["CHAPTER XXXVI. HOW SIR NIGEL TOOK THE PATCH FROM HIS EYE.", 182, "p2329"],
+    ["CHAPTER XXXVII. HOW THE WHITE COMPANY CAME TO BE DISBANDED.", 189, "p2408"],
+    ["CHAPTER XXXVIII. OF THE HOME-COMING TO HAMPSHIRE.", 193, "p2452"],
+  ]),
+  "1013": chapters([
+    ["I. Mr. Bedford Meets Mr. Cavor at Lympne", 0, "p6"],
+    ["II. The First Making of Cavorite", 7, "p114"],
+    ["III. The Building of the sphere", 10, "p159"],
+    ["IV. Inside the Sphere", 14, "p249"],
+    ["V. The Journey to the Moon", 15, "p293"],
+    ["VI. The Landing on the Moon", 18, "p337"],
+    ["VII. Sunrise on the Moon", 20, "p361"],
+    ["VIII. A Lunar Morning", 22, "p396"],
+    ["IX. Prospecting Begins", 23, "p417"],
+    ["X. Lost Men in the Moon", 27, "p488"],
+    ["XI. The Mooncalf Pastures", 30, "p543"],
+    ["XII. The Selenite’s Face", 34, "p608"],
+    ["XIII. Mr. Cavor Makes Some Suggestions", 36, "p649"],
+    ["XIV. Experiments in intercourse", 39, "p724"],
+    ["XV. The Giddy Bridge", 41, "p759"],
+    ["XVI. Points of View", 46, "p865"],
+    ["XVII. The Fight in the Cave of the Moon Butchers", 49, "p956"],
+    ["XVIII. In the Sunlight", 54, "p1025"],
+    ["XIX. Mr. Bedford Alone", 57, "p1099"],
+    ["XX. Mr. Bedford in Infinite Space", 62, "p1161"],
+    ["XXI. Mr. Bedford at Littlestone", 65, "p1181"],
+    ["XXII. The Astonishing Communication of Mr. Julius Wendigee", 71, "p1273"],
+    ["XXIII. An Abstract of the Six Messages First Received from Mr. Cavor", 73, "p1281"],
+    ["XXIV. The Natural History of the Selenites", 76, "p1301"],
+    ["XXV. The Grand Lunar", 83, "p1353"],
+    ["XXVI. The Last Message Cavor sent to the Earth", 89, "p1424"],
+  ]),
+  "780": chapters([
+    ["CHAPTER I. OF PROGRESS AND THE SMALLWAYS FAMILY", 0, "p8"],
+    ["1", 0, "p9"],
+    ["CHAPTER II. HOW BERT SMALLWAYS GOT INTO DIFFICULTIES", 10, "p134"],
+    ["CHAPTER III. THE BALLOON", 21, "p331"],
+    ["I", 21, "p332"],
+    ["CHAPTER IV. THE GERMAN AIR-FLEET", 31, "p444"],
+    ["1", 31, "p445"],
+    ["CHAPTER V. THE BATTLE OF THE NORTH ATLANTIC", 46, "p704"],
+    ["1", 46, "p705"],
+    ["CHAPTER VI. HOW WAR CAME TO NEW YORK", 56, "p823"],
+    ["1", 56, "p824"],
+    ["CHAPTER VII. THE “VATERLAND” IS DISABLED", 66, "p904"],
+    ["1", 66, "p905"],
+    ["CHAPTER VIII. A WORLD AT WAR", 77, "p1054"],
+    ["1", 77, "p1055"],
+    ["CHAPTER IX. ON GOAT ISLAND", 87, "p1123"],
+    ["1", 87, "p1124"],
+    ["CHAPTER X. THE WORLD UNDER THE WAR", 102, "p1362"],
+    ["1", 102, "p1363"],
+    ["CHAPTER XI. THE GREAT COLLAPSE", 110, "p1524"],
+    ["1", 110, "p1525"],
+    ["THE EPILOGUE", 118, "p1575"],
+  ]),
+  "5230": chapters([
+    ["CHAPTER I. THE STRANGE MAN’S ARRIVAL", 0, "p7"],
+    ["CHAPTER II. MR. TEDDY HENFREY’S FIRST IMPRESSIONS", 3, "p43"],
+    ["CHAPTER III. THE THOUSAND AND ONE BOTTLES", 5, "p89"],
+    ["CHAPTER IV. MR. CUSS INTERVIEWS THE STRANGER", 7, "p132"],
+    ["CHAPTER V. THE BURGLARY AT THE VICARAGE", 10, "p163"],
+    ["CHAPTER VI. THE FURNITURE THAT WENT MAD", 11, "p178"],
+    ["CHAPTER VII. THE UNVEILING OF THE STRANGER", 13, "p203"],
+    ["CHAPTER VIII. IN TRANSIT", 17, "p275"],
+    ["CHAPTER IX. MR. THOMAS MARVEL", 17, "p277"],
+    ["CHAPTER X. MR. MARVEL’S VISIT TO IPING", 19, "p349"],
+    ["CHAPTER XI. IN THE “COACH AND HORSES”", 21, "p357"],
+    ["CHAPTER XII. THE INVISIBLE MAN LOSES HIS TEMPER", 22, "p392"],
+    ["CHAPTER XIII. MR. MARVEL DISCUSSES HIS RESIGNATION", 24, "p444"],
+    ["CHAPTER XIV. AT PORT STOWE", 25, "p484"],
+    ["CHAPTER XV. THE MAN WHO WAS RUNNING", 28, "p553"],
+    ["CHAPTER XVI. IN THE “JOLLY CRICKETERS”", 28, "p565"],
+    ["CHAPTER XVII. DR. KEMP’S VISITOR", 30, "p601"],
+    ["CHAPTER XVIII. THE INVISIBLE MAN SLEEPS", 34, "p701"],
+    ["CHAPTER XIX. CERTAIN FIRST PRINCIPLES", 35, "p734"],
+    ["CHAPTER XX. AT THE HOUSE IN GREAT PORTLAND STREET", 38, "p778"],
+    ["CHAPTER XXI. IN OXFORD STREET", 42, "p834"],
+    ["CHAPTER XXII. IN THE EMPORIUM", 45, "p854"],
+    ["CHAPTER XXIII. IN DRURY LANE", 47, "p874"],
+    ["CHAPTER XXIV. THE PLAN THAT FAILED", 52, "p937"],
+    ["CHAPTER XXV. THE HUNTING OF THE INVISIBLE MAN", 54, "p981"],
+    ["CHAPTER XXVI. THE WICKSTEED MURDER", 55, "p1000"],
+    ["CHAPTER XXVII. THE SIEGE OF KEMP’S HOUSE", 57, "p1013"],
+    ["CHAPTER XXVIII. THE HUNTER HUNTED", 61, "p1104"],
+    ["THE EPILOGUE", 64, "p1134"],
+  ]),
+  "11696": chapters([
+    ["BOOK I.", 0, "p24"],
+    ["CHAPTER THE FIRST — THE DISCOVERY OF THE FOOD.", 0, "p27"],
+    ["I.", 0, "p29"],
+    ["II.", 1, "p42"],
+    ["III.", 2, "p59"],
+    ["IV.", 3, "p76"],
+    ["CHAPTER THE SECOND. — THE EXPERIMENTAL FARM.", 3, "p88"],
+    ["I.", 3, "p90"],
+    ["II.", 6, "p113"],
+    ["“ALFRED NEWTON SKINNER.”", 6, "p118"],
+    ["III.", 8, "p150"],
+    ["IV.", 9, "p198"],
+    ["V.", 11, "p214"],
+    ["VI.", 12, "p231"],
+    ["VII.", 13, "p247"],
+    ["VIII.", 15, "p261"],
+    ["CHAPTER THE THIRD. — THE GIANT RATS.", 17, "p311"],
+    ["I.", 17, "p313"],
+    ["II.", 19, "p351"],
+    ["III.", 21, "p432"],
+    ["IV.", 22, "p470"],
+    ["V.", 25, "p531"],
+    ["VI.", 27, "p562"],
+    ["VII.", 29, "p648"],
+    ["VIII.", 30, "p667"],
+    ["CHAPTER THE FOURTH. — THE GIANT CHILDREN.", 31, "p671"],
+    ["I.", 31, "p673"],
+    ["II.", 32, "p690"],
+    ["III.", 35, "p751"],
+    ["IV.", 36, "p791"],
+    ["V.", 37, "p840"],
+    ["VI.", 39, "p872"],
+    ["CHAPTER THE FIFTH. — THE MINIMIFICENCE OF MR. BENSINGTON.", 41, "p909"],
+    ["I.", 41, "p911"],
+    ["II.", 43, "p930"],
+    ["III.", 46, "p964"],
+    ["BOOK II", 46, "p970"],
+    ["CHAPTER THE FIRST. — THE COMING OF THE FOOD.", 46, "p972"],
+    ["I.", 46, "p974"],
+    ["II.", 48, "p985"],
+    ["III.", 49, "p999"],
+    ["IV.", 49, "p1004"],
+    ["V.", 51, "p1032"],
+    ["VI.", 52, "p1062"],
+    ["VII.", 54, "p1108"],
+    ["CHAPTER THE SECOND. — THE BRAT GIGANTIC.", 54, "p1121"],
+    ["I.", 54, "p1123"],
+    ["II.", 57, "p1152"],
+    ["III.", 58, "p1159"],
+    ["IV.", 59, "p1171"],
+    ["V.", 60, "p1197"],
+    ["BOOK III.", 61, "p1211"],
+    ["CHAPTER THE FIRST. — THE ALTERED WORLD.", 61, "p1213"],
+    ["I.", 61, "p1215"],
+    ["II.", 64, "p1244"],
+    ["III.", 66, "p1261"],
+    ["IV.", 68, "p1296"],
+    ["V.", 70, "p1322"],
+    ["CHAPTER THE SECOND. — THE GIANT LOVERS.", 71, "p1347"],
+    ["I.", 71, "p1349"],
+    ["II.", 73, "p1379"],
+    ["III.", 75, "p1422"],
+    ["IV.", 76, "p1437"],
+    ["I.", 77, "p1460"],
+    ["V.", 77, "p1492"],
+    ["CHAPTER THE THIRD. — YOUNG CADDLES IN LONDON.", 79, "p1539"],
+    ["I.", 79, "p1541"],
+    ["II.", 80, "p1565"],
+    ["III.", 81, "p1591"],
+    ["T;", 82, "p1598"],
+    ["TU;", 82, "p1600"],
+    ["TUP;", 82, "p1602"],
+    ["TUPPER’S TONIC WINE FOR VIGOUR.", 82, "p1604"],
+    ["BEAUTY SOAP.", 82, "p1606"],
+    ["TANKER’S YELLOW PILLS.", 82, "p1608"],
+    ["T U P P....", 82, "p1610"],
+    ["IV.", 82, "p1612"],
+    ["CHAPTER THE FOURTH. — REDWOOD’S TWO DAYS.", 84, "p1641"],
+    ["I.", 84, "p1643"],
+    ["II.", 85, "p1660"],
+    ["III.", 88, "p1704"],
+    ["IV.", 89, "p1766"],
+    ["CHAPTER THE FIFTH. — THE GIANT LEAGUER.", 92, "p1816"],
+    ["I.", 92, "p1818"],
+    ["II.", 94, "p1847"],
+    ["III.", 95, "p1889"],
+    ["THE END.", 98, "p1963"],
+  ]),
+  "159": chapters([
+    ["I. IN THE DINGEY OF THE “LADY VAIN.”", 0, "p13"],
+    ["II. THE MAN WHO WAS GOING NOWHERE.", 2, "p22"],
+    ["III. THE STRANGE FACE.", 3, "p49"],
+    ["IV. AT THE SCHOONER’S RAIL.", 5, "p84"],
+    ["V. THE MAN WHO HAD NOWHERE TO GO.", 7, "p106"],
+    ["VI. THE EVIL-LOOKING BOATMEN.", 8, "p134"],
+    ["VII. THE LOCKED DOOR.", 10, "p153"],
+    ["VIII. THE CRYING OF THE PUMA.", 12, "p177"],
+    ["IX. THE THING IN THE FOREST.", 14, "p204"],
+    ["X. THE CRYING OF THE MAN.", 18, "p233"],
+    ["XI. THE HUNTING OF THE MAN.", 20, "p261"],
+    ["XII. THE SAYERS OF THE LAW.", 22, "p288"],
+    ["XIII. A PARLEY.", 26, "p348"],
+    ["XIV. DOCTOR MOREAU EXPLAINS.", 28, "p394"],
+    ["XV. CONCERNING THE BEAST FOLK.", 33, "p443"],
+    ["XVI. HOW THE BEAST FOLK TASTE BLOOD.", 35, "p458"],
+    ["XVII. A CATASTROPHE.", 41, "p553"],
+    ["XVIII. THE FINDING OF MOREAU.", 43, "p579"],
+    ["XIX. MONTGOMERY’S “BANK HOLIDAY.”", 45, "p614"],
+    ["XX. ALONE WITH THE BEAST FOLK.", 48, "p657"],
+    ["XXI. THE REVERSION OF THE BEAST FOLK.", 50, "p694"],
+    ["XXII. THE MAN ALONE.", 56, "p751"],
+  ]),
+  "103": chapters([
+    ["CHAPTER I. IN WHICH PHILEAS FOGG AND PASSEPARTOUT ACCEPT EACH OTHER, THE ONE AS MASTER, THE OTHER AS MAN", 0, "p6"],
+    ["CHAPTER II. IN WHICH PASSEPARTOUT IS CONVINCED THAT HE HAS AT LAST FOUND HIS IDEAL", 2, "p33"],
+    ["CHAPTER III. IN WHICH A CONVERSATION TAKES PLACE WHICH SEEMS LIKELY TO COST PHILEAS FOGG DEAR", 4, "p45"],
+    ["CHAPTER IV. IN WHICH PHILEAS FOGG ASTOUNDS PASSEPARTOUT, HIS SERVANT", 6, "p112"],
+    ["CHAPTER V. IN WHICH A NEW SPECIES OF FUNDS, UNKNOWN TO THE MONEYED MEN, APPEARS ON ’CHANGE", 8, "p156"],
+    ["CHAPTER VI. IN WHICH FIX, THE DETECTIVE, BETRAYS A VERY NATURAL IMPATIENCE", 9, "p170"],
+    ["CHAPTER VII. WHICH ONCE MORE DEMONSTRATES THE USELESSNESS OF PASSPORTS AS AIDS TO DETECTIVES", 11, "p208"],
+    ["CHAPTER VIII. IN WHICH PASSEPARTOUT TALKS RATHER MORE, PERHAPS, THAN IS PRUDENT", 12, "p248"],
+    ["CHAPTER IX. IN WHICH THE RED SEA AND THE INDIAN OCEAN PROVE PROPITIOUS TO THE DESIGNS OF PHILEAS FOGG", 13, "p308"],
+    ["CHAPTER X. IN WHICH PASSEPARTOUT IS ONLY TOO GLAD TO GET OFF WITH THE LOSS OF HIS SHOES", 15, "p339"],
+    ["CHAPTER XI. IN WHICH PHILEAS FOGG SECURES A CURIOUS MEANS OF CONVEYANCE AT A FABULOUS PRICE", 17, "p364"],
+    ["CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN FORESTS, AND WHAT ENSUED", 21, "p414"],
+    ["CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE BRAVE", 23, "p462"],
+    ["CHAPTER XIV. IN WHICH PHILEAS FOGG DESCENDS THE WHOLE LENGTH OF THE BEAUTIFUL VALLEY OF THE GANGES WITHOUT EVER THINKING OF SEEING IT", 26, "p511"],
+    ["CHAPTER XV. IN WHICH THE BAG OF BANKNOTES DISGORGES SOME THOUSANDS OF POUNDS MORE", 29, "p539"],
+    ["CHAPTER XVI. IN WHICH FIX DOES NOT SEEM TO UNDERSTAND IN THE LEAST WHAT IS SAID TO HIM", 31, "p616"],
+    ["CHAPTER XVII. SHOWING WHAT HAPPENED ON THE VOYAGE FROM SINGAPORE TO HONG KONG", 33, "p642"],
+    ["CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BUSINESS", 36, "p678"],
+    ["CHAPTER XIX. IN WHICH PASSEPARTOUT TAKES A TOO GREAT INTEREST IN HIS MASTER, AND WHAT COMES OF IT", 37, "p710"],
+    ["CHAPTER XX. IN WHICH FIX COMES FACE TO FACE WITH PHILEAS FOGG", 40, "p782"],
+    ["CHAPTER XXI. IN WHICH THE MASTER OF THE “TANKADERE” RUNS GREAT RISK OF LOSING A REWARD OF TWO HUNDRED POUNDS", 43, "p855"],
+    ["CHAPTER XXII. IN WHICH PASSEPARTOUT FINDS OUT THAT, EVEN AT THE ANTIPODES, IT IS CONVENIENT TO HAVE SOME MONEY IN ONE’S POCKET", 46, "p911"],
+    ["CHAPTER XXIII. IN WHICH PASSEPARTOUT’S NOSE BECOMES OUTRAGEOUSLY LONG", 49, "p943"],
+    ["CHAPTER XXIV. DURING WHICH MR. FOGG AND PARTY CROSS THE PACIFIC OCEAN", 52, "p997"],
+    ["CHAPTER XXV. IN WHICH A SLIGHT GLIMPSE IS HAD OF SAN FRANCISCO", 54, "p1034"],
+    ["CHAPTER XXVI. IN WHICH PHILEAS FOGG AND PARTY TRAVEL BY THE PACIFIC RAILROAD", 57, "p1085"],
+    ["CHAPTER XXVII. IN WHICH PASSEPARTOUT UNDERGOES, AT A SPEED OF TWENTY MILES AN HOUR, A COURSE OF MORMON HISTORY", 59, "p1111"],
+    ["CHAPTER XXVIII. IN WHICH PASSEPARTOUT DOES NOT SUCCEED IN MAKING ANYBODY LISTEN TO REASON", 62, "p1137"],
+    ["CHAPTER XXIX. IN WHICH CERTAIN INCIDENTS ARE NARRATED WHICH ARE ONLY TO BE MET WITH ON AMERICAN RAILROADS", 65, "p1213"],
+    ["CHAPTER XXX. IN WHICH PHILEAS FOGG SIMPLY DOES HIS DUTY", 68, "p1282"],
+    ["CHAPTER XXXI. IN WHICH FIX, THE DETECTIVE, CONSIDERABLY FURTHERS THE INTERESTS OF PHILEAS FOGG", 71, "p1350"],
+    ["CHAPTER XXXII. IN WHICH PHILEAS FOGG ENGAGES IN A DIRECT STRUGGLE WITH BAD FORTUNE", 73, "p1388"],
+    ["CHAPTER XXXIII. IN WHICH PHILEAS FOGG SHOWS HIMSELF EQUAL TO THE OCCASION", 75, "p1439"],
+    ["CHAPTER XXXIV. IN WHICH PHILEAS FOGG AT LAST REACHES LONDON", 78, "p1506"],
+    ["CHAPTER XXXV. IN WHICH PHILEAS FOGG DOES NOT HAVE TO REPEAT HIS ORDERS TO PASSEPARTOUT TWICE", 80, "p1530"],
+    ["CHAPTER XXXVI. IN WHICH PHILEAS FOGG’S NAME IS ONCE MORE AT A PREMIUM ON ’CHANGE", 82, "p1583"],
+    ["CHAPTER XXXVII. IN WHICH IT IS SHOWN THAT PHILEAS FOGG GAINED NOTHING BY HIS TOUR AROUND THE WORLD, UNLESS IT WERE HAPPINESS", 83, "p1614"],
+  ]),
+  "164": chapters([
+    ["CHAPTER I A SHIFTING REEF", 0, "p9"],
+    ["CHAPTER II PRO AND CON", 3, "p31"],
+    ["CHAPTER III I FORM MY RESOLUTION", 5, "p55"],
+    ["CHAPTER IV NED LAND", 7, "p100"],
+    ["CHAPTER V AT A VENTURE", 9, "p140"],
+    ["CHAPTER VI AT FULL STEAM", 11, "p175"],
+    ["CHAPTER VII AN UNKNOWN SPECIES OF WHALE", 15, "p253"],
+    ["CHAPTER VIII MOBILIS IN MOBILI", 17, "p322"],
+    ["CHAPTER IX NED LAND’S TEMPERS", 20, "p377"],
+    ["CHAPTER X THE MAN OF THE SEAS", 21, "p405"],
+    ["CHAPTER XI ALL BY ELECTRICITY", 27, "p517"],
+    ["CHAPTER XII SOME FIGURES", 30, "p555"],
+    ["CHAPTER XIII THE BLACK RIVER", 32, "p601"],
+    ["CHAPTER XIV A NOTE OF INVITATION", 35, "p642"],
+    ["CHAPTER XV A WALK ON THE BOTTOM OF THE SEA", 38, "p708"],
+    ["CHAPTER XVI A SUBMARINE FOREST", 40, "p741"],
+    ["CHAPTER XVII FOUR THOUSAND LEAGUES UNDER THE PACIFIC", 43, "p767"],
+    ["CHAPTER XVIII VANIKORO", 46, "p799"],
+    ["CHAPTER XIX TORRES STRAITS", 49, "p852"],
+    ["CHAPTER XX A FEW DAYS ON LAND", 52, "p906"],
+    ["CHAPTER XXI CAPTAIN NEMO’S THUNDERBOLT", 55, "p986"],
+    ["CHAPTER XXII “ÆGRI SOMNIA”", 59, "p1093"],
+    ["CHAPTER XXIII THE CORAL KINGDOM", 62, "p1138"],
+    ["PART TWO", 65, "p1202"],
+    ["CHAPTER I THE INDIAN OCEAN", 65, "p1203"],
+    ["CHAPTER II A NOVEL PROPOSAL OF CAPTAIN NEMO’S", 68, "p1235"],
+    ["CHAPTER III A PEARL OF TEN MILLIONS", 71, "p1296"],
+    ["CHAPTER IV THE RED SEA", 75, "p1362"],
+    ["CHAPTER V THE ARABIAN TUNNEL", 79, "p1442"],
+    ["CHAPTER VI THE GRECIAN ARCHIPELAGO", 82, "p1511"],
+    ["CHAPTER VII THE MEDITERRANEAN IN FORTY-EIGHT HOURS", 86, "p1619"],
+    ["CHAPTER VIII VIGO BAY", 88, "p1646"],
+    ["CHAPTER IX A VANISHED CONTINENT", 92, "p1712"],
+    ["CHAPTER X THE SUBMARINE COAL-MINES", 96, "p1766"],
+    ["CHAPTER XI THE SARGASSO SEA", 99, "p1814"],
+    ["CHAPTER XII CACHALOTS AND WHALES", 101, "p1830"],
+    ["CHAPTER XIII THE ICEBERG", 104, "p1902"],
+    ["CHAPTER XIV THE SOUTH POLE", 108, "p1944"],
+    ["CHAPTER XV ACCIDENT OR INCIDENT?", 112, "p1996"],
+    ["CHAPTER XVI WANT OF AIR", 114, "p2060"],
+    ["CHAPTER XVII FROM CAPE HORN TO THE AMAZON", 119, "p2109"],
+    ["CHAPTER XVIII THE POULPS", 121, "p2130"],
+    ["CHAPTER XIX THE GULF STREAM", 124, "p2196"],
+    ["CHAPTER XX FROM LATITUDE 47° 24′ TO LONGITUDE 17° 28′", 128, "p2237"],
+    ["CHAPTER XXI A HECATOMB", 130, "p2255"],
+    ["CHAPTER XXII THE LAST WORDS OF CAPTAIN NEMO", 134, "p2310"],
+    ["CHAPTER XXIII CONCLUSION", 137, "p2352"],
+  ]),
+  "18857": chapters([
+    ["CHAPTER 1", 0, "p50"],
+    ["MY UNCLE MAKES A GREAT DISCOVERY", 0, "p51"],
+    ["CHAPTER 2", 3, "p98"],
+    ["THE MYSTERIOUS PARCHMENT", 3, "p99"],
+    ["CHAPTER 3", 4, "p144"],
+    ["AN ASTOUNDING DISCOVERY", 4, "p145"],
+    ["CHAPTER 4", 8, "p231"],
+    ["WE START ON THE JOURNEY", 8, "p232"],
+    ["CHAPTER 5", 9, "p288"],
+    ["FIRST LESSONS IN CLIMBING", 9, "p289"],
+    ["CHAPTER 6", 11, "p316"],
+    ["OUR VOYAGE TO ICELAND", 11, "p317"],
+    ["CHAPTER 7", 14, "p355"],
+    ["CONVERSATION AND DISCOVERY", 14, "p356"],
+    ["CHAPTER 8", 16, "p418"],
+    ["THE EIDER-DOWN HUNTER—OFF AT LAST", 16, "p419"],
+    ["CHAPTER 9", 19, "p466"],
+    ["OUR START—WE MEET WITH ADVENTURES BY THE WAY", 19, "p467"],
+    ["CHAPTER 10", 21, "p516"],
+    ["TRAVELING IN ICELAND", 21, "p517"],
+    ["CHAPTER 11", 24, "p553"],
+    ["WE REACH MOUNT SNEFFELS—THE \"REYKIR\"", 24, "p554"],
+    ["CHAPTER 12", 27, "p605"],
+    ["THE ASCENT OF MOUNT SNEFFELS", 27, "p606"],
+    ["CHAPTER 13", 30, "p671"],
+    ["THE SHADOW OF SCARTARIS", 30, "p672"],
+    ["CHAPTER 14", 34, "p732"],
+    ["THE REAL JOURNEY COMMENCES", 34, "p733"],
+    ["CHAPTER 15", 37, "p789"],
+    ["WE CONTINUE OUR DESCENT", 37, "p790"],
+    ["CHAPTER 16", 39, "p853"],
+    ["THE EASTERN TUNNEL", 39, "p854"],
+    ["CHAPTER 17", 42, "p912"],
+    ["DEEPER AND DEEPER—THE COAL MINE", 42, "p913"],
+    ["CHAPTER 18", 45, "p959"],
+    ["THE WRONG ROAD!", 45, "p960"],
+    ["CHAPTER 19", 47, "p1013"],
+    ["THE WESTERN GALLERY—A NEW ROUTE", 47, "p1014"],
+    ["CHAPTER 20", 49, "p1041"],
+    ["WATER, WHERE IS IT? A BITTER DISAPPOINTMENT", 49, "p1042"],
+    ["CHAPTER 21", 51, "p1106"],
+    ["UNDER THE OCEAN", 51, "p1107"],
+    ["CHAPTER 22", 53, "p1142"],
+    ["SUNDAY BELOW GROUND", 53, "p1143"],
+    ["CHAPTER 23", 55, "p1213"],
+    ["ALONE", 55, "p1214"],
+    ["CHAPTER 24", 57, "p1240"],
+    ["LOST!", 57, "p1241"],
+    ["CHAPTER 25", 59, "p1275"],
+    ["THE WHISPERING GALLERY", 59, "p1276"],
+    ["CHAPTER 26", 62, "p1368"],
+    ["A RAPID RECOVERY", 62, "p1369"],
+    ["CHAPTER 27", 64, "p1422"],
+    ["THE CENTRAL SEA", 64, "p1423"],
+    ["CHAPTER 28", 68, "p1481"],
+    ["LAUNCHING THE RAFT", 68, "p1482"],
+    ["CHAPTER 29", 70, "p1564"],
+    ["ON THE WATERS—A RAFT VOYAGE", 70, "p1565"],
+    ["CHAPTER 30", 74, "p1638"],
+    ["TERRIFIC SAURIAN COMBAT", 74, "p1639"],
+    ["CHAPTER 31", 79, "p1719"],
+    ["THE SEA MONSTER", 79, "p1720"],
+    ["CHAPTER 32", 81, "p1775"],
+    ["THE BATTLE OF THE ELEMENTS", 81, "p1776"],
+    ["CHAPTER 33", 84, "p1843"],
+    ["OUR ROUTE REVERSED", 84, "p1844"],
+    ["CHAPTER 34", 88, "p1927"],
+    ["A VOYAGE OF DISCOVERY", 88, "p1928"],
+    ["CHAPTER 35", 90, "p1974"],
+    ["DISCOVERY UPON DISCOVERY", 90, "p1975"],
+    ["CHAPTER 36", 93, "p2013"],
+    ["WHAT IS IT?", 93, "p2014"],
+    ["CHAPTER 37", 95, "p2051"],
+    ["THE MYSTERIOUS DAGGER", 95, "p2052"],
+    ["CHAPTER 38", 97, "p2090"],
+    ["NO OUTLET—BLASTING THE ROCK", 97, "p2091"],
+    ["CHAPTER 39", 100, "p2147"],
+    ["THE EXPLOSION AND ITS RESULTS", 100, "p2148"],
+    ["CHAPTER 40", 103, "p2208"],
+    ["THE APE GIGANS", 103, "p2209"],
+    ["CHAPTER 41", 106, "p2274"],
+    ["HUNGER", 106, "p2275"],
+    ["CHAPTER 42", 109, "p2348"],
+    ["THE VOLCANIC SHAFT", 109, "p2349"],
+    ["CHAPTER 43", 113, "p2445"],
+    ["DAYLIGHT AT LAST", 113, "p2446"],
+    ["CHAPTER 44", 116, "p2525"],
+    ["THE JOURNEY ENDED", 116, "p2526"],
+  ]),
+  "1268": chapters([
+    ["Chapter 1", 0, "p5"],
+    ["Chapter 2", 3, "p43"],
+    ["Chapter 3", 7, "p94"],
+    ["Chapter 4", 10, "p129"],
+    ["Chapter 5", 14, "p187"],
+    ["Chapter 6", 18, "p254"],
+    ["Chapter 7", 22, "p301"],
+    ["Chapter 8", 26, "p382"],
+    ["Chapter 9", 30, "p474"],
+    ["Chapter 10", 34, "p595"],
+    ["Chapter 11", 38, "p654"],
+    ["Chapter 12", 43, "p741"],
+    ["Chapter 13", 47, "p815"],
+    ["Chapter 14", 52, "p886"],
+    ["Chapter 15", 56, "p960"],
+    ["Chapter 16", 60, "p1009"],
+    ["Chapter 17", 64, "p1070"],
+    ["Chapter 18", 68, "p1143"],
+    ["Chapter 19", 72, "p1226"],
+    ["Chapter 20", 76, "p1267"],
+    ["Chapter 21", 79, "p1332"],
+    ["Chapter 22", 83, "p1386"],
+    ["PART 2", 89, "p1469"],
+    ["Chapter 1", 89, "p1471"],
+    ["Chapter 2", 93, "p1571"],
+    ["Chapter 3", 97, "p1657"],
+    ["Chapter 4", 101, "p1726"],
+    ["Chapter 5", 105, "p1804"],
+    ["Chapter 6", 110, "p1920"],
+    ["Chapter 7", 114, "p2020"],
+    ["Chapter 8", 119, "p2080"],
+    ["Chapter 9", 123, "p2125"],
+    ["Chapter 10", 126, "p2199"],
+    ["Chapter 11", 130, "p2280"],
+    ["Chapter 12", 135, "p2366"],
+    ["Chapter 13", 141, "p2483"],
+    ["Chapter 14", 145, "p2576"],
+    ["Chapter 15", 150, "p2676"],
+    ["Chapter 16", 154, "p2766"],
+    ["Chapter 17", 159, "p2885"],
+    ["Chapter 18", 163, "p2982"],
+    ["Chapter 19", 168, "p3061"],
+    ["Chapter 20", 172, "p3147"],
+    ["PART 3", 177, "p3239"],
+    ["Chapter 1", 177, "p3241"],
+    ["Chapter 2", 182, "p3335"],
+    ["Chapter 3", 186, "p3418"],
+    ["Chapter 4", 191, "p3513"],
+    ["Chapter 5", 196, "p3609"],
+    ["Chapter 6", 200, "p3679"],
+    ["Chapter 7", 204, "p3768"],
+    ["Chapter 8", 208, "p3870"],
+    ["Chapter 9", 210, "p3896"],
+    ["Chapter 10", 214, "p3992"],
+    ["Chapter 11", 217, "p4053"],
+    ["Chapter 12", 221, "p4110"],
+    ["Chapter 13", 225, "p4206"],
+    ["Chapter 14", 230, "p4302"],
+    ["Chapter 15", 234, "p4357"],
+    ["Chapter 16", 240, "p4495"],
+    ["Chapter 17", 244, "p4576"],
+    ["Chapter 18", 248, "p4665"],
+    ["Chapter 19", 254, "p4772"],
+    ["Chapter 20", 260, "p4854"],
+  ]),
+  "421": chapters([
+    ["CHAPTER I", 2, "p23"],
+    ["CHAPTER II", 5, "p47"],
+    ["CHAPTER III", 7, "p91"],
+    ["CHAPTER IV", 11, "p154"],
+    ["CHAPTER V", 15, "p206"],
+    ["CHAPTER VI", 18, "p252"],
+    ["CHAPTER VII", 20, "p293"],
+    ["CHAPTER VIII", 24, "p338"],
+    ["CHAPTER IX", 27, "p368"],
+    ["CHAPTER X", 31, "p459"],
+    ["CHAPTER XI", 35, "p508"],
+    ["CHAPTER XII", 37, "p551"],
+    ["CHAPTER XIII", 41, "p610"],
+    ["CHAPTER XIV", 44, "p659"],
+    ["CHAPTER XV", 49, "p704"],
+    ["CHAPTER XVI", 53, "p757"],
+    ["CHAPTER XVII", 56, "p802"],
+    ["CHAPTER XVIII", 59, "p853"],
+    ["CHAPTER XIX", 64, "p917"],
+    ["CHAPTER XX", 67, "p966"],
+    ["CHAPTER XXI", 71, "p1018"],
+    ["CHAPTER XXII", 75, "p1068"],
+    ["CHAPTER XXIII", 79, "p1117"],
+    ["CHAPTER XXIV", 83, "p1179"],
+    ["CHAPTER XXV", 88, "p1254"],
+    ["CHAPTER XXVI", 92, "p1308"],
+    ["CHAPTER XXVII", 97, "p1403"],
+    ["CHAPTER XXVIII", 101, "p1454"],
+    ["CHAPTER XXIX", 104, "p1494"],
+    ["CHAPTER XXX", 108, "p1564"],
+  ]),
+  "848": chapters([
+    ["PROLOGUE—JOHN AMEND-ALL", 0, "p7"],
+    ["BOOK I--THE TWO LADS", 7, "p132"],
+    ["CHAPTER I--AT THE SIGN OF THE SUN IN KETTLEY", 7, "p133"],
+    ["CHAPTER II--IN THE FEN", 11, "p209"],
+    ["CHAPTER III--THE FEN FERRY", 14, "p266"],
+    ["CHAPTER IV--A GREENWOOD COMPANY", 17, "p338"],
+    ["CHAPTER V--\"BLOODY AS THE HUNTER\"", 20, "p395"],
+    ["CHAPTER VI--TO THE DAY'S END", 24, "p465"],
+    ["CHAPTER VII--THE HOODED FACE", 27, "p519"],
+    ["BOOK II--THE MOAT HOUSE", 31, "p601"],
+    ["CHAPTER I--DICK ASKS QUESTIONS", 31, "p602"],
+    ["CHAPTER II--THE TWO OATHS", 35, "p678"],
+    ["CHAPTER III--THE ROOM OVER THE CHAPEL", 38, "p748"],
+    ["CHAPTER IV--THE PASSAGE", 41, "p821"],
+    ["CHAPTER V--HOW DICK CHANGED SIDES", 43, "p857"],
+    ["BOOK III--MY LORD FOXHAM", 47, "p925"],
+    ["CHAPTER I--THE HOUSE BY THE SHORE", 47, "p926"],
+    ["CHAPTER II--A SKIRMISH IN THE DARK", 51, "p988"],
+    ["CHAPTER III--ST. BRIDE'S CROSS", 54, "p1036"],
+    ["CHAPTER IV--THE GOOD HOPE", 55, "p1062"],
+    ["CHAPTER V--THE GOOD HOPE (continued)", 59, "p1112"],
+    ["CHAPTER VI--THE GOOD HOPE (concluded)", 61, "p1146"],
+    ["BOOK IV--THE DISGUISE", 64, "p1189"],
+    ["CHAPTER I--THE DEN", 64, "p1190"],
+    ["CHAPTER II--\"IN MINE ENEMIES' HOUSE\"", 67, "p1244"],
+    ["CHAPTER III--THE DEAD SPY", 71, "p1312"],
+    ["CHAPTER IV--IN THE ABBEY CHURCH", 75, "p1376"],
+    ["CHAPTER V--EARL RISINGHAM", 79, "p1443"],
+    ["CHAPTER VI--ARBLASTER AGAIN", 80, "p1477"],
+    ["BOOK V--CROOKBACK", 85, "p1550"],
+    ["CHAPTER I--THE SHRILL TRUMPET", 85, "p1551"],
+    ["CHAPTER II--THE BATTLE OF SHOREBY", 88, "p1609"],
+    ["CHAPTER III--THE BATTLE OF SHOREBY (Concluded)", 91, "p1652"],
+    ["CHAPTER IV--THE SACK OF SHOREBY", 93, "p1680"],
+    ["CHAPTER V--NIGHT IN THE WOODS: ALICIA RISINGHAM", 97, "p1772"],
+    ["CHAPTER VI--NIGHT IN THE WOODS (concluded): DICK AND JOAN", 101, "p1838"],
+    ["CHAPTER VII--DICK'S REVENGE", 105, "p1911"],
+    ["CHAPTER VIII--CONCLUSION", 107, "p1948"],
+  ]),
+  "535": chapters([
+    ["THE DONKEY, THE PACK, AND THE PACK-SADDLE", 0, "p14"],
+    ["THE GREEN DONKEY-DRIVER", 2, "p25"],
+    ["I HAVE A GOAD", 6, "p48"],
+    ["UPPER GÉVAUDAN", 9, "p78"],
+    ["A CAMP IN THE DARK", 9, "p81"],
+    ["CHEYLARD AND LUC", 13, "p127"],
+    ["OUR LADY OF THE SNOWS", 15, "p140"],
+    ["FATHER APOLLINARIS", 15, "p143"],
+    ["THE MONKS", 17, "p161"],
+    ["THE BOARDERS", 20, "p178"],
+    ["UPPER GÉVAUDAN (continued)", 22, "p210"],
+    ["ACROSS THE GOULET", 22, "p213"],
+    ["A NIGHT AMONG THE PINES", 24, "p220"],
+    ["THE COUNTRY OF THE CAMISARDS", 26, "p230"],
+    ["ACROSS THE LOZÈRE", 26, "p233"],
+    ["PONT DE MONTVERT", 28, "p243"],
+    ["IN THE VALLEY OF THE TARN", 30, "p265"],
+    ["FLORAC", 34, "p301"],
+    ["IN THE VALLEY OF THE MIMENTE", 35, "p306"],
+    ["THE HEART OF THE COUNTRY", 37, "p317"],
+    ["THE LAST DAY", 40, "p344"],
+    ["FAREWELL, MODESTINE!", 42, "p361"],
+  ]),
+  "86": chapters([
+    ["CHAPTER I. CAMELOT", 3, "p42"],
+    ["CHAPTER II", 4, "p48"],
+    ["CHAPTER III", 7, "p89"],
+    ["CHAPTER IV", 9, "p107"],
+    ["CHAPTER V", 10, "p115"],
+    ["CHAPTER VI", 13, "p168"],
+    ["CHAPTER VII", 16, "p208"],
+    ["CHAPTER VIII", 19, "p227"],
+    ["CHAPTER IX", 21, "p238"],
+    ["CHAPTER X", 24, "p250"],
+    ["CHAPTER XI", 26, "p265"],
+    ["CHAPTER XII", 29, "p316"],
+    ["CHAPTER XIII", 32, "p327"],
+    ["CHAPTER XIV", 35, "p356"],
+    ["CHAPTER XV", 37, "p373"],
+    ["CHAPTER XVI", 41, "p438"],
+    ["CHAPTER XVII", 44, "p467"],
+    ["CHAPTER XVIII", 48, "p535"],
+    ["CHAPTER XIX", 52, "p565"],
+    ["CHAPTER XX", 54, "p584"],
+    ["CHAPTER XXI", 57, "p615"],
+    ["CHAPTER XXII", 63, "p700"],
+    ["CHAPTER XXIII", 68, "p760"],
+    ["CHAPTER XXIV", 71, "p817"],
+    ["CHAPTER XXV", 76, "p916"],
+    ["CHAPTER XXVI", 82, "p1002"],
+    ["CHAPTER XXVII", 85, "p1048"],
+    ["CHAPTER XXVIII", 89, "p1103"],
+    ["CHAPTER XXIX", 91, "p1138"],
+    ["CHAPTER XXX", 94, "p1188"],
+    ["CHAPTER XXXI", 99, "p1267"],
+    ["CHAPTER XXXII", 102, "p1294"],
+    ["CHAPTER XXXIII", 105, "p1343"],
+    ["CHAPTER XXXIV", 111, "p1448"],
+    ["CHAPTER XXXV", 116, "p1525"],
+    ["CHAPTER XXXVI", 119, "p1548"],
+    ["CHAPTER XXXVII", 121, "p1569"],
+    ["CHAPTER XXXVIII", 124, "p1638"],
+    ["CHAPTER XXXIX", 125, "p1659"],
+    ["CHAPTER XL", 130, "p1720"],
+    ["CHAPTER XLI", 133, "p1754"],
+    ["CHAPTER XLII", 135, "p1774"],
+    ["CHAPTER XLIII", 140, "p1905"],
+    ["CHAPTER XLIV", 146, "p1986"],
+  ]),
+  "1837": chapters([
+    ["CHAPTER I. The birth of the Prince and the Pauper.", 1, "p200"],
+    ["CHAPTER II. Tom’s early life.", 2, "p202"],
+    ["CHAPTER III. Tom’s meeting with the Prince.", 4, "p218"],
+    ["CHAPTER IV. The Prince’s troubles begin.", 7, "p294"],
+    ["CHAPTER V. Tom as a Patrician.", 8, "p323"],
+    ["CHAPTER VI. Tom receives instructions.", 12, "p388"],
+    ["CHAPTER VII. Tom’s first royal dinner.", 15, "p446"],
+    ["CHAPTER VIII. The Question of the Seal.", 17, "p460"],
+    ["CHAPTER IX. The river pageant.", 18, "p487"],
+    ["CHAPTER X. The Prince in the toils.", 19, "p494"],
+    ["CHAPTER XI. At Guildhall.", 22, "p561"],
+    ["CHAPTER XII. The Prince and his Deliverer.", 25, "p588"],
+    ["CHAPTER XIII. The disappearance of the Prince.", 30, "p645"],
+    ["CHAPTER XIV. ‘Le Roi est mort--vive le Roi.’", 32, "p686"],
+    ["CHAPTER XV. Tom as King.", 37, "p765"],
+    ["CHAPTER XVI. The State Dinner.", 42, "p873"],
+    ["CHAPTER XVII. Foo-foo the First.", 43, "p885"],
+    ["CHAPTER XVIII. The Prince with the Tramps.", 47, "p960"],
+    ["CHAPTER XIX. The Prince with the peasants.", 51, "p1003"],
+    ["CHAPTER XX. The Prince and the hermit.", 54, "p1036"],
+    ["CHAPTER XXI. Hendon to the rescue.", 56, "p1073"],
+    ["CHAPTER XXII. A Victim of Treachery.", 58, "p1117"],
+    ["CHAPTER XXIII. The Prince a prisoner.", 61, "p1145"],
+    ["CHAPTER XXIV. The Escape.", 62, "p1175"],
+    ["CHAPTER XXV. Hendon Hall.", 64, "p1207"],
+    ["CHAPTER XXVI. Disowned.", 67, "p1274"],
+    ["CHAPTER XXVII. In Prison.", 68, "p1308"],
+    ["CHAPTER XXVIII. The sacrifice.", 73, "p1378"],
+    ["CHAPTER XXIX. To London.", 75, "p1394"],
+    ["CHAPTER XXX. Tom’s progress.", 76, "p1401"],
+    ["CHAPTER XXXI. The Recognition procession.", 77, "p1411"],
+    ["CHAPTER XXXII. Coronation Day.", 79, "p1440"],
+    ["CHAPTER XXXIII. Edward as King.", 85, "p1517"],
+  ]),
+  "245": chapters([
+    ["CHAPTER 1", 2, "p69"],
+    ["The River and Its History", 2, "p70"],
+    ["CHAPTER 2", 5, "p91"],
+    ["The River and Its Explorers", 5, "p92"],
+    ["CHAPTER 3", 7, "p113"],
+    ["Frescoes from the Past", 7, "p114"],
+    ["CHAPTER 4", 14, "p233"],
+    ["The Boys' Ambition", 14, "p234"],
+    ["CHAPTER 5", 16, "p241"],
+    ["I Want to be a Cub-pilot", 16, "p242"],
+    ["CHAPTER 6", 18, "p253"],
+    ["A Cub-pilot's Experience", 18, "p254"],
+    ["CHAPTER 7", 21, "p305"],
+    ["A Daring Deed", 21, "p306"],
+    ["CHAPTER 8", 24, "p351"],
+    ["Perplexing Lessons", 24, "p352"],
+    ["CHAPTER 9", 27, "p397"],
+    ["Continued Perplexities", 27, "p398"],
+    ["CHAPTER 10", 30, "p436"],
+    ["Completing My Education", 30, "p437"],
+    ["CHAPTER 11", 33, "p488"],
+    ["The River Rises", 33, "p489"],
+    ["CHAPTER 12", 36, "p518"],
+    ["Sounding", 36, "p519"],
+    ["CHAPTER 13", 39, "p554"],
+    ["A Pilot's Needs", 39, "p555"],
+    ["CHAPTER 14", 43, "p597"],
+    ["Rank and Dignity of Piloting", 43, "p598"],
+    ["CHAPTER 15", 46, "p630"],
+    ["The Pilots' Monopoly", 46, "p631"],
+    ["CHAPTER 16", 51, "p678"],
+    ["Racing Days", 51, "p679"],
+    ["CHAPTER 17", 54, "p693"],
+    ["Cut-offs and Stephen", 54, "p694"],
+    ["CHAPTER 18", 57, "p713"],
+    ["I Take a Few Extra Lessons", 57, "p714"],
+    ["CHAPTER 19", 60, "p764"],
+    ["Brown and I Exchange Compliments", 60, "p765"],
+    ["CHAPTER 20", 62, "p823"],
+    ["A Catastrophe", 62, "p824"],
+    ["CHAPTER 21", 64, "p842"],
+    ["A Section in My Biography", 64, "p843"],
+    ["CHAPTER 22", 64, "p848"],
+    ["I Return to My Muttons", 64, "p849"],
+    ["CHAPTER 23", 68, "p886"],
+    ["Traveling Incognito", 68, "p887"],
+    ["CHAPTER 24", 69, "p899"],
+    ["My Incognito is Exploded", 69, "p900"],
+    ["CHAPTER 25", 72, "p951"],
+    ["From Cairo to Hickman", 72, "p952"],
+    ["CHAPTER 26", 74, "p970"],
+    ["Under Fire", 74, "p971"],
+    ["THE PILOT'S FIRST BATTLE", 75, "p973"],
+    ["CHAPTER 27", 78, "p991"],
+    ["Some Imported Articles", 78, "p992"],
+    ["CHAPTER 28", 79, "p1013"],
+    ["Uncle Mumford Unloads", 79, "p1014"],
+    ["CHAPTER 29", 83, "p1040"],
+    ["A Few Specimen Bricks", 83, "p1041"],
+    ["CHAPTER 30", 87, "p1068"],
+    ["Sketches by the Way", 87, "p1069"],
+    ["CHAPTER 31", 90, "p1101"],
+    ["A Thumb-print and What Came of It", 90, "p1102"],
+    ["CHAPTER 32", 97, "p1180"],
+    ["The Disposal of a Bonanza", 97, "p1181"],
+    ["CHAPTER 33", 98, "p1232"],
+    ["Refreshments and Ethics", 98, "p1233"],
+    ["CHAPTER 34", 100, "p1245"],
+    ["Tough Yarns", 100, "p1246"],
+    ["CHAPTER 35", 101, "p1250"],
+    ["Vicksburg During the Trouble", 101, "p1251"],
+    ["CHAPTER 36", 104, "p1277"],
+    ["The Professor's Yarn", 104, "p1278"],
+    ["CHAPTER 37", 107, "p1321"],
+    ["The End of the 'Gold Dust'", 107, "p1322"],
+    ["CHAPTER 38", 107, "p1330"],
+    ["The House Beautiful", 107, "p1331"],
+    ["CHAPTER 39", 109, "p1339"],
+    ["Manufactures and Miscreants", 109, "p1340"],
+    ["CHAPTER 40", 112, "p1360"],
+    ["Castles and Culture", 112, "p1361"],
+    ["CHAPTER 41", 114, "p1383"],
+    ["The Metropolis of the South", 114, "p1384"],
+    ["CHAPTER 42", 115, "p1395"],
+    ["Hygiene and Sentiment", 115, "p1396"],
+    ["CHAPTER 43", 116, "p1408"],
+    ["The Art of Inhumation", 116, "p1409"],
+    ["CHAPTER 44", 118, "p1441"],
+    ["City Sights", 118, "p1442"],
+    ["CHAPTER 45", 121, "p1470"],
+    ["Southern Sports", 121, "p1471"],
+    ["CHAPTER 46", 125, "p1505"],
+    ["Enchantments and Enchanters", 125, "p1506"],
+    ["CHAPTER 47", 126, "p1516"],
+    ["Uncle Remus and Mr. Cable", 126, "p1517"],
+    ["CHAPTER 48", 127, "p1527"],
+    ["Sugar and Postage", 127, "p1528"],
+    ["CHAPTER 49", 130, "p1586"],
+    ["Episodes in Pilot Life", 130, "p1587"],
+    ["CHAPTER 50", 133, "p1603"],
+    ["The 'Original Jacobs'", 133, "p1604"],
+    ["CHAPTER 51", 135, "p1630"],
+    ["Reminiscences", 135, "p1631"],
+    ["CHAPTER 52", 138, "p1661"],
+    ["A Burning Brand", 138, "p1662"],
+    ["CHAPTER 53", 143, "p1707"],
+    ["My Boyhood's Home", 143, "p1708"],
+    ["CHAPTER 54", 145, "p1752"],
+    ["Past and Present", 145, "p1753"],
+    ["CHAPTER 55", 149, "p1782"],
+    ["A Vendetta and Other Things", 149, "p1783"],
+    ["CHAPTER 56", 152, "p1807"],
+    ["A Question of Law", 152, "p1808"],
+    ["CHAPTER 57", 154, "p1873"],
+    ["An Archangel", 154, "p1874"],
+    ["CHAPTER 58", 157, "p1896"],
+    ["On the Upper River", 157, "p1897"],
+    ["CHAPTER 59", 159, "p1924"],
+    ["Legends and Scenery", 159, "p1925"],
+    ["CHAPTER 60", 162, "p1965"],
+    ["Speculations and Conclusions", 162, "p1966"],
+  ]),
+  "3177": chapters([
+    ["CHAPTER I.", 4, "p393"],
+    ["CHAPTER II.", 5, "p402"],
+    ["CHAPTER III.", 7, "p428"],
+    ["CHAPTER IV.", 10, "p456"],
+    ["CHAPTER V.", 14, "p496"],
+    ["CHAPTER VI.", 16, "p510"],
+    ["CHAPTER VII.", 18, "p529"],
+    ["CHAPTER VIII.", 22, "p580"],
+    ["CHAPTER IX.", 23, "p595"],
+    ["CHAPTER X.", 25, "p613"],
+    ["CHAPTER XI.", 28, "p642"],
+    ["CHAPTER XII.", 32, "p665"],
+    ["CHAPTER XIII.", 36, "p704"],
+    ["CHAPTER XIV.", 37, "p726"],
+    ["CHAPTER XV.", 39, "p744"],
+    ["CHAPTER XVI.", 41, "p759"],
+    ["CHAPTER XVII.", 46, "p797"],
+    ["CHAPTER XVIII.", 47, "p813"],
+    ["CHAPTER XIX.", 49, "p822"],
+    ["CHAPTER XX.", 50, "p831"],
+    ["CHAPTER XXI.", 53, "p857"],
+    ["CHAPTER XXII.", 57, "p904"],
+    ["CHAPTER XXIII.", 59, "p916"],
+    ["CHAPTER XXIV.", 61, "p934"],
+    ["CHAPTER XXV.", 64, "p968"],
+    ["CHAPTER XXVI.", 66, "p994"],
+    ["CHAPTER XXVII.", 68, "p1006"],
+    ["CHAPTER XXVIII.", 70, "p1021"],
+    ["CHAPTER XXIX.", 72, "p1055"],
+    ["CHAPTER XXX.", 73, "p1071"],
+    ["CHAPTER XXXI.", 75, "p1089"],
+    ["CHAPTER XXXII.", 79, "p1141"],
+    ["CHAPTER XXXIII.", 81, "p1159"],
+    ["CHAPTER XXXIV.", 82, "p1175"],
+    ["CHAPTER XXXV.", 84, "p1197"],
+    ["CHAPTER XXXVI.", 85, "p1211"],
+    ["CHAPTER XXXVII.", 88, "p1231"],
+    ["CHAPTER XXXVIII.", 90, "p1251"],
+    ["CHAPTER XXXIX.", 92, "p1265"],
+    ["CHAPTER XL.", 94, "p1282"],
+    ["CHAPTER XLI.", 97, "p1355"],
+    ["CHAPTER XLII.", 100, "p1375"],
+    ["CHAPTER XLIII.", 102, "p1402"],
+    ["CHAPTER XLIV.", 105, "p1434"],
+    ["CHAPTER XLV.", 108, "p1449"],
+    ["CHAPTER XLVI.", 110, "p1470"],
+    ["CHAPTER XLVII.", 113, "p1532"],
+    ["CHAPTER XLVIII.", 117, "p1611"],
+    ["CHAPTER XLIX.", 120, "p1645"],
+    ["CHAPTER L.", 122, "p1661"],
+    ["CHAPTER LI.", 125, "p1728"],
+    ["CHAPTER LII.", 129, "p1780"],
+    ["CHAPTER LIII.", 132, "p1798"],
+    ["THE STORY OF THE OLD RAM.", 133, "p1802"],
+    ["CHAPTER LIV.", 135, "p1820"],
+    ["CHAPTER LV.", 137, "p1840"],
+    ["CHAPTER LVI.", 141, "p1866"],
+    ["CHAPTER LVII.", 143, "p1879"],
+    ["CHAPTER LVIII.", 144, "p1902"],
+    ["CHAPTER LIX.", 148, "p1941"],
+    ["CHAPTER LX.", 150, "p1968"],
+    ["CHAPTER LXI.", 152, "p1978"],
+    ["CHAPTER LXII.", 154, "p1997"],
+    ["CHAPTER LXIII.", 158, "p2020"],
+    ["CHAPTER LXIV.", 159, "p2031"],
+    ["CHAPTER LXV.", 162, "p2048"],
+    ["CHAPTER LXVI.", 165, "p2075"],
+    ["CHAPTER LXVII.", 167, "p2104"],
+    ["CHAPTER LXVIII.", 170, "p2140"],
+    ["CHAPTER LXIX.", 174, "p2170"],
+    ["CHAPTER LXX.", 176, "p2186"],
+    ["CHAPTER LXXI.", 179, "p2215"],
+    ["CHAPTER LXXII.", 181, "p2231"],
+    ["CHAPTER LXXIII.", 184, "p2255"],
+    ["CHAPTER LXXIV.", 187, "p2279"],
+    ["CHAPTER LXXV.", 189, "p2296"],
+    ["CHAPTER LXXVI.", 191, "p2311"],
+    ["CHAPTER LXXVII.", 193, "p2325"],
+    ["CHAPTER LXXIII.", 196, "p2346"],
+    ["CHAPTER LXXIX.", 198, "p2367"],
+    ["SEEMING PLOT FOR ASSASSINATION MISCARRIED.", 204, "p2461"],
+  ]),
+  "3176": chapters([
+    ["CHAPTER I.", 3, "p70"],
+    ["EXCURSION TO THE HOLY LAND, EGYPT, THE CRIMEA, GREECE, AND INTERMEDIATE POINTS OF INTEREST. BROOKLYN, February 1st, 1867", 4, "p72"],
+    ["CHAPTER II.", 7, "p116"],
+    ["CHAPTER III.", 8, "p137"],
+    ["CHAPTER IV.", 10, "p175"],
+    ["CHAPTER V.", 13, "p209"],
+    ["CHAPTER VI.", 16, "p235"],
+    ["CHAPTER VII.", 19, "p254"],
+    ["CHAPTER VIII.", 24, "p309"],
+    ["CHAPTER IX.", 27, "p327"],
+    ["CHAPTER X.", 29, "p348"],
+    ["CHAPTER XI.", 33, "p391"],
+    ["CHAPTER XII.", 35, "p405"],
+    ["CHAPTER XIII.", 39, "p434"],
+    ["CHAPTER XIV.", 44, "p483"],
+    ["CHAPTER XV.", 47, "p507"],
+    ["STORY OF ABELARD AND HELOISE", 48, "p514"],
+    ["CHAPTER XVI.", 52, "p559"],
+    ["CHAPTER XVII.", 54, "p567"],
+    ["CHAPTER XVIII.", 58, "p595"],
+    ["CHAPTER XIX.", 62, "p625"],
+    ["CHAPTER XX.", 68, "p700"],
+    ["CHAPTER XXI.", 71, "p725"],
+    ["THE LEGEND.", 72, "p737"],
+    ["CHAPTER XXII.", 75, "p788"],
+    ["CHAPTER XXIII.", 79, "p812"],
+    ["CHAPTER XXIV.", 85, "p865"],
+    ["CHAPTER XXV.", 89, "p889"],
+    ["CHAPTER XXVI.", 93, "p916"],
+    ["CHAPTER XXVII.", 100, "p968"],
+    ["CHAPTER XXVIII.", 105, "p1052"],
+    ["CHAPTER XXIX.", 109, "p1092"],
+    ["ASCENT OF VESUVIUS.", 110, "p1094"],
+    ["ASCENT OF VESUVIUS--CONTINUED.", 111, "p1097"],
+    ["ASCENT OF VESUVIUS--CONTINUED.", 111, "p1101"],
+    ["ASCENT OF MOUNT VESUVIUS--CONTINUED.", 112, "p1107"],
+    ["CHAPTER XXX.", 112, "p1109"],
+    ["ASCENT OF VESUVIUS--CONTINUED.", 112, "p1110"],
+    ["ASCENT OF VESUVIUS--CONTINUED.", 113, "p1114"],
+    ["ASCENT OF VESUVIUS--CONTINUED.", 114, "p1120"],
+    ["ASCENT OF VESUVIUS--CONTINUED.", 114, "p1124"],
+    ["THE DESCENT.", 116, "p1132"],
+    ["CHAPTER XXXI.", 116, "p1136"],
+    ["THE BURIED CITY OF POMPEII", 116, "p1137"],
+    ["CHAPTER XXXII.", 120, "p1162"],
+    ["CHAPTER XXXIII.", 126, "p1205"],
+    ["CHAPTER XXXIV.", 130, "p1230"],
+    ["SLAVE GIRL MARKET REPORT.", 131, "p1233"],
+    ["CHAPTER XXXV.", 136, "p1269"],
+    ["CHAPTER XXXVI.", 138, "p1284"],
+    ["CHAPTER XXXVII.", 140, "p1291"],
+    ["CHAPTER XXXVIII.", 145, "p1325"],
+    ["CHAPTER XXXIX.", 148, "p1348"],
+    ["CHAPTER XL.", 150, "p1364"],
+    ["THE LEGEND OF THE SEVEN SLEEPERS.", 152, "p1378"],
+    ["CHAPTER XLI.", 154, "p1387"],
+    ["CHAPTER XLII.", 157, "p1403"],
+    ["“COME LIKE SPIRITS, SO DEPART.”", 157, "p1405"],
+    ["CHAPTER XLIII.", 160, "p1426"],
+    ["CHAPTER XLIV.", 162, "p1441"],
+    ["CHAPTER XLV.", 167, "p1470"],
+    ["CHAPTER XLVI.", 173, "p1500"],
+    ["CHAPTER XLVII.", 177, "p1530"],
+    ["CHAPTER XLVIII.", 182, "p1569"],
+    ["CHAPTER XLIX.", 187, "p1596"],
+    ["CHAPTER L.", 191, "p1618"],
+    ["CHAPTER LI.", 195, "p1658"],
+    ["CHAPTER LII.", 201, "p1706"],
+    ["CHAPTER LIII.", 204, "p1729"],
+    ["CHAPTER LIV.", 210, "p1764"],
+    ["CHAPTER LV.", 215, "p1795"],
+    ["CHAPTER LVI.", 223, "p1842"],
+    ["CHAPTER LVII.", 225, "p1858"],
+    ["CHAPTER LVIII.", 228, "p1894"],
+    ["CHAPTER LIX.", 235, "p1927"],
+    ["CHAPTER LX.", 236, "p1947"],
+    ["CHAPTER LXI.", 238, "p1963"],
+    ["CONCLUSION", 241, "p1978"],
+  ]),
+  "11231": chapters([
+    ["Bartleby, the Scrivener · source text", 0, "p1"],
+  ]),
+  "1900": chapters([
+    ["A ROMANCE OF THE SOUTH SEAS", 0, "p2"],
+    ["CHAPTER ONE", 8, "p66"],
+    ["CHAPTER TWO", 11, "p90"],
+    ["CHAPTER THREE", 15, "p112"],
+    ["CHAPTER FOUR", 16, "p123"],
+    ["CHAPTER FIVE", 22, "p167"],
+    ["CHAPTER SIX", 24, "p186"],
+    ["CHAPTER SEVEN", 28, "p217"],
+    ["CHAPTER EIGHT", 33, "p265"],
+    ["CHAPTER NINE", 37, "p305"],
+    ["CHAPTER TEN", 42, "p351"],
+    ["CHAPTER ELEVEN", 47, "p397"],
+    ["CHAPTER TWELVE", 54, "p449"],
+    ["CHAPTER THIRTEEN", 59, "p495"],
+    ["CHAPTER FOURTEEN", 63, "p529"],
+    ["CHAPTER FIFTEEN", 67, "p569"],
+    ["CHAPTER SIXTEEN", 70, "p594"],
+    ["CHAPTER SEVENTEEN", 72, "p612"],
+    ["CHAPTER EIGHTEEN", 77, "p647"],
+    ["CHAPTER NINETEEN", 83, "p699"],
+    ["CHAPTER TWENTY", 86, "p724"],
+    ["CHAPTER TWENTY-ONE", 88, "p740"],
+    ["CHAPTER TWENTY-TWO", 90, "p758"],
+    ["CHAPTER TWENTY-THREE", 93, "p781"],
+    ["CHAPTER TWENTY-FOUR", 96, "p803"],
+    ["CHAPTER TWENTY-FIVE", 102, "p839"],
+    ["CHAPTER TWENTY-SIX", 106, "p864"],
+    ["CHAPTER TWENTY-SEVEN", 112, "p900"],
+    ["CHAPTER TWENTY-EIGHT", 115, "p918"],
+    ["CHAPTER TWENTY-NINE", 117, "p932"],
+    ["CHAPTER THIRTY", 120, "p955"],
+    ["CHAPTER THIRTY-ONE", 125, "p990"],
+    ["CHAPTER THIRTY-TWO", 127, "p1014"],
+    ["CHAPTER THIRTY-THREE", 132, "p1051"],
+    ["CHAPTER THIRTY-FOUR", 134, "p1070"],
+    ["THE STORY OF TOBY", 139, "p1104"],
+    ["NOTE.", 146, "p1170"],
+  ]),
+  "33": chapters([
+    ["I. THE PRISON DOOR", 17, "p66"],
+    ["II. THE MARKET-PLACE", 17, "p70"],
+    ["III. THE RECOGNITION", 21, "p93"],
+    ["IV. THE INTERVIEW", 26, "p128"],
+    ["V. HESTER AT HER NEEDLE", 29, "p162"],
+    ["VI. PEARL", 33, "p176"],
+    ["VII. THE GOVERNOR’S HALL", 37, "p204"],
+    ["VIII. THE ELF-CHILD AND THE MINISTER", 40, "p230"],
+    ["IX. THE LEECH", 44, "p274"],
+    ["X. THE LEECH AND HIS PATIENT", 48, "p294"],
+    ["XI. THE INTERIOR OF A HEART", 52, "p341"],
+    ["XII. THE MINISTER’S VIGIL", 55, "p352"],
+    ["XIII. ANOTHER VIEW OF HESTER", 60, "p406"],
+    ["XIV. HESTER AND THE PHYSICIAN", 64, "p418"],
+    ["XV. HESTER AND PEARL", 67, "p451"],
+    ["XVI. A FOREST WALK", 69, "p485"],
+    ["XVII. THE PASTOR AND HIS PARISHIONER", 72, "p523"],
+    ["XVIII. A FLOOD OF SUNSHINE", 77, "p577"],
+    ["XIX. THE CHILD AT THE BROOKSIDE", 80, "p600"],
+    ["XX. THE MINISTER IN A MAZE", 83, "p639"],
+    ["XXI. THE NEW ENGLAND HOLIDAY", 88, "p671"],
+    ["XXII. THE PROCESSION", 91, "p699"],
+    ["XXIII. THE REVELATION OF THE SCARLET LETTER", 97, "p730"],
+    ["XXIV. CONCLUSION", 100, "p769"],
+  ]),
+  "77": chapters([
+    ["I. The Old Pyncheon Family", 3, "p26"],
+    ["II. The Little Shop-Window", 13, "p65"],
+    ["III. The First Customer", 18, "p84"],
+    ["IV. A Day Behind the Counter", 24, "p137"],
+    ["V. May and November", 29, "p178"],
+    ["VI. Maule’s Well", 36, "p241"],
+    ["VII. The Guest", 41, "p289"],
+    ["VIII. The Pyncheon of To-day", 48, "p345"],
+    ["IX. Clifford and Phœbe", 55, "p402"],
+    ["X. The Pyncheon Garden", 60, "p421"],
+    ["XI. The Arched Window", 65, "p449"],
+    ["XII. The Daguerreotypist", 70, "p482"],
+    ["XIII. Alice Pyncheon", 76, "p524"],
+    ["XIV. Phœbe’s Good-Bye", 86, "p620"],
+    ["XV. The Scowl and Smile", 91, "p666"],
+    ["XVI. Clifford’s Chamber", 97, "p716"],
+    ["XVII. The Flight of Two Owls", 102, "p752"],
+    ["XVIII. Governor Pyncheon", 108, "p803"],
+    ["XIX. Alice’s Posies", 115, "p832"],
+    ["XX. The Flower of Eden", 122, "p895"],
+    ["XXI. The Departure", 126, "p946"],
+  ]),
+  "2081": chapters([
+    ["I. OLD MOODIE", 0, "p7"],
+    ["II. BLITHEDALE", 1, "p24"],
+    ["III. A KNOT OF DREAMERS", 3, "p37"],
+    ["IV. THE SUPPER-TABLE", 7, "p68"],
+    ["V. UNTIL BEDTIME", 11, "p108"],
+    ["VI. COVERDALE'S SICK-CHAMBER", 14, "p132"],
+    ["VII. THE CONVALESCENT", 18, "p173"],
+    ["VIII. A MODERN ARCADIA", 21, "p207"],
+    ["IX. HOLLINGSWORTH, ZENOBIA, PRISCILLA", 26, "p244"],
+    ["X. A VISITOR FROM TOWN", 31, "p286"],
+    ["XI. THE WOOD-PATH", 34, "p327"],
+    ["XII. COVERDALE'S HERMITAGE", 38, "p364"],
+    ["XIII. ZENOBIA'S LEGEND", 41, "p390"],
+    ["THE SILVERY VEIL", 41, "p398"],
+    ["XIV. ELIOT'S PULPIT", 45, "p439"],
+    ["XV. A CRISIS", 50, "p483"],
+    ["XVI. LEAVE-TAKINGS", 53, "p523"],
+    ["XVII. THE HOTEL", 57, "p560"],
+    ["XVIII. THE BOARDING-HOUSE", 60, "p578"],
+    ["XIX. ZENOBIA'S DRAWING-ROOM", 63, "p594"],
+    ["XX. THEY VANISH", 66, "p621"],
+    ["XXI. AN OLD ACQUAINTANCE", 68, "p657"],
+    ["XXII. FAUNTLEROY", 71, "p686"],
+    ["XXIII. A VILLAGE HALL", 76, "p715"],
+    ["XXIV. THE MASQUERADERS", 80, "p743"],
+    ["XXV. THE THREE TOGETHER", 84, "p770"],
+    ["XXVI. ZENOBIA AND COVERDALE", 87, "p814"],
+    ["XXVII. MIDNIGHT", 90, "p845"],
+    ["XXVIII. BLITHEDALE PASTURE", 94, "p901"],
+    ["XXIX. MILES COVERDALE'S CONFESSION", 97, "p926"],
+  ]),
+  "976": chapters([
+    ["THE WAYSIDE. INTRODUCTORY.", 0, "p3"],
+    ["THE MINOTAUR.", 3, "p22"],
+    ["THE PYGMIES.", 16, "p153"],
+    ["THE DRAGON'S TEETH.", 25, "p229"],
+    ["CIRCE'S PALACE.", 39, "p366"],
+    ["THE POMEGRANATE SEEDS.", 53, "p501"],
+    ["THE GOLDEN FLEECE.", 68, "p640"],
+  ]),
+  "432": chapters([
+    ["New York Edition (1909)", 0, "p4"],
+    ["Volume I", 0, "p6"],
+    ["Volume II", 0, "p8"],
+    ["Book First", 7, "p27"],
+    ["I", 7, "p28"],
+    ["II", 13, "p81"],
+    ["III", 17, "p136"],
+    ["Book Second", 20, "p191"],
+    ["I", 20, "p192"],
+    ["II", 29, "p429"],
+    ["Book Third", 36, "p443"],
+    ["I", 36, "p444"],
+    ["II", 41, "p519"],
+    ["Book Fourth", 49, "p604"],
+    ["I", 49, "p605"],
+    ["II", 54, "p648"],
+    ["Book Fifth", 63, "p787"],
+    ["I", 63, "p788"],
+    ["II", 68, "p865"],
+    ["III", 73, "p891"],
+    ["Book Sixth", 78, "p965"],
+    ["I", 78, "p966"],
+    ["II", 83, "p1044"],
+    ["III", 87, "p1111"],
+    ["Volume II", 93, "p1237"],
+    ["Book Seventh", 93, "p1238"],
+    ["I", 93, "p1239"],
+    ["II", 100, "p1325"],
+    ["III", 105, "p1435"],
+    ["Book Eighth", 110, "p1532"],
+    ["I", 110, "p1533"],
+    ["II", 114, "p1583"],
+    ["III", 120, "p1625"],
+    ["Book Ninth", 126, "p1676"],
+    ["I", 126, "p1677"],
+    ["II", 133, "p1821"],
+    ["III", 136, "p1921"],
+    ["Book Tenth", 140, "p1954"],
+    ["I", 140, "p1955"],
+    ["II", 148, "p2111"],
+    ["III", 153, "p2144"],
+    ["Book Eleventh", 156, "p2177"],
+    ["I", 156, "p2179"],
+    ["II", 162, "p2281"],
+    ["III", 168, "p2457"],
+    ["IV", 172, "p2465"],
+    ["Book Twelfth", 175, "p2473"],
+    ["I", 175, "p2474"],
+    ["II", 179, "p2482"],
+    ["III", 182, "p2510"],
+    ["IV", 186, "p2582"],
+    ["V", 191, "p2645"],
+  ]),
+  "2870": chapters([
+    ["I", 0, "p12"],
+    ["II", 1, "p15"],
+    ["III", 3, "p27"],
+    ["IV", 5, "p31"],
+    ["V", 7, "p81"],
+    ["VI", 10, "p133"],
+    ["VII", 13, "p195"],
+    ["VIII", 15, "p233"],
+    ["IX", 17, "p289"],
+    ["X", 19, "p350"],
+    ["XI", 21, "p381"],
+    ["XII", 24, "p439"],
+    ["XIII", 26, "p512"],
+    ["XIV", 27, "p540"],
+    ["XV", 31, "p618"],
+    ["XVI", 33, "p627"],
+    ["XVII", 35, "p708"],
+    ["XVIII", 37, "p767"],
+    ["XIX", 40, "p845"],
+    ["XX", 41, "p870"],
+    ["XXI", 44, "p946"],
+    ["XXII", 46, "p1011"],
+    ["XXIII", 48, "p1036"],
+    ["XXIV", 50, "p1068"],
+    ["XXV", 52, "p1111"],
+    ["XXVI", 55, "p1152"],
+    ["XXVII", 56, "p1184"],
+    ["XXVIII", 59, "p1211"],
+    ["XXIX", 61, "p1262"],
+    ["XXX", 64, "p1333"],
+    ["XXXI", 68, "p1423"],
+    ["XXXII", 70, "p1461"],
+    ["XXXIII", 72, "p1478"],
+    ["XXXIV", 73, "p1508"],
+    ["XXXV", 75, "p1526"],
+  ]),
+  "208": chapters([
+    ["IN TWO PARTS", 0, "p3"],
+    ["The text is that of the first American appearance in book form, 1879.", 0, "p4"],
+    ["PART I", 0, "p5"],
+    ["PART II", 12, "p265"],
+  ]),
+  "541": chapters([
+    ["Book I", 0, "p3"],
+    ["I.", 0, "p4"],
+    ["II.", 3, "p24"],
+    ["III.", 5, "p54"],
+    ["IV.", 8, "p92"],
+    ["V.", 10, "p113"],
+    ["VI.", 14, "p171"],
+    ["VII.", 17, "p194"],
+    ["VIII.", 20, "p238"],
+    ["IX.", 23, "p279"],
+    ["X.", 28, "p356"],
+    ["XI.", 32, "p450"],
+    ["XII.", 36, "p504"],
+    ["XIII.", 41, "p606"],
+    ["XIV.", 43, "p636"],
+    ["XV.", 47, "p670"],
+    ["XVI.", 51, "p733"],
+    ["XVII.", 55, "p793"],
+    ["XVIII.", 59, "p879"],
+    ["Book II", 65, "p1013"],
+    ["XIX.", 65, "p1014"],
+    ["XX.", 69, "p1065"],
+    ["XXI.", 74, "p1122"],
+    ["XXII.", 80, "p1179"],
+    ["XXIII.", 83, "p1222"],
+    ["XXIV.", 88, "p1306"],
+    ["XXV.", 90, "p1357"],
+    ["XXVI.", 94, "p1431"],
+    ["XXVII.", 98, "p1508"],
+    ["XXVIII.", 101, "p1538"],
+    ["XXIX.", 105, "p1576"],
+    ["XXX.", 108, "p1648"],
+    ["XXXI.", 112, "p1713"],
+    ["XXXII.", 117, "p1830"],
+    ["XXXIII.", 121, "p1911"],
+    ["XXXIV.", 128, "p2015"],
+    ["A Note on the Text", 135, "p2110"],
+  ]),
+  "284": chapters([
+    ["Chapter 1", 0, "p5"],
+    ["Chapter 2", 6, "p144"],
+    ["Chapter 3", 11, "p188"],
+    ["Chapter 4", 19, "p263"],
+    ["Chapter 5", 24, "p344"],
+    ["Chapter 6", 30, "p406"],
+    ["Chapter 7", 36, "p511"],
+    ["Chapter 8", 42, "p578"],
+    ["Chapter 9", 49, "p647"],
+    ["Chapter 10", 55, "p716"],
+    ["Chapter 11", 60, "p757"],
+    ["Chapter 12", 64, "p800"],
+    ["Chapter 13", 70, "p839"],
+    ["Chapter 14", 75, "p921"],
+    ["Chapter 15", 85, "p1029"],
+    ["Chapter 1", 91, "p1106"],
+    ["Chapter 2", 98, "p1155"],
+    ["Chapter 3", 104, "p1249"],
+    ["Chapter 4", 110, "p1304"],
+    ["Chapter 5", 115, "p1353"],
+    ["Chapter 6", 120, "p1392"],
+    ["Chapter 7", 126, "p1455"],
+    ["Chapter 8", 130, "p1501"],
+    ["Chapter 9", 136, "p1563"],
+    ["Chapter 10", 141, "p1611"],
+    ["Chapter 11", 148, "p1708"],
+    ["Chapter 12", 152, "p1751"],
+    ["Chapter 13", 156, "p1804"],
+    ["Chapter 14", 163, "p1864"],
+  ]),
+  "4517": chapters([
+    ["I", 5, "p70"],
+    ["II", 9, "p104"],
+    ["III", 13, "p187"],
+    ["IV", 16, "p211"],
+    ["V", 21, "p282"],
+    ["VI", 24, "p325"],
+    ["VII", 26, "p361"],
+    ["VIII", 32, "p490"],
+    ["IX", 36, "p544"],
+  ]),
+  "11052": chapters([
+    ["I", 0, "p6"],
+    ["II", 4, "p99"],
+    ["III", 8, "p144"],
+    ["IV", 11, "p171"],
+    ["V", 17, "p272"],
+    ["VI", 21, "p323"],
+    ["VII", 25, "p339"],
+    ["VIII", 28, "p408"],
+    ["IX", 32, "p473"],
+    ["X", 35, "p564"],
+    ["XI", 40, "p658"],
+    ["XII", 46, "p738"],
+    ["XIII", 51, "p817"],
+    ["XIV", 56, "p896"],
+    ["XV", 61, "p952"],
+    ["XVI", 66, "p1050"],
+    ["XVII", 71, "p1094"],
+    ["XVIII", 75, "p1161"],
+    ["XIX", 83, "p1274"],
+    ["XX", 86, "p1314"],
+    ["XXI", 92, "p1432"],
+    ["XXII", 98, "p1488"],
+    ["XXIII", 102, "p1562"],
+    ["XXIV", 104, "p1585"],
+    ["XXV", 109, "p1688"],
+    ["XXVI", 111, "p1698"],
+    ["XXVII", 116, "p1740"],
+    ["XXVIII", 119, "p1762"],
+    ["XXIX", 121, "p1783"],
+    ["XXX", 125, "p1831"],
+    ["XXXI", 128, "p1895"],
+    ["NEW YORK BEAUTY WEDS FRENCH NOBLEMAN MRS. UNDINE MARVELL CONFIDENT POPE WILL ANNUL PREVIOUS MARRIAGE MRS. MARVELL TALKS ABOUT HER CASE", 130, "p1915"],
+    ["XXXII", 131, "p1936"],
+    ["XXXIII", 134, "p1975"],
+    ["XXXIV", 136, "p2003"],
+    ["XXXV", 138, "p2037"],
+    ["XXXVI", 143, "p2106"],
+    ["XXXVII", 144, "p2126"],
+    ["XXXVIII", 148, "p2150"],
+    ["XXXIX", 153, "p2194"],
+    ["XL", 157, "p2230"],
+    ["XLI", 160, "p2272"],
+    ["XLII", 164, "p2340"],
+    ["XLIII", 166, "p2375"],
+    ["XLIV", 169, "p2398"],
+    ["XLV", 173, "p2440"],
+    ["XLVI", 176, "p2500"],
+    ["THE END", 182, "p2571"],
+  ]),
+  "166": chapters([
+    ["1917", 0, "p4"],
+    ["I", 0, "p5"],
+    ["II", 3, "p52"],
+    ["III", 7, "p112"],
+    ["IV", 10, "p145"],
+    ["V", 12, "p174"],
+    ["VI", 16, "p237"],
+    ["VII", 21, "p298"],
+    ["VIII", 26, "p338"],
+    ["IX", 31, "p412"],
+    ["X", 35, "p455"],
+    ["XI", 38, "p496"],
+    ["XII", 43, "p558"],
+    ["XIII", 48, "p601"],
+    ["XIV", 51, "p619"],
+    ["XV", 54, "p672"],
+    ["XVI", 61, "p751"],
+    ["XVII", 67, "p841"],
+    ["XVIII", 71, "p891"],
+  ]),
+  "4368": chapters([
+    ["The Offshore Pirate", 0, "p6"],
+    ["I", 0, "p7"],
+    ["II", 2, "p63"],
+    ["III", 3, "p122"],
+    ["IV", 6, "p160"],
+    ["V", 8, "p237"],
+    ["VI", 10, "p282"],
+    ["The Ice Palace", 14, "p407"],
+    ["II", 16, "p477"],
+    ["III", 18, "p525"],
+    ["IV", 21, "p642"],
+    ["V", 22, "p687"],
+    ["VI", 25, "p741"],
+    ["Head and Shoulders", 26, "p753"],
+    ["II", 29, "p872"],
+    ["III", 31, "p943"],
+    ["IV", 32, "p1006"],
+    ["V", 36, "p1113"],
+    ["The Cut-Glass Bowl", 37, "p1137"],
+    ["II", 39, "p1185"],
+    ["III", 41, "p1239"],
+    ["IV", 44, "p1311"],
+    ["Bernice Bobs Her Hair", 47, "p1351"],
+    ["II", 49, "p1396"],
+    ["III", 50, "p1419"],
+    ["IV", 53, "p1517"],
+    ["V", 54, "p1551"],
+    ["VI", 57, "p1625"],
+    ["Benediction", 59, "p1661"],
+    ["II", 59, "p1675"],
+    ["III", 63, "p1774"],
+    ["IV", 64, "p1785"],
+    ["V", 65, "p1809"],
+    ["VI", 65, "p1817"],
+    ["VII", 66, "p1865"],
+    ["Dalyrimple Goes Wrong", 66, "p1876"],
+    ["II", 67, "p1879"],
+    ["III", 68, "p1913"],
+    ["IV", 71, "p1985"],
+    ["V", 71, "p1994"],
+    ["VI", 72, "p2023"],
+    ["VII", 73, "p2027"],
+    ["VIII", 73, "p2031"],
+    ["The Four Fists", 75, "p2073"],
+    ["II", 76, "p2108"],
+    ["III", 77, "p2124"],
+    ["IV", 80, "p2171"],
+  ]),
+  "71865": chapters([
+    ["Mrs. Dalloway · source text", 0, "p17"],
+  ]),
+  "4217": chapters([
+    ["Chapter I", 0, "p6"],
+    ["Chapter II", 23, "p610"],
+    ["Chapter III", 42, "p898"],
+    ["Chapter IV", 63, "p1105"],
+    ["Chapter V", 75, "p1228"],
+  ]),
+  "4300": chapters([
+    ["[ 1 ]", 0, "p12"],
+    ["[ 2 ]", 9, "p381"],
+    ["[ 3 ]", 16, "p589"],
+    ["[ 4 ]", 23, "p691"],
+    ["[ 5 ]", 31, "p865"],
+    ["[ 6 ]", 39, "p1017"],
+    ["[ 7 ]", 54, "p1420"],
+    ["[ 8 ]", 68, "p1960"],
+    ["[ 9 ]", 85, "p2346"],
+    ["[ 10 ]", 101, "p2829"],
+    ["[ 11 ]", 118, "p3376"],
+    ["[ 12 ]", 135, "p4012"],
+    ["[ 13 ]", 161, "p4579"],
+    ["[ 14 ]", 180, "p4714"],
+    ["[ 15 ]", 201, "p4780"],
+    ["[ 16 ]", 252, "p6222"],
+    ["[ 17 ]", 280, "p6514"],
+    ["[ 18 ]", 310, "p7169"],
+  ]),
+  "2817": chapters([
+    ["I", 0, "p41"],
+    ["II", 0, "p45"],
+    ["III", 0, "p49"],
+    ["IV", 0, "p53"],
+    ["V", 1, "p56"],
+    ["VI", 1, "p61"],
+    ["VII", 1, "p64"],
+    ["VIII", 1, "p68"],
+    ["IX", 1, "p73"],
+    ["X", 1, "p75"],
+    ["XI", 1, "p78"],
+    ["XII", 1, "p81"],
+    ["XIII", 1, "p84"],
+    ["XIV", 1, "p87"],
+    ["XV", 2, "p92"],
+    ["XVI", 2, "p96"],
+    ["XVII", 2, "p98"],
+    ["XVIII", 2, "p101"],
+    ["XIX", 2, "p106"],
+    ["XX", 2, "p109"],
+    ["XXI", 2, "p114"],
+    ["XXII", 2, "p116"],
+    ["XXIII", 2, "p119"],
+    ["XXIV", 2, "p122"],
+    ["XXV", 2, "p127"],
+    ["XXVI", 2, "p130"],
+    ["XXVII", 3, "p133"],
+    ["XXVIII", 3, "p136"],
+    ["XXIX", 3, "p139"],
+    ["XXX", 3, "p143"],
+    ["XXXI", 3, "p146"],
+    ["XXXII", 3, "p149"],
+    ["XXXIII", 3, "p152"],
+    ["XXXIV", 3, "p156"],
+    ["XXXV", 3, "p160"],
+    ["XXXVI", 3, "p163"],
+  ]),
+  "2641": chapters([
+    ["Chapter I The Bertolini", 0, "p8"],
+    ["Chapter II In Santa Croce with No Baedeker", 5, "p128"],
+    ["Chapter III Music, Violets, and the Letter “S”", 12, "p262"],
+    ["Chapter V Possibilities of a Pleasant Outing", 19, "p409"],
+    ["Chapter VI The Reverend Arthur Beebe, the Reverend Cuthbert Eager, Mr. Emerson, Mr. George Emerson, Miss Eleanor Lavish, Miss Charlotte Bartlett, and Miss Lucy Honeychurch Drive Out in Carriages to See a View; Italians Drive Them.", 24, "p529"],
+    ["Chapter VII They Return", 29, "p621"],
+    ["PART TWO", 34, "p749"],
+    ["Chapter VIII Medieval", 34, "p750"],
+    ["Chapter IX Lucy As a Work of Art", 40, "p897"],
+    ["Chapter X Cecil as a Humourist", 46, "p1066"],
+    ["Chapter XI In Mrs. Vyse’s Well-Appointed Flat", 50, "p1148"],
+    ["Chapter XIII How Miss Bartlett’s Boiler Was So Tiresome", 56, "p1318"],
+    ["Chapter XIV How Lucy Faced the External Situation Bravely", 59, "p1414"],
+    ["Chapter XV The Disaster Within", 62, "p1477"],
+    ["Chapter XVI Lying to George", 68, "p1624"],
+    ["Chapter XVII Lying to Cecil", 72, "p1719"],
+    ["Chapter XVIII Lying to Mr. Beebe, Mrs. Honeychurch, Freddy, and The Servants", 74, "p1775"],
+    ["Chapter XIX Lying to Mr. Emerson", 81, "p1936"],
+    ["Chapter XX The End of the Middle Ages", 88, "p2113"],
+  ]),
+  "2891": chapters([
+    ["Chapter 1", 0, "p3"],
+    ["Chapter 2", 1, "p19"],
+    ["Chapter 3", 4, "p76"],
+    ["Chapter 4", 8, "p179"],
+    ["Chapter 5", 11, "p212"],
+    ["Chapter 6", 18, "p327"],
+    ["Chapter 7", 22, "p425"],
+    ["Chapter 8", 26, "p506"],
+    ["Chapter 9", 30, "p618"],
+    ["Chapter 10", 32, "p656"],
+    ["Chapter 11", 36, "p735"],
+    ["Chapter 12", 42, "p855"],
+    ["Chapter 13", 44, "p873"],
+    ["Chapter 14", 47, "p938"],
+    ["Chapter 15", 52, "p1033"],
+    ["Chapter 16", 57, "p1152"],
+    ["Chapter 17", 62, "p1303"],
+    ["Chapter 18", 65, "p1377"],
+    ["Chapter 19", 69, "p1473"],
+    ["Chapter 20", 73, "p1565"],
+    ["Chapter 21", 76, "p1648"],
+    ["Chapter 22", 77, "p1665"],
+    ["Chapter 23", 80, "p1753"],
+    ["Chapter 24", 84, "p1815"],
+    ["Chapter 25", 86, "p1842"],
+    ["Chapter 26", 90, "p1908"],
+    ["Chapter 27", 97, "p2081"],
+    ["Chapter 28", 99, "p2148"],
+    ["M", 100, "p2160"],
+    ["Chapter 29", 101, "p2178"],
+    ["Chapter 30", 104, "p2230"],
+    ["Chapter 31", 107, "p2281"],
+    ["Chapter 32", 109, "p2310"],
+    ["Chapter 33", 111, "p2362"],
+    ["Chapter 34", 115, "p2435"],
+    ["Chapter 35", 119, "p2530"],
+    ["Chapter 36", 121, "p2573"],
+    ["Chapter 37", 122, "p2609"],
+    ["Chapter 38", 126, "p2777"],
+    ["Chapter 39", 129, "p2853"],
+    ["Chapter 40", 130, "p2870"],
+    ["Chapter 41", 132, "p2907"],
+    ["Chapter 42", 136, "p2959"],
+    ["Chapter 43", 138, "p3010"],
+    ["Chapter 44", 140, "p3047"],
+  ]),
+  "2781": chapters([
+    ["TABLE OF CONTENTS:", 0, "p4"],
+    ["HOW THE WHALE GOT HIS THROAT", 0, "p6"],
+    ["HOW THE CAMEL GOT HIS HUMP", 1, "p26"],
+    ["NOW this is the next tale, and it tells how the Camel got his big hump.", 1, "p27"],
+    ["HOW THE RHINOCEROS GOT HIS SKIN", 3, "p65"],
+    ["HOW THE LEOPARD GOT HIS SPOTS", 4, "p74"],
+    ["THE ELEPHANT’S CHILD", 7, "p128"],
+    ["THE SING-SONG OF OLD MAN KANGAROO", 10, "p191"],
+    ["THE BEGINNING OF THE ARMADILLOS", 11, "p239"],
+    ["HOW THE FIRST LETTER WAS WRITTEN", 15, "p312"],
+    ["HOW THE ALPHABET WAS MADE", 20, "p374"],
+    ["THE CRAB THAT PLAYED WITH THE SEA", 24, "p479"],
+    ["THE CAT THAT WALKED BY HIMSELF", 29, "p554"],
+    ["THE BUTTERFLY THAT STAMPED", 34, "p638"],
+  ]),
+  "1074": chapters([
+    ["CHAPTER I", 0, "p14"],
+    ["CHAPTER II", 4, "p51"],
+    ["CHAPTER III", 8, "p96"],
+    ["CHAPTER IV", 13, "p217"],
+    ["CHAPTER V", 16, "p248"],
+    ["CHAPTER VI", 20, "p297"],
+    ["CHAPTER VII", 27, "p366"],
+    ["CHAPTER VIII", 28, "p386"],
+    ["CHAPTER IX", 32, "p445"],
+    ["CHAPTER X", 36, "p483"],
+    ["CHAPTER XI", 40, "p527"],
+    ["CHAPTER XII", 42, "p557"],
+    ["CHAPTER XIII", 47, "p620"],
+    ["CHAPTER XIV", 49, "p654"],
+    ["CHAPTER XV", 53, "p721"],
+    ["CHAPTER XVI", 56, "p783"],
+    ["CHAPTER XVII", 60, "p819"],
+    ["CHAPTER XVIII", 67, "p888"],
+    ["CHAPTER XIX", 70, "p931"],
+    ["CHAPTER XX", 74, "p1001"],
+    ["CHAPTER XXI", 77, "p1093"],
+    ["CHAPTER XXII", 80, "p1121"],
+    ["CHAPTER XXIII", 81, "p1155"],
+    ["CHAPTER XXIV", 84, "p1182"],
+    ["CHAPTER XXV", 87, "p1244"],
+    ["CHAPTER XXVI", 93, "p1348"],
+    ["CHAPTER XXVII", 100, "p1448"],
+    ["CHAPTER XXVIII", 104, "p1514"],
+    ["CHAPTER XXIX", 107, "p1556"],
+    ["CHAPTER XXX", 110, "p1599"],
+    ["CHAPTER XXXI", 113, "p1682"],
+    ["CHAPTER XXXII", 115, "p1712"],
+    ["CHAPTER XXXIII", 119, "p1779"],
+    ["CHAPTER XXXIV", 122, "p1817"],
+    ["CHAPTER XXXV", 124, "p1884"],
+    ["CHAPTER XXXVI", 127, "p1937"],
+    ["CHAPTER XXXVII", 132, "p2010"],
+    ["CHAPTER XXXVIII", 136, "p2094"],
+    ["CHAPTER XXXIX", 138, "p2143"],
+  ]),
+  "1056": chapters([
+    ["CHAPTER I.", 0, "p7"],
+    ["CHAPTER II.", 5, "p62"],
+    ["CHAPTER III.", 10, "p100"],
+    ["CHAPTER IV.", 13, "p157"],
+    ["CHAPTER V.", 16, "p170"],
+    ["CHAPTER VI.", 19, "p217"],
+    ["CHAPTER VII.", 22, "p262"],
+    ["CHAPTER VIII.", 28, "p339"],
+    ["CHAPTER IX.", 32, "p372"],
+    ["CHAPTER X.", 36, "p406"],
+    ["CHAPTER XI.", 39, "p446"],
+    ["CHAPTER XII.", 42, "p479"],
+    ["CHAPTER XIII.", 45, "p508"],
+    ["CHAPTER XIV.", 50, "p565"],
+    ["CHAPTER XV.", 56, "p626"],
+    ["CHAPTER XVI.", 60, "p680"],
+    ["CHAPTER XVII.", 64, "p752"],
+    ["CHAPTER XVIII.", 67, "p795"],
+    ["CHAPTER XIX.", 69, "p843"],
+    ["CHAPTER XX.", 73, "p901"],
+    ["CHAPTER XXI.", 76, "p924"],
+    ["CHAPTER XXII.", 79, "p979"],
+    ["CHAPTER XXIII.", 82, "p1038"],
+    ["CHAPTER XXIV.", 85, "p1050"],
+    ["CHAPTER XXV.", 89, "p1098"],
+    ["CHAPTER XXVI.", 94, "p1140"],
+    ["CHAPTER XXVII.", 99, "p1222"],
+    ["CHAPTER XXVIII.", 106, "p1291"],
+    ["CHAPTER XXIX.", 109, "p1312"],
+    ["CHAPTER XXX.", 114, "p1378"],
+    ["CHAPTER XXXI.", 118, "p1446"],
+    ["CHAPTER XXXII.", 122, "p1536"],
+    ["CHAPTER XXXIII.", 125, "p1584"],
+    ["CHAPTER XXXIV.", 128, "p1641"],
+    ["CHAPTER XXXV.", 131, "p1691"],
+    ["CHAPTER XXXVI.", 133, "p1718"],
+    ["CHAPTER XXXVII.", 137, "p1758"],
+    ["CHAPTER XXXVIII.", 141, "p1806"],
+    ["CHAPTER XXXIX.", 143, "p1823"],
+    ["CHAPTER XL.", 147, "p1881"],
+    ["CHAPTER XLI.", 150, "p1927"],
+    ["CHAPTER XLII.", 153, "p1961"],
+    ["CHAPTER XLIII.", 157, "p2026"],
+    ["CHAPTER XLIV.", 162, "p2060"],
+    ["CHAPTER XLV.", 166, "p2108"],
+    ["CHAPTER XLVI.", 173, "p2225"],
+  ]),
+  "1688": chapters([
+    ["CHAPTER I. THE DESCENT", 0, "p20"],
+    ["CHAPTER II. JOHNNY UPRIGHT", 4, "p82"],
+    ["CHAPTER III. MY LODGING AND SOME OTHERS", 6, "p105"],
+    ["CHAPTER IV. A MAN AND THE ABYSS", 7, "p121"],
+    ["CHAPTER V. THOSE ON THE EDGE", 11, "p173"],
+    ["CHAPTER VI. FRYING-PAN ALLEY AND A GLIMPSE OF INFERNO", 13, "p208"],
+    ["CHAPTER VII. A WINNER OF THE VICTORIA CROSS", 16, "p243"],
+    ["CHAPTER VIII. THE CARTER AND THE CARPENTER", 18, "p273"],
+    ["CHAPTER IX. THE SPIKE", 23, "p349"],
+    ["CHAPTER X. CARRYING THE BANNER", 29, "p421"],
+    ["CHAPTER XI. THE PEG", 31, "p442"],
+    ["CHAPTER XII. CORONATION DAY", 36, "p495"],
+    ["CHAPTER XIII. DAN CULLEN, DOCKER", 41, "p582"],
+    ["CHAPTER XIV. HOPS AND HOPPERS", 43, "p599"],
+    ["CHAPTER XV. THE SEA WIFE", 46, "p636"],
+    ["CHAPTER XVI. PROPERTY VERSUS PERSON", 48, "p654"],
+    ["CHAPTER XVII. INEFFICIENCY", 49, "p679"],
+    ["CHAPTER XVIII. WAGES", 52, "p703"],
+    ["CHAPTER XIX. THE GHETTO", 54, "p723"],
+    ["CHAPTER XX. COFFEE-HOUSES AND DOSS-HOUSES", 59, "p764"],
+    ["CHAPTER XXI. THE PRECARIOUSNESS OF LIFE", 64, "p808"],
+    ["CHAPTER XXII. SUICIDE", 67, "p847"],
+    ["CHAPTER XXIII. THE CHILDREN", 70, "p880"],
+    ["CHAPTER XXIV. A VISION OF THE NIGHT", 73, "p902"],
+    ["CHAPTER XXV. THE HUNGER WAIL", 74, "p912"],
+    ["CHAPTER XXVI. DRINK, TEMPERANCE, AND THRIFT", 77, "p945"],
+    ["CHAPTER XXVII. THE MANAGEMENT", 80, "p965"],
+    ["CHALLENGE", 82, "p981"],
+  ]),
+  "310": chapters([
+    ["CHAPTER I", 0, "p8"],
+    ["CHAPTER II", 2, "p31"],
+    ["CHAPTER III", 4, "p55"],
+    ["CHAPTER IV", 8, "p84"],
+    ["CHAPTER V", 11, "p114"],
+    ["CHAPTER VI", 14, "p141"],
+    ["CHAPTER VII", 17, "p162"],
+    ["CHAPTER VIII", 19, "p185"],
+    ["CHAPTER IX", 23, "p218"],
+    ["CHAPTER X", 26, "p245"],
+    ["CHAPTER XI", 29, "p267"],
+    ["CHAPTER XII", 31, "p288"],
+    ["CHAPTER XIII", 34, "p311"],
+    ["CHAPTER XIV", 37, "p336"],
+    ["CHAPTER XV", 39, "p355"],
+    ["CHAPTER XVI", 42, "p378"],
+    ["CHAPTER XVII", 46, "p406"],
+    ["CHAPTER XVIII", 49, "p433"],
+  ]),
+  "974": chapters([
+    ["CHAPTER I", 0, "p10"],
+    ["CHAPTER II", 3, "p27"],
+    ["CHAPTER III", 14, "p165"],
+    ["CHAPTER IV", 21, "p257"],
+    ["CHAPTER V", 28, "p383"],
+    ["CHAPTER VI", 37, "p470"],
+    ["CHAPTER VII", 48, "p597"],
+    ["CHAPTER VIII", 55, "p701"],
+    ["CHAPTER IX", 66, "p850"],
+    ["CHAPTER X", 78, "p1118"],
+    ["CHAPTER XI", 84, "p1238"],
+    ["CHAPTER XII", 99, "p1370"],
+    ["CHAPTER XIII", 113, "p1575"],
+  ]),
+  "2021": chapters([
+    ["A TALE OF THE SEABOARD", 0, "p3"],
+    ["“So foul a sky clears not without a storm.” —SHAKESPEARE", 0, "p5"],
+    ["TO JOHN GALSWORTHY", 0, "p6"],
+    ["AUTHOR’S NOTE", 0, "p7"],
+    ["PART FIRST THE SILVER OF THE MINE", 3, "p33"],
+    ["PART SECOND THE ISABELS", 3, "p34"],
+    ["PART THIRD THE LIGHTHOUSE", 3, "p35"],
+    ["PART FIRST THE SILVER OF THE MINE", 3, "p37"],
+    ["CHAPTER ONE", 3, "p38"],
+    ["CHAPTER TWO", 5, "p52"],
+    ["CHAPTER THREE", 8, "p70"],
+    ["CHAPTER FOUR", 10, "p94"],
+    ["CHAPTER FIVE", 15, "p142"],
+    ["CHAPTER SIX", 19, "p172"],
+    ["CHAPTER SEVEN", 35, "p285"],
+    ["CHAPTER EIGHT", 39, "p308"],
+    ["PART SECOND THE ISABELS", 53, "p431"],
+    ["CHAPTER ONE", 53, "p432"],
+    ["CHAPTER TWO", 56, "p449"],
+    ["CHAPTER THREE", 59, "p463"],
+    ["CHAPTER FOUR", 62, "p491"],
+    ["CHAPTER FIVE", 67, "p530"],
+    ["CHAPTER SIX", 80, "p691"],
+    ["CHAPTER SEVEN", 86, "p816"],
+    ["CHAPTER EIGHT", 105, "p1005"],
+    ["PART THIRD THE LIGHTHOUSE", 118, "p1100"],
+    ["CHAPTER ONE", 118, "p1101"],
+    ["CHAPTER TWO", 124, "p1153"],
+    ["CHAPTER THREE", 131, "p1216"],
+    ["CHAPTER FOUR", 138, "p1302"],
+    ["CHAPTER FIVE", 147, "p1364"],
+    ["CHAPTER SIX", 150, "p1385"],
+    ["CHAPTER SEVEN", 153, "p1407"],
+    ["CHAPTER EIGHT", 157, "p1440"],
+    ["CHAPTER NINE", 167, "p1586"],
+    ["CHAPTER TEN", 180, "p1775"],
+    ["CHAPTER ELEVEN", 193, "p1870"],
+    ["CHAPTER TWELVE", 200, "p1966"],
+    ["CHAPTER THIRTEEN", 209, "p2098"],
+  ]),
+  "1142": chapters([
+    ["Far as the mariner on highest mast Can see all around upon the calmed vast, So wide was Neptune's hall . . . — KEATS", 0, "p4"],
+    ["AUTHOR'S NOTE", 0, "p5"],
+    ["I", 2, "p19"],
+    ["II", 8, "p79"],
+    ["III", 15, "p199"],
+    ["IV", 20, "p252"],
+    ["V", 29, "p367"],
+    ["VI", 36, "p484"],
+  ]),
+  "525": chapters([
+    ["Youth · source text", 0, "p8"],
+  ]),
+  "18247": chapters([
+    ["CHAPTER I.", 2, "p24"],
+    ["CHAPTER II.", 7, "p44"],
+    ["CHAPTER III.", 15, "p80"],
+    ["CHAPTER IV.", 20, "p117"],
+    ["CHAPTER IV.", 27, "p163"],
+    ["CHAPTER V.", 34, "p216"],
+    ["CHAPTER VI.", 40, "p263"],
+    ["CHAPTER VII.", 47, "p309"],
+    ["CHAPTER VIII.", 53, "p335"],
+    ["CHAPTER IX.", 61, "p386"],
+    ["CHAPTER X.", 70, "p441"],
+    ["VOL. II.", 75, "p465"],
+    ["CHAPTER I.", 75, "p466"],
+    ["CHAPTER II.", 83, "p507"],
+    ["CHAPTER III.", 92, "p560"],
+    ["CHAPTER IV.", 100, "p604"],
+    ["CHAPTER V.", 104, "p633"],
+    ["CHAPTER VI.", 108, "p658"],
+    ["CHAPTER VII.", 117, "p712"],
+    ["CHAPTER VIII.", 121, "p741"],
+    ["CHAPTER IX.", 134, "p811"],
+    ["VOL. III.", 143, "p855"],
+    ["CHAPTER I.", 143, "p856"],
+    ["CHAPTER II.", 147, "p877"],
+    ["CHAPTER III.", 156, "p933"],
+    ["CHAPTER IV.", 166, "p982"],
+    ["CHAPTER V.", 175, "p1032"],
+    ["CHAPTER VI.", 180, "p1062"],
+    ["CHAPTER VII.", 187, "p1097"],
+    ["CHAPTER VIII.", 194, "p1131"],
+    ["CHAPTER IX.", 200, "p1163"],
+    ["CHAPTER X.", 207, "p1194"],
+  ]),
+  "14522": chapters([
+    ["WILDE", 0, "p4"],
+    ["An amusing chronicle of the tribulations of the Ghost of Canterville Chase when his ancestral halls became the home of the American Minister to the Court of St. James", 0, "p5"],
+    ["Illustrated by WALLACE GOLDSMITH", 0, "p6"],
+    ["John W. Luce and Company Boston and London", 0, "p7"],
+    ["1906", 0, "p8"],
+    ["I", 0, "p27"],
+    ["II", 2, "p50"],
+    ["III", 3, "p57"],
+    ["IV", 6, "p70"],
+    ["V", 8, "p81"],
+    ["VI", 11, "p118"],
+    ["VII", 12, "p133"],
+  ]),
+  "902": chapters([
+    ["The Happy Prince.", 0, "p18"],
+    ["The Nightingale and the Rose.", 4, "p106"],
+    ["The Selfish Giant.", 8, "p171"],
+    ["WILL BE", 8, "p180"],
+    ["The Devoted Friend.", 10, "p207"],
+    ["The Remarkable Rocket.", 16, "p323"],
+  ]),
+  "1257": chapters([
+    ["Chapter I. THE THREE PRESENTS OF D’ARTAGNAN THE ELDER", 1, "p21"],
+    ["Chapter II. THE ANTECHAMBER OF M. DE TRÉVILLE", 8, "p136"],
+    ["Chapter III. THE AUDIENCE", 14, "p200"],
+    ["Chapter IV. THE SHOULDER OF ATHOS, THE BALDRIC OF PORTHOS AND THE HANDKERCHIEF OF ARAMIS", 19, "p292"],
+    ["Chapter V. THE KING’S MUSKETEERS AND THE CARDINAL’S GUARDS", 23, "p369"],
+    ["Chapter VI. HIS MAJESTY KING LOUIS XIII.", 28, "p490"],
+    ["Chapter VII. THE INTERIOR OF THE MUSKETEERS", 38, "p680"],
+    ["Chapter VIII. CONCERNING A COURT INTRIGUE", 42, "p725"],
+    ["Chapter IX. D’ARTAGNAN SHOWS HIMSELF", 46, "p853"],
+    ["Chapter X. A MOUSETRAP IN THE SEVENTEENTH CENTURY", 49, "p973"],
+    ["Chapter XI. IN WHICH THE PLOT THICKENS", 54, "p1101"],
+    ["Chapter XII. GEORGE VILLIERS, DUKE OF BUCKINGHAM", 62, "p1323"],
+    ["Chapter XIII. MONSIEUR BONACIEUX", 66, "p1389"],
+    ["Chapter XIV. THE MAN OF MEUNG", 70, "p1501"],
+    ["Chapter XV. MEN OF THE ROBE AND MEN OF THE SWORD", 75, "p1687"],
+    ["Chapter XVI. IN WHICH M. SÉGUIER, KEEPER OF THE SEALS, LOOKS MORE THAN ONCE FOR THE BELL", 78, "p1774"],
+    ["Chapter XVII. BONACIEUX AT HOME", 84, "p1909"],
+    ["Chapter XVIII. LOVER AND HUSBAND", 90, "p2088"],
+    ["Chapter XIX. PLAN OF CAMPAIGN", 93, "p2229"],
+    ["Chapter XX. THE JOURNEY", 97, "p2374"],
+    ["Chapter XXI. THE COUNTESS DE WINTER", 102, "p2531"],
+    ["Chapter XXII. THE BALLET OF LA MERLAISON", 107, "p2633"],
+    ["Chapter XXIII. THE RENDEZVOUS", 110, "p2691"],
+    ["Chapter XXIV. THE PAVILION", 115, "p2853"],
+    ["Chapter XXV. PORTHOS", 119, "p2942"],
+    ["Chapter XXVI. ARAMIS AND HIS THESIS", 129, "p3179"],
+    ["Chapter XXVII. THE WIFE OF ATHOS", 136, "p3362"],
+    ["Chapter XXVIII. THE RETURN", 145, "p3610"],
+    ["Chapter XXIX. HUNTING FOR THE EQUIPMENTS", 152, "p3829"],
+    ["Chapter XXX. D’ARTAGNAN AND THE ENGLISHMAN", 156, "p3930"],
+    ["Chapter XXXI. ENGLISH AND FRENCH", 159, "p4022"],
+    ["Chapter XXXII. A PROCURATOR’S DINNER", 163, "p4111"],
+    ["Chapter XXXIII. SOUBRETTE AND MISTRESS", 167, "p4213"],
+    ["Chapter XXXIV. IN WHICH THE EQUIPMENT OF ARAMIS AND PORTHOS IS TREATED OF", 172, "p4357"],
+    ["Chapter XXXV. A GASCON A MATCH FOR CUPID", 176, "p4464"],
+    ["Chapter XXXVI. DREAM OF VENGEANCE", 179, "p4537"],
+    ["Chapter XXXVII. MILADY’S SECRET", 183, "p4672"],
+    ["Chapter XXXVIII. HOW, WITHOUT INCOMMDING HIMSELF, ATHOS PROCURES HIS EQUIPMENT", 186, "p4756"],
+    ["Chapter XXXIX. A VISION", 190, "p4903"],
+    ["Chapter XL. A TERRIBLE VISION", 194, "p5013"],
+    ["Chapter XLI. THE SIEGE OF LA ROCHELLE", 198, "p5093"],
+    ["Chapter XLII. THE ANJOU WINE", 204, "p5214"],
+    ["Chapter XLIII. THE SIGN OF THE RED DOVECOT", 208, "p5331"],
+    ["Chapter XLIV. THE UTILITY OF STOVEPIPES", 212, "p5414"],
+    ["Chapter XLV. A CONJUGAL SCENE", 216, "p5523"],
+    ["Chapter XLVI. THE BASTION SAINT-GERVAIS", 218, "p5596"],
+    ["Chapter XLVII. THE COUNCIL OF THE MUSKETEERS", 221, "p5697"],
+    ["Chapter XLVIII. A FAMILY AFFAIR", 229, "p5976"],
+    ["Chapter XLIX. FATALITY", 236, "p6155"],
+    ["Chapter L. CHAT BETWEEN BROTHER AND SISTER", 240, "p6237"],
+    ["Chapter LI. OFFICER", 243, "p6308"],
+    ["Chapter LII. CAPTIVITY: THE FIRST DAY", 249, "p6391"],
+    ["Chapter LIII. CAPTIVITY: THE SECOND DAY", 252, "p6453"],
+    ["Chapter LIV. CAPTIVITY: THE THIRD DAY", 256, "p6533"],
+    ["Chapter LV. CAPTIVITY: THE FOURTH DAY", 260, "p6629"],
+    ["Chapter LVI. CAPTIVITY: THE FIFTH DAY", 264, "p6719"],
+    ["Chapter LVII. MEANS FOR CLASSICAL TRAGEDY", 272, "p6867"],
+    ["Chapter LVIII. ESCAPE", 275, "p6954"],
+    ["Chapter LIX. WHAT TOOK PLACE AT PORTSMOUTH AUGUST 23, 1628", 279, "p7100"],
+    ["Chapter LX. IN FRANCE", 284, "p7247"],
+    ["Chapter LXI. THE CARMELITE CONVENT AT BÉTHUNE", 286, "p7298"],
+    ["Chapter LXII. TWO VARIETIES OF DEMONS", 292, "p7475"],
+    ["Chapter LXIII. THE DROP OF WATER", 294, "p7603"],
+    ["Chapter LXIV. THE MAN IN THE RED CLOAK", 301, "p7829"],
+    ["Chapter LXV. TRIAL", 303, "p7876"],
+    ["Chapter LXVI. EXECUTION", 307, "p7984"],
+    ["Chapter LXVII. CONCLUSION", 309, "p8045"],
+    ["EPILOGUE", 313, "p8177"],
+  ]),
+  "1184": chapters([
+    ["Chapter 1. Marseilles—The Arrival", 0, "p10"],
+    ["Chapter 2. Father and Son", 5, "p141"],
+    ["Chapter 3. The Catalans", 8, "p258"],
+    ["Chapter 4. Conspiracy", 13, "p355"],
+    ["Chapter 5. The Marriage Feast", 16, "p449"],
+    ["Chapter 6. The Deputy Procureur du Roi", 24, "p599"],
+    ["Chapter 7. The Examination", 29, "p696"],
+    ["Chapter 8. The Château d’If", 34, "p800"],
+    ["Chapter 9. The Evening of the Betrothal", 38, "p916"],
+    ["Chapter 10. The King’s Closet at the Tuileries", 41, "p981"],
+    ["Chapter 11. The Corsican Ogre", 44, "p1095"],
+    ["Chapter 12. Father and Son", 48, "p1195"],
+    ["Chapter 13. The Hundred Days", 52, "p1282"],
+    ["Chapter 14. The Two Prisoners", 55, "p1359"],
+    ["Chapter 15. Number 34 and Number 27", 60, "p1490"],
+    ["Chapter 16. A Learned Italian", 67, "p1627"],
+    ["Chapter 17. The Abbé’s Chamber", 72, "p1734"],
+    ["Chapter 18. The Treasure", 83, "p1998"],
+    ["Chapter 19. The Third Attack", 89, "p2114"],
+    ["Chapter 20. The Cemetery of the Château d’If", 94, "p2197"],
+    ["Chapter 21. The Island of Tiboulen", 96, "p2248"],
+    ["Chapter 22. The Smugglers", 101, "p2347"],
+    ["Chapter 23. The Island of Monte Cristo", 105, "p2382"],
+    ["Chapter 24. The Secret Cave", 109, "p2439"],
+    ["Chapter 25. The Unknown", 113, "p2504"],
+    ["Chapter 26. The Pont du Gard Inn", 117, "p2550"],
+    ["Chapter 27. The Story", 125, "p2705"],
+    ["VOLUME TWO", 132, "p2866"],
+    ["Chapter 28. The Prison Register", 132, "p2870"],
+    ["Chapter 29. The House of Morrel & Son", 135, "p2968"],
+    ["Chapter 30. The Fifth of September", 141, "p3105"],
+    ["Chapter 31. Italy: Sinbad the Sailor", 148, "p3257"],
+    ["Chapter 32. The Waking", 160, "p3502"],
+    ["Chapter 33. Roman Bandits", 163, "p3554"],
+    ["Chapter 34. The Colosseum", 177, "p3850"],
+    ["Chapter 35. La Mazzolata", 192, "p4133"],
+    ["Chapter 36. The Carnival at Rome", 199, "p4275"],
+    ["Chapter 37. The Catacombs of Saint Sebastian", 207, "p4448"],
+    ["Chapter 38. The Rendezvous", 216, "p4707"],
+    ["Chapter 39. The Guests", 220, "p4792"],
+    ["Chapter 40. The Breakfast", 223, "p4875"],
+    ["Chapter 41. The Presentation", 235, "p5170"],
+    ["Chapter 42. Monsieur Bertuccio", 242, "p5282"],
+    ["Chapter 43. The House at Auteuil", 244, "p5354"],
+    ["Chapter 44. The Vendetta", 247, "p5448"],
+    ["Chapter 45. The Rain of Blood", 258, "p5662"],
+    ["Chapter 46. Unlimited Credit", 265, "p5766"],
+    ["Chapter 47. The Dappled Grays", 272, "p5928"],
+    ["VOLUME THREE", 279, "p6045"],
+    ["Chapter 48. Ideology", 279, "p6048"],
+    ["Chapter 49. Haydée", 285, "p6130"],
+    ["Chapter 50. The Morrel Family", 288, "p6182"],
+    ["Chapter 51. Pyramus and Thisbe", 292, "p6280"],
+    ["Chapter 52. Toxicology", 299, "p6348"],
+    ["Chapter 53. Robert le Diable", 307, "p6499"],
+    ["Chapter 54. A Flurry in Stocks", 315, "p6737"],
+    ["Chapter 55. Major Cavalcanti", 321, "p6880"],
+    ["Chapter 56. Andrea Cavalcanti", 326, "p7109"],
+    ["Chapter 57. In the Lucern Patch", 332, "p7296"],
+    ["Chapter 58. M. Noirtier de Villefort", 338, "p7412"],
+    ["Chapter 59. The Will", 342, "p7515"],
+    ["Chapter 60. The Telegraph", 346, "p7645"],
+    ["Chapter 61. How a Gardener May Get Rid of the Dormice that Eat His Peaches", 351, "p7775"],
+    ["Chapter 62. Ghosts", 355, "p7945"],
+    ["Chapter 63. The Dinner", 359, "p8058"],
+    ["Chapter 64. The Beggar", 363, "p8188"],
+    ["Chapter 65. A Conjugal Scene", 367, "p8313"],
+    ["Chapter 66. Matrimonial Projects", 372, "p8414"],
+    ["Chapter 67. The Office of the King’s Attorney", 377, "p8565"],
+    ["Chapter 68. A Summer Ball", 382, "p8668"],
+    ["Chapter 69. The Inquiry", 386, "p8807"],
+    ["Chapter 70. The Ball", 390, "p8955"],
+    ["Chapter 71. Bread and Salt", 394, "p9105"],
+    ["Chapter 72. Madame de Saint-Méran", 396, "p9175"],
+    ["Chapter 73. The Promise", 402, "p9322"],
+    ["VOLUME FOUR", 414, "p9624"],
+    ["Chapter 74. The Villefort Family Vault", 414, "p9628"],
+    ["Chapter 75. A Signed Statement", 418, "p9710"],
+    ["Chapter 76. Progress of Cavalcanti the Younger", 423, "p9818"],
+    ["Chapter 77. Haydée", 428, "p9959"],
+    ["Chapter 78. We hear From Yanina", 439, "p10186"],
+    ["Chapter 79. The Lemonade", 449, "p10485"],
+    ["Chapter 80. The Accusation", 454, "p10677"],
+    ["Chapter 81. The Room of the Retired Baker", 457, "p10737"],
+    ["Chapter 82. The Burglary", 464, "p11074"],
+    ["Chapter 83. The Hand of God", 470, "p11274"],
+    ["Chapter 84. Beauchamp", 473, "p11357"],
+    ["Chapter 85. The Journey", 476, "p11437"],
+    ["Chapter 86. The Trial", 481, "p11586"],
+    ["Chapter 87. The Challenge", 487, "p11673"],
+    ["Chapter 88. The Insult", 490, "p11752"],
+    ["Chapter 89. The Night", 494, "p11879"],
+    ["Chapter 90. The Meeting", 498, "p11955"],
+    ["Chapter 91. Mother and Son", 504, "p12113"],
+    ["Chapter 92. The Suicide", 506, "p12166"],
+    ["Chapter 93. Valentine", 511, "p12274"],
+    ["Chapter 94. Maximilian’s Avowal", 514, "p12349"],
+    ["Chapter 95. Father and Daughter", 519, "p12505"],
+    ["VOLUME FIVE", 524, "p12576"],
+    ["Chapter 96. The Contract", 524, "p12580"],
+    ["Chapter 97. The Departure for Belgium", 529, "p12722"],
+    ["Chapter 98. The Bell and Bottle Tavern", 532, "p12808"],
+    ["Chapter 99. The Law", 538, "p12916"],
+    ["Chapter 100. The Apparition", 542, "p13024"],
+    ["Chapter 101. Locusta", 545, "p13088"],
+    ["Chapter 102. Valentine", 548, "p13154"],
+    ["Chapter 103. Maximilian", 551, "p13207"],
+    ["Chapter 104. Danglars’ Signature", 554, "p13306"],
+    ["Chapter 105. The Cemetery of Père-Lachaise", 559, "p13476"],
+    ["Chapter 106. Dividing the Proceeds", 566, "p13623"],
+    ["Chapter 107. The Lions’ Den", 573, "p13768"],
+    ["Chapter 108. The Judge", 577, "p13860"],
+    ["Chapter 109. The Assizes", 581, "p13974"],
+    ["Chapter 110. The Indictment", 584, "p14067"],
+    ["Chapter 111. Expiation", 587, "p14145"],
+    ["Chapter 112. The Departure", 591, "p14234"],
+    ["Chapter 113. The Past", 598, "p14363"],
+    ["Chapter 114. Peppino", 604, "p14516"],
+    ["Chapter 115. Luigi Vampa’s Bill of Fare", 609, "p14621"],
+    ["Chapter 116. The Pardon", 612, "p14711"],
+    ["Chapter 117. The Fifth of October", 614, "p14795"],
+  ]),
+  "965": chapters([
+    ["Chapter 1. A Grateful People", 0, "p3"],
+    ["Chapter 2. The Two Brothers", 4, "p81"],
+    ["Chapter 3. The Pupil of John de Witt", 8, "p202"],
+    ["Chapter 4. The Murderers", 12, "p337"],
+    ["Chapter 5. The Tulip-fancier and his Neighbour", 16, "p482"],
+    ["Chapter 6. The Hatred of a Tulip-fancier", 21, "p521"],
+    ["Chapter 7. The Happy Man makes Acquaintance with Misfortune", 24, "p565"],
+    ["Chapter 8. An Invasion", 28, "p684"],
+    ["Chapter 9. The Family Cell", 32, "p769"],
+    ["Chapter 10. The Jailer’s Daughter", 34, "p817"],
+    ["Chapter 11. Cornelius van Baerle’s Will", 36, "p895"],
+    ["Chapter 12. The Execution", 41, "p1009"],
+    ["Chapter 13. What was going on all this Time in the Mind of one of the Spectators", 43, "p1046"],
+    ["Chapter 14. The Pigeons of Dort", 45, "p1087"],
+    ["Chapter 15. The Little Grated Window", 47, "p1142"],
+    ["Chapter 16. Master and Pupil", 50, "p1228"],
+    ["Chapter 17. The First Bulb", 53, "p1308"],
+    ["Chapter 18. Rosa’s Lover", 56, "p1412"],
+    ["Chapter 19. The Maid and the Flower", 59, "p1526"],
+    ["Chapter 20. The Events which took place during those Eight Days", 62, "p1595"],
+    ["Chapter 21. The Second Bulb", 66, "p1711"],
+    ["Chapter 22. The Opening of the Flower", 69, "p1842"],
+    ["Chapter 23. The Rival", 71, "p1930"],
+    ["Chapter 24. The Black Tulip changes Masters", 74, "p2003"],
+    ["Chapter 25. The President van Systens", 76, "p2065"],
+    ["Chapter 26. A Member of the Horticultural Society", 79, "p2165"],
+    ["Chapter 27. The Third Bulb", 82, "p2298"],
+    ["Chapter 28. The Hymn of the Flowers", 86, "p2414"],
+    ["Chapter 29. In which Van Baerle, before leaving Loewestein, settles Accounts with Gryphus", 89, "p2508"],
+    ["Chapter 30. Wherein the Reader begins to guess the Kind of Execution that was awaiting Van Baerle", 92, "p2596"],
+    ["Chapter 31. Haarlem", 93, "p2665"],
+    ["Chapter 32. A Last Request", 96, "p2712"],
+    ["Chapter 33. Conclusion", 98, "p2771"],
+  ]),
+  "2600": chapters([
+    ["CHAPTER I", 1, "p387"],
+    ["CHAPTER II", 3, "p430"],
+    ["CHAPTER III", 5, "p449"],
+    ["CHAPTER IV", 7, "p481"],
+    ["CHAPTER V", 9, "p519"],
+    ["CHAPTER VI", 12, "p578"],
+    ["CHAPTER VII", 14, "p622"],
+    ["CHAPTER VIII", 15, "p656"],
+    ["CHAPTER IX", 17, "p680"],
+    ["CHAPTER X", 20, "p737"],
+    ["CHAPTER XI", 22, "p768"],
+    ["CHAPTER XII", 23, "p786"],
+    ["CHAPTER XIII", 25, "p818"],
+    ["CHAPTER XIV", 26, "p853"],
+    ["CHAPTER XV", 28, "p894"],
+    ["CHAPTER XVI", 30, "p942"],
+    ["CHAPTER XVII", 33, "p993"],
+    ["CHAPTER XVIII", 34, "p1023"],
+    ["CHAPTER XIX", 37, "p1061"],
+    ["CHAPTER XX", 38, "p1108"],
+    ["CHAPTER XXI", 41, "p1155"],
+    ["CHAPTER XXII", 45, "p1236"],
+    ["CHAPTER XXIII", 47, "p1264"],
+    ["CHAPTER XXIV", 49, "p1280"],
+    ["CHAPTER XXV", 51, "p1324"],
+    ["CHAPTER XXVI", 55, "p1370"],
+    ["CHAPTER XXVII", 58, "p1421"],
+    ["CHAPTER XXVIII", 60, "p1456"],
+    ["BOOK TWO: 1805", 65, "p1554"],
+    ["CHAPTER I", 65, "p1555"],
+    ["CHAPTER II", 67, "p1595"],
+    ["CHAPTER III", 70, "p1682"],
+    ["CHAPTER IV", 73, "p1744"],
+    ["CHAPTER V", 78, "p1874"],
+    ["CHAPTER VI", 79, "p1917"],
+    ["CHAPTER VII", 81, "p1947"],
+    ["CHAPTER VIII", 83, "p1998"],
+    ["CHAPTER IX", 87, "p2069"],
+    ["CHAPTER X", 90, "p2094"],
+    ["CHAPTER XI", 93, "p2139"],
+    ["CHAPTER XII", 94, "p2169"],
+    ["CHAPTER XIII", 96, "p2233"],
+    ["CHAPTER XIV", 99, "p2297"],
+    ["CHAPTER XV", 101, "p2313"],
+    ["CHAPTER XVI", 103, "p2366"],
+    ["CHAPTER XVII", 105, "p2380"],
+    ["CHAPTER XVIII", 107, "p2406"],
+    ["CHAPTER XIX", 109, "p2421"],
+    ["CHAPTER XX", 112, "p2446"],
+    ["CHAPTER XXI", 115, "p2487"],
+    ["BOOK THREE: 1805", 118, "p2558"],
+    ["CHAPTER I", 118, "p2559"],
+    ["CHAPTER II", 123, "p2597"],
+    ["CHAPTER III", 127, "p2650"],
+    ["CHAPTER IV", 131, "p2722"],
+    ["CHAPTER V", 135, "p2777"],
+    ["CHAPTER VI", 138, "p2827"],
+    ["CHAPTER VII", 140, "p2891"],
+    ["CHAPTER VIII", 144, "p2960"],
+    ["CHAPTER IX", 147, "p2995"],
+    ["CHAPTER X", 150, "p3034"],
+    ["CHAPTER XI", 152, "p3070"],
+    ["CHAPTER XII", 154, "p3103"],
+    ["CHAPTER XIII", 157, "p3140"],
+    ["CHAPTER XIV", 160, "p3184"],
+    ["CHAPTER XV", 163, "p3212"],
+    ["CHAPTER XVI", 166, "p3259"],
+    ["CHAPTER XVII", 168, "p3285"],
+    ["CHAPTER XVIII", 170, "p3331"],
+    ["CHAPTER XIX", 174, "p3377"],
+    ["BOOK FOUR: 1806", 176, "p3421"],
+    ["CHAPTER I", 176, "p3422"],
+    ["CHAPTER II", 180, "p3518"],
+    ["CHAPTER III", 183, "p3555"],
+    ["CHAPTER IV", 185, "p3576"],
+    ["CHAPTER V", 188, "p3613"],
+    ["CHAPTER VI", 189, "p3640"],
+    ["CHAPTER VII", 192, "p3679"],
+    ["CHAPTER VIII", 193, "p3708"],
+    ["CHAPTER IX", 196, "p3748"],
+    ["CHAPTER X", 197, "p3766"],
+    ["CHAPTER XI", 199, "p3785"],
+    ["CHAPTER XII", 200, "p3819"],
+    ["CHAPTER XIII", 201, "p3848"],
+    ["CHAPTER XIV", 203, "p3883"],
+    ["CHAPTER XV", 204, "p3910"],
+    ["CHAPTER XVI", 206, "p3945"],
+    ["BOOK FIVE: 1806 - 07", 208, "p3995"],
+    ["CHAPTER I", 208, "p3996"],
+    ["CHAPTER II", 209, "p4015"],
+    ["CHAPTER III", 212, "p4067"],
+    ["CHAPTER IV", 216, "p4123"],
+    ["CHAPTER V", 218, "p4136"],
+    ["CHAPTER VI", 219, "p4151"],
+    ["CHAPTER VII", 221, "p4177"],
+    ["CHAPTER VIII", 221, "p4200"],
+    ["CHAPTER IX", 224, "p4235"],
+    ["CHAPTER X", 226, "p4259"],
+    ["CHAPTER XI", 229, "p4279"],
+    ["CHAPTER XII", 233, "p4347"],
+    ["CHAPTER XIII", 235, "p4376"],
+    ["CHAPTER XIV", 237, "p4426"],
+    ["CHAPTER XV", 238, "p4443"],
+    ["CHAPTER XVI", 240, "p4462"],
+    ["CHAPTER XVII", 242, "p4503"],
+    ["CHAPTER XVIII", 244, "p4542"],
+    ["CHAPTER XIX", 245, "p4563"],
+    ["CHAPTER XX", 248, "p4596"],
+    ["CHAPTER XXI", 249, "p4632"],
+    ["CHAPTER XXII", 252, "p4676"],
+    ["BOOK SIX: 1808 - 10", 252, "p4679"],
+    ["CHAPTER I", 252, "p4680"],
+    ["CHAPTER II", 253, "p4700"],
+    ["CHAPTER III", 255, "p4726"],
+    ["CHAPTER IV", 256, "p4737"],
+    ["CHAPTER V", 257, "p4763"],
+    ["CHAPTER VI", 260, "p4805"],
+    ["CHAPTER VII", 261, "p4820"],
+    ["CHAPTER VIII", 263, "p4841"],
+    ["CHAPTER IX", 265, "p4854"],
+    ["CHAPTER X", 266, "p4864"],
+    ["CHAPTER XI", 268, "p4880"],
+    ["CHAPTER XII", 270, "p4901"],
+    ["CHAPTER XIII", 271, "p4917"],
+    ["CHAPTER XIV", 273, "p4961"],
+    ["CHAPTER XV", 275, "p5008"],
+    ["CHAPTER XVI", 276, "p5029"],
+    ["CHAPTER XVII", 278, "p5044"],
+    ["CHAPTER XVIII", 279, "p5059"],
+    ["CHAPTER XIX", 281, "p5083"],
+    ["CHAPTER XX", 282, "p5090"],
+    ["CHAPTER XXI", 284, "p5115"],
+    ["CHAPTER XXII", 285, "p5141"],
+    ["CHAPTER XXIII", 287, "p5176"],
+    ["CHAPTER XXIV", 290, "p5241"],
+    ["CHAPTER XXV", 292, "p5257"],
+    ["CHAPTER XXVI", 293, "p5267"],
+    ["BOOK SEVEN: 1810 - 11", 295, "p5281"],
+    ["CHAPTER I", 295, "p5282"],
+    ["CHAPTER II", 297, "p5305"],
+    ["CHAPTER III", 298, "p5322"],
+    ["CHAPTER IV", 299, "p5344"],
+    ["CHAPTER V", 302, "p5392"],
+    ["CHAPTER VI", 305, "p5419"],
+    ["CHAPTER VII", 308, "p5467"],
+    ["CHAPTER VIII", 312, "p5541"],
+    ["CHAPTER IX", 314, "p5556"],
+    ["CHAPTER X", 316, "p5605"],
+    ["CHAPTER XI", 320, "p5695"],
+    ["CHAPTER XII", 322, "p5738"],
+    ["CHAPTER XIII", 323, "p5782"],
+    ["BOOK EIGHT: 1811 - 12", 325, "p5799"],
+    ["CHAPTER I", 325, "p5800"],
+    ["CHAPTER II", 327, "p5817"],
+    ["CHAPTER III", 328, "p5826"],
+    ["CHAPTER IV", 331, "p5878"],
+    ["CHAPTER V", 332, "p5918"],
+    ["CHAPTER VI", 335, "p5946"],
+    ["CHAPTER VII", 336, "p5961"],
+    ["CHAPTER VIII", 338, "p5988"],
+    ["CHAPTER IX", 340, "p6018"],
+    ["CHAPTER X", 342, "p6042"],
+    ["CHAPTER XI", 344, "p6060"],
+    ["CHAPTER XII", 345, "p6077"],
+    ["CHAPTER XIII", 347, "p6095"],
+    ["CHAPTER XIV", 348, "p6123"],
+    ["CHAPTER XV", 350, "p6152"],
+    ["CHAPTER XVI", 353, "p6227"],
+    ["CHAPTER XVII", 355, "p6285"],
+    ["CHAPTER XVIII", 356, "p6322"],
+    ["CHAPTER XIX", 358, "p6349"],
+    ["CHAPTER XX", 360, "p6386"],
+    ["CHAPTER XXI", 362, "p6425"],
+    ["CHAPTER XXII", 364, "p6469"],
+    ["BOOK NINE: 1812", 365, "p6506"],
+    ["CHAPTER I", 365, "p6507"],
+    ["CHAPTER II", 367, "p6528"],
+    ["CHAPTER III", 369, "p6547"],
+    ["CHAPTER IV", 371, "p6569"],
+    ["CHAPTER V", 373, "p6600"],
+    ["CHAPTER VI", 374, "p6620"],
+    ["CHAPTER VII", 378, "p6668"],
+    ["CHAPTER VIII", 379, "p6697"],
+    ["CHAPTER IX", 382, "p6727"],
+    ["CHAPTER X", 386, "p6747"],
+    ["CHAPTER XI", 388, "p6759"],
+    ["CHAPTER XII", 390, "p6779"],
+    ["CHAPTER XIII", 392, "p6802"],
+    ["CHAPTER XIV", 393, "p6829"],
+    ["CHAPTER XV", 395, "p6849"],
+    ["CHAPTER XVI", 397, "p6861"],
+    ["CHAPTER XVII", 398, "p6870"],
+    ["CHAPTER XVIII", 400, "p6881"],
+    ["CHAPTER XIX", 402, "p6906"],
+    ["CHAPTER XX", 404, "p6923"],
+    ["CHAPTER XXI", 407, "p7009"],
+    ["CHAPTER XXII", 410, "p7040"],
+    ["CHAPTER XXIII", 413, "p7072"],
+    ["BOOK TEN: 1812", 414, "p7089"],
+    ["CHAPTER I", 414, "p7090"],
+    ["CHAPTER II", 416, "p7114"],
+    ["CHAPTER III", 419, "p7161"],
+    ["CHAPTER IV", 420, "p7186"],
+    ["CHAPTER V", 425, "p7290"],
+    ["CHAPTER VI", 429, "p7328"],
+    ["CHAPTER VII", 431, "p7356"],
+    ["CHAPTER VIII", 432, "p7380"],
+    ["CHAPTER IX", 437, "p7449"],
+    ["CHAPTER X", 439, "p7481"],
+    ["CHAPTER XI", 442, "p7528"],
+    ["CHAPTER XII", 443, "p7565"],
+    ["CHAPTER XIII", 444, "p7574"],
+    ["CHAPTER XIV", 446, "p7621"],
+    ["CHAPTER XV", 448, "p7676"],
+    ["CHAPTER XVI", 451, "p7719"],
+    ["CHAPTER XVII", 453, "p7744"],
+    ["CHAPTER XVIII", 455, "p7798"],
+    ["CHAPTER XIX", 458, "p7839"],
+    ["CHAPTER XX", 461, "p7859"],
+    ["CHAPTER XXI", 462, "p7894"],
+    ["CHAPTER XXII", 465, "p7933"],
+    ["CHAPTER XXIII", 467, "p7981"],
+    ["CHAPTER XXIV", 468, "p7992"],
+    ["CHAPTER XXV", 469, "p8009"],
+    ["CHAPTER XXVI", 473, "p8064"],
+    ["CHAPTER XXVII", 475, "p8105"],
+    ["CHAPTER XXVIII", 476, "p8134"],
+    ["CHAPTER XXIX", 478, "p8146"],
+    ["CHAPTER XXX", 479, "p8182"],
+    ["CHAPTER XXXI", 481, "p8203"],
+    ["CHAPTER XXXII", 485, "p8293"],
+    ["CHAPTER XXXIII", 486, "p8304"],
+    ["CHAPTER XXXIV", 487, "p8317"],
+    ["CHAPTER XXXV", 490, "p8361"],
+    ["CHAPTER XXXVI", 492, "p8402"],
+    ["CHAPTER XXXVII", 494, "p8431"],
+    ["CHAPTER XXXVIII", 496, "p8453"],
+    ["CHAPTER XXXIX", 498, "p8473"],
+    ["BOOK ELEVEN: 1812", 499, "p8482"],
+    ["CHAPTER I", 499, "p8483"],
+    ["CHAPTER II", 501, "p8501"],
+    ["CHAPTER III", 503, "p8511"],
+    ["CHAPTER IV", 504, "p8519"],
+    ["CHAPTER V", 505, "p8539"],
+    ["CHAPTER VI", 507, "p8547"],
+    ["CHAPTER VII", 508, "p8571"],
+    ["CHAPTER VIII", 510, "p8610"],
+    ["CHAPTER IX", 511, "p8640"],
+    ["CHAPTER X", 513, "p8655"],
+    ["CHAPTER XI", 515, "p8686"],
+    ["CHAPTER XII", 516, "p8705"],
+    ["CHAPTER XIII", 518, "p8716"],
+    ["CHAPTER XIV", 519, "p8753"],
+    ["CHAPTER XV", 521, "p8785"],
+    ["CHAPTER XVI", 523, "p8813"],
+    ["CHAPTER XVII", 525, "p8871"],
+    ["CHAPTER XVIII", 527, "p8929"],
+    ["CHAPTER XIX", 529, "p8960"],
+    ["CHAPTER XX", 531, "p8986"],
+    ["CHAPTER XXI", 533, "p8998"],
+    ["CHAPTER XXII", 534, "p9020"],
+    ["CHAPTER XXIII", 535, "p9053"],
+    ["CHAPTER XXIV", 537, "p9099"],
+    ["CHAPTER XXV", 539, "p9120"],
+    ["CHAPTER XXVI", 544, "p9194"],
+    ["CHAPTER XXVII", 547, "p9219"],
+    ["CHAPTER XXVIII", 549, "p9248"],
+    ["CHAPTER XXIX", 550, "p9284"],
+    ["CHAPTER XXX", 555, "p9358"],
+    ["CHAPTER XXXI", 556, "p9383"],
+    ["CHAPTER XXXII", 558, "p9421"],
+    ["CHAPTER XXXIII", 561, "p9463"],
+    ["CHAPTER XXXIV", 565, "p9507"],
+    ["BOOK TWELVE: 1812", 567, "p9546"],
+    ["CHAPTER I", 567, "p9547"],
+    ["CHAPTER II", 569, "p9575"],
+    ["CHAPTER III", 570, "p9590"],
+    ["CHAPTER IV", 571, "p9623"],
+    ["CHAPTER V", 574, "p9646"],
+    ["CHAPTER VI", 576, "p9687"],
+    ["CHAPTER VII", 578, "p9704"],
+    ["CHAPTER VIII", 580, "p9733"],
+    ["CHAPTER IX", 582, "p9765"],
+    ["CHAPTER X", 583, "p9776"],
+    ["CHAPTER XI", 585, "p9808"],
+    ["CHAPTER XII", 587, "p9828"],
+    ["CHAPTER XIII", 590, "p9882"],
+    ["CHAPTER XIV", 591, "p9895"],
+    ["CHAPTER XV", 594, "p9945"],
+    ["CHAPTER XVI", 596, "p9991"],
+    ["BOOK THIRTEEN: 1812", 599, "p10039"],
+    ["CHAPTER I", 599, "p10040"],
+    ["CHAPTER II", 601, "p10046"],
+    ["CHAPTER III", 602, "p10060"],
+    ["CHAPTER IV", 603, "p10070"],
+    ["CHAPTER V", 604, "p10093"],
+    ["CHAPTER VI", 605, "p10099"],
+    ["CHAPTER VII", 607, "p10122"],
+    ["CHAPTER VIII", 608, "p10141"],
+    ["CHAPTER IX", 609, "p10148"],
+    ["CHAPTER X", 611, "p10167"],
+    ["CHAPTER XI", 612, "p10190"],
+    ["CHAPTER XII", 614, "p10224"],
+    ["CHAPTER XIII", 616, "p10232"],
+    ["CHAPTER XIV", 618, "p10263"],
+    ["CHAPTER XV", 620, "p10289"],
+    ["CHAPTER XVI", 621, "p10298"],
+    ["CHAPTER XVII", 623, "p10326"],
+    ["CHAPTER XVIII", 624, "p10347"],
+    ["CHAPTER XIX", 625, "p10359"],
+    ["BOOK FOURTEEN: 1812", 626, "p10372"],
+    ["CHAPTER I", 626, "p10373"],
+    ["CHAPTER II", 628, "p10388"],
+    ["CHAPTER III", 629, "p10405"],
+    ["CHAPTER IV", 630, "p10417"],
+    ["CHAPTER V", 632, "p10457"],
+    ["CHAPTER VI", 634, "p10488"],
+    ["CHAPTER VII", 635, "p10516"],
+    ["CHAPTER VIII", 637, "p10555"],
+    ["CHAPTER IX", 638, "p10580"],
+    ["CHAPTER X", 640, "p10625"],
+    ["CHAPTER XI", 642, "p10673"],
+    ["CHAPTER XII", 644, "p10696"],
+    ["CHAPTER XIII", 645, "p10711"],
+    ["CHAPTER XIV", 647, "p10726"],
+    ["CHAPTER XV", 648, "p10739"],
+    ["CHAPTER XVI", 649, "p10765"],
+    ["CHAPTER XVII", 650, "p10772"],
+    ["CHAPTER XVIII", 651, "p10780"],
+    ["CHAPTER XIX", 652, "p10795"],
+    ["BOOK FIFTEEN: 1812 - 13", 654, "p10826"],
+    ["CHAPTER I", 654, "p10827"],
+    ["CHAPTER II", 656, "p10849"],
+    ["CHAPTER III", 657, "p10873"],
+    ["CHAPTER IV", 658, "p10896"],
+    ["CHAPTER V", 660, "p10915"],
+    ["CHAPTER VI", 661, "p10933"],
+    ["CHAPTER VII", 663, "p10955"],
+    ["CHAPTER VIII", 664, "p10978"],
+    ["CHAPTER IX", 666, "p11032"],
+    ["CHAPTER X", 667, "p11063"],
+    ["CHAPTER XI", 670, "p11092"],
+    ["CHAPTER XII", 671, "p11106"],
+    ["CHAPTER XIII", 672, "p11116"],
+    ["CHAPTER XIV", 675, "p11148"],
+    ["CHAPTER XV", 676, "p11158"],
+    ["CHAPTER XVI", 678, "p11183"],
+    ["CHAPTER XVII", 679, "p11215"],
+    ["CHAPTER XVIII", 682, "p11272"],
+    ["CHAPTER XIX", 684, "p11332"],
+    ["CHAPTER XX", 686, "p11342"],
+    ["FIRST EPILOGUE: 1813 - 20", 686, "p11364"],
+    ["CHAPTER I", 686, "p11365"],
+    ["CHAPTER II", 688, "p11383"],
+    ["CHAPTER III", 689, "p11395"],
+    ["CHAPTER IV", 691, "p11412"],
+    ["CHAPTER V", 692, "p11433"],
+    ["CHAPTER VI", 694, "p11448"],
+    ["CHAPTER VII", 696, "p11495"],
+    ["CHAPTER VIII", 698, "p11510"],
+    ["CHAPTER IX", 700, "p11536"],
+    ["CHAPTER X", 702, "p11591"],
+    ["CHAPTER XI", 705, "p11613"],
+    ["CHAPTER XII", 707, "p11650"],
+    ["CHAPTER XIII", 709, "p11684"],
+    ["CHAPTER XIV", 711, "p11707"],
+    ["CHAPTER XV", 713, "p11760"],
+    ["CHAPTER XVI", 716, "p11794"],
+    ["SECOND EPILOGUE", 718, "p11841"],
+    ["CHAPTER I", 718, "p11842"],
+    ["CHAPTER II", 721, "p11867"],
+    ["CHAPTER III", 723, "p11881"],
+    ["CHAPTER IV", 724, "p11891"],
+    ["CHAPTER V", 727, "p11924"],
+    ["CHAPTER VI", 729, "p11944"],
+    ["CHAPTER VII", 731, "p11965"],
+    ["CHAPTER VIII", 732, "p11989"],
+    ["CHAPTER IX", 735, "p12020"],
+    ["CHAPTER X", 737, "p12048"],
+    ["CHAPTER XI", 740, "p12083"],
+    ["CHAPTER XII", 741, "p12094"],
+  ]),
+  "1399": chapters([
+    ["Chapter 1", 0, "p8"],
+    ["Chapter 2", 1, "p24"],
+    ["Chapter 3", 2, "p60"],
+    ["Chapter 4", 5, "p90"],
+    ["Chapter 5", 7, "p135"],
+    ["Chapter 6", 11, "p213"],
+    ["Chapter 7", 12, "p223"],
+    ["Chapter 8", 14, "p238"],
+    ["Chapter 9", 15, "p270"],
+    ["Chapter 10", 18, "p334"],
+    ["Chapter 11", 22, "p422"],
+    ["Chapter 12", 24, "p470"],
+    ["Chapter 13", 25, "p489"],
+    ["Chapter 14", 26, "p510"],
+    ["Chapter 15", 30, "p581"],
+    ["Chapter 16", 31, "p602"],
+    ["Chapter 17", 32, "p612"],
+    ["Chapter 18", 33, "p652"],
+    ["Chapter 19", 36, "p723"],
+    ["Chapter 20", 39, "p778"],
+    ["Chapter 21", 41, "p818"],
+    ["Chapter 22", 42, "p845"],
+    ["Chapter 23", 44, "p871"],
+    ["Chapter 24", 46, "p899"],
+    ["Chapter 25", 48, "p930"],
+    ["Chapter 26", 50, "p1001"],
+    ["Chapter 27", 52, "p1015"],
+    ["Chapter 28", 53, "p1029"],
+    ["Chapter 29", 54, "p1066"],
+    ["Chapter 30", 56, "p1073"],
+    ["Chapter 31", 57, "p1087"],
+    ["Chapter 32", 59, "p1110"],
+    ["Chapter 33", 60, "p1130"],
+    ["Chapter 34", 62, "p1157"],
+    ["PART TWO", 64, "p1187"],
+    ["Chapter 1", 64, "p1188"],
+    ["Chapter 2", 65, "p1222"],
+    ["Chapter 3", 67, "p1259"],
+    ["Chapter 4", 69, "p1293"],
+    ["Chapter 5", 71, "p1318"],
+    ["Chapter 6", 72, "p1345"],
+    ["Chapter 7", 75, "p1401"],
+    ["Chapter 8", 78, "p1479"],
+    ["Chapter 9", 79, "p1494"],
+    ["Chapter 10", 81, "p1527"],
+    ["Chapter 11", 82, "p1529"],
+    ["Chapter 12", 83, "p1544"],
+    ["Chapter 13", 84, "p1549"],
+    ["Chapter 14", 87, "p1617"],
+    ["Chapter 15", 89, "p1662"],
+    ["Chapter 16", 91, "p1697"],
+    ["Chapter 17", 93, "p1742"],
+    ["Chapter 18", 95, "p1780"],
+    ["Chapter 19", 96, "p1789"],
+    ["Chapter 20", 98, "p1827"],
+    ["Chapter 21", 99, "p1870"],
+    ["Chapter 22", 102, "p1908"],
+    ["Chapter 23", 104, "p1951"],
+    ["Chapter 24", 106, "p1980"],
+    ["Chapter 25", 109, "p2020"],
+    ["Chapter 26", 111, "p2042"],
+    ["Chapter 27", 113, "p2061"],
+    ["Chapter 28", 115, "p2090"],
+    ["Chapter 29", 117, "p2125"],
+    ["Chapter 30", 119, "p2173"],
+    ["Chapter 31", 120, "p2183"],
+    ["Chapter 32", 122, "p2223"],
+    ["Chapter 33", 124, "p2276"],
+    ["Chapter 34", 126, "p2298"],
+    ["Chapter 35", 129, "p2360"],
+    ["PART THREE", 132, "p2427"],
+    ["Chapter 1", 132, "p2428"],
+    ["Chapter 2", 133, "p2438"],
+    ["Chapter 3", 135, "p2457"],
+    ["Chapter 4", 138, "p2517"],
+    ["Chapter 5", 140, "p2567"],
+    ["Chapter 6", 143, "p2597"],
+    ["Chapter 7", 145, "p2636"],
+    ["Chapter 8", 147, "p2645"],
+    ["Chapter 9", 149, "p2676"],
+    ["Chapter 10", 151, "p2701"],
+    ["Chapter 11", 153, "p2754"],
+    ["Chapter 12", 154, "p2770"],
+    ["Chapter 13", 156, "p2788"],
+    ["Chapter 14", 160, "p2805"],
+    ["Chapter 15", 161, "p2816"],
+    ["Chapter 16", 163, "p2845"],
+    ["Chapter 17", 165, "p2865"],
+    ["Chapter 18", 168, "p2904"],
+    ["Chapter 19", 170, "p2939"],
+    ["Chapter 20", 171, "p2945"],
+    ["Chapter 21", 172, "p2956"],
+    ["Chapter 22", 175, "p3023"],
+    ["Chapter 23", 178, "p3064"],
+    ["Chapter 24", 180, "p3087"],
+    ["Chapter 25", 182, "p3093"],
+    ["Chapter 26", 183, "p3117"],
+    ["Chapter 27", 185, "p3136"],
+    ["Chapter 28", 188, "p3195"],
+    ["Chapter 29", 191, "p3230"],
+    ["Chapter 30", 193, "p3244"],
+    ["Chapter 31", 195, "p3269"],
+    ["Chapter 32", 197, "p3298"],
+    ["PART FOUR", 199, "p3331"],
+    ["Chapter 1", 199, "p3332"],
+    ["Chapter 2", 200, "p3341"],
+    ["Chapter 3", 201, "p3352"],
+    ["Chapter 4", 203, "p3417"],
+    ["Chapter 5", 205, "p3453"],
+    ["Chapter 6", 207, "p3500"],
+    ["Chapter 7", 209, "p3529"],
+    ["Chapter 8", 211, "p3564"],
+    ["Chapter 9", 213, "p3609"],
+    ["Chapter 10", 216, "p3658"],
+    ["Chapter 11", 218, "p3699"],
+    ["Chapter 12", 219, "p3715"],
+    ["Chapter 13", 221, "p3762"],
+    ["Chapter 14", 223, "p3802"],
+    ["Chapter 15", 225, "p3837"],
+    ["Chapter 16", 226, "p3864"],
+    ["Chapter 17", 228, "p3901"],
+    ["Chapter 18", 232, "p3960"],
+    ["Chapter 19", 234, "p3977"],
+    ["Chapter 20", 237, "p4030"],
+    ["Chapter 21", 238, "p4048"],
+    ["Chapter 22", 240, "p4086"],
+    ["Chapter 23", 242, "p4130"],
+    ["PART FIVE", 244, "p4166"],
+    ["Chapter 1", 244, "p4167"],
+    ["Chapter 2", 247, "p4209"],
+    ["Chapter 3", 250, "p4264"],
+    ["Chapter 4", 251, "p4284"],
+    ["Chapter 5", 254, "p4325"],
+    ["Chapter 6", 255, "p4358"],
+    ["Chapter 7", 256, "p4370"],
+    ["Chapter 8", 259, "p4410"],
+    ["Chapter 9", 260, "p4419"],
+    ["Chapter 10", 262, "p4437"],
+    ["Chapter 11", 263, "p4451"],
+    ["Chapter 12", 266, "p4477"],
+    ["Chapter 13", 267, "p4490"],
+    ["Chapter 14", 268, "p4503"],
+    ["Chapter 15", 270, "p4517"],
+    ["Chapter 16", 272, "p4541"],
+    ["Chapter 17", 273, "p4573"],
+    ["Chapter 18", 275, "p4612"],
+    ["Chapter 19", 277, "p4630"],
+    ["Chapter 20", 279, "p4650"],
+    ["Chapter 21", 282, "p4707"],
+    ["Chapter 22", 284, "p4722"],
+    ["Chapter 23", 286, "p4750"],
+    ["Chapter 24", 287, "p4764"],
+    ["Chapter 25", 289, "p4807"],
+    ["Chapter 26", 291, "p4834"],
+    ["Chapter 27", 292, "p4877"],
+    ["Chapter 28", 294, "p4903"],
+    ["Chapter 29", 296, "p4925"],
+    ["Chapter 30", 299, "p4969"],
+    ["Chapter 31", 300, "p4997"],
+    ["Chapter 32", 302, "p5022"],
+    ["Chapter 33", 304, "p5051"],
+    ["PART SIX", 307, "p5125"],
+    ["Chapter 1", 307, "p5126"],
+    ["Chapter 2", 308, "p5150"],
+    ["Chapter 3", 311, "p5222"],
+    ["Chapter 4", 313, "p5270"],
+    ["Chapter 5", 314, "p5276"],
+    ["Chapter 6", 316, "p5308"],
+    ["Chapter 7", 318, "p5352"],
+    ["Chapter 8", 320, "p5416"],
+    ["Chapter 9", 322, "p5451"],
+    ["Chapter 10", 324, "p5486"],
+    ["Chapter 11", 327, "p5528"],
+    ["Chapter 12", 330, "p5594"],
+    ["Chapter 13", 332, "p5613"],
+    ["Chapter 14", 333, "p5631"],
+    ["Chapter 15", 335, "p5681"],
+    ["Chapter 16", 337, "p5739"],
+    ["Chapter 17", 340, "p5759"],
+    ["Chapter 18", 342, "p5800"],
+    ["Chapter 19", 343, "p5836"],
+    ["Chapter 20", 346, "p5865"],
+    ["Chapter 21", 348, "p5908"],
+    ["Chapter 22", 350, "p5942"],
+    ["Chapter 23", 354, "p6004"],
+    ["Chapter 24", 356, "p6052"],
+    ["Chapter 25", 358, "p6086"],
+    ["Chapter 26", 359, "p6096"],
+    ["Chapter 27", 361, "p6109"],
+    ["Chapter 28", 362, "p6122"],
+    ["Chapter 29", 364, "p6146"],
+    ["Chapter 30", 366, "p6188"],
+    ["Chapter 31", 369, "p6247"],
+    ["Chapter 32", 370, "p6268"],
+    ["PART SEVEN", 372, "p6309"],
+    ["Chapter 1", 372, "p6310"],
+    ["Chapter 2", 374, "p6326"],
+    ["Chapter 3", 376, "p6379"],
+    ["Chapter 4", 378, "p6407"],
+    ["Chapter 5", 380, "p6441"],
+    ["Chapter 6", 381, "p6454"],
+    ["Chapter 7", 382, "p6478"],
+    ["Chapter 8", 384, "p6512"],
+    ["Chapter 9", 385, "p6547"],
+    ["Chapter 10", 387, "p6565"],
+    ["Chapter 11", 389, "p6616"],
+    ["Chapter 12", 390, "p6642"],
+    ["Chapter 13", 392, "p6663"],
+    ["Chapter 14", 394, "p6693"],
+    ["Chapter 15", 397, "p6733"],
+    ["Chapter 16", 398, "p6751"],
+    ["Chapter 17", 399, "p6775"],
+    ["Chapter 18", 402, "p6806"],
+    ["Chapter 19", 403, "p6835"],
+    ["Chapter 20", 404, "p6864"],
+    ["Chapter 21", 406, "p6895"],
+    ["Chapter 22", 409, "p6949"],
+    ["Chapter 23", 410, "p6963"],
+    ["Chapter 24", 412, "p6984"],
+    ["Chapter 25", 414, "p7036"],
+    ["Chapter 26", 417, "p7105"],
+    ["Chapter 27", 419, "p7130"],
+    ["Chapter 28", 420, "p7159"],
+    ["Chapter 29", 422, "p7199"],
+    ["Chapter 30", 423, "p7217"],
+    ["Chapter 31", 425, "p7226"],
+    ["PART EIGHT", 427, "p7249"],
+    ["Chapter 1", 427, "p7250"],
+    ["Chapter 2", 429, "p7274"],
+    ["Chapter 3", 430, "p7312"],
+    ["Chapter 4", 432, "p7331"],
+    ["Chapter 5", 433, "p7346"],
+    ["Chapter 6", 434, "p7364"],
+    ["Chapter 7", 435, "p7394"],
+    ["Chapter 8", 436, "p7406"],
+    ["Chapter 9", 437, "p7419"],
+    ["Chapter 10", 438, "p7434"],
+    ["Chapter 11", 440, "p7449"],
+    ["Chapter 12", 441, "p7470"],
+    ["Chapter 13", 443, "p7494"],
+    ["Chapter 14", 445, "p7515"],
+    ["Chapter 15", 447, "p7559"],
+    ["Chapter 16", 449, "p7597"],
+    ["Chapter 17", 451, "p7624"],
+    ["Chapter 18", 452, "p7647"],
+    ["Chapter 19", 453, "p7673"],
+  ]),
+  "2554": chapters([
+    ["CHAPTER I", 1, "p34"],
+    ["CHAPTER II", 5, "p87"],
+    ["CHAPTER III", 12, "p143"],
+    ["CHAPTER IV", 16, "p187"],
+    ["CHAPTER V", 21, "p240"],
+    ["CHAPTER VI", 26, "p317"],
+    ["CHAPTER VII", 32, "p380"],
+    ["PART II", 39, "p470"],
+    ["CHAPTER I", 39, "p471"],
+    ["CHAPTER II", 48, "p646"],
+    ["CHAPTER III", 53, "p716"],
+    ["CHAPTER IV", 60, "p839"],
+    ["CHAPTER V", 65, "p918"],
+    ["CHAPTER VI", 70, "p1035"],
+    ["CHAPTER VII", 80, "p1246"],
+    ["PART III", 89, "p1401"],
+    ["CHAPTER I", 89, "p1402"],
+    ["CHAPTER II", 96, "p1492"],
+    ["CHAPTER III", 102, "p1578"],
+    ["CHAPTER IV", 109, "p1716"],
+    ["CHAPTER V", 114, "p1843"],
+    ["CHAPTER VI", 123, "p2009"],
+    ["PART IV", 128, "p2079"],
+    ["CHAPTER I", 128, "p2080"],
+    ["CHAPTER II", 134, "p2211"],
+    ["CHAPTER III", 140, "p2322"],
+    ["CHAPTER IV", 144, "p2382"],
+    ["CHAPTER V", 153, "p2595"],
+    ["CHAPTER VI", 161, "p2699"],
+    ["PART V", 165, "p2806"],
+    ["CHAPTER I", 165, "p2807"],
+    ["CHAPTER II", 173, "p2900"],
+    ["CHAPTER III", 179, "p2941"],
+    ["CHAPTER IV", 185, "p3021"],
+    ["CHAPTER V", 194, "p3192"],
+    ["PART VI", 200, "p3303"],
+    ["CHAPTER I", 200, "p3304"],
+    ["CHAPTER II", 205, "p3375"],
+    ["CHAPTER III", 212, "p3451"],
+    ["CHAPTER IV", 217, "p3534"],
+    ["CHAPTER V", 221, "p3573"],
+    ["CHAPTER VI", 228, "p3702"],
+    ["CHAPTER VII", 235, "p3766"],
+    ["CHAPTER VIII", 240, "p3845"],
+    ["EPILOGUE", 245, "p3932"],
+    ["I", 245, "p3933"],
+    ["II", 249, "p3954"],
+  ]),
+  "28054": chapters([
+    ["Book I. The History Of A Family", 0, "p15"],
+    ["Chapter I. Fyodor Pavlovitch Karamazov", 0, "p16"],
+    ["Chapter II. He Gets Rid Of His Eldest Son", 2, "p21"],
+    ["Chapter III. The Second Marriage And The Second Family", 4, "p26"],
+    ["Chapter IV. The Third Son, Alyosha", 6, "p40"],
+    ["Chapter V. Elders", 10, "p56"],
+    ["Book II. An Unfortunate Gathering", 14, "p74"],
+    ["Chapter I. They Arrive At The Monastery", 14, "p75"],
+    ["Chapter II. The Old Buffoon", 16, "p120"],
+    ["Chapter III. Peasant Women Who Have Faith", 21, "p162"],
+    ["Chapter IV. A Lady Of Little Faith", 25, "p217"],
+    ["Chapter V. So Be It! So Be It!", 29, "p272"],
+    ["Chapter VI. Why Is Such A Man Alive?", 32, "p310"],
+    ["Chapter VII. A Young Man Bent On A Career", 37, "p380"],
+    ["Chapter VIII. The Scandalous Scene", 42, "p449"],
+    ["Book III. The Sensualists", 46, "p505"],
+    ["Chapter I. In The Servants’ Quarters", 46, "p506"],
+    ["Chapter II. Lizaveta", 49, "p521"],
+    ["Chapter III. The Confession Of A Passionate Heart—In Verse", 51, "p528"],
+    ["Chapter IV. The Confession Of A Passionate Heart—In Anecdote", 55, "p576"],
+    ["Chapter V. The Confession Of A Passionate Heart—“Heels Up”", 59, "p610"],
+    ["Chapter VI. Smerdyakov", 63, "p683"],
+    ["Chapter VII. The Controversy", 66, "p716"],
+    ["Chapter VIII. Over The Brandy", 68, "p758"],
+    ["Chapter IX. The Sensualists", 72, "p840"],
+    ["Chapter X. Both Together", 75, "p922"],
+    ["Chapter XI. Another Reputation Ruined", 81, "p1011"],
+    ["PART II", 85, "p1054"],
+    ["Book IV. Lacerations", 85, "p1055"],
+    ["Chapter I. Father Ferapont", 85, "p1056"],
+    ["Chapter II. At His Father’s", 90, "p1124"],
+    ["Chapter III. A Meeting With The Schoolboys", 92, "p1168"],
+    ["Chapter IV. At The Hohlakovs’", 95, "p1214"],
+    ["Chapter V. A Laceration In The Drawing-Room", 98, "p1284"],
+    ["Chapter VI. A Laceration In The Cottage", 103, "p1349"],
+    ["Chapter VII. And In The Open Air", 107, "p1407"],
+    ["Book V. Pro And Contra", 113, "p1453"],
+    ["Chapter I. The Engagement", 113, "p1454"],
+    ["Chapter II. Smerdyakov With A Guitar", 119, "p1552"],
+    ["Chapter III. The Brothers Make Friends", 122, "p1620"],
+    ["Chapter IV. Rebellion", 127, "p1689"],
+    ["Chapter V. The Grand Inquisitor", 131, "p1723"],
+    ["Chapter VI. For Awhile A Very Obscure One", 140, "p1780"],
+    ["Chapter VII. “It’s Always Worth While Speaking To A Clever Man”", 146, "p1848"],
+    ["Book VI. The Russian Monk", 150, "p1891"],
+    ["Chapter I. Father Zossima And His Visitors", 150, "p1892"],
+    ["Chapter II. The Duel", 157, "p1949"],
+    ["Chapter III. Conversations And Exhortations Of Father Zossima", 168, "p2112"],
+    ["PART III", 176, "p2162"],
+    ["Book VII. Alyosha", 176, "p2163"],
+    ["Chapter I. The Breath Of Corruption", 176, "p2164"],
+    ["Chapter II. A Critical Moment", 183, "p2220"],
+    ["Chapter III. An Onion", 186, "p2264"],
+    ["Chapter IV. Cana Of Galilee", 195, "p2407"],
+    ["Book VIII. Mitya", 198, "p2438"],
+    ["Chapter I. Kuzma Samsonov", 198, "p2439"],
+    ["Chapter II. Lyagavy", 204, "p2490"],
+    ["Chapter III. Gold-Mines", 208, "p2544"],
+    ["Chapter IV. In The Dark", 215, "p2634"],
+    ["Chapter V. A Sudden Resolution", 218, "p2670"],
+    ["Chapter VI. “I Am Coming, Too!”", 226, "p2861"],
+    ["Chapter VII. The First And Rightful Lover", 230, "p2951"],
+    ["Chapter VIII. Delirium", 239, "p3178"],
+    ["Book IX. The Preliminary Investigation", 246, "p3316"],
+    ["Chapter I. The Beginning Of Perhotin’s Official Career", 246, "p3317"],
+    ["Chapter II. The Alarm", 250, "p3364"],
+    ["Chapter III. The Sufferings Of A Soul, The First Ordeal", 254, "p3390"],
+    ["Chapter IV. The Second Ordeal", 259, "p3452"],
+    ["Chapter V. The Third Ordeal", 262, "p3516"],
+    ["Chapter VI. The Prosecutor Catches Mitya", 268, "p3658"],
+    ["Chapter VII. Mitya’s Great Secret. Received With Hisses", 272, "p3736"],
+    ["Chapter VIII. The Evidence Of The Witnesses. The Babe", 278, "p3846"],
+    ["Chapter IX. They Carry Mitya Away", 283, "p3914"],
+    ["PART IV", 285, "p3952"],
+    ["Book X. The Boys", 285, "p3953"],
+    ["Chapter I. Kolya Krassotkin", 285, "p3954"],
+    ["Chapter II. Children", 288, "p3967"],
+    ["Chapter III. The Schoolboy", 291, "p4027"],
+    ["Chapter IV. The Lost Dog", 295, "p4161"],
+    ["Chapter V. By Ilusha’s Bedside", 298, "p4198"],
+    ["Chapter VI. Precocity", 306, "p4322"],
+    ["Chapter VII. Ilusha", 310, "p4395"],
+    ["Book XI. Ivan", 312, "p4443"],
+    ["Chapter I. At Grushenka’s", 312, "p4444"],
+    ["Chapter II. The Injured Foot", 317, "p4511"],
+    ["Chapter III. A Little Demon", 323, "p4555"],
+    ["Chapter IV. A Hymn And A Secret", 326, "p4653"],
+    ["Chapter V. Not You, Not You!", 333, "p4751"],
+    ["Chapter VI. The First Interview With Smerdyakov", 336, "p4837"],
+    ["Chapter VII. The Second Visit To Smerdyakov", 342, "p4922"],
+    ["Chapter VIII. The Third And Last Interview With Smerdyakov", 347, "p4990"],
+    ["Chapter IX. The Devil. Ivan’s Nightmare", 355, "p5143"],
+    ["Chapter X. “It Was He Who Said That”", 364, "p5255"],
+    ["Book XII. A Judicial Error", 367, "p5294"],
+    ["Chapter I. The Fatal Day", 367, "p5295"],
+    ["Chapter II. Dangerous Witnesses", 371, "p5318"],
+    ["Chapter III. The Medical Experts And A Pound Of Nuts", 376, "p5382"],
+    ["Chapter IV. Fortune Smiles On Mitya", 379, "p5406"],
+    ["Chapter V. A Sudden Catastrophe", 384, "p5468"],
+    ["Chapter VI. The Prosecutor’s Speech. Sketches Of Character", 390, "p5521"],
+    ["Chapter VII. An Historical Survey", 395, "p5545"],
+    ["Chapter VIII. A Treatise On Smerdyakov", 397, "p5559"],
+    ["Chapter IX. The Galloping Troika. The End Of The Prosecutor’s Speech.", 402, "p5584"],
+    ["Chapter X. The Speech For The Defense. An Argument That Cuts Both Ways", 408, "p5658"],
+    ["Chapter XI. There Was No Money. There Was No Robbery", 410, "p5670"],
+    ["Chapter XII. And There Was No Murder Either", 413, "p5688"],
+    ["Chapter XIII. A Corrupter Of Thought", 418, "p5707"],
+    ["Chapter XIV. The Peasants Stand Firm", 422, "p5730"],
+    ["EPILOGUE", 426, "p5784"],
+    ["Chapter I. Plans For Mitya’s Escape", 426, "p5785"],
+    ["Chapter II. For A Moment The Lie Becomes Truth", 428, "p5814"],
+    ["Chapter III. Ilusha’s Funeral. The Speech At The Stone", 432, "p5872"],
+  ]),
+  "2638": chapters([
+    ["PART I", 0, "p6"],
+    ["I.", 0, "p7"],
+    ["II.", 5, "p95"],
+    ["III.", 10, "p181"],
+    ["IV.", 17, "p299"],
+    ["V.", 24, "p362"],
+    ["VI.", 33, "p525"],
+    ["VII.", 38, "p559"],
+    ["VIII.", 45, "p722"],
+    ["IX.", 52, "p882"],
+    ["X.", 56, "p972"],
+    ["XI.", 60, "p1042"],
+    ["XII.", 63, "p1115"],
+    ["XIII.", 68, "p1191"],
+    ["XIV.", 73, "p1280"],
+    ["XV.", 78, "p1362"],
+    ["XVI.", 83, "p1433"],
+    ["PART II", 89, "p1542"],
+    ["I.", 89, "p1543"],
+    ["II.", 94, "p1598"],
+    ["III.", 101, "p1740"],
+    ["I.", 108, "p1854"],
+    ["IV.", 109, "p1878"],
+    ["V.", 112, "p1929"],
+    ["VI.", 118, "p1984"],
+    ["VII.", 125, "p2128"],
+    ["VIII.", 130, "p2204"],
+    ["IX.", 137, "p2302"],
+    ["X.", 143, "p2373"],
+    ["XI.", 150, "p2502"],
+    ["XII.", 157, "p2594"],
+    ["PART III", 160, "p2704"],
+    ["I.", 160, "p2705"],
+    ["II.", 168, "p2805"],
+    ["III.", 175, "p2931"],
+    ["IV.", 184, "p3072"],
+    ["V.", 191, "p3190"],
+    ["VI.", 198, "p3295"],
+    ["VII.", 208, "p3399"],
+    ["VIII.", 216, "p3539"],
+    ["IX.", 223, "p3700"],
+    ["X.", 230, "p3848"],
+    ["PART IV", 234, "p3910"],
+    ["I.", 234, "p3911"],
+    ["II.", 240, "p4002"],
+    ["III.", 245, "p4098"],
+    ["IV.", 251, "p4198"],
+    ["V.", 257, "p4311"],
+    ["VI.", 266, "p4494"],
+    ["VII.", 274, "p4622"],
+    ["VIII.", 284, "p4748"],
+    ["IX.", 294, "p4919"],
+    ["X.", 300, "p4998"],
+    ["XI.", 307, "p5091"],
+    ["XII.", 315, "p5247"],
+  ]),
+  "600": chapters([
+    ["PART I Underground", 0, "p9"],
+    ["I", 0, "p10"],
+    ["II", 1, "p21"],
+    ["III", 3, "p26"],
+    ["IV", 5, "p34"],
+    ["V", 5, "p37"],
+    ["VI", 6, "p39"],
+    ["VII", 6, "p42"],
+    ["VIII", 7, "p45"],
+    ["IX", 9, "p52"],
+    ["X", 10, "p56"],
+    ["XI", 11, "p62"],
+    ["PART II À Propos of the Wet Snow", 13, "p77"],
+    ["I", 13, "p79"],
+    ["II", 19, "p109"],
+    ["III", 20, "p116"],
+    ["IV", 25, "p157"],
+    ["V", 29, "p257"],
+    ["VI", 32, "p284"],
+    ["VII", 36, "p405"],
+    ["VIII", 38, "p419"],
+    ["IX", 42, "p466"],
+    ["X", 45, "p502"],
+  ]),
+  "1081": chapters([
+    ["CHAPTER I", 5, "p41"],
+    ["CHAPTER II", 11, "p53"],
+    ["CHAPTER III", 22, "p206"],
+    ["CHAPTER IV", 32, "p393"],
+    ["CHAPTER V", 47, "p683"],
+    ["CHAPTER VI", 57, "p839"],
+    ["CHAPTER VII", 64, "p953"],
+    ["CHAPTER VIII", 73, "p1076"],
+    ["CHAPTER IX", 80, "p1110"],
+    ["CHAPTER X", 84, "p1163"],
+    ["CHAPTER XI", 89, "p1199"],
+    ["PART II", 102, "p1245"],
+    ["CHAPTER I", 102, "p1246"],
+    ["CHAPTER II", 117, "p1342"],
+    ["CHAPTER III", 120, "p1412"],
+    ["CHAPTER IV", 138, "p1688"],
+  ]),
+  "1237": chapters([
+    ["Father Goriot · source text", 0, "p6"],
+  ]),
+  "2413": chapters([
+    ["Part I", 0, "p11"],
+    ["Chapter One", 0, "p12"],
+    ["Chapter Two", 4, "p67"],
+    ["Chapter Three", 8, "p105"],
+    ["Chapter Four", 11, "p132"],
+    ["Chapter Five", 13, "p151"],
+    ["Chapter Six", 15, "p162"],
+    ["Chapter Seven", 17, "p180"],
+    ["Chapter Eight", 20, "p207"],
+    ["Chapter Nine", 25, "p286"],
+    ["Part II", 30, "p333"],
+    ["Chapter One", 30, "p334"],
+    ["Chapter Two", 34, "p387"],
+    ["Chapter Three", 38, "p436"],
+    ["Chapter Four", 42, "p508"],
+    ["Chapter Five", 44, "p533"],
+    ["Chapter Six", 48, "p609"],
+    ["Chapter Seven", 54, "p747"],
+    ["Chapter Eight", 58, "p817"],
+    ["Chapter Nine", 68, "p998"],
+    ["Chapter Ten", 73, "p1111"],
+    ["Chapter Eleven", 77, "p1186"],
+    ["Chapter Twelve", 83, "p1269"],
+    ["Chapter Thirteen", 89, "p1415"],
+    ["Chapter Fourteen", 94, "p1504"],
+    ["Chapter Fifteen", 98, "p1562"],
+    ["Part III", 102, "p1625"],
+    ["Chapter One", 102, "p1626"],
+    ["Chapter Two", 109, "p1781"],
+    ["Chapter Three", 113, "p1874"],
+    ["Chapter Four", 114, "p1895"],
+    ["Chapter Five", 115, "p1929"],
+    ["Chapter Six", 123, "p2080"],
+    ["Chapter Seven", 131, "p2264"],
+    ["Chapter Eight", 137, "p2419"],
+    ["Chapter Nine", 145, "p2615"],
+    ["Chapter Ten", 148, "p2707"],
+    ["Chapter Eleven", 151, "p2751"],
+  ]),
+  "2527": chapters([
+    ["BOOK I", 0, "p9"],
+    ["MAY 4.", 0, "p10"],
+    ["BOOK II.", 24, "p189"],
+    ["OCTOBER 20.", 24, "p190"],
+  ]),
+  "2446": chapters([
+    ["ACT I", 0, "p14"],
+    ["ACT II", 8, "p303"],
+    ["ACT III", 17, "p633"],
+    ["ACT IV", 26, "p990"],
+    ["ACT V", 35, "p1228"],
+  ]),
+  "2467": chapters([
+    ["ACT I", 0, "p11"],
+    ["ACT II", 13, "p466"],
+    ["ACT III", 24, "p890"],
+  ]),
+  "4093": chapters([
+    ["PLAY IN FOUR ACTS.", 4, "p32"],
+    ["ACT FIRST.", 4, "p38"],
+    ["ACT SECOND.", 16, "p1071"],
+    ["ACT THIRD.", 27, "p2096"],
+    ["ACT FOURTH.", 34, "p2775"],
+  ]),
+  "1531": chapters([
+    ["ACT I", 0, "p14"],
+    ["SCENE I. Venice. A street.", 0, "p15"],
+    ["SCENE II. Venice. Another street.", 2, "p67"],
+    ["SCENE III. Venice. A council chamber.", 3, "p107"],
+    ["ACT II", 8, "p205"],
+    ["SCENE I. A seaport in Cyprus. A Platform.", 8, "p206"],
+    ["SCENE II. A street.", 11, "p314"],
+    ["SCENE III. A Hall in the Castle.", 11, "p318"],
+    ["ACT III", 15, "p451"],
+    ["SCENE I. Cyprus. Before the Castle.", 15, "p452"],
+    ["SCENE II. Cyprus. A Room in the Castle.", 16, "p489"],
+    ["SCENE III. Cyprus. The Garden of the Castle.", 16, "p496"],
+    ["SCENE IV. Cyprus. Before the Castle.", 22, "p676"],
+    ["ACT IV", 24, "p783"],
+    ["SCENE I. Cyprus. Before the Castle.", 24, "p784"],
+    ["SCENE II. Cyprus. A Room in the Castle.", 27, "p954"],
+    ["SCENE III. Cyprus. Another Room in the Castle.", 30, "p1074"],
+    ["ACT V", 32, "p1126"],
+    ["SCENE I. Cyprus. A Street.", 32, "p1127"],
+    ["SCENE II. Cyprus. A Bedchamber in the castle.", 33, "p1225"],
+  ]),
+  "1515": chapters([
+    ["ACT I", 0, "p14"],
+    ["SCENE I. Venice. A street.", 0, "p15"],
+    ["SCENE II. Belmont. A room in Portia’s house.", 2, "p53"],
+    ["SCENE III. Venice. A public place.", 4, "p87"],
+    ["ACT II", 6, "p139"],
+    ["SCENE I. Belmont. A room in Portia’s house.", 6, "p140"],
+    ["SCENE II. Venice. A street.", 6, "p150"],
+    ["SCENE III. The same. A room in Shylock’s house.", 9, "p220"],
+    ["SCENE IV. The same. A street.", 9, "p228"],
+    ["SCENE V. The same. Before Shylock’s house.", 9, "p254"],
+    ["SCENE VI. The same.", 10, "p275"],
+    ["SCENE VII. Belmont. A room in Portia’s house.", 11, "p307"],
+    ["SCENE VIII. Venice. A street.", 12, "p321"],
+    ["SCENE IX. Belmont. A room in Portia’s house.", 12, "p335"],
+    ["ACT III", 13, "p361"],
+    ["SCENE I. Venice. A street.", 13, "p362"],
+    ["SCENE II. Belmont. A room in Portia’s house.", 15, "p409"],
+    ["SCENE III. Venice. A street.", 18, "p466"],
+    ["SCENE IV. Belmont. A room in Portia’s house.", 19, "p479"],
+    ["SCENE V. The same. A garden.", 19, "p498"],
+    ["ACT IV", 21, "p531"],
+    ["SCENE I. Venice. A court of justice.", 21, "p532"],
+    ["SCENE II. The same. A street.", 26, "p680"],
+    ["ACT V", 26, "p691"],
+    ["SCENE I. Belmont. The avenue to Portia’s house.", 26, "p692"],
+  ]),
+  "1228": chapters([
+    ["CHAPTER I. VARIATION UNDER DOMESTICATION.", 0, "p19"],
+    ["CHAPTER 2. VARIATION UNDER NATURE.", 0, "p21"],
+    ["CHAPTER 3. STRUGGLE FOR EXISTENCE.", 0, "p23"],
+    ["CHAPTER 4. NATURAL SELECTION.", 0, "p25"],
+    ["CHAPTER 5. LAWS OF VARIATION.", 0, "p27"],
+    ["CHAPTER 6. DIFFICULTIES ON THEORY.", 0, "p29"],
+    ["CHAPTER 7. INSTINCT.", 1, "p31"],
+    ["CHAPTER 8. HYBRIDISM.", 1, "p33"],
+    ["CHAPTER 9. ON THE IMPERFECTION OF THE GEOLOGICAL RECORD.", 1, "p35"],
+    ["CHAPTER 10. ON THE GEOLOGICAL SUCCESSION OF ORGANIC BEINGS.", 1, "p37"],
+    ["CHAPTER 11. GEOGRAPHICAL DISTRIBUTION.", 1, "p39"],
+    ["CHAPTER 12. GEOGRAPHICAL DISTRIBUTION—_continued_.", 1, "p41"],
+    ["CHAPTER 13. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIMENTARY ORGANS.", 1, "p43"],
+    ["CHAPTER 14. RECAPITULATION AND CONCLUSION.", 1, "p45"],
+    ["CHAPTER I. VARIATION UNDER DOMESTICATION.", 4, "p59"],
+    ["CHAPTER II. VARIATION UNDER NATURE.", 17, "p107"],
+    ["CHAPTER III. STRUGGLE FOR EXISTENCE.", 22, "p132"],
+    ["CHAPTER IV. NATURAL SELECTION.", 30, "p161"],
+    ["CHAPTER V. LAWS OF VARIATION.", 49, "p233"],
+    ["CHAPTER VI. DIFFICULTIES ON THEORY.", 64, "p285"],
+    ["CHAPTER VII. INSTINCT.", 78, "p350"],
+    ["CHAPTER VIII. HYBRIDISM.", 92, "p402"],
+    ["CHAPTER IX. ON THE IMPERFECTION OF THE GEOLOGICAL RECORD.", 104, "p458"],
+    ["CHAPTER X. ON THE GEOLOGICAL SUCCESSION OF ORGANIC BEINGS.", 116, "p511"],
+    ["CHAPTER XI. GEOGRAPHICAL DISTRIBUTION.", 128, "p563"],
+    ["CHAPTER XII. GEOGRAPHICAL DISTRIBUTION—_continued_.", 141, "p610"],
+    ["CHAPTER XIII. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIMENTARY ORGANS.", 151, "p642"],
+    ["CHAPTER XIV. RECAPITULATION AND CONCLUSION.", 169, "p708"],
+    ["INDEX.", 180, "p758"],
+  ]),
+  "944": chapters([
+    ["CHAPTER I", 1, "p13"],
+    ["CHAPTER II", 9, "p55"],
+    ["CHAPTER III", 18, "p100"],
+    ["CHAPTER IV", 28, "p148"],
+    ["CHAPTER V", 37, "p187"],
+    ["CHAPTER VI", 50, "p250"],
+    ["CHAPTER VII", 58, "p293"],
+    ["CHAPTER VIII", 67, "p339"],
+    ["CHAPTER IX", 85, "p414"],
+    ["CHAPTER X", 98, "p478"],
+    ["CHAPTER XI", 111, "p528"],
+    ["CHAPTER XII", 122, "p589"],
+    ["CHAPTER XIII", 132, "p638"],
+    ["CHAPTER XIV", 142, "p681"],
+    ["CHAPTER XV", 153, "p720"],
+    ["CHAPTER XVI", 165, "p772"],
+    ["CHAPTER XVII", 182, "p840"],
+    ["CHAPTER XVIII", 197, "p904"],
+    ["CHAPTER XIX", 211, "p962"],
+    ["CHAPTER XX", 221, "p1004"],
+    ["CHAPTER XXI", 235, "p1079"],
+  ]),
+  "14474": chapters([
+    ["LECTURE I.", 0, "p34"],
+    ["A CANDLE: THE FLAME—ITS SOURCES—STRUCTURE—MOBILITY—BRIGHTNESS.", 0, "p35"],
+    ["LECTURE II.", 7, "p66"],
+    ["A CANDLE: BRIGHTNESS OF THE FLAME—AIR NECESSARY FOR COMBUSTION—PRODUCTION OF WATER.", 7, "p67"],
+    ["LECTURE III.", 12, "p87"],
+    ["PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN.", 12, "p88"],
+    ["LECTURE IV.", 19, "p123"],
+    ["HYDROGEN IN THE CANDLE—BURNS INTO WATER—THE OTHER PART OF WATER—OXYGEN.", 19, "p124"],
+    ["LECTURE V.", 25, "p155"],
+    ["OXYGEN PRESENT IN THE AIR—NATURE OF THE ATMOSPHERE—ITS PROPERTIES—OTHER PRODUCTS FROM THE CANDLE—CARBONIC ACID—ITS PROPERTIES.", 25, "p156"],
+    ["LECTURE VI.", 33, "p196"],
+    ["CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CANDLE—CONCLUSION.", 33, "p197"],
+    ["SUGAR.", 38, "p218"],
+    ["LECTURE ON PLATINUM.", 40, "p224"],
+  ]),
+  "2376": chapters([
+    ["Chapter I. A Slave Among Slaves", 4, "p33"],
+    ["Chapter II. Boyhood Days", 10, "p54"],
+    ["Chapter III. The Struggle For An Education", 15, "p81"],
+    ["Chapter IV. Helping Others", 21, "p118"],
+    ["Chapter V. The Reconstruction Period", 27, "p153"],
+    ["Chapter VI. Black Race And Red Race", 30, "p168"],
+    ["Chapter VII. Early Days At Tuskegee", 34, "p194"],
+    ["Chapter VIII. Teaching School In A Stable And A Hen-House", 37, "p217"],
+    ["Chapter IX. Anxious Days And Sleepless Nights", 42, "p250"],
+    ["Chapter X. A Harder Task Than Making Bricks Without Straw", 46, "p278"],
+    ["Chapter XI. Making Their Beds Before They Could Lie On Them", 51, "p312"],
+    ["Chapter XII. Raising Money", 55, "p332"],
+    ["Chapter XIII. Two Thousand Miles For A Five-Minute Speech", 61, "p377"],
+    ["Chapter XIV. The Atlanta Exposition Address", 67, "p416"],
+    ["Chapter XV. The Secret Of Success In Public Speaking", 73, "p464"],
+    ["Chapter XVI. Europe", 82, "p524"],
+    ["Chapter XVII. Last Words", 89, "p583"],
+  ]),
+  "2397": chapters([
+    ["CHAPTER I", 0, "p19"],
+    ["CHAPTER II", 2, "p34"],
+    ["CHAPTER III", 5, "p55"],
+    ["CHAPTER IV", 6, "p64"],
+    ["CHAPTER V", 8, "p74"],
+    ["CHAPTER VI", 9, "p81"],
+    ["CHAPTER VII", 10, "p101"],
+    ["CHAPTER VIII", 12, "p122"],
+    ["CHAPTER IX", 13, "p128"],
+    ["CHAPTER X", 15, "p138"],
+    ["CHAPTER XI", 16, "p144"],
+    ["CHAPTER XII", 18, "p158"],
+    ["CHAPTER XIII", 18, "p169"],
+    ["CHAPTER XIV", 20, "p180"],
+    ["CHAPTER XV", 24, "p206"],
+    ["CHAPTER XVI", 25, "p221"],
+    ["CHAPTER XVII", 26, "p227"],
+    ["CHAPTER XVIII", 27, "p236"],
+    ["CHAPTER XIX", 29, "p255"],
+    ["CHAPTER XX", 31, "p272"],
+    ["CHAPTER XXI", 34, "p292"],
+    ["CHAPTER XXII", 39, "p326"],
+    ["CHAPTER XXIII", 44, "p358"],
+    ["II. LETTERS(1887-1901)", 47, "p383"],
+    ["III: A SUPPLEMENTARY ACCOUNT OF HELEN KELLER'S LIFE AND EDUCATION", 94, "p793"],
+    ["CHAPTER I. The Writing of the Book", 94, "p794"],
+    ["CHAPTER II. PERSONALITY", 95, "p804"],
+    ["CHAPTER III. EDUCATION", 102, "p859"],
+    ["CHAPTER IV. SPEECH", 146, "p1200"],
+    ["CHAPTER V. LITERARY STYLE", 151, "p1231"],
+  ]),
+  "11030": chapters([
+    ["I. Childhood", 1, "p66"],
+    ["II. The New Master And Mistress.", 3, "p74"],
+    ["III. The Slaves’ New Year’s Day.", 6, "p99"],
+    ["IV. The Slave Who Dared To Feel Like A Man.", 7, "p109"],
+    ["V. The Trials Of Girlhood.", 13, "p173"],
+    ["VI. The Jealous Mistress.", 14, "p181"],
+    ["VII. The Lover.", 18, "p207"],
+    ["VIII. What Slaves Are Taught To Think Of The North.", 21, "p238"],
+    ["IX. Sketches Of Neighboring Slaveholders.", 22, "p247"],
+    ["X. A Perilous Passage In The Slave Girl’s Life.", 26, "p272"],
+    ["XI. The New Tie To Life.", 29, "p285"],
+    ["XII. Fear Of Insurrection.", 31, "p304"],
+    ["XIII. The Church And Slavery.", 33, "p324"],
+    ["XIV. Another Link To Life.", 38, "p361"],
+    ["XV. Continued Persecutions.", 39, "p374"],
+    ["XVI. Scenes At The Plantation.", 42, "p416"],
+    ["XVII. The Flight.", 47, "p441"],
+    ["XVIII. Months Of Peril.", 49, "p455"],
+    ["XIX. The Children Sold.", 53, "p470"],
+    ["XX. New Perils.", 55, "p487"],
+    ["XXI. The Loophole Of Retreat.", 58, "p503"],
+    ["XXII. Christmas Festivities.", 60, "p510"],
+    ["XXIII. Still In Prison.", 61, "p517"],
+    ["XXIV. The Candidate For Congress.", 62, "p530"],
+    ["XXV. Competition In Cunning.", 64, "p540"],
+    ["XXVI. Important Era In My Brother’s Life.", 66, "p560"],
+    ["XXVII. New Destination For The Children.", 69, "p576"],
+    ["XXVIII. Aunt Nancy.", 73, "p593"],
+    ["XXIX. Preparations For Escape.", 75, "p605"],
+    ["XXX. Northward Bound.", 79, "p632"],
+    ["XXXI. Incidents In Philadelphia.", 81, "p643"],
+    ["XXXII. The Meeting Of Mother And Daughter.", 84, "p662"],
+    ["XXXIII. A Home Found.", 86, "p672"],
+    ["XXXIV. The Old Enemy Again.", 87, "p678"],
+    ["XXXV. Prejudice Against Color.", 89, "p689"],
+    ["XXXVI. The Hairbreadth Escape.", 90, "p697"],
+    ["XXXVII. A Visit To England", 92, "p714"],
+    ["XXXVIII. Renewed Invitations To Go South.", 94, "p722"],
+    ["XXXIX. The Confession.", 95, "p730"],
+    ["XL. The Fugitive Slave Law.", 96, "p737"],
+    ["XLI. Free At Last.", 99, "p753"],
+  ]),
+  "3420": chapters([
+    ["CHAPTER 1.", 7, "p77"],
+    ["THE RIGHTS AND INVOLVED DUTIES OF MANKIND CONSIDERED.", 7, "p78"],
+    ["CHAPTER 2.", 11, "p110"],
+    ["THE PREVAILING OPINION OF A SEXUAL CHARACTER DISCUSSED.", 11, "p111"],
+    ["CHAPTER 3.", 22, "p188"],
+    ["THE SAME SUBJECT CONTINUED.", 22, "p189"],
+    ["CHAPTER 4.", 30, "p242"],
+    ["OBSERVATIONS ON THE STATE OF DEGRADATION TO WHICH WOMAN IS REDUCED BY VARIOUS CAUSES.", 30, "p243"],
+    ["CHAPTER 5.", 44, "p330"],
+    ["ANIMADVERSIONS ON SOME OF THE WRITERS WHO HAVE RENDERED WOMEN OBJECTS OF PITY, BORDERING ON CONTEMPT.", 44, "p331"],
+    ["SECTION 5.1.", 44, "p333"],
+    ["SECTION 5.2.", 52, "p399"],
+    ["SECTION 5.3.", 54, "p417"],
+    ["SECTION 5.4.", 57, "p441"],
+    ["SECTION 5.5.", 60, "p468"],
+    ["CHAPTER 6.", 65, "p504"],
+    ["THE EFFECT WHICH AN EARLY ASSOCIATION OF IDEAS HAS UPON THE CHARACTER.", 65, "p505"],
+    ["CHAPTER 7.", 69, "p526"],
+    ["MODESTY COMPREHENSIVELY CONSIDERED AND NOT AS A SEXUAL VIRTUE.", 69, "p527"],
+    ["CHAPTER 8.", 74, "p570"],
+    ["MORALITY UNDERMINED BY SEXUAL NOTIONS OF THE IMPORTANCE OF A GOOD REPUTATION.", 74, "p571"],
+    ["CHAPTER 9.", 79, "p605"],
+    ["OF THE PERNICIOUS EFFECTS WHICH ARISE FROM THE UNNATURAL DISTINCTIONS ESTABLISHED IN SOCIETY.", 79, "p606"],
+    ["CHAPTER 10.", 84, "p640"],
+    ["PARENTAL AFFECTION.", 84, "p641"],
+    ["CHAPTER 11.", 86, "p650"],
+    ["DUTY TO PARENTS.", 86, "p651"],
+    ["CHAPTER 12.", 89, "p672"],
+    ["ON NATIONAL EDUCATION.", 89, "p673"],
+    ["CHAPTER 13.", 102, "p758"],
+    ["SOME INSTANCES OF THE FOLLY WHICH THE IGNORANCE OF WOMEN GENERATES; WITH CONCLUDING REFLECTIONS ON THE MORAL IMPROVEMENT THAT A REVOLUTION IN FEMALE MANNERS MIGHT NATURALLY BE EXPECTED TO PRODUCE.", 102, "p759"],
+    ["SECTION 13.1.", 102, "p761"],
+    ["SECTION 13.2.", 104, "p785"],
+    ["SECTION 13.3.", 106, "p803"],
+    ["SECTION 13.4.", 107, "p817"],
+    ["SECTION 13.5.", 108, "p822"],
+    ["SECTION 13.6.", 109, "p832"],
+  ]),
+  "1022": chapters([
+    ["Walking · source text", 0, "p3"],
+  ]),
 };

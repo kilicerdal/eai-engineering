@@ -1,0 +1,12 @@
+.experiment-shelf-plate {
+  display:block;
+  width:100%;
+  max-width:19rem;
+  margin:0 auto 1.25rem;
+  background:radial-gradient(#c1e0e329 .65px, transparent .9px) center/12px 12px;
+  border-bottom:1px solid #a3b6bc33;
+  padding-bottom:.65rem;
+}
+@media(max-width:600px){
+  .experiment-shelf-plate {margin-bottom:.85rem;padding-bottom:.4rem}
+}

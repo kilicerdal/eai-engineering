@@ -15,8 +15,33 @@ const concepts=[{id:'retry',title:'A retry can repeat an effect',explain:'A miss
 export default function ProblemWorkspace({initialKind,showExample}:{initialKind:JourneyKind;showExample:boolean}){const w=useSyncExternalStore(store.subscribe,store.get,()=>store.server),[kind,setKind]=useState(initialKind),[example,setExample]=useState(showExample),[priority,setPriority]=useState<Priority>('original'),[message,setMessage]=useState(''),[concept,setConcept]=useState('retry'),[includeChecks,setIncludeChecks]=useState(false),[excludedFields,setExcludedFields]=useState<string[]>([]),[demo,setDemo]=useState(false),[refresh,setRefresh]=useState<{id:string;question:string}|null>(null),uid=useId(),p=w.data.items.find(x=>x.id===w.data.active),plan=p?problemPlan(p,priority):null,term=concepts.find(c=>c.id===concept)!;const aiInput=p?{kind:p.kind,brief:p.brief,expected:excludedFields.includes('expected')?'':p.expected,tried:excludedFields.includes('tried')?'':p.tried,constraint:excludedFields.includes('constraint')?'':priority==='original'?p.constraint:problemPlan(p,priority).requirement,optionA:excludedFields.includes('options')?'':p.optionA,optionB:excludedFields.includes('options')?'':p.optionB,...(includeChecks?{checks:selectedCheckContext(p)}:{})}:null;const change=(patch:Partial<Pick<Problem,'brief'|'expected'|'tried'|'constraint'|'optionA'|'optionB'|'note'|'observation'|'feedback'>>)=>store.update(d=>({...d,items:d.items.map(x=>x.id===p?.id?{...x,...patch,updatedAt:Date.now()}:x)}));
  function start(){try{const kept=store.update(d=>createProblem(d,kind,crypto.randomUUID(),Date.now()));if(!kept)return;setPriority('original');setIncludeChecks(false);setMessage('A new problem notebook is ready. Earlier problems are retained.');}catch(e){setMessage((e as Error).message);}}
  function field(key:'brief'|'expected'|'tried'|'constraint'|'optionA'|'optionB'|'note'|'observation',label:string,rows=3){return <div><label htmlFor={`${uid}-${key}`}>{label}</label><textarea id={`${uid}-${key}`} value={p?.[key]??''} rows={rows} disabled={!w.ready} maxLength={key==='brief'?2000:1000} onChange={e=>change({[key]:e.target.value})}/></div>;}
- return <><section className="problem-intro"><p className="lab-kicker">FROM A QUESTION TO A USEFUL NEXT CHECK</p><h1>Bring the problem.<br/><em>Keep the reasoning.</em></h1><p>Work at your own pace. A planning guide works without AI; deeper help is optional.</p><EngineeringJourney personal={!!p&&p.brief.trim().length>=10}/><ProblemSaveStatus ready={w.ready} error={w.error} confirmedAt={w.confirmedAt} backup={()=>exportProblems(w.data)}/><details><summary>Your problem notebook · {w.data.items.length} saved</summary><p>Separate from your existing investigations, books and study notes. Not account-synced.</p><button disabled={!w.ready} onClick={()=>exportProblems(w.data)}>Export complete notebook</button>{w.data.items.map(x=><p key={x.id}><button onClick={()=>{store.update(d=>({...d,active:x.id}));setPriority('original');setIncludeChecks(false);}}>{getInvestigation(x).title||x.brief.slice(0,65)||journeys[x.kind].title} · {x.investigation?.status??(x.feedback||'in progress')}</button></p>)}<ProblemNotebookTools data={w.data} ready={w.ready} update={fn=>store.update(fn)}/></details>{p&&<ProblemResume problem={p}/>}</section>
- <section className="problem-entry" id="my-engineering-question"><div className="problem-kinds" aria-label="Choose your starting point">{journeyKinds.map(k=><button key={k} aria-pressed={kind===k} onClick={()=>setKind(k)}>{journeys[k].title}</button>)}</div><button className="lab-button-primary" disabled={!w.ready} onClick={start}>{p?'Start a separate problem':'Start my problem'} →</button><button onClick={()=>setExample(v=>!v)}>{example?'Close worked example':'See a complete worked example'}</button><p className="lab-small">A separate problem keeps the previous notebook intact.</p></section>
+ return <><section className="problem-intro">
+   <div className="question-opening">
+    <div><p className="lab-kicker">FROM A QUESTION TO A USEFUL NEXT CHECK</p>
+     <h1>Bring the problem.<br/><em>Keep the reasoning.</em></h1>
+     <p>Write down what you know, then choose one thing to test. The planning guide works without AI.</p>
+    </div>
+    <figure className="question-sheet">
+     <figcaption>Notebook example · Checkout</figcaption>
+     <dl>
+      <dt>Observed</dt><dd>No reply at checkout.</dd>
+      <dt>Question</dt><dd>Did the order go through?</dd>
+      <dt>Check</dt><dd>Look up the request in the order record.</dd>
+     </dl>
+     <svg aria-hidden="true" viewBox="0 0 22 210">
+      <path fill="#332b22" d="M1 13Q1 5 11 5T21 13V179L11 208 1 179Z"/>
+      <path fill="#a04a36" d="M2 12Q2 6 11 6T20 12V21H2Z"/>
+      <path fill="#e1b25a" d="M2 22H20V178H2Z"/>
+      <path fill="#75471b" d="M12 27H20V179H12Z"/>
+      <path fill="#ffda84" d="M3 27H7V178H3Z"/>
+      <path fill="#e6c994" d="M2 178L6 175 10 178 14 175 20 178 13 200H9Z"/>
+      <path stroke="#786348" strokeWidth="7" d="M1 23H21"/>
+      <path stroke="#efda9e" d="M1 21H21M1 25H21"/>
+     </svg>
+    </figure>
+   </div>
+   <EngineeringJourney personal={!!p&&p.brief.trim().length>=10}/><ProblemSaveStatus ready={w.ready} error={w.error} confirmedAt={w.confirmedAt} backup={()=>exportProblems(w.data)}/><details><summary>Your problem notebook · {w.data.items.length} saved</summary><p>This notebook stays in this browser, separate from your investigations, books and study notes.</p><button disabled={!w.ready} onClick={()=>exportProblems(w.data)}>Export complete notebook</button>{w.data.items.map(x=><p key={x.id}><button onClick={()=>{store.update(d=>({...d,active:x.id}));setPriority('original');setIncludeChecks(false);}}>{getInvestigation(x).title||x.brief.slice(0,65)||journeys[x.kind].title} · {x.investigation?.status??(x.feedback||'in progress')}</button></p>)}<ProblemNotebookTools data={w.data} ready={w.ready} update={fn=>store.update(fn)}/></details>{p&&<ProblemResume problem={p}/>}</section>
+ <section className="problem-entry" id="my-engineering-question"><div className="problem-kinds" aria-label="Choose your starting point">{journeyKinds.map(k=><button key={k} aria-pressed={kind===k} onClick={()=>setKind(k)}>{journeys[k].title}</button>)}</div><button className="lab-button-primary" disabled={!w.ready} onClick={start}>{p?'Start a separate problem':'Start my problem'} →</button><button onClick={()=>setExample(v=>!v)}>{example?'Close worked example':'See a complete worked example'}</button><p className="lab-small">Starting a new problem keeps your earlier notes.</p></section>
  {example&&<section className="problem-example"><p className="lab-kicker">AUTHORED EXAMPLE / NOT A NEW EXECUTION</p><h2>A checkout timed out. Did it fail?</h2><button onClick={()=>setDemo(v=>!v)}>{demo?'Close temporary example':'Try this example without saving it'}</button>{demo&&<ProblemDemo/>}
     <dl className="problem-lab-notes">
       <div><dt>Supplied symptom</dt><dd>A client received no response. That alone does not establish whether an order was created.</dd></div>

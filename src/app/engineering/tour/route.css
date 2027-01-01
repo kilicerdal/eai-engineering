@@ -5,8 +5,12 @@
   align-items:start;
   gap:0;
   position:relative;
-  background:linear-gradient(#b9a27c80,#b9a27c80) center 24px/80% 1px no-repeat;
+  background:linear-gradient(90deg,#ffcb80 var(--route,0%),#b9a27c80 0) center 24px/80% 2px no-repeat;
 }
+.tour-stops:has(>button:nth-child(2)[aria-pressed=true]){--route:25%}
+.tour-stops:has(>button:nth-child(3)[aria-pressed=true]){--route:50%}
+.tour-stops:has(>button:nth-child(4)[aria-pressed=true]){--route:75%}
+.tour-stops:has(>button:nth-child(5)[aria-pressed=true]){--route:100%}
 .guided-tour .tour-stops button {
   display:grid;
   justify-items:center;
@@ -39,6 +43,7 @@
   color:#121d21;
   outline:1px solid #ffd18c;
   outline-offset:3px;
+  box-shadow:0 0 24px #e8ad5459;
 }
 .guided-tour .tour-stops .tour-label {font:inherit;color:#c8d4d7}
 .guided-tour .tour-stops button[aria-pressed=true] .tour-label {color:#ffdaa1}
@@ -62,6 +67,15 @@
 }
 .guided-tour .tour-text h3 {margin:0 0 .5rem;font:400 1.2rem/1.25 var(--serif)}
 .guided-tour .tour-text>div p {color:#f2debc}
+.guided-tour .tour-text p,.guided-tour .tour-scope{text-wrap:pretty}
+.guided-tour .main-replay-panel{box-shadow:0 16px 36px #02091266}
+.guided-tour .main-tour-controls button:disabled{opacity:1;background:#0d2129;color:#a7b7b9;border-color:#425257}
+.guided-tour .main-tour-controls button:enabled:hover{box-shadow:0 0 0 2px #f4d499}
+.guided-tour .tour-text+.main-link-row{gap:6px 24px;margin-top:14px}
+.guided-tour .tour-text+.main-link-row a{line-height:1.5;text-decoration:underline;text-underline-offset:5px}
+.guided-tour .tour-review-grid h2{font-family:var(--serif);color:#ffdea6}
+.guided-tour .tour-review-grid article p{line-height:1.55;text-wrap:pretty}
+.guided-tour .tour-index a{min-height:52px;text-wrap:pretty}
 .guided-tour .tour-index {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -84,6 +98,7 @@
 .guided-tour .tour-index a span {font-size:1.35rem;color:#ffdaa1}
 
 @media(min-width:761px) {
+  .guided-tour .tour-plate[data-stop=overview] img{object-position:78% 50%}
   .guided-tour .tour-plate[data-stop=settlement] img {object-position:47% 50%}
 }
 @media(max-width:760px) {
@@ -107,6 +122,11 @@
   .guided-tour .tour-plate[data-stop=settlement] img {object-position:50% 56%}
   .guided-tour .tour-plate[data-stop=review] img {object-position:68% 37%}
   .guided-tour .tour-progress p {background:none;padding:0}
+  .guided-tour .tour-progress select{width:100%;color-scheme:dark}
+  .guided-tour .main-tour>h1{font-size:clamp(30px,7.8vw,40px);line-height:1.09}
+  .guided-tour .main-tour-controls button{flex:1;padding:9px 4px;font-size:15px}
+  .guided-tour .tour-text+.main-link-row a{width:100%}
+  .guided-tour .tour-plate{margin-inline:calc(-1 * clamp(1rem,3vw,2.75rem))}
 }
 
 .guided-tour .tour-colophon{

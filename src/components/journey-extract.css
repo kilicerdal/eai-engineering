@@ -1,0 +1,50 @@
+.path-page .path-active > small {text-wrap: balance}
+@media (min-width: 951px) {
+  .dai .path-page .path-choices {
+    grid-template-columns: minmax(0,2fr) repeat(2,minmax(0,1fr));
+    align-items: end;
+  }
+}
+.dai .path-page .path-choices label {min-width: 0}
+.dai .path-page .journey-extract {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+  margin: 24px 0 0;
+  padding: clamp(16px, 2vw, 28px);
+  border: 0;
+  border-inline-start: 2px solid var(--room-gold);
+  border-radius: 0;
+  background: linear-gradient(110deg, #1b3b48, #132c39);
+}
+.dai .journey-extract div {min-width: 0}
+.dai .journey-extract h3 {
+  color: #f1d39f;
+  margin: 0 0 9px;
+  font: 600 .91rem/1.4 var(--interface);
+}
+.dai .journey-extract p {color: #e1ecec; max-width: 64ch}
+.dai .journey-extract figure {
+  flex: 0 0 28%;
+  margin: 0 auto;
+  color: #e9c790;
+  text-align: center;
+}
+.journey-extract svg {display: block; width: min(100%, 186px); margin: auto}
+.journey-extract figcaption {font: .81rem/1.4 var(--interface); margin-top: 6px}
+html[data-artwork-visibility=quiet] .journey-extract figure {display: none}
+.journey-source, .journey-extract a, .journey-source a {display: flex; align-items: center}
+.journey-extract a, .journey-source a {width: fit-content; min-height: 44px; font-size: .94rem}
+.journey-extract a {margin-top: .4rem}
+.journey-source {justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; margin-top: 12px}
+.dai .path-page .journey-source button {
+  margin: 0;
+  border-color: #c2a76e;
+  background: #173845;
+  color: #ffdd9c;
+}
+@container (max-width: 630px) {
+  .dai .path-page .journey-extract {flex-direction: column}
+  .dai .journey-extract figure {flex: auto}
+  .journey-extract svg {width: 132px}
+}

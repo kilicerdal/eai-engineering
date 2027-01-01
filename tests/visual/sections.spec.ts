@@ -41,10 +41,18 @@ test("Release Intelligence chapter navigation", async ({ page, isMobile }) => {
   });
   const size = page.viewportSize();
   if (size && !isMobile) {
+    // The media query can switch a frame before Chromium recomputes vw units.
+    // Verify that the opening has reflowed at each width before jumping.
+    const chapterOffset = () => page.locator("#penny").evaluate(element =>
+      Math.round(element.getBoundingClientRect().top + window.scrollY),
+    );
+    const originalOffset = await chapterOffset();
     await page.setViewportSize({ ...size, width: 960 });
     await expect(bar.locator(":scope > .ri-index")).toBeHidden();
+    await expect.poll(chapterOffset).not.toBe(originalOffset);
     await page.setViewportSize(size);
     await expect(bar.locator(":scope > .ri-index")).toBeVisible();
+    await expect.poll(chapterOffset).toBe(originalOffset);
   }
   await page.locator("#penny").evaluate(element =>
     element.scrollIntoView({ behavior: "instant", block: "start" }),

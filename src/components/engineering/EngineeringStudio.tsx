@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { caseDiscussions } from "@/lib/case-discussion";
 import Link from "next/link";
 import StageIcon from "./StageIcon";
+import "./studio-cases.css";
 import { projects } from "@/lib/portfolio-projects";
 import ProjectTrustWorkbench from "@/components/engineering/ProjectTrustWorkbench";
 import RetryComparison from "./RetryComparison";
@@ -56,8 +57,8 @@ const cases = [
     category: "CLAIM REDELIVERY",
     title: "The claim that arrived twice.",
     description:
-      "A claim is stored, but acknowledgement fails. Follow redelivery and see what happens when the content changes.",
-    outcome: "One persisted claim. Original preserved.",
+      "The worker stores a claim, then fails to acknowledge the message. What happens if the next delivery has different content?",
+    outcome: "One claim on file. Original amount preserved.",
     project: "AI Healthcare Quality Platform",
     projectIndex: 0,
     record: "/evidence/claim-redelivery.json",
@@ -133,6 +134,7 @@ export default function EngineeringStudio() {
           <RetryComparison />
         </div>
         <nav className="studio-nav" aria-label="Engineering Studio navigation">
+          <strong>In the Studio</strong>
           <a href="#case-studies"><span>01</span> Investigations</a>
           <a href="#projects"><span>02</span> Implementations</a>
           <a href="#trust-workbench"><span>03</span> Evidence</a>
@@ -158,7 +160,7 @@ export default function EngineeringStudio() {
             {cases.map((item, index) => (
               <article className="studio-case" key={item.path}>
                 <div className="studio-case-top">
-                  <span>CASE 0{index + 1}</span>
+                  <span><StageIcon label={item.project}/>CASE 0{index + 1}</span>
                   <span>{item.category}</span>
                 </div>
                 <h3>
@@ -191,9 +193,7 @@ export default function EngineeringStudio() {
             ))}
           </div>
           <p className="studio-scope">
-            Explore captured results without running a queue, placing an order,
-            or calling a model. Each story includes source links, reproduction
-            instructions, and its limitations.
+            These replays use saved results. They place no orders and make no model calls. Each case links to the source and explains how to reproduce the run and where the evidence ends.
           </p>
         </section>
         <EngineeringLearningGuide />

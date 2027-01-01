@@ -101,7 +101,7 @@ const investigations = {
     symbol: "M2 12Q12-3 22 12 12 27 2 12ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
     trace: "M0 62h70l140 76L300 44l100 20M70 62l57 150 83-74 102 82 88-130M127 212l185 8-12-176M170 138a40 40 0 1 1 80 0 40 40 0 1 1-80 0",
     capture: "V2–V3 report",
-    measure: "Citations · Fresh → Reuse",
+    measure: "Citations",
     indexResult: `${restart.supported}/${restart.runs} → ${handoff.supported}/${handoff.runs} with citations`,
     action: "Explore AI Agent Reliability Lab",
     preview: `Strict passes · ${baseline.strict_pass} to ${recovery.strict_pass} of ${recovery.runs}`,
@@ -120,6 +120,19 @@ const investigations = {
 };
 
 type Investigation = keyof typeof investigations;
+
+function ClaimFile() {
+  return <svg className="claim-file" viewBox="0 0 148 74" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4">
+    {[4,44].map(y=><g key={y} transform={`translate(5 ${y})`}>
+      <path d="M0 0H29L37 8V26H0Z M29 0V8H37" fill="#15312d"/>
+      <path d="M7 9H22M7 15H30M7 20H19" opacity=".75"/>
+      <circle cx="28" cy="19" r="3" fill="currentColor"/>
+    </g>)}
+    <path d="M48 17H58Q67 17 67 27V47Q67 57 58 57H48M67 37H92L86 31M92 37L86 43"/>
+    <path fill="#234940" d="M97 14H114L120 20H143V60H97ZM97 26H143"/>
+    <path d="M110 41L117 48L132 33" stroke="#f6ce8c" strokeWidth="3"/>
+  </svg>;
+}
 
 function CitationMarks({ arm }: { arm: typeof restart }) {
   return <svg viewBox={`0 0 ${arm.runs * 20} 8`} width="240" aria-hidden="true">
@@ -238,21 +251,27 @@ export function FlagshipProjects() {
                     <span className="case-measure">{study.measure}</span>
                     {"indexResult" in study ? <>
                       <strong className="gallery-label">{id==="agent-reliability" ?
-                        <span className="citation-pair" role="img" aria-label={result}>
-                          <span>{restart.supported}/{restart.runs} <small>supported</small></span>
-                          <span aria-hidden="true">→</span>
-                          <span>{handoff.supported}/{handoff.runs} <small>supported</small></span>
-                        </span> : result}</strong>
+                        <span className="citation-pair">
+                          <span><small>Fresh</small>{restart.supported}/{restart.runs} <small>supported</small></span>
+                          <span><small>Reuse</small>{handoff.supported}/{handoff.runs} <small>supported</small></span>
+                        </span> : id==="settlement" ? (
+                          <span className="trade-terms">
+                            <span><small>Quantity</small>{quantity}</span>
+                            <span>×</span>
+                            <span><small>Unit price</small>{money(price_cents)}</span>
+                          </span>
+                        ) : result}</strong>
                       <strong className="index-label">{study.indexResult}</strong>
                     </> : <strong>{result}</strong>}
                     <span>Recorded · Synthetic</span>
                     <p>{insight}</p>
                   </div>
+                  {id==="healthcare" && <ClaimFile/>}
                   <div className="ek-card-actions">
                     <Link href={project.href}>{action} →<LinkProgress label={project.title}/></Link>
                     <ProjectScreenshot evidence={`${project.href}#evidence`} src={`/collection/${id}-case.webp`}
                       title={project.title} caption={investigations[id].capture} preview={investigations[id].preview}
-                      captionInGallery={id==="healthcare" ? "Delivery outcome" : id==="settlement" ? "Trades verified" : id==="agent-reliability" ? "Strict passes" : undefined} demonstrates={captures[id]}
+                      captionInGallery={id==="healthcare" ? "Delivery outcome" : id==="settlement" ? "Full run · Trades verified" : id==="agent-reliability" ? "Strict passes" : undefined} demonstrates={captures[id]}
                       limitation="This snapshot cannot establish how a live system behaves. The project record explains which inputs were tested." />
                   </div>
                 </div>

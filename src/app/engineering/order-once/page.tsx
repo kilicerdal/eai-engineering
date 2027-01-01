@@ -92,11 +92,10 @@ export default function OrderOncePage() {
         <p className="failure-kicker">THE 60-SECOND BRIEF</p>
         <h2 id="brief-heading">Retries are a business rule.</h2>
         <p>
-          The protected implementation returns the existing order for a matching
-          checkout key and payload. An injected defect creates a different order
-          on replay. The captured test catches the change in response status and
-          order identity. The repair belongs in the server transaction and
-          stored key—not in a disabled checkout button.
+          When the checkout key and payload match, the server returns the existing order.
+          With the defect switched on, a retry creates another order. The test checks
+          both the HTTP status and the order ID. To prevent duplicates, the server
+          must check the stored key inside the transaction.
         </p>
         <dl>
           <div>
