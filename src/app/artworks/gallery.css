@@ -14,8 +14,7 @@
   .study-gallery #engineering+.artwork-gallery{grid-template-columns:repeat(10,1fr);column-gap:0}
   .study-gallery #engineering+.artwork-gallery article{grid-column:span 5;margin-right:20px}
   .study-gallery #engineering+.artwork-gallery article:nth-child(even){margin:0 0 0 20px}
-  .study-gallery #engineering+.artwork-gallery article:first-child{grid-column:span 4}
-  .study-gallery #engineering+.artwork-gallery article:nth-child(2){grid-column:span 6}
+  .study-gallery #engineering+.artwork-gallery article:nth-child(2){margin-top:clamp(3rem,6vw,6.25rem)}
 }
 
 .study-gallery .gallery-opening{
@@ -34,6 +33,7 @@
   .study-gallery .project-mast{margin:-24px -24px 0;max-width:none}
 }
 
+
 .study-gallery .gallery-finder{
   position:absolute;inset:5% auto auto 4%;width:clamp(65px,23%,144px);
   padding:4px;background:#06151ee6;color:#f3e0bc;border:1px solid #e3cf998a;
@@ -41,14 +41,14 @@
 .study-gallery #heritage~.artwork-gallery article:is(:first-child,:last-child,[data-vertical]){grid-column:1/-1}
 .study-gallery article>div{padding-inline-start:2.5rem}
 .study-gallery .gallery-caption{position:relative;display:flex;align-items:center;gap:12px;justify-content:space-between}
-.study-gallery .gallery-caption small{position:absolute;left:-2.5rem;color:#e4c48d;letter-spacing:.04em;font:italic 18px Georgia,serif}
+.study-gallery .gallery-caption > small{position:absolute;left:-2.5rem;color:#e4c48d;letter-spacing:.04em;font:italic 18px Georgia,serif}
 .study-gallery .gallery-caption h3{line-height:1.2;margin:0;text-wrap:balance}
 .study-gallery .gallery-caption button.artwork-open{flex:none;width:44px;padding:0;background:none;color:#efd4a1;border-color:#dfc38268;font-size:0}
 .gallery-caption .artwork-open::before{content:"⤢";font:26px/1 Arial,sans-serif}
 .study-gallery .gallery-caption button.artwork-open:is(:hover,:focus-visible){background:#fff2c81a}
 @media(max-width:760px){
  .study-gallery article>div{padding-inline-start:1.85rem}
- .study-gallery .gallery-caption small{left:-1.85rem;font-size:15px}
+ .study-gallery .gallery-caption > small{left:-1.85rem;font-size:15px}
  .study-gallery .gallery-caption{gap:6px}
 }
 
@@ -73,7 +73,7 @@
  }
  .study-gallery article[data-vertical]>img{max-height:72vh;background:#091219}
  .study-gallery article[data-vertical]>div{padding-right:6%}
- .study-gallery article[data-vertical] p em{display:block;margin-bottom:1rem;font-size:1.35rem}
+ .study-gallery article[data-vertical] p em{font-size:1.35rem}
  .study-gallery article[data-vertical] h3{font-size:clamp(34px,3.6vw,55px)}
 }
 @media(max-width:760px){
@@ -88,4 +88,49 @@
  .study-gallery .artwork-dialog{padding:14px}
  .study-gallery .artwork-dialog header{gap:10px}
  .study-gallery .artwork-dialog header button{white-space:nowrap;padding-inline:10px}
+}
+
+/* The engineering contours and the arch use one ink throughout. */
+.study-gallery .gallery-engineering-text {
+  display: grid;
+  grid-template-columns: clamp(44px, 4.75vw, 76px) minmax(0,1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.gallery-contour {
+  display: block;
+  width: 100%;
+  color: #c6cdca;
+  margin-top: .2rem;
+  aspect-ratio: 4/3;
+}
+.study-gallery .gallery-transition {
+  display: block;
+  margin: 0 auto .75rem;
+  color: #c6cdca;
+  width: min(100%, 850px);
+}
+.study-gallery .gallery-transition + h2 { border: 0; padding-top: 0 }
+.study-gallery article .gallery-reference > em { display: block; margin-bottom: .65rem }
+.study-gallery .gallery-reference > span { display: block; line-height: 1.65 }
+@media (min-width:761px) {
+  .study-gallery .artwork-gallery article[data-work=city-in-the-drips] {
+    grid-template-columns: minmax(0,1fr) 42%;
+    background: radial-gradient(ellipse at right,#83512d40,transparent 70%);
+  }
+  .study-gallery article[data-work=city-in-the-drips] > img { grid-column: 2; grid-row: 1 }
+  .study-gallery article[data-work=city-in-the-drips] > div {
+    grid-column: 1;
+    grid-row: 1;
+    padding-inline: 6% 0;
+    text-align: right;
+    align-items: end;
+  }
+  .study-gallery article[data-work=city-in-the-drips] .gallery-caption { justify-content: end }
+  .study-gallery article[data-work=city-in-the-drips] .gallery-caption h3 { text-align: right }
+}
+@media (max-width:760px) {
+  .study-gallery .gallery-engineering-text { gap: .75rem }
+  .study-gallery .gallery-transition { margin-top: -1rem; width: 100% }
+  .study-gallery .gallery-reference > span { font-size: .96rem }
 }

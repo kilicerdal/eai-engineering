@@ -85,11 +85,10 @@ test('SettlementLab V4.1 presents dated economic evidence and a playable recover
  await expect(page.getByRole('link',{name:'View V4.1 release ↗',exact:true})).toHaveAttribute('href','https://github.com/kilicerdal/settlementlab/releases/tag/v4.1.0');
  await page.getByText('Source provenance and measured worker workloads',{exact:true}).click();
  await expect(page.getByRole('table',{name:'Observed local throughput, including worker startup and shutdown'})).toBeVisible();
- const measurements=page.getByRole('region',{name:'Worker measurements, scroll horizontally'});
- if(await measurements.evaluate(node=>node.scrollWidth>node.clientWidth)){
-  await measurements.focus();await page.keyboard.press('ArrowRight');
-  await expect.poll(()=>measurements.evaluate(node=>node.scrollLeft)).toBeGreaterThan(0);
- }
+ const measurements=page.getByRole('region',{name:'Worker measurements',exact:true});
+ await expect(measurements.getByRole('row',{name:/Workers with claims/}).getByRole('cell')).toHaveText(['1 of 1','2 of 4']);
+ await expect(measurements.getByRole('row',{name:/Attempt p95/}).getByRole('cell')).toHaveText(['4.65 ms','4.57 ms']);
+ expect(await measurements.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
  await expect(page.locator('#ai')).toContainText('Fresh sampling: not run');
  await expect(page.locator('#ai')).toContainText('Offline label agreement is not model accuracy');
  await expect(page.locator('.v41-history')).not.toHaveAttribute('open','');

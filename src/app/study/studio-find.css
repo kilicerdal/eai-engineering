@@ -39,3 +39,16 @@ html[data-comfort-focus=on] .dai :is(.topic-entry,.studio-hero .horizon,.shelf-s
 }
 .dai .studio-nav .study-tools{display:flex;justify-content:space-between}
 .dai .study-tools button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+#studio-find .find-themes{display:flex;align-items:start;gap:clamp(10px,2vw,20px);margin-top:16px}
+#studio-find .find-themes>.study-mini{margin:4px 0;flex:none}
+.find-themes>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;column-gap:14px}
+#studio-find .find-themes button{padding:7px 0;text-align:left;border-top:1px solid #bfd1d22b}
+#studio-find .subject-path p span{display:block;color:#ecc785;text-transform:uppercase;font-size:11px;letter-spacing:.14em;margin-top:18px}
+#studio-find section h3{display:flex;justify-content:space-between;align-items:baseline}
+#studio-find section h3 span{font-variant-numeric:tabular-nums;font-size:.9em}
+@media(max-width:550px){
+  .find-themes>div{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}
+  #studio-find .find-themes>.study-mini{width:clamp(34px,12vw,58px);height:auto;aspect-ratio:4/5}
+  #studio-find .find-themes button{font-size:clamp(14px,4.1vw,16px)}
+}

@@ -1,5 +1,6 @@
 import 'server-only';
 import Link from 'next/link';
+import { HeadStudy } from './ArtStudyFigures';
 import { artPaintings } from '@/lib/art/collection';
 import { artArtists } from '@/lib/art/artists';
 import { paperStudyHref } from '@/lib/art/paper-viewing';
@@ -69,6 +70,7 @@ export default function ArtWorkingTable({ artist }: { artist: string }) {
         <ArtPaperConnectionImage id={work.id} source={work.source} image={work.thumbnail}
           width={work.width} height={work.height} alt={work.alt} contentNote={work.contentNote}/>
         <figcaption>
+          {artist==='leonardo' && <HeadStudy index={index}/>}
           <h3><Link href={paperStudyHref(work.id)}>{work.label} →</Link></h3>
           <a className="art-small" href={work.source} target="_blank" rel="noreferrer">{work.credit} · {work.rights} ↗</a>
         </figcaption>

@@ -241,7 +241,10 @@
 @media(min-width:851px){
  .art-room .art-entrance{grid-template-columns:62% 38%}
  .art-entrance-scene{grid-area:1/1/2/-1}
- .art-entrance-scene img{width:76%;mask-image:linear-gradient(90deg,#000 70%,#0003 89%,transparent)}
+ .art-entrance-scene img{
+  width:76%;
+  mask-image:radial-gradient(ellipse 18% 46% at 67% 36%,#000 84%,transparent 114%),linear-gradient(90deg,#000 68%,#0001 88%,transparent 96%)
+ }
  .art-entrance-copy{grid-area:1/2;position:relative;margin-bottom:38px}
 }
 .art-entrance-copy { padding:clamp(1.3rem,3.4vw,4rem); min-width:0; max-width:48rem }
@@ -440,6 +443,10 @@
   padding:clamp(12px,2.3vw,38px)
 }
 .art-room .art-grid .art-tile .art-tile-image:has(img){padding:clamp(14px,2vw,28px)}
+.art-room .art-collection .art-grid .art-tile-image:has(img){
+  background:repeating-linear-gradient(89deg,#51494008 0 1px,transparent 1px 4px),repeating-linear-gradient(#ffffff14 0 1px,transparent 1px 3px),linear-gradient(118deg,#dedad0,#c7c3ba);
+  box-shadow:inset 0 0 0 1px #39332a24,inset 0 2px 9px #342c2026
+}
 .art-detail-ring{
   position:absolute;transform:translate(-50%,-50%);width:clamp(30px,15%,86px);aspect-ratio:1;
   border:2px solid #fff8dc;border-radius:50%;box-shadow:0 0 0 1px #261d0c,inset 0 0 0 1px #261d0c;

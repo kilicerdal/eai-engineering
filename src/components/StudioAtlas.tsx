@@ -20,20 +20,24 @@ export default function StudioAtlas(){
  const dialog=useRef<HTMLDialogElement>(null);
  const [name,path,,,caption]=rooms[index];
  return <>
-   <button className="atlas-open" type="button" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>
+   <button className="atlas-open" type="button" aria-haspopup="dialog" onClick={event=>{
+     // Touch activation may leave the document body focused when the dialog opens.
+     event.currentTarget.focus({preventScroll:true});
+     dialog.current?.showModal();
+   }}>
     <InstrumentIcon mark="compass"/> Room map
    </button>
    <dialog ref={dialog} aria-label="Learning Studio map" className="studio-atlas" onClick={event=>{if(event.target===dialog.current)dialog.current.close();}}>
     <div>
      <header><span>The Learning Studio</span><button onClick={()=>dialog.current?.close()}>Close ×</button></header>
      <div className="plan-view">
-      <div className="plan-arch">
+      <div className="plan-arch" data-room={path}>
        <Image src={rooms[index][3]} unoptimized alt="" fill/>
        <small>{caption}</small>
       </div>
       <div className="plan-floor" role="group" aria-label="Preview rooms">
        {rooms.map(([title,,icon],i)=><button key={title} type="button" aria-pressed={index===i} onClick={()=>select(i)} onFocus={()=>select(i)}>
-        <InstrumentIcon mark={icon}/>{title}
+        <InstrumentIcon mark={icon}/><span>{title}</span>
        </button>)}
       </div>
      </div>

@@ -759,3 +759,23 @@
 .dai .learning-resources header>p{margin-top:16px;}
 .dai .learning-resource-grid{grid-template-columns:1fr;gap:18px;}
 }
+
+.dai .studio-account-card .studio-account-providers {grid-template-columns:1fr;margin-bottom:16px}
+.dai .studio-account-card .studio-account-or {
+  display:flex;align-items:center;gap:14px;font-size:14px;color:#b8c7d2
+}
+.studio-account-or::before,.studio-account-or::after {
+  content:"";height:1px;background:#cfaa705c;flex:1
+}
+.dai .studio-account-card .studio-account-or + form {margin-top:16px}
+.dai .studio-account-local {
+  display:flex;align-items:flex-start;gap:clamp(10px,2vw,22px);
+  margin-top:22px;padding:16px clamp(10px,2vw,22px) 20px;
+  background:linear-gradient(110deg,#1a3746b3,#142c3870);border-block:1px solid #e3bd7a4f;
+}
+.studio-account-local svg {margin-block-start:4px;width:clamp(34px,6vw,52px);height:auto;flex:none;color:#edc782}
+.dai .studio-account-card .studio-account-local a.studio-account-browser {
+  min-height:44px;display:inline-flex;align-items:center;
+  margin:0;padding:0;background:none;color:#f5d496;text-decoration:underline;text-underline-offset:4px;
+}
+.dai .studio-account-card .studio-account-local p {margin:6px 0 0}

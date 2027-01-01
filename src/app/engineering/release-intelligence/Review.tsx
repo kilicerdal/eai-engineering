@@ -141,7 +141,9 @@ export function Decision() {
                 <td>10¢</td>
                 <td className="ri-pass">Pass</td>
               </tr>
-              {answer !== undefined && (
+              {answer === undefined ? (
+                <tr aria-hidden="true"><td colSpan={4}>&nbsp;</td></tr>
+              ) : (
                 <tr className="ri-inserted">
                   <th scope="row">$1.05</th>
                   <td className="ri-pass">11¢</td>
@@ -334,7 +336,10 @@ export function Penny() {
           onChange={(e) => setPrice(Number(e.target.value))}
         />
       </label>
-      <div className="ri-buttons">
+      <div className="ri-price-scale" aria-hidden="true"><span>$0</span><span>$50</span><span>$100</span></div>
+      <div className="ri-examples" role="group" aria-label="Example purchase prices">
+        <span>Examples</span>
+        <div className="ri-buttons">
         {[104, 105, 106, 115].map((c) => (
           <button
             key={c}
@@ -344,18 +349,16 @@ export function Penny() {
             ${(c / 100).toFixed(2)}
           </button>
         ))}
+        </div>
       </div>
-      <div className="ri-rounding">
+      <div className="ri-rounding" role="status" aria-atomic="true">
         <span>Exact rebate <b>{(price / 10).toFixed(1)}¢</b></span>
         <span>Required <b>{expected}¢</b></span>
         <span>Returned <b className={expected === result ? "ri-pass" : "ri-fail"}>{result}¢</b></span>
+        <span className={expected === result ? "ri-pass" : "ri-fail"}>
+          {expected === result ? "Match" : "Underpaid by "+(expected-result)+"¢"}
+        </span>
       </div>
-      <p role="status">
-        Expected {expected}¢ · Returned {result}¢ ·{" "}
-        <strong className={expected === result ? "ri-pass" : "ri-fail"}>
-          {expected === result ? "Match" : "Underpaid by 1¢"}
-        </strong>
-      </p>
       <button className="ri-reset" type="button" onClick={() => {
         setPrice(105);
         setRev(1);
@@ -375,14 +378,19 @@ export function Penny() {
           green, even with the defect. Restore the assertion to compare it with
           the contract.
         </p>
-        <pre>
-          <code>
-            {
-              'int actual = Rebate.cents(105);\nSystem.out.println("RI_OBSERVED=" + actual);'
-            }
-            {assert ? "\nassertEquals(11, actual);" : "\n// No assertion"}
-          </code>
-        </pre>
+        <div className="ri-test-code">
+          <div><span>Input</span><code>int actual = Rebate.cents(105);</code></div>
+          <div><span>Records</span><code>System.out.println(&quot;RI_OBSERVED=&quot; + actual);</code></div>
+          <div data-omitted={!assert}><span>Checks</span>
+            {assert ? <code>assertEquals(11, actual);</code> : <span aria-hidden="true" />}
+          </div>
+        </div>
+        <div className="ri-test-outcomes" role="group" aria-label="Test outcomes">
+          <span>Test 1 passed</span><span>Test 2 passed</span>
+          <span data-outcome={!assert ? "open" : rev===1 ? "fail" : "pass"}>
+            {!assert ? "No assertion" : rev===1 ? "Tie failed" : "Tie passed"}
+          </span>
+        </div>
         <button className="assertion-toggle" onClick={() => setAssert(!assert)}>
           {assert ? "Remove" : "Restore"} assertion
         </button>

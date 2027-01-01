@@ -112,6 +112,46 @@ function ContinueHub(){
 }
 
 function TrackCard({id}:{id:CertId}){const t=getCert(id)!,{data,ready,error}=useCert(id),active=data.session?.finishedAt===null;return <article className="cert-path-card"><p className="cert-eyebrow">{t.code}</p><h2>{t.title}</h2><p>{t.intro}</p><p className="cert-card-meta">{questionCount(id)} core questions · {t.domains.length} domains</p><Link className="cert-primary" href={`/study/certifications/${id}`}>{ready&&(active||data.attempts.length)?'Continue studying':'Explore the path'} →</Link>{ready&&active&&<p className="cert-small">A saved {data.session!.mode} session is ready to continue{data.session!.deadline?' · its timer continues while away':''}.</p>}{error&&<p className="cert-small">Saved work needs attention inside this path. Its original copy is protected.</p>}</article>;}
+function CloudQuestionMix() {
+  const core = questionCount("cloud-practitioner");
+  const scenarios = extraFor("cloud-practitioner").length;
+  return (
+    <div className="cert-question-mix">
+      <span className="cert-mix-line" aria-hidden="true" style={{gridTemplateColumns:`${core}fr ${scenarios}fr`}}>
+        <span/><span/>
+      </span>
+      <p><span><b>{core}</b> core single-choice questions</span><span><b>{scenarios}</b> new scenario questions</span></p>
+    </div>
+  );
+}
+
+function ServerCutaway() {
+  return (
+    <figure className="cert-server">
+      <svg viewBox="0 0 86 112" aria-hidden="true" fill="none" strokeLinejoin="round">
+        <g stroke="#b5dacf">
+          <path d="M4 25 29 10h53L57 25Z" fill="#27505c"/>
+          <path d="M4 25h53v29H4z" fill="#1a424d"/>
+          <path d="M57 25 82 10v29L57 54Z" fill="#102f37"/>
+          <path d="M12 34h22v11H12zM38 34h10v11H38zM16 39h8M66 26v12m5-15v12m5-15v12"/>
+        </g>
+        <path d="M10 55v22m42-22v22m24-34v20" stroke="#b0ad98" strokeDasharray="3 3"/>
+        <g stroke="#efc584">
+          <path d="M4 77 29 62h53L57 77Z" fill="#524733"/>
+          <path d="M4 77h53v25H4z" fill="#312e26"/>
+          <path d="M57 77 82 62v25l-25 15Z" fill="#211f1c"/>
+          <path d="M10 82h28v15H10zM10 89h28M13 85h12m-12 8h12m42-14v12m4-15v12m4-15v12"/>
+          <circle cx="47" cy="87" r="2.5" fill="#f2d79c"/>
+        </g>
+      </svg>
+      <dl>
+        <dt>Customer</dt><dd>Guest OS and applications</dd>
+        <dt>AWS</dt><dd>Physical host and infrastructure</dd>
+      </dl>
+    </figure>
+  );
+}
+
 export default function CertificationPath({id}:{id:CertId}){const t=getCert(id)!,learning=useLearning(id),{data,ready,error,confirmedAt,store}=useCert(id),[view,setWorkspaceView]=useState<{tab:'learn'|'practice'|'plan'|'notebook'|'challenge'|'resources';hash:string}|null>(null),[resourceFocus,setResourceFocus]=useState<string|undefined>(),[focus,setFocus]=useState('all'),[notice,setNotice]=useState('');const now=useSyncExternalStore(subscribeClock,getClock,()=>0);const hash=useSyncExternalStore(subscribeHash,getHash,()=>''),due=spacedReview(data,learning.data,now);function setView(tab:'learn'|'practice'|'plan'|'notebook'|'challenge'|'resources'){setWorkspaceView({tab,hash});}const tab=(view?.hash===hash?view.tab:null)??(hash==='#notebook'?'notebook':hash==='#official-prep'?'resources':hash==='#learn'||hash==='#review'||hash.startsWith('#topic-')?'learn':'practice');const active=!!data.session&&data.session.finishedAt===null;
  useEffect(()=>{
    if(!ready || hash!=="#cert-session")return;
@@ -131,13 +171,16 @@ export default function CertificationPath({id}:{id:CertId}){const t=getCert(id)!
  function legacyPractice(){return <><button disabled={!ready} onClick={()=>start('assessment',t.domains.length,'all')}>Starting assessment · one per domain</button><details className="cert-more"><summary>Timed and longer practice</summary><p>Timers continue while away. Unanswered questions count as missed when time ends. These are short original practice sessions, not official exam simulations.</p><div className="cert-actions"><button disabled={!ready} onClick={()=>start('timed',5,'all',10)}>5 questions · 10 minutes</button><button disabled={!ready} onClick={()=>start('timed',10,'all',20)}>10 questions · 20 minutes</button><button disabled={!ready} onClick={()=>start('timed',25,'all',40)}>25 questions · 40 minutes</button></div></details></>;}
  const lastReading=prepResources(id).find(r=>r.id===learning.data.lastResource);
  const update=(fn:(d:CertStudy)=>CertStudy)=>store.update(fn);
- return <div className="cert-wrap"><Link href="/study/certifications" className="cert-back">← All certification paths</Link><header className="cert-path-heading" data-track={id}><p className="cert-eyebrow">ENGINEERING CERTIFICATION STUDIO / {t.code}</p><h1>{t.title}</h1>
+ return <div className="cert-wrap"><Link href="/study/certifications" className="cert-back">← All certification paths</Link><header className="cert-path-heading" data-track={id}><p className="cert-eyebrow">ENGINEERING CERTIFICATION STUDIO{id==='cloud-practitioner'?<span className="cert-code-label">{t.code}</span>:` / ${t.code}`}</p><h1>{t.title}</h1>
  {id==="cloud-practitioner"?<div className="cloud-example">
   <p>On an EC2 instance, who patches the guest operating system?</p>
-  <div><span>Customer</span><strong>Guest OS and applications</strong></div>
-  <div><span>AWS</span><strong>Physical host and infrastructure</strong></div>
+  <ServerCutaway/>
   <a href="#practice-options" onClick={()=>setView("practice")}>Go to practice ↓</a>
- </div>:<p>{t.intro}</p>}<p className="cert-small">{t.version} · Source mapping dated {['cloud-practitioner','istqb-foundation'].includes(id)?FOUNDATION_REVIEWED:CONTENT_REVIEWED} · {questionCount(id)} core single-choice questions{extraFor(id).length>0?` + ${extraFor(id).length} new scenario questions`:null}</p></header><WelcomeBack key={data.session?.id??id} suppressed={tab==='practice'&&!active&&!!learningNextStep(data,now)} data={data} ready={ready} now={now} onContinue={()=>setView('practice')}/><div className="cert-path-next cert-actions">{lastReading&&<button onClick={()=>setView('resources')}>Continue reading: {lastReading.title}</button>}{due.ids.length>0&&<button disabled={!ready||!learning.ready||active} onClick={startSpaced}>{due.ids.length?'Try these topics again · up to 3 questions':'No spaced review due yet'}</button>}</div>{error&&<aside className="cert-warning" role="alert"><p>{error}</p><button onClick={()=>download(data)}>Export current work</button></aside>}{notice&&<p role="status">{notice}</p>}<nav id="practice-options" className="cert-tabs" aria-label="Certification workspace">{(['practice','learn','resources'] as const).map(v=><button key={v} aria-pressed={tab===v} onClick={()=>setView(v)}>{({practice:'Practice',learn:'Learn',resources:'Official prep'})[v]}</button>)}<details className="cert-extra-tools" open={['challenge','plan','notebook'].includes(tab)||undefined}><summary>More study tools</summary><div>{(['challenge','plan','notebook'] as const).map(v=><button key={v} aria-pressed={tab===v} onClick={()=>setView(v)}>{({challenge:'Practical challenge',plan:'My plan',notebook:'Mistake notebook'})[v]}{v==='notebook'&&Object.keys(data.notebook).length?` (${Object.keys(data.notebook).length})`:''}</button>)}</div></details></nav>
+ </div>:<p>{t.intro}</p>}
+ <div className="cert-source-imprint">
+   {id==='cloud-practitioner'&&<CloudQuestionMix/>}
+   <p className="cert-small">{t.version} · Source mapping dated {['cloud-practitioner','istqb-foundation'].includes(id)?FOUNDATION_REVIEWED:CONTENT_REVIEWED}{id!=='cloud-practitioner'&&<> · {questionCount(id)} core single-choice questions{extraFor(id).length>0?` + ${extraFor(id).length} new scenario questions`:null}</>}</p>
+ </div></header><WelcomeBack key={data.session?.id??id} suppressed={tab==='practice'&&!active&&!!learningNextStep(data,now)} data={data} ready={ready} now={now} onContinue={()=>setView('practice')}/><div className="cert-path-next cert-actions">{lastReading&&<button onClick={()=>setView('resources')}>Continue reading: {lastReading.title}</button>}{due.ids.length>0&&<button disabled={!ready||!learning.ready||active} onClick={startSpaced}>{due.ids.length?'Try these topics again · up to 3 questions':'No spaced review due yet'}</button>}</div>{error&&<aside className="cert-warning" role="alert"><p>{error}</p><button onClick={()=>download(data)}>Export current work</button></aside>}{notice&&<p role="status">{notice}</p>}<nav id="practice-options" data-track={id} className="cert-tabs" aria-label="Certification workspace">{(['practice','learn','resources'] as const).map(v=><button key={v} aria-pressed={tab===v} onClick={()=>setView(v)}>{({practice:'Practice',learn:'Learn',resources:'Official prep'})[v]}</button>)}<details className="cert-extra-tools" open={['challenge','plan','notebook'].includes(tab)||undefined}><summary>More study tools</summary><div>{(['challenge','plan','notebook'] as const).map(v=><button key={v} aria-pressed={tab===v} onClick={()=>setView(v)}>{({challenge:'Practical challenge',plan:'My plan',notebook:'Mistake notebook'})[v]}{v==='notebook'&&Object.keys(data.notebook).length?` (${Object.keys(data.notebook).length})`:''}</button>)}</div></details></nav>
  {tab==='learn'&&<><TodayStudy id={id} study={data} ready={ready} now={now} onStart={startToday} onResume={()=>setView('practice')}/><details className="cert-more" open={hash==='#review'||undefined}><summary>Why review timing changes</summary><p>Suggested gaps: one day after a misconception, two days after an uncertain correct answer, and three days after other correct practice. After separated practice sessions, a correct focus can return after seven days. These are study suggestions, not readiness measures. Rapid retakes do not count as separated practice.</p>{due.nextAt&&<p>Next suggested review: <time dateTime={new Date(due.nextAt).toISOString()}>{new Date(due.nextAt).toLocaleString()}</time>. You can still choose a domain or retry a question yourself.</p>}</details><details className="cert-more"><summary>Prefer a starting assessment?</summary><section className="cert-welcome-panel"><div><p className="cert-eyebrow">FIND A STARTING POINT</p><h2>Understand the engineering behind the answer.</h2><p>A short assessment samples one question per domain. Use its results to choose what to review; it cannot predict your exam result.</p></div><button className="cert-primary" disabled={!ready||active} onClick={()=>start('assessment',t.domains.length,'all')}>Start {t.domains.length}-question assessment</button>{active&&<button onClick={()=>setView('practice')}>Continue current session</button>}</section></details><div className="cert-domains">{t.domains.map((d,i)=>{const e=domainEvidence(data,d.id);return <details key={d.id} id={`topic-${d.id}`} open={hash===`#topic-${d.id}`||undefined} className="cert-domain"><summary><span>{String(i+1).padStart(2,'0')} / {d.title}</span><small>{progressLabel(data,d.id)}{e.checked?` · ${e.correct}/${e.checked} latest checked correct`:''}</small></summary><div className="cert-domain-content"><TopicWorkshop key={`lesson-${d.id}`} data={data} domain={d.id} ready={ready&&!active} onStart={workshopPractice}/><div className="cert-actions"><button disabled={!ready||active} onClick={()=>{setFocus(d.id);start('practice',5,d.id);}}>Practice this domain</button><a href={d.source} target="_blank" rel="noreferrer">Official reference ↗</a></div><h3>Try the engineering</h3>{d.connections.map(c=><div className="cert-connection" key={c.href}><Link href={c.href}>{c.title} →</Link><p>{c.task}</p></div>)}</div></details>;})}</div></>}
  {tab==='practice'&&<>{!active&&<FoundationNextStep data={data} now={now} ready={ready} onStart={workshopPractice}/>}{!data.session&&!data.attempts.length&&<StartHereLesson id={id} ready={ready} onPractice={()=>simplePractice(5,'learn','all')}/>}{data.session&&<Session key={data.session.id} data={data} saveError={error} update={update} now={now} onPlan={()=>setView('plan')} onFresh={(domain,exclude)=>fresh(domain,exclude)} onMissed={missedPractice} onIdea={practiceIdea} onPurpose={startPurpose} onSequence={workshopPractice} onResources={domain=>{setResourceFocus(domain);setView('resources');}}/>}{!active&&(data.session?<details className="cert-more"><summary>Start another practice session</summary><RecommendedPractice data={data} now={now} ready={ready} onStart={startPurpose}/><PracticeSetup id={id} study={data} onSequence={workshopPractice} ready={ready} onStart={simplePractice}>{legacyPractice()}</PracticeSetup></details>:<details className="cert-more"><summary>Choose another starting option</summary><RecommendedPractice data={data} now={now} ready={ready} onStart={startPurpose}/><PracticeSetup id={id} study={data} onSequence={workshopPractice} ready={ready} onStart={simplePractice}>{legacyPractice()}</PracticeSetup></details>)}</>}
 

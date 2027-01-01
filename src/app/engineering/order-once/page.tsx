@@ -200,51 +200,44 @@ export default function OrderOncePage() {
               <dd>Authored offline example · 0 model calls · PostgreSQL</dd>
             </div>
           </dl>
-          <div
-            className="failure-table-scroll"
-            tabIndex={0}
-            role="region"
-            aria-label="Recorded checkout steps"
-          >
-            <table>
+          <div role="region" aria-label="Recorded checkout steps">
+            <table className="checkout-steps">
               <caption>
                 Compare step {capture.divergence.index} in each run. A new ID on retry signals another order.
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Run</th>
-                  <th scope="col">Step</th>
-                  <th scope="col">Expected HTTP</th>
-                  <th scope="col">Actual HTTP</th>
-                  <th scope="col">Order ID</th>
+                  <th scope="col">Check</th>
+                  <th scope="col">Healthy control</th>
+                  <th scope="col">Injected defect</th>
                 </tr>
               </thead>
-              <tbody>
-                {[
-                  ...summary.control.map((step) => ({
-                    ...step,
-                    run: "Healthy control",
-                  })),
-                  ...summary.faulty.map((step) => ({
-                    ...step,
-                    run: "Injected defect",
-                  })),
-                ].map((step) => (
-                  <tr key={`${step.run}-${step.index}`}>
-                    <th scope="row">{step.run}</th>
-                    <td>{step.index}</td>
-                    <td>{step.expected.status}</td>
-                    <td>{step.actual.status}</td>
-                    <td>
-                      {step.actual.sameOrder === undefined
-                        ? "Created"
-                        : step.actual.sameOrder
-                          ? "Same ID"
-                          : "New ID"}
-                    </td>
+              {summary.control.map((step, i) => {
+                const pair = [step, summary.faulty[i]];
+                return <tbody key={step.index}>
+                  <tr>
+                    <th scope="rowgroup" colSpan={3}>
+                      Step {step.index} · {i===0 ? "First checkout" : "Retry"}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
+                  <tr>
+                    <th scope="row">Expected HTTP</th>
+                    {pair.map(({expected}, j)=><td key={j}>{expected.status}</td>)}
+                  </tr>
+                  <tr>
+                    <th scope="row">Actual HTTP</th>
+                    {pair.map(({actual,expected}, j)=>
+                      <td key={j} data-diff={actual.status!==expected.status}>{actual.status}</td>)}
+                  </tr>
+                  <tr>
+                    <th scope="row">Order ID</th>
+                    {pair.map(({actual}, j)=>
+                      <td key={j} data-diff={actual.sameOrder===false}>
+                        {actual.sameOrder===undefined ? "Created" : actual.sameOrder ? "Same ID" : "New ID"}
+                      </td>)}
+                  </tr>
+                </tbody>;
+              })}
             </table>
           </div>
           <h3>Reproduce locally</h3>
@@ -293,6 +286,20 @@ npm run db:local:start
                 payload return the existing order; a changed shipping payload
                 conflicts. A second customer can independently use the same key.
               </p>
+              <figure className="checkout-keys">
+                <figcaption>Example · One key, two customers</figcaption>
+                <dl>
+                  <div>
+                    <dt>Customer A <code>Key K</code></dt>
+                    <dd>Same payload → Original order</dd>
+                    <dd>Changed shipping → <strong>Conflict</strong></dd>
+                  </div>
+                  <div>
+                    <dt>Customer B <code>Key K</code></dt>
+                    <dd>First use → Independent order</dd>
+                  </div>
+                </dl>
+              </figure>
             </div>
           </article>
           <article>

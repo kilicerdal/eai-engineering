@@ -7,11 +7,11 @@ const journeys: Record<string,{tone:string; steps:[Frame,Frame,Frame]}> = {
   antikythera: {
     tone:'#754627',
     steps:[
-      ['Fragment','wreck','A broken bronze fragment with a partial toothed wheel.',
+      ['Fragment','wreck','A magnified detail shows the teeth along the broken edge of a bronze wheel.',
         'Divers recovered a corroded object near Antikythera in 1901. A toothed wheel offered a clue to what lay inside.'],
-      ['X-ray','fragments','Two gears emerge beneath the corroded surface.',
+      ['X-ray','fragments','Two gears emerge inside the faint outline of the fragment. The larger gear shares the original hub.',
         'X-ray scans revealed hidden teeth and inscriptions. Those details constrained how the surviving parts could fit together.'],
-      ['Model','function','Linked gears drive a pointer around a dial. The arrangement is illustrative.',
+      ['Model','function','A surviving arc in solid gold anchors the reconstruction. Dashed outlines show a proposed dial and pointer.',
         'Gear ratios could turn repeated motion into a calendar of celestial cycles. Missing pieces leave room for different reconstructions.'],
     ],
   },
@@ -20,7 +20,7 @@ const journeys: Record<string,{tone:string; steps:[Frame,Frame,Frame]}> = {
     steps:[
       ['Plate','observation','A ring around the central mould is clear of bacterial growth.',
         'In 1928 Fleming noticed a gap. Bacteria grew across the plate but left a clear ring around the mould.'],
-      ['Tests','oxford','An arrow leads from the plate to a record of experimental observations.',
+      ['Tests','oxford','A specimen outline on a sheet marked Oxford, 1940, represents the move to animal studies.',
         'The Oxford team asked a harder question. Could the effect extend to a living organism? Animal evidence in 1940 supported clinical investigation.'],
       ['Supply','supply','Only a small amount remains at the bottom of a medicine vial.',
         'Early clinical work exposed another limit. A patient could show improvement while the team still lacked enough penicillin to continue treatment.'],
@@ -33,7 +33,7 @@ const journeys: Record<string,{tone:string; steps:[Frame,Frame,Frame]}> = {
         'Light could release electrons from a surface. What determined the energy of the fastest electrons?'],
       ['Threshold','threshold','Several low-frequency rays hit the metal surface. No electron emerges.',
         'In the single-photon model, each photon must supply enough energy to free an electron. More photons below that threshold cannot make up the difference.'],
-      ['Graph','measurement','Above a threshold frequency, maximum electron energy rises along a straight line. This shows the prediction.',
+      ['Graph','measurement','A ring marks the threshold frequency where maximum electron kinetic energy starts to rise along a straight line.',
         'Einstein’s equation predicted a linear rise in maximum energy with frequency above threshold. Millikan’s measurements supported that relationship.'],
     ],
   },
@@ -51,11 +51,11 @@ const journeys: Record<string,{tone:string; steps:[Frame,Frame,Frame]}> = {
   'cosmic-background':{
     tone:'#1a4a82',
     steps:[
-      ['Antenna','antenna','A horn antenna receives a persistent microwave signal.',
+      ['Antenna','antenna','Microwaves enter the wide mouth of a horn antenna and travel to a pickup at the narrow end.',
         'Penzias and Wilson checked their antenna for interference. A faint signal persisted whichever way they looked.'],
       ['Sky','interpretation','The sky shows an almost uniform background.',
         'That near-uniform glow matched a prediction from a hot early universe. The Princeton group connected the observation to the theory.'],
-      ['Variations','cobe','Exaggerated spots indicate minute differences in temperature across the sky. Their positions are illustrative.',
+      ['Variations','cobe','A mottled sky in cooler blues and warmer oranges illustrates tiny temperature variations with exaggerated contrast.',
         'COBE later detected tiny temperature differences across the sky. The exaggerated patches here suggest how those early variations could seed later structure.'],
     ],
   },
@@ -80,7 +80,18 @@ function LightLabels({emission}:{emission:boolean}) {
   </g>;
 }
 
-function LayerKey() {
+function DiagramKey({kind,phase}:{kind:string;phase:number}) {
+  if(kind==='antikythera' && phase===2) return <div className="kn-layer-key">
+    {['Surviving edge','Proposed dial and pointer'].map((label,i)=>
+      <span key={label}><svg viewBox="0 0 18 12" aria-hidden="true" style={{border:0}}>
+        <path d="M0 6H18" stroke={i?'#83c8bf':'#edbd76'} strokeWidth={i?2:4} strokeDasharray={i?'4 3':undefined}/>
+      </svg>{label}</span>)}
+  </div>;
+  if(kind==='cosmic-background' && phase===2) return <div className="kn-layer-key">
+    <span>Cooler <i aria-hidden="true" style={{width:'4rem',height:10,background:'linear-gradient(90deg,#0d3873,#2b8ab3,#8ac9bf,#f7c46e,#cc4f29)'}}/> Warmer</span>
+    <span>Illustrative map · Exaggerated contrast</span>
+  </div>;
+  if(kind!=='plate-tectonics') return null;
   return <div className="kn-layer-key">
     {(['Water','Crust','Rising material'] as const).map((name,index)=>
       <span key={name}><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
@@ -98,7 +109,7 @@ export default function DiscoveryJourney({kind,compact}:{kind:string;compact:boo
   if(compact) return <figure className="kn-figure kn-figure-compact">{render(kind==='light'?0:2)}</figure>;
   return <EvidenceViewer key={kind} steps={steps.map(([label,section,,detail],phase)=>({
     label,section,detail,illustration:render(phase),
-    keyAbove:kind==='plate-tectonics' && <LayerKey/>,
+    keyAbove:<DiagramKey kind={kind} phase={phase}/>,
     annotation:kind==='plate-tectonics' && phase===1 &&
       <span className="kn-match-key"><span aria-hidden="true">◇　◇</span> The diamonds mark bands formed at the same time.</span>,
     icon:kind==='light' && <svg aria-hidden="true" className="kn-light-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

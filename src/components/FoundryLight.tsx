@@ -61,6 +61,17 @@ export default function FoundryLight(){
         <stop offset=".54" stopColor="#fff4d9" stopOpacity=".45"/><stop offset=".59" stopColor="#ffe4b2" stopOpacity=".20"/>
         <stop offset="1" stopColor="#ffd480" stopOpacity="0"/>
       </linearGradient>
+      {/* The cool reflection is confined to the upper, window-facing lip. */}
+      <linearGradient id="skylight" x1="0" y1="0" x2=".06" y2="1">
+        <stop stopColor="#9cdeff"/>
+        <stop offset=".06" stopColor="#94d0f4" stopOpacity=".55"/>
+        <stop offset=".25" stopColor="#87b7d4" stopOpacity="0"/>
+      </linearGradient>
+      <linearGradient id="cast-falloff" x2=".96" y2=".18">
+        <stop stopColor="#0c0603" stopOpacity=".62"/>
+        <stop offset=".45" stopColor="#120b09" stopOpacity=".24"/>
+        <stop offset="1" stopColor="#1b1109" stopOpacity="0"/>
+      </linearGradient>
       <radialGradient id="foot-shadow">
         <stop stopColor="#090300"/>
         <stop offset=".54" stopColor="#0b0600" stopOpacity=".62"/>
@@ -71,11 +82,18 @@ export default function FoundryLight(){
         diagonal edges of the window in the base image. */}
     <g className="cast-faces">
     <path fill="#120804" opacity=".36" d="M1301 198l57 10 183 448-48 6ZM1652 176l36 15 4 458-35 20q-22-8-23-32l-3-425q0-26 21-36ZM994 314Q1090 351 1078 489l40-6Q1122 335 994 314Z"/>
-    <path fill="#120b0a" opacity=".33" d="M944 650h58l757 196h-66Zm443 14h59l414 107v16Zm160 5h55l258 67v15Z"/>
+    <g fill="url(#cast-falloff)">
+      <path d="M924 647l66 1 735 198h-97Z"/>
+      <path d="M1062 645l80 3 333 89-86 5Z"/>
+      <path d="M1363 656l130 6 367 102v46Z"/>
+      <path d="M1515 663l142 6 203 60v41Z"/>
+    </g>
+    <path stroke="#100601" strokeWidth="4" strokeLinecap="round" opacity=".86" fill="none"
+      d="M916 645q32 5 60-1M1061 645l78 4M1364 657l128 6M1517 664l137 6"/>
     <g fill="url(#foot-shadow)">
       <ellipse cx="948" cy="649" rx="113" ry="16"/>
       <ellipse cx="1104" cy="650" rx="90" ry="16"/>
-      <ellipse cx="1432" cy="664" rx="113" ry="15"/>
+      <ellipse cx="1432" cy="664" rx="135" ry="21"/>
       <ellipse cx="1608" cy="671" rx="130" ry="17"/>
     </g>
     {['e','a','i'].map((letter,index)=>
@@ -84,6 +102,7 @@ export default function FoundryLight(){
         <path d="M780 155h900v525H780Z" fill="url(#foundry-glass)"/>
         <path d="M780 155h900v525H780Z" fill="url(#turned-metal)"/>
         <use href={`#edge-${letter}`} stroke="url(#rim-light)" fill="none" strokeWidth="5" strokeLinejoin="round"/>
+        <use href={`#edge-${letter}`} stroke="url(#skylight)" fill="none" strokeWidth="12" strokeLinejoin="round"/>
         <path className="specular" d={`M${[714,1060,1340][index]} 130h420v550h-420Z`} fill="url(#satin)"/>
         <rect x={[784,1095,1416][index]} y="150" width="300" height="540" fill="url(#bronze-brush)"/>
       </g>

@@ -1,5 +1,5 @@
 /* Keep each edition’s binding consistent in tiles, previews and the list. */
-.rr-library .rr-book-tiles{display:grid;gap:0 clamp(16px,2vw,36px);grid-template-columns:repeat(4,minmax(0,1fr))}
+.rr-library .rr-book-tiles{display:grid;--lip:clamp(8px,1vw,18px);gap:0 calc(2 * var(--lip));grid-template-columns:repeat(4,minmax(0,1fr))}
 .rr-library .rr-book-tile{display:grid;align-content:start;min-width:0;grid-template-columns:1fr}
 .rr-book-tiles-grid .rr-book-tile{grid-row:span 4;grid-template-rows:subgrid;margin-bottom:25px}
 .rr-book-tiles-grid .rr-binding{
@@ -54,7 +54,13 @@
 .rr-book-tiles-grid h3 button:after{content:"";position:absolute;inset:0}
 .rr-binding:is(:hover,:focus-within){outline-color:#ffe2a5}
 .rr-book-tiles-grid .rr-binding:is(:hover,:focus-within){--glint:#ffe6af55;--binding-shadow:8px 12px 6px #000b,14px 21px 23px #0009}
-.rr-tile-data{margin:14px 0 3px}
+.rr-book-tiles-grid .rr-tile-data{margin-bottom:3px}
+.rr-book-tiles-grid .rr-tile-data:before{
+ content:"";display:block;position:relative;height:8px;margin:0 calc(-1 * var(--lip)) 11px;
+ background:radial-gradient(ellipse 53% 65% at top,#120903 50%,transparent),
+ linear-gradient(#c99a62,#85512c 35%,#482e1f 50%,#71462c 80%,#251911);
+ box-shadow:0 4px 6px #0006
+}
 .rr-library .rr-tile-time{color:#c3cdd0}
 .rr-book-tile .rr-book-actions{margin:8px 0 0;justify-content:space-between;gap:0 5px;align-content:start;border-top:1px solid #f1c87945}
 .rr-book-actions .rr-tile-read{padding:0;font-size:15px;gap:4px;min-height:44px}
@@ -71,7 +77,7 @@
 .rr-book-tiles-grid .rr-book-tile:only-child{max-width:310px}
 @media(max-width:1000px){.rr-library .rr-book-tiles-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:740px){
- .rr-library .rr-book-tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .rr-library .rr-book-tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));--lip:6px}
  .rr-book-tiles-grid .rr-binding{padding:19px 13px 21px 16px;min-height:230px;outline-offset:-6px}
  .rr-book-tiles-grid .rr-binding h3{font-size:18px}
  .rr-book-tiles-grid .rr-binding p{font-size:11px}

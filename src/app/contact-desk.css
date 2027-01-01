@@ -1,5 +1,11 @@
 /* Contact and the closing index share the workbench lighting. */
-#atelier{background:radial-gradient(ellipse at 45% 38%,#56321c,#201f1e 28%,#081319 63%,#050e15)}
+#atelier{background:radial-gradient(ellipse 31% 39% at 46% 44%,#693b22,#302526 37%,transparent),linear-gradient(110deg,#050e15,#111b24)}
+@media(min-width:761px){
+ #atelier figure:after{box-shadow:inset 65px 0 65px -48px #141921}
+}
+@media(max-width:760px){
+ #atelier{background:radial-gradient(ellipse 77% 30% at 74% 27%,#532e1b,transparent),#081319}
+}
 #atelier figure{align-self:stretch}
 #atelier figure:before{mix-blend-mode:screen;opacity:.28}
 #atelier:has(#contact :is(a,button):is(:focus-visible,:hover)) figure:before{opacity:1}

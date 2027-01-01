@@ -8,7 +8,9 @@
  .knowledge-nobel .kn-entrance-heading{max-width:min(48vw,675px)}
  html:not([data-artwork-visibility=quiet]) .knowledge-nobel .knowledge-entrance::before{
    content:'';position:absolute;inset:0;z-index:-1;
-   background:linear-gradient(90deg,#061322fa,#061322da 36%,transparent 69%),linear-gradient(transparent 60%,#071525a6),url(/atelier/medal.webp) 77% 44%/cover
+   --relief:radial-gradient(12% 24% at 78% 19%,#a5988280,transparent),radial-gradient(11% 19% at 71% 55%,#853600a6,transparent);
+   background:linear-gradient(90deg,#061322fa,#061322da 36%,transparent 69%),linear-gradient(transparent 60%,#071525a6),var(--relief),url(/atelier/medal.webp) 77% 44%/cover;
+   background-blend-mode:normal,normal,overlay,multiply,normal
  }
  .knowledge-nobel .knowledge-entrance :is(.kn-kicker,h1 em){color:#f5d499}
  .knowledge-nobel .knowledge-entrance :is(.kn-small,.kn-dek){color:#d2dae2}
@@ -26,7 +28,8 @@
  .knowledge-nobel .kn-entrance-heading{max-width:100%}
  html:not([data-artwork-visibility=quiet]) .knowledge-nobel .knowledge-entrance{padding-top:clamp(168px,46vw,252px)}
  html:not([data-artwork-visibility=quiet]) .knowledge-nobel .knowledge-entrance::before{
-   height:clamp(178px,49vw,274px);background:linear-gradient(transparent 60%,#091625),url(/atelier/medal.webp) 82% 48%/cover
+   height:clamp(178px,49vw,274px);background:linear-gradient(transparent 60%,#091625),var(--relief),url(/atelier/medal.webp) 82% 48%/cover;
+   background-blend-mode:normal,overlay,multiply,normal
  }
  .knowledge-nobel .knowledge-entrance-art{position:static;width:100%;margin-top:20px;background:none;box-shadow:none}
  .knowledge-nobel .knowledge-entrance-art>div{padding:12px 0}
@@ -134,14 +137,16 @@
  .discovery-index svg{color:var(--kn-teal)}
  .nobel-index .kn-people span{font:inherit;text-align:start}
  .nobel-index .kn-people b{font-weight:normal}
+ .kn-people small{display:inline-block;font:inherit;font-variant-numeric:tabular-nums;color:var(--kn-gold);margin-left:10px;padding-left:10px;border-left:var(--kn-rule);white-space:nowrap}
 }
 @media screen and (max-width:760px){
  .kn-field-index a{column-gap:7px}
  .kn-field-index span{overflow-wrap:anywhere}
- .nobel-index a{grid-template-columns:minmax(54px,auto) minmax(0,116px) auto;justify-content:space-between;gap:10px 12px}
+ .nobel-index a{grid-template-columns:1fr 116px 1fr;gap:10px 12px}
  .nobel-index a>div{grid-column:1/-1;grid-row:2}
  .nobel-index .kn-people span{display:block;position:relative;padding-left:14px}
  .kn-people b{display:none}
+ .nobel-index .kn-people span:last-of-type{display:inline-block}
  .kn-people span:before{content:"";position:absolute;top:.58em;left:1px;width:5px;height:5px;transform:rotate(45deg);background:#987842}
  .knowledge-room .discovery-index a{column-gap:8px}
  .discovery-index svg{width:24px}

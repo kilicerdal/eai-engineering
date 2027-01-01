@@ -20,7 +20,7 @@
 @media(min-width:1000px){
  .horizon img{object-position:69% 40%}
  .horizon svg{width:max(27vw,16rem);left:75%;top:38%}
- .studio-hero-shade{background:linear-gradient(90deg,#040b16ee,#071426c4 30%,transparent 61%),linear-gradient(0deg,#06101e87,transparent 17%)}
+ .studio-hero-shade{background:linear-gradient(90deg,#040b16ee,#071426c4 30%,transparent 61%),linear-gradient(0deg,#06101eba,#060e1a57 17%,transparent 35%)}
  .horizon .celestial-light{background:radial-gradient(ellipse 10% 14% at 76% 55%,#ffb35f68,transparent)}
  .dai .studio-hero{min-height:clamp(600px,46.5vw,970px)}
 }
@@ -67,7 +67,7 @@
 #learning-rooms section:nth-child(3){--offset:-66.6667%}
 #learning-rooms .shelf-scene span{
  inset:auto auto 2% 50%;translate:-50% 0;white-space:nowrap;
- font-size:clamp(10px,.84vw,14px);letter-spacing:.14em;padding:6px 16px;
+ font-size:clamp(12px,.93vw,16px);letter-spacing:.08em;padding:4px 14px;font-variant-numeric:tabular-nums;
  color:#ffe0b3;border:1px solid #b88b53;border-radius:2px;
  background:linear-gradient(168deg,#634730,#251c15 58%,#423020);
  box-shadow:inset 0 0 0 2px #19130d,0 2px 5px #100b03;text-shadow:0 1px 2px #000
@@ -88,7 +88,7 @@
 .plan-arch:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #ffdc9c9c,inset 0 0 0 6px #4a382a99,inset 2px 7px 14px #0b0909d6;pointer-events:none}
 .studio-atlas header{background:url(/atelier/elevation.svg) 56% bottom/44% auto no-repeat;background-blend-mode:soft-light;background-color:#0e232f}
 @media(max-width:700px){.studio-atlas header{background-position:73% bottom;background-size:27% auto}}
-.dai .topic-entry button:not(:first-child)::first-letter,#studio-find>div>button::first-letter{
+.dai .topic-entry button:not(:first-child)::first-letter,#studio-find .find-themes button::first-letter{
  color:#ffd38a;font:italic 1.28em var(--reading);text-shadow:0 0 10px #f8c47269
 }
 #studio-find a mark{background:linear-gradient(transparent 82%,#dda75f9e 82% 91%,transparent 91%);color:inherit}
@@ -102,4 +102,23 @@ html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) :is(.studio-atl
  #studio-find h2{font-size:21px}
  #studio-find .find-top button{padding-right:0}
  .dai .studio-home>.topic-entry button:first-child{font-size:20px;padding-inline:12px}
+}
+
+/* Leave an uninterrupted patch of the floor beneath each room label. */
+.plan-floor button span {
+  background:#102a3a;
+  box-shadow:0 0 0 3px #102a3a;
+  font:inherit;
+  line-height:1.25;
+  color:inherit;
+  max-width:100%;
+}
+.plan-floor button:is(:hover,:focus-visible) span{background:#224459;box-shadow:0 0 0 3px #224459}
+.plan-floor button[aria-pressed=true] span{background:#62411e;box-shadow:0 0 0 3px #62411e}
+.plan-arch[data-room=writing]{background:radial-gradient(ellipse at 50% 68%,#563624,#08151d 72%)}
+.plan-arch[data-room=writing] img{object-fit:contain;padding:9% 0 42px}
+.plan-arch[data-room=writing] small{padding:6px 4px 8px;font-size:15px}
+@media(max-width:760px){
+  .plan-arch[data-room=writing] img{padding:9px 0 31px}
+  .plan-arch[data-room=writing] small{font-size:14px}
 }

@@ -71,6 +71,19 @@ html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .dai .studio-ho
 .studio-hero-note{text-wrap:pretty}
 .dai #learning-rooms a:is(:hover,:focus-visible){background:linear-gradient(95deg,#ffffff0b,transparent)}
 #learning-rooms .shelf-scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 12px 28px -18px #140b02,inset 0 -25px 36px -18px #1008008a;pointer-events:none}
+/* An arch lights from within. Keep the panorama registered across all three bays. */
+#learning-rooms .shelf-scene:before{
+ content:"";position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;
+ background:radial-gradient(ellipse 49% 69% at 50% 45%,#ffd48d55,#ffb04822 71%,transparent);
+ mix-blend-mode:screen
+}
+#learning-rooms .shelf-scene{isolation:isolate}
+#learning-rooms section:has(a:focus) .shelf-scene:before,
+#learning-rooms:not(:focus-within) section:has(a:hover) .shelf-scene:before{opacity:1}
+#learning-rooms a:is(:focus-visible,:hover) strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-decorative-motion=reduced]) #learning-rooms .shelf-scene:before{transition:opacity .2s}
+}
 .dai .studio-home>.quiet-chapter>summary small{text-wrap:pretty}
 .dai .studio-footer-statement p{font-size:clamp(34px,3.2vw,64px);line-height:1.05;letter-spacing:-.03em}
 .dai .studio-footer nav{display:grid;justify-content:end;gap:0;font-size:16px}
@@ -85,6 +98,16 @@ html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .dai .studio-ho
 @media(max-width:939px){.dai .studio-footer nav{justify-content:stretch}}
 @media(max-width:760px){
  .dai .studio-home>.studio-footer{gap:12px}
+ .dai .studio-hero .atlas-open{
+  background:radial-gradient(ellipse closest-side at 61% 50%,#040a17c7,transparent 160%);
+  padding:0 6px;box-shadow:none;border:0;color:#fff1cf;text-shadow:0 1px 3px #01060f,0 0 8px #000
+ }
+ .dai .studio-hero .atlas-open:not(:focus-visible){outline:0}
+ .dai .atlas-open svg{
+  width:32px;border-radius:50%;padding:2px;color:#33200f;
+  background:linear-gradient(145deg,#ba8348,#fff0bc 40%,#bf8544 80%,#f7cf88);
+  box-shadow:0 1px 4px #020611,inset 0 0 0 1px #ffdd98,inset 0 0 0 2px #835a2a
+ }
  .dai .studio-start-choices a:before{font-size:18px}
  .dai #learning-rooms section>div:last-child>a{padding-block:15px}
  .studio-home #learning-rooms strong span{font-size:22px}

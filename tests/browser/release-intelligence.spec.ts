@@ -148,10 +148,17 @@ test("mismatch rates use the full price range and reset restores the failing sam
   expect(repair).toBe(0);
 
   const choose = (name: string) => panel.getByRole("button", { name, exact: true }).click();
+  const tie=panel.locator(".ri-test-outcomes [data-outcome]");
+  await expect(tie).toHaveText("Tie failed");
   await choose("Remove assertion");
+  await expect(tie).toHaveText("No assertion");
+  await expect(panel.locator(".ri-test-code")).not.toContainText("assertEquals");
   await choose("$1.15");
   await choose("Repair");
   await expect(panel.locator("#sweep")).toHaveText("0 mismatches in 10,001 prices · Repair");
+  await expect(tie).toHaveText("No assertion");
+  await choose("Restore assertion");
+  await expect(tie).toHaveText("Tie passed");
   await choose("Reset simulation");
   await expect(panel.getByRole("slider")).toHaveValue("105");
   await expect(panel.locator("#sweep")).toHaveText("500 mismatches in 10,001 prices · Candidate");
