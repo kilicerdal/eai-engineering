@@ -119,7 +119,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
           <span aria-hidden="true">0{index+1}　/　{["Collections","Practice","Workshop"][index]}</span>
         </div>
         <h2>{title}</h2>
-        <div>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<WorkshopSketch pen={href==="/study/writing"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>
+        <div style={{gridRow:`span ${rooms.length}`}}>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<WorkshopSketch pen={href==="/study/writing"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>
       <QuietChapter title="Your learning and plans" description="Review your sessions and plan your next study period"><LearningHome/><GoalLearning/><ExamPreparation/></QuietChapter>
       <QuietChapter title="Ask your Tutor here" description="Open your conversations and ask a follow-up question"><SharedAIChat/></QuietChapter>
       <QuietChapter title="More ways to learn" description="Return to the library or browse by subject"><p className="ri-related"><Link href="/engineering/release-intelligence#decision">Practice a release decision · Can two passing tests miss a defect? →</Link></p><LearningResources/>

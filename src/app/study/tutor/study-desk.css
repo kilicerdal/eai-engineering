@@ -51,3 +51,22 @@ html:not([data-artwork-visibility=quiet],[data-comfort-focus=on]) .tutor-room #a
   .dai .tutor-room #ai-assistant .tutor-heading-row h1 { font-size:clamp(32px,8.5vw,40px) }
   .dai .tutor-room #ai-assistant .tutor-how-button { font-size:13px;padding-inline:6px }
 }
+
+/* The guide belongs beside the approach, clear of the lamplit header. */
+.tutor-room .tutor-mode-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:6px 12px;
+ color:#ebd3a4;font:500 14px var(--interface);margin-bottom:6px
+}
+.dai .tutor-room #ai-assistant .tutor-mode-heading .tutor-how-button{
+ background:none;border:0;color:#f0d2a1;padding:0 3px;gap:8px
+}
+.dai .tutor-room .tutor-mode-bar .tutor-help-guide{margin:4px 0 15px}
+.dai .tutor-room .tutor-mode-bar .tutor-help-heading{flex-wrap:wrap}
+.dai .tutor-room .tutor-input-row textarea{grid-column:1/-1;width:100%}
+.dai .tutor-room .tutor-input-row #tutor-length{align-self:center}
+@media(max-width:760px){
+ .dai .tutor-room .tutor-input-row{grid-template-columns:minmax(0,1fr) auto}
+ .dai .tutor-room .tutor-input-row>label{grid-column:1;grid-row:1}
+ .dai .tutor-room .tutor-input-row #tutor-length{grid-column:2;grid-row:1;justify-self:end}
+ .dai .tutor-room .tutor-input-row>button{grid-column:1/-1;justify-self:stretch;width:100%}
+}

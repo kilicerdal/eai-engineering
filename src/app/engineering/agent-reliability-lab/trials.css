@@ -13,9 +13,10 @@
   row-gap: 4px;
   padding-block: 10px;
 }
-.trial-grid .trial-line {
+.trial-grid :is(.trial-line,.trial-labels) {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(70px,1.2fr) repeat(3, minmax(0, 1fr));
+  align-items:center;
   gap: 4px;
 }
 .lab-results .trial-line > :is(a,span) {
@@ -35,21 +36,35 @@
   background: #19303b;
   border-color: #acbdc152;
   color: #f1e8d9;
-  text-decoration: underline;
+  text-decoration: none;position:relative;font-size:20px;
   text-underline-offset: .2em;
 }
 .trial-line a::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  background: #efc783;
-  flex: none;
+  content:"";position:absolute;top:0;inset-inline-end:0;
+  border-top:10px solid #efc783;border-left:10px solid transparent;
 }
-.trial-line a[data-arm=recovery]::before {
-  border-radius: 50%;
-  border: 2px solid #a4e3d6;
-  background: transparent;
-}
+.trial-grid .trial-labels,.trial-line strong,.trial-key{color:#bad0d5;font:14px/1.4 var(--ui,sans-serif)}
+.trial-grid .trial-labels{color:#e8cb97;text-align:center;padding-bottom:4px}
+.trial-grid .trial-labels span:first-child{text-align:start}
+.lab-trial-links .trial-key{display:flex;gap:8px 24px;flex-wrap:wrap;grid-column:1/-1;margin-bottom:18px}
+.lab-results .trial-line span[role=img]{font-size:22px}
+.study-switch:not([data-alternate]) .citation-marks:last-of-type,
+.study-switch[data-alternate] .citation-marks:first-of-type{display:none}
+.citation-marks {color:#e1ddfd;font-size:14px;margin:0 0 12px;max-width:680px}
+.citation-marks>div,.citation-marks dd,.citation-marks span{display:grid;gap:10px;align-items:center}
+.citation-marks>div{grid-template-columns:5em 1fr;padding:5px 0}
+.citation-marks dd{grid-template-columns:1fr auto;margin:0;font:15px/1.4 monospace}
+.citation-marks span{grid-template-columns:repeat(8,1fr);gap:4px}
+.citation-marks i{height:9px;border:1px solid #a79fc8}
+.citation-marks i[data-filled=true]{background:#cabbfc}
+.lab-experiment .handoff-values{margin:22px 0 0;width:100%;font-size:clamp(13px,1.2vw,16px);text-align:right;border-collapse:collapse}
+.lab-experiment .handoff-values :is(td,th){border-bottom:1px solid #a8cbde45;padding:10px 3px;font-weight:400}
+.handoff-values th:first-child{text-align:left}
+.handoff-values thead{color:#efd0a0}
+.lab-experiment .handoff-values td{font:1.12em/1.35 monospace}
+.handoff-values td:last-child{position:relative;color:#a6e2d5}
+.lab-experiment .handoff-values :is(td,th):nth-child(2){padding-inline-end:14px}
+.handoff-values td:last-child::before{content:"→" / "";position:absolute;inset-inline-start:0;color:#9bafb7}
 .lab-results .trial-line a[data-arm]:is(:hover,:focus-visible) {
   border-color: #f2ce8a;
   background: #294453;

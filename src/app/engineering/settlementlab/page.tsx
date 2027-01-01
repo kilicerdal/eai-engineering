@@ -61,6 +61,15 @@ function delta(asset: string, value: number) {
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value / 100)
     : `${value.toLocaleString("en-US")} shares`;
 }
+function SignedAmount({asset,change}:{asset:string;change:number}){
+  const cash=asset==="CASH:USD";
+  const [whole,cents]=delta(asset,Math.abs(change)).replace(/^\$/, "").split(".");
+  return <span className="ledger-amount">
+    <span>{change<0?"−":change>0?"+":""}</span>
+    {cash?<><span>$</span><span>{whole}</span><span>.{cents}</span></>:<span className="ledger-units">{whole}</span>}
+  </span>;
+}
+
 function MovementTable() {
   const { expected_movements: expected, observed_movements: observed } = release.oracle_sample;
   return <table className="trade-movements">
@@ -76,7 +85,7 @@ function MovementTable() {
         {[line, actual].map(({delta: change, asset}, column) =>
           <td key={column} data-differs={differs || undefined}>
             {change !== 0 && <span className="transfer-head" data-outgoing={change < 0} aria-hidden="true"/>}
-            {delta(asset, change)}
+            <SignedAmount asset={asset} change={change}/>
           </td>)}
       </tr>;
     })}</tbody>
@@ -127,7 +136,7 @@ export default function SettlementPage() {
     </section>
 
     <section className="failure-evidence" id="recovery"><p className="failure-kicker">03 / REAL INTERRUPTION. INSPECTABLE RECOVERY.</p><h2>Stop the worker.<br />Keep the promise.</h2><p>Watch a worker exit and another take over. The recording also shows a lost delivery acknowledgement and a reviewed shortage recovery. This four-trade drill is separate from the 240-trade campaign above.</p>
-      <figure className="v41-video"><video controls preload="none" poster="/images/engineering/settlementlab-v41/recovery-overview.svg" aria-label="Recorded SettlementLab crash and recovery walkthrough"><source src={`${evidence}/recovery.webm`} type="video/webm" /><track kind="captions" src={`${evidence}/recovery.vtt`} srcLang="en" label="English stage descriptions" default />Your browser can <a href={`${evidence}/recovery.webm`}>download the recovery recording</a>.</video><figcaption>The browser and workers ran locally with synthetic records and made no live financial service or model calls. The video is silent, with captions for each stage.</figcaption></figure>
+      <figure className="v41-video"><video controls preload="none" poster="/images/engineering/settlementlab-v41/recovery-overview.svg" aria-label="Recorded SettlementLab crash and recovery walkthrough"><source src={`${evidence}/recovery.webm`} type="video/webm" /><track kind="captions" src={`${evidence}/recovery.vtt`} srcLang="en" label="English stage descriptions" default />Your browser can <a href={`${evidence}/recovery.webm`}>download the recovery recording</a>.</video><figcaption>About 2.3 seconds into the recording, the first worker exits before commit. Recovery begins around 4.2 seconds. The recording uses synthetic records and makes no live financial service or model calls. The video is silent, with captions for each stage.</figcaption></figure>
       <ol className="v41-recovery-steps">{recoverySteps.map(([title,description],i)=><li key={title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
       <a className="failure-inline-link" href={`${source}/docs/DURABLE_OPERATIONS.md`}>Inspect the six crash checkpoints and recovery commands ↗</a>
     </section>

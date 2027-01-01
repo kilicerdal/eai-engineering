@@ -1,0 +1,153 @@
+.decision-map {
+  --paper:#091c2a;
+  --worker:#9dbacf;
+  --saved:#e9c085;
+  --range:#a5decd;
+  margin:22px 0;
+  padding:clamp(14px,3vw,26px);
+  background:var(--paper);
+  border:1px solid #49606a;
+  border-radius:4px;
+  container-type:inline-size;
+}
+.decision-map figcaption {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  color:#ccd9e1;
+  font-size:14px;
+  line-height:1.4;
+  padding-bottom:14px;
+  margin-bottom:20px;
+  border-bottom:1px solid #354853;
+}
+.decision-map ol {
+  position:relative;
+  display:grid;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.decision-map li {
+  margin:0;
+  font:400 14px/1.45 var(--interface);
+  color:#c2d1d9;
+  text-align:center;
+}
+.decision-map li[data-highlight=true] {color:#ffe0ab;font-weight:600}
+.event-key {display:flex;gap:20px;font-size:13px}
+.event-key span {display:flex;align-items:center;gap:8px}
+.event-key span::before {content:"";width:20px;border-top:2px solid var(--worker)}
+.event-key span+span::before {border-color:var(--saved)}
+.delivery-sequence ol {grid-template-columns:repeat(4,minmax(0,1fr))}
+.delivery-sequence li {display:flex;flex-direction:column;align-items:center;gap:26px;text-wrap:balance}
+.event-mark {
+  position:relative;
+  z-index:1;
+  flex-shrink:0;
+  border:1px solid currentColor;
+  border-radius:50%;
+  color:var(--worker);
+  background:var(--paper);
+}
+.delivery-sequence li:nth-child(2) .event-mark {color:var(--saved)}
+.delivery-sequence li:nth-child(3) .event-mark {border-color:transparent;color:#efaf92}
+.delivery-sequence [data-highlight=true] .event-mark {background:#253c45}
+.delivery-sequence ol::before,.delivery-sequence ol::after {
+  content:"";
+  position:absolute;
+  top:20px;
+  right:12.5%;
+}
+/* The worker stops at event three. The second line joins events two and four. */
+.delivery-sequence ol::before {
+  left:12.5%;
+  height:2px;
+  background:linear-gradient(to right,var(--worker) calc(66.67% - 29px),transparent 0 calc(66.67% + 29px),var(--worker) 0);
+}
+.delivery-sequence ol::after {
+  left:37.5%;
+  height:33px;
+  border:2px solid var(--saved);
+  border-top:none;
+  border-radius:0 0 9px 9px;
+}
+@container (max-width:565px) {
+  .delivery-sequence ol {grid-template-columns:1fr;grid-auto-rows:1fr}
+  .delivery-sequence li {flex-direction:row;text-align:left;gap:26px;min-height:58px}
+  .delivery-sequence ol::before {
+    inset:12.5% auto 12.5% 19px;
+    width:2px;
+    height:auto;
+    background:linear-gradient(to bottom,var(--worker) calc(66.67% - 25px),transparent 0 calc(66.67% + 25px),var(--worker) 0);
+  }
+  .delivery-sequence ol::after {
+    inset:37.5% auto 12.5% 20px;
+    height:auto;
+    width:32px;
+    border:2px solid var(--saved);
+    border-left:none;
+    border-radius:0 9px 9px 0;
+  }
+}
+
+/* Endpoints are centered at 11%, 33%, 67% and 89%. */
+.boundary-axis {position:relative;padding-top:42px}
+.boundary-axis ol {grid-template-columns:22% 22% 12% 22% 22%}
+.boundary-axis li:nth-child(3) {grid-column:4}
+.interval-bracket {
+  position:absolute;
+  inset:0 33% auto;
+  display:flex;
+  justify-content:center;
+  font-size:13px;
+  line-height:1.4;
+  color:var(--range);
+}
+.interval-bracket::after {
+  content:"";
+  position:absolute;
+  inset:23px 0 auto;
+  height:10px;
+  border:1px solid currentColor;
+  border-bottom:0;
+}
+.boundary-axis ol::before {
+  content:"";
+  position:absolute;
+  inset:7px 0 auto;
+  height:2px;
+  background:linear-gradient(to right,var(--worker) 33%,var(--range) 33% 67%,var(--worker) 67%);
+}
+.boundary-axis ol::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) skew(-22deg);
+  width:9px;
+  height:16px;
+  background:var(--paper);
+  border-inline:2px solid var(--range);
+  box-shadow:0 0 0 4px var(--paper);
+}
+.boundary-axis li {position:relative;font-size:13px}
+.boundary-axis li::before {
+  content:"";
+  display:block;
+  height:14px;
+  width:14px;
+  margin:1px auto 10px;
+  border:2px solid var(--worker);
+  transform:rotate(45deg);
+  background:var(--paper);
+}
+.boundary-axis li[data-accepted=true]::before {
+  border-radius:50%;
+  transform:none;
+  background:var(--range);
+  border-color:var(--range);
+}
+.boundary-axis li strong {display:block;font:400 clamp(24px,4vw,32px)/1.16 Georgia,serif;font-variant-numeric:lining-nums}
+.boundary-axis li[data-highlight=true] strong {font-weight:600}

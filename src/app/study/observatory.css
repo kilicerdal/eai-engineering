@@ -55,7 +55,13 @@
  }
  .dai .studio-nav nav>a{border-bottom:1px solid var(--rule)}
  .dai .studio-more{grid-column:1/-1}
- .dai .studio-more summary{width:100%;justify-content:space-between}
+ .dai .studio-more summary{
+  width:100%;justify-content:space-between;padding-inline:12px;
+  background:linear-gradient(#040f17,#0d2230);box-shadow:inset 0 1px 4px #0006;
+  border-block:1px solid var(--rule)
+ }
+ .dai .studio-more summary:after{content:"+" / "";margin:0;font:inherit}
+ .dai .studio-more[open] summary:after{content:"−" / ""}
  .dai .studio-more-links{position:static;box-shadow:none;width:100%;max-height:none;padding:0 12px}
  .studio-more-links>div{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
  .studio-more-links strong{grid-column:1/-1}
@@ -135,8 +141,8 @@
   #studio-title{font-size:12.8vw;line-height:.98}
   #studio-title span{display:block}
   #studio-title br{display:none}
-  .studio-hero-copy{padding-block:0 17px}
-  .studio-hero .studio-actions .atlas-open{position:absolute;top:calc(58vw + 6px);right:var(--edge);padding:0 12px;background:#050d20db;border:1px solid #efca8673}
+  .studio-hero-copy{position:relative;padding-block:0 17px}
+  .studio-hero .studio-actions .atlas-open{position:absolute;bottom:calc(100% + 14px);right:var(--edge);padding:0 12px;background:#050d20db;border:1px solid #efca8673}
   html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .studio-actions .atlas-open{position:static}
  }
  .dai .studio-hero .studio-eyebrow{font-size:11px;letter-spacing:.15em}
@@ -186,8 +192,10 @@
 #learning-rooms .shelf-scene{border-bottom:2px solid var(--brass)}
 #learning-rooms .shelf-scene span{color:var(--brass)}
 @media(min-width:761px){
- #learning-rooms section{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:0}
- #learning-rooms section>div:last-child{display:grid;grid-auto-rows:1fr;border-bottom:1px solid var(--rule)}
+ /* Share the panorama, heading and individual link tracks across the three bays. */
+ #learning-rooms{row-gap:0}
+ #learning-rooms section{display:grid;grid-template-rows:subgrid;grid-row:1 / span 6;gap:0}
+ #learning-rooms section>div:last-child{display:grid;grid-template-rows:subgrid;border-bottom:1px solid var(--rule)}
  #learning-rooms a{display:grid;align-content:center}
  #learning-rooms a svg{color:var(--brass);margin-bottom:14px}
 }

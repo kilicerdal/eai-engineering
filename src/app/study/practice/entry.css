@@ -103,3 +103,72 @@ html[data-artwork-visibility=quiet] .dai .practice-opening{background-image:none
  .dai .practice-score dl{margin:12px 0}
  .dai .practice-score dl div{padding-block:10px}
 }
+
+/* Keep the native menu and numbered options, with room for long titles in the closed view. */
+.practice-locator {
+  display:grid;
+  grid-template-columns: 3.2em minmax(0, 1fr) auto;
+  position:relative;
+  align-items:center;
+  gap:12px;
+  min-height:46px;
+  padding-right:14px;
+  color:#e6eaeb;
+  background:#071725;
+  border:1px solid #66818b;
+  border-radius:4px;
+}
+.practice-locator>span:first-child {
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  background:#15303c;
+  color:var(--brass);
+  font:500 19px/1 var(--reading);
+  font-variant-numeric:lining-nums tabular-nums;
+  border-right:1px solid #66818b;
+}
+.practice-locator>span:nth-child(2) {padding-block:8px;line-height:1.4}
+.practice-locator svg {color:var(--brass)}
+.practice-locator select {
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  cursor:pointer;
+  opacity:0;
+}
+.practice-locator:focus-within {outline:2px solid var(--brass);outline-offset:4px}
+.practice-locator:hover {border-color:var(--brass)}
+.practice-equation {
+  display:grid;
+  text-align:center;
+  gap:4px;
+  font:400 clamp(30px,3vw,43px)/1.25 "Cambria Math","STIX Two Math",Georgia,serif;
+  word-spacing:.05em;
+  font-variant-numeric:lining-nums;
+}
+.practice-equation>span:first-child {
+  font:500 15px/1.4 var(--interface);
+  color:#c7d8db;
+  word-spacing:normal;
+}
+.practice-equation var {font-family:Georgia,serif;font-style:italic}
+.practice-equation>span:first-child var {font-size:1.17em}
+.dai .exam-start-card {display:flex;flex-direction:column}
+.exam-start-card>.studio-eyebrow {display:flex;align-items:center;gap:14px}
+.exam-domain-wheel {flex-shrink:0;color:#e7bd78}
+.exam-domain-wheel [data-lit=false] {fill:none;stroke:currentColor;opacity:.55}
+.exam-domain-wheel [data-lit=true] {fill:currentColor;stroke:currentColor}
+.dai .exam-practice-page .exam-start-card>.goal-label {margin:0}
+.dai .exam-practice-page .exam-start-card>.goal-actions {
+  margin:auto 0 0;
+  padding-top:20px;
+  flex-wrap:wrap-reverse;
+}
+@media(max-width:700px){
+  .exam-domain-wheel {width:36px;height:36px}
+  .exam-start-card>.studio-eyebrow {gap:10px}
+  .dai .exam-practice-page .exam-start-card>.goal-actions {flex-wrap:wrap;padding-top:16px}
+  .practice-locator {gap:9px;padding-right:10px;grid-template-columns:2.7em minmax(0,1fr) auto}
+}

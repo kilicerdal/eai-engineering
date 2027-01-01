@@ -113,6 +113,10 @@ export function CitationCrystal({counts, total}: {counts: [number,number]; total
     </defs>
     <g transform="translate(170 118)">
       <circle r="102" strokeDasharray="1 4" strokeWidth="6"/>
+      <g className="facet-frames">
+        {Array.from({length:total},(_,i)=>i>=counts[1] &&
+          <path key={i} transform={`rotate(${360*i/total})`} d="M0-92L17-57L13-26L0-14L-13-26L-17-57Z"/>)}
+      </g>
       {Array.from({length:total},(_,i)=><use href="#facet" key={i} transform={`rotate(${360*i/total})`}
         className={i>=counts[1]?"dim-facet":undefined}/>)}
     </g>

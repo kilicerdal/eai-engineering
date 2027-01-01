@@ -201,6 +201,18 @@ const browserExecutions = ["Chromium", "Firefox", "WebKit"].map((name) => [
     "Executions in " + name + ". The same journey can run in several engines.",
     "comparison.md",
   ]);
+function ExecutionStrip(){
+  const values = [...executions, ...browserExecutions].map(([value])=>Number(value.replaceAll(',', '')));
+  const total = values.reduce((sum,value)=>sum+value,0);
+  const boundary = (index:number)=>values.slice(0,index).reduce((sum,value)=>sum+value,0)*100/total;
+  return <div className="ri-strip" aria-hidden="true">
+    <div>{values.map((value,index)=><span key={index} style={{flexGrow:value}}/>)}</div>
+    {[1,2].map(i=><span key={i} style={{left:(boundary(i)+boundary(i+1))/2+'%'}}>
+      {executions[i][1]} · {values[i]}
+    </span>)}
+  </div>;
+}
+
 const scope = [
   [
     "61",
@@ -375,7 +387,12 @@ export default function ReleasePage() {
                     ].map(([k, v]) => (
                       <tr key={k}>
                         <th scope="row">{k}</th>
-                        <td><meter min={0} max={120} value={Number(v)} aria-label={k}/>{v} / 120</td>
+                        <td>
+                          {v==="102" && <span className="ri-receipt-difference">
+                            2 more correct<span aria-hidden="true"/>
+                          </span>}
+                          <meter min={0} max={120} value={Number(v)} aria-label={k}/>{v} / 120
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -421,6 +438,7 @@ export default function ReleasePage() {
             {id === "evidence" && (
               <>
                 <div className="ri-total"><Count record={executionTotal}/></div>
+                <ExecutionStrip/>
                 <h3 id="executions" tabIndex={-1}>Execution breakdown</h3>
                 <div className="ri-counts">
                   <div>{executions.map(record => <Count key={record[1]} record={record}/>)}</div>
@@ -433,7 +451,7 @@ export default function ReleasePage() {
                 </div>
                 <h3 id="verification-scope" tabIndex={-1}>Verification scope</h3>
                 <p>Read these counts separately. A stage can contain many executions. Accessibility views describe screens inspected.</p>
-                <div className="ri-counts">
+                <div className="ri-counts ri-scope-counts">
                   {scope.map(record => <Count key={record[1]} record={record}/>)}
                 </div>
                 <p>

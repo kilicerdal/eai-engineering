@@ -987,7 +987,7 @@ export default function WritingStudioPage() {
 
           <WritingWorkbench title={title} content={content} ready={ready} busy={aiLoading} brief={brief} onBrief={setBrief} onLoad={(t,c)=>{setTitle(t);setContent(c);setSelection({start:0,end:0});}} onRecheck={handleRecheck}/>
         </div>
-        <div className="writing-columns grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(400px,1fr)]">
+        <div className="writing-columns grid items-start gap-6">
           <section className="writing-editor-panel overflow-hidden rounded-2xl border border-white/10 bg-[#111a2b]">
             <div className="draft-heading">
               <input
@@ -995,6 +995,7 @@ export default function WritingStudioPage() {
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 aria-label="Essay title"
+                data-untitled={title.trim()==="Untitled Essay" || undefined}
                 placeholder="Essay title"
                 title={title}
                 className="min-w-0 grow bg-transparent text-ellipsis"

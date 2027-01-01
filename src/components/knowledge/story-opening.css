@@ -83,3 +83,13 @@
   .knowledge-story-hero .kn-reading-meta span { padding-inline: 1px }
   .knowledge-story-hero .kn-story-details button { font-size: 13px }
 }
+
+.kn-journey .kn-layer-key {
+  display:flex;justify-content:center;gap:6px clamp(9px,1.3vw,20px);flex-wrap:wrap;
+  padding:12px 6px 0;color:#fbf2d9;font:13px/1.35 Arial,sans-serif;
+}
+.kn-journey .kn-layer-key span { display:inline-flex;align-items:center;gap:6px }
+.kn-journey .kn-layer-key svg { width:18px;height:12px;border:1px solid #ecdfb25c }
+.kn-journey .kn-match-key { display:block;margin-block-start:9px;font:14px/1.5 Arial,sans-serif;color:#f6e5bd }
+.kn-match-key span { display:inline-block;letter-spacing:-2px;margin-right:6px;font-size:17px }
+@media(max-width:380px){ .kn-journey .kn-layer-key {font-size:12px} }

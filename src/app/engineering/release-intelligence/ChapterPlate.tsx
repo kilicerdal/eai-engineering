@@ -36,13 +36,13 @@ function Cent({x,y,r}:{x:number;y:number;r:number}){
   </g>;
 }
 
-// The numbers follow the same out-and-back route as ArchitectureTrace.
+// Use lettered parts so the drawing stays distinct from the numbered process.
 // Each leader belongs to its component, so a stage can light up both.
 function Assembly({foil}:{foil:string}){
   const key=(i:number,x:number,y:number,d:string)=><g stroke={mint} strokeWidth=".9">
     <path d={d}/>
     <circle cx={x} cy={y} r="10.5" fill={ink}/>
-    <text x={x} y={y+4} fill={paper} stroke="none" textAnchor="middle" fontSize="12" fontFamily="monospace">0{i}</text>
+    <text x={x} y={y+4} fill={paper} stroke="none" textAnchor="middle" fontSize="13" fontFamily="monospace">{"ABCDEF"[i-1]}</text>
   </g>;
   return <g className="ri-assembly">
     <defs>

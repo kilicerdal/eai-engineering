@@ -17,6 +17,17 @@ const areas = Object.keys(examDomains) as ExamDomain[];
 const subjects = [...new Set(areas.map(area=>examDomains[area].section))];
 type Skills = ReturnType<typeof examSkillEvidence>;
 
+function DomainWheel({focus}:{focus?:ExamDomain}) {
+ return <svg className="exam-domain-wheel" viewBox="-28 -28 56 56" width="48" height="48" aria-hidden="true">
+   <circle r="25" fill="none" stroke="currentColor" opacity=".4" />
+   {areas.map((area,index)=><g key={area} transform={`rotate(${index*360/areas.length})`}>
+     <path data-lit={!focus || focus===area} d="M-7.52 -20.67 A22 22 0 0 1 7.52 -20.67 L3.08 -8.46 A9 9 0 0 0 -3.08 -8.46Z" />
+     <path d="M0 -23V-27" stroke="currentColor" />
+   </g>)}
+   <circle r="2.5" fill="currentColor" />
+ </svg>;
+}
+
 function SkillMeter({skills,label,area=false}:{skills:Skills;label:string;area?:boolean}) {
  const grouped = area ? [skills] : areas.map(d=>skills.filter(s=>s.domain===d));
  return <span className={area ? "skill-marks" : "skill-track"}>
@@ -189,7 +200,32 @@ export default function StudyExamPractice(){
      {reviewCount>0 && <a href="#exam-review">{reviewCount} ready to review ↓</a>}
      <a href="#skill-coverage">Browse skills ↓</a>
    </div>
-   <div className="exam-start-grid"><section className="exam-start-card"><p className="studio-eyebrow">{session?"NEW SESSION":"START HERE"}</p><h2>A short skill check.</h2><p>Eight questions, one per domain. Work at your own pace.</p><button className="goal-primary" onClick={event=>start("diagnostic",domain,eventTime(event))}>{session&&!session.finished?"Start a new skill check":"Start skill check"}</button></section><section className="exam-start-card"><p className="studio-eyebrow">FOCUSED PRACTICE</p><h2>Work on one area.</h2><label className="goal-label">Practice focus<select value={domain} onChange={e=>setDomain(e.target.value as ExamDomain)}>{(Object.keys(examDomains) as ExamDomain[]).map(d=><option key={d} value={d}>{examDomains[d].name}</option>)}</select></label>{domain!==suggestion&&<p className="goal-helper">Suggested focus · {examDomains[suggestion].name}</p>}<div className="goal-actions"><button className="goal-primary" onClick={event=>start("practice",domain,eventTime(event))}>Start targeted practice</button>{domain!==suggestion&&<button onClick={()=>setDomain(suggestion)}>Use suggested focus</button>}</div></section></div>
+   <div className="exam-start-grid">
+     <section className="exam-start-card">
+       <p className="studio-eyebrow"><DomainWheel/>{session?"NEW SESSION":"START HERE"}</p>
+       <h2>A short skill check.</h2>
+       <p>Eight questions, one per domain. Work at your own pace.</p>
+       <div className="goal-actions">
+         <button className="goal-primary" onClick={event=>start("diagnostic",domain,eventTime(event))}>
+           {session&&!session.finished?"Start a new skill check":"Start skill check"}
+         </button>
+       </div>
+     </section>
+     <section className="exam-start-card">
+       <p className="studio-eyebrow"><DomainWheel focus={domain}/>FOCUSED PRACTICE</p>
+       <h2>Work on one area.</h2>
+       <label className="goal-label">Practice focus
+         <select value={domain} onChange={e=>setDomain(e.target.value as ExamDomain)}>
+           {areas.map(d=><option key={d} value={d}>{examDomains[d].name}</option>)}
+         </select>
+       </label>
+       {domain!==suggestion&&<p className="goal-helper">Suggested focus · {examDomains[suggestion].name}</p>}
+       <div className="goal-actions">
+         <button className="goal-primary" onClick={event=>start("practice",domain,eventTime(event))}>Start targeted practice</button>
+         {domain!==suggestion&&<button onClick={()=>setDomain(suggestion)}>Use suggested focus</button>}
+       </div>
+     </section>
+   </div>
   <p className="exam-practice-scope">{examBank.length} original questions · 16 sampled skills. Practice results do not predict an official score. <a href={examDomainSource.url} target="_blank" rel="noopener noreferrer">Official domain outline ↗</a></p>
 
    <section id="exam-review" className="exam-review-panel" aria-labelledby="exam-review-heading"><div className="exam-review-heading"><div><p className="studio-eyebrow">BUILD UNDERSTANDING THAT LASTS</p><h2 id="exam-review-heading">Return to the idea. Try it differently.</h2></div><span>{reviewCount} ready · {pendingReviews.length-reviewCount} upcoming</span></div><p>Missed and helped answers suggest a review 24 hours later. Review sooner if you like. A different question answered without hints completes this follow-up; it does not prove mastery. Dates are suggestions, with no automatic notifications.</p>

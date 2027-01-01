@@ -46,7 +46,7 @@ export default function BrassCasting(){
       if(!el.hasPointerCapture(event.pointerId))return;
       turn(clamp(Number(el.dataset.angle) + (event.clientX - Number(el.dataset.origin))*120/el.clientWidth));
     }}>
-    <svg viewBox="-20 -18 496 278" aria-hidden="true">
+    <svg viewBox="-20 -18 496 300" aria-hidden="true">
       <defs>
         <path id="cast-profile" d={profile} fillRule="evenodd"/>
         <linearGradient id="bronze-grain" x1="0" y1=".1" x2="1" y2=".31"
@@ -78,7 +78,12 @@ export default function BrassCasting(){
           </g>
         </g>
       </g>
+      <g stroke="#efc487" strokeWidth="3" strokeLinecap="round" fill="none">
+        <path d="M22 227C45 273 411 273 434 227" opacity=".7"/>
+        <path d="M23 245 20 225 40 230M433 245 436 225 416 230"/>
+        <circle cx={228+sin*190} cy={261-sin*sin*12} r="5" fill="#f0bc74"/>
+      </g>
     </svg>
-    <span>↔　Drag to rotate</span>
+    <span>Drag to rotate</span>
   </div>;
 }

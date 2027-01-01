@@ -80,6 +80,15 @@ function LightLabels({emission}:{emission:boolean}) {
   </g>;
 }
 
+function LayerKey() {
+  return <div className="kn-layer-key">
+    {(['Water','Crust','Rising material'] as const).map((name,index)=>
+      <span key={name}><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
+        <rect width="22" height="14" fill={['url(#kn-depth)','url(#kn-hatch)','#e58b63'][index]}/>
+      </svg>{name}</span>)}
+  </div>;
+}
+
 export default function DiscoveryJourney({kind,compact}:{kind:string;compact:boolean}) {
   const {tone,steps}=journeys[kind];
   const render=(phase:number)=><Plate tone={tone} description={steps[phase][2]}>
@@ -89,6 +98,9 @@ export default function DiscoveryJourney({kind,compact}:{kind:string;compact:boo
   if(compact) return <figure className="kn-figure kn-figure-compact">{render(kind==='light'?0:2)}</figure>;
   return <EvidenceViewer key={kind} steps={steps.map(([label,section,,detail],phase)=>({
     label,section,detail,illustration:render(phase),
+    keyAbove:kind==='plate-tectonics' && <LayerKey/>,
+    annotation:kind==='plate-tectonics' && phase===1 &&
+      <span className="kn-match-key"><span aria-hidden="true">◇　◇</span> The diamonds mark bands formed at the same time.</span>,
     icon:kind==='light' && <svg aria-hidden="true" className="kn-light-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <path d={photonSymbols[phase]}/>
     </svg>,

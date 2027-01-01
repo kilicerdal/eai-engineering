@@ -96,3 +96,14 @@
   .contract-review,.contract-review strong,.contract-conflict,.contract-conflict b,.approval-trace .contract-join { color:#111 }
   .approval-trace { break-inside:avoid }
 }
+
+@media(max-width:700px){
+ .threshold nav.main-link-row.contract-index{
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;margin-block:1em;
+ }
+ .contract-index a{
+   display:grid;place-items:center;min-height:46px;text-align:center;line-height:1.25;
+   border-bottom:1px solid #c6a66a55;font-size:clamp(13px,3.7vw,16px)
+ }
+ .contract-index a:last-child{white-space:nowrap}
+}

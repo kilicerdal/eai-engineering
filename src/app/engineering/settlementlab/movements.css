@@ -44,3 +44,14 @@
   .settlement-story .trade-movements small {font-size: 12px;}
   .trade-movements .transfer-head { margin-inline-end: 2px; }
 }
+
+.trade-movements .ledger-amount {
+  display:inline-grid;grid-template-columns:1ch 1ch 5ch 3ch;
+  align-items:baseline;white-space:nowrap;font-family:ui-monospace,monospace;
+  font-variant-numeric:tabular-nums;letter-spacing:0;
+}
+.ledger-amount .ledger-units {grid-column:2/-1}
+.ledger-amount>span:first-child {color:#e4cd9c;text-align:start}
+@media(max-width:380px){
+  .trade-movements .ledger-amount {font-size:12px}
+}

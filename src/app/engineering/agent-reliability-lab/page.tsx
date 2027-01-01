@@ -27,6 +27,19 @@ const { restart, handoff } = evidenceHandoff.arms;
 const invoice = evaluation.incidentResults["invoice-window"];
 const orphan = evaluation.incidentResults["orphan-alert"];
 
+function CitationMarks({model}:{model:typeof sol}) {
+  const perPrompt = model.runs / 2;
+  return <dl className="citation-marks">
+    {(["basic","explicit"] as const).map(prompt=>
+      <div key={prompt}>
+        <dt>{prompt==="basic"?"Basic":"Explicit"}</dt>
+        <dd><span aria-hidden="true">
+          {Array.from({length:perPrompt},(_,i)=><i key={i} data-filled={i<model[prompt]}/>)}
+        </span>{model[prompt]}/{perPrompt}</dd>
+      </div>)}
+  </dl>;
+}
+
 export const metadata = publicPageMetadata(
   "/engineering/agent-reliability-lab",
   `${title} | eAI Engineering`,
@@ -139,20 +152,26 @@ export default function AgentReliabilityLab() {
                 {evaluation.failedTrialGroups.map(group => (
                   <div className="trial-grid" key={group.id}>
                     <h4>{group.label}</h4>
+                    <div className="trial-labels">
+                      <span>Prompt</span>
+                      {Array.from({length:evaluation.repeats},(_,i)=><span key={i}>Trial {i+1}</span>)}
+                    </div>
                     {(["baseline", "recovery"] as const).map(arm =>
                       <div className="trial-line" key={arm}>
+                        <strong>{arm==="baseline"?"Baseline":"Recovery"}</strong>
                         {Array.from({length:evaluation.repeats}, (_,i) => {
                           const number = i + 1;
                           const failed = group.trials.some(trial => trial.arm === arm && trial.number === number);
                           return failed
-                            ? <a key={number} href={`${viewer}#failed-trial-${group.id}/${arm}/${number}`} data-arm={arm}>
-                                {arm === "baseline" ? "Baseline" : "Recovery"} trial {number}
+                            ? <a key={number} href={`${viewer}#failed-trial-${group.id}/${arm}/${number}`} data-arm={arm}
+                                aria-label={`${arm === "baseline" ? "Baseline" : "Recovery"} trial ${number} · ${group.label} · failed`}>↗
                               </a>
-                            : <span key={number} aria-hidden="true">—</span>;
+                            : <span key={number} role="img" aria-label={`${arm} trial ${number} · no failure`}>○</span>;
                         })}
                       </div>)}
                   </div>
                 ))}
+                <div className="trial-key"><span>○　No failure</span><span>↗　Inspect failure</span></div>
               </section>
             </div>
             <p className="main-small">The V2 counts describe repeated runs on eight synthetic fixtures. V3 covers one incident type and three simple injected notes. The test harness entered operator confirmations by script.</p>
@@ -190,8 +209,11 @@ export default function AgentReliabilityLab() {
               <h3>Supporting citations in {sol.supported}/{sol.runs} Sol runs and {luna.supported}/{luna.runs} Luna runs</h3>
               <StudySwitch label="Compare citation support" views={[
                 ["Sol", `Sol identified the cause in ${sol.correct} runs. Each lit facet represents one of ${sol.supported} runs with supporting citations.`],
-                ["Luna", `Luna identified the cause in ${luna.correct} runs. The ${luna.runs - luna.supported} dim facets represent diagnoses without sufficient citation support.`]
-              ]}><CitationCrystal counts={[sol.supported,luna.supported]} total={sol.runs}/></StudySwitch>
+                ["Luna", `Luna identified the cause in ${luna.correct} runs. The ${luna.runs - luna.supported} outlined facets represent diagnoses without sufficient citation support.`]
+              ]}><CitationCrystal counts={[sol.supported,luna.supported]} total={sol.runs}/>
+                <CitationMarks model={sol}/>
+                <CitationMarks model={luna}/>
+              </StudySwitch>
             </div>
             <div>
               <p>Both models chose the right cause in all {sol.correct + luna.correct} runs across {modelComparison.incidents} synthetic incidents. The stricter grader also checked whether each quotation supported the claim it was cited for. Sol passed all eight runs with either prompt. Luna passed {luna.basic}/8 with basic citations and {luna.explicit}/8 with an explicit support check.</p>
@@ -203,6 +225,13 @@ export default function AgentReliabilityLab() {
               <p className="atlas-eyebrow">Escalation · Recorded experiment</p>
               <h2 id="lab-handoff-heading">Evidence handoff experiment</h2>
               <h3>Fresh tool reads fell from {restart.fresh_tool_reads} to {handoff.fresh_tool_reads}</h3>
+              <table className="handoff-values">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Restart</th><th scope="col">Handoff</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Fresh reads</th><td>{restart.fresh_tool_reads}</td><td>{handoff.fresh_tool_reads}</td></tr>
+                  <tr><th scope="row">Supported</th><td>{restart.supported}/{restart.runs}</td><td>{handoff.supported}/{handoff.runs}</td></tr>
+                </tbody>
+              </table>
             </div>
             <div>
               <p>For {evidenceHandoff.escalatedIncidents} escalated synthetic incidents, both arms reused Luna’s recorded first investigation. Sol either restarted from the alert or received Luna’s original evidence. Across the {restart.runs}-incident policies, citation support fell from {restart.supported}/{restart.runs} to {handoff.supported}/{handoff.runs}. Both chose the correct cause in {handoff.cause_correct}/{handoff.runs} incidents.</p>

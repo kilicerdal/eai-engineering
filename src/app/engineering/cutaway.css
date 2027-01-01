@@ -1,4 +1,4 @@
-/* Keep the complete workshop in view from the press to the optical bench. */
+/* Keep all three bays on desktop and frame the central bench on smaller screens. */
 .studio-page .project-cover[data-plate=studio]{
  display:flex;flex-direction:column;align-items:stretch;min-height:0;
  background:linear-gradient(#071217,#091b22 65%)
@@ -14,16 +14,26 @@
 .studio-page .project-cover[data-plate=studio] small{grid-column:1/-1}
 .studio-page .project-cover[data-plate=studio] h1{font-size:clamp(50px,4.45vw,90px);max-width:12em;margin:4px 0}
 .studio-page .project-cover[data-plate=studio] a{margin:0}
-.studio-page .project-cover[data-plate=studio] .edition-art{bottom:.5vw;top:auto}
-.studio-page .project-cover[data-plate=studio] .engraved-rule{order:3}
+.studio-page .project-cover[data-plate=studio] .edition-art{
+ position:relative;inset:auto;order:3;display:flex;align-items:center;
+ padding-inline:var(--gutter);gap:20px;background:#091920;border-block:1px solid #efcf9630
+}
+.studio-page .project-cover[data-plate=studio] .edition-art::before{
+ content:"";height:12px;flex:1;background:repeating-linear-gradient(90deg,#eac78999 0 1px,transparent 1px 40px),
+ repeating-linear-gradient(90deg,#ecbf7e70 0 1px,transparent 1px 8px) left bottom/100% 5px no-repeat
+}
+.studio-page .project-cover[data-plate=studio] .edition-art>button{
+ min-height:44px;width:auto;background:none;border:0;color:#f5cf96;padding:6px 0 6px 8px
+}
+.studio-page .project-cover[data-plate=studio] .engraved-rule{display:none}
 @media(max-width:1120px){
  .studio-page .project-cover[data-plate=studio] .cover-type{display:flex;flex-wrap:wrap}
  .studio-page .project-cover[data-plate=studio] h1{max-width:none;width:100%}
 }
 @media(max-width:700px){
- .studio-page .project-cover[data-plate=studio]>img{order:-1}
- .studio-page .project-cover[data-plate=studio] .edition-art{top:calc(33.33vw - 46px);bottom:auto}
- .studio-page .project-cover[data-plate=studio] .edition-art>button span{display:none}
+ .studio-page .project-cover[data-plate=studio]>img{order:-2;aspect-ratio:1.95;object-fit:cover;object-position:50% 56%}
+ .studio-page .project-cover[data-plate=studio] .edition-art{order:-1}
+ .studio-page .project-cover[data-plate=studio] .edition-art>button span{display:inline;font-size:14px}
  .studio-page .project-cover[data-plate=studio] .cover-type{padding-top:14px;gap:4px 12px}
  .studio-page .project-cover[data-plate=studio] h1{font-size:clamp(38px,10vw,54px)}
 }

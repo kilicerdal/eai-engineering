@@ -104,3 +104,15 @@
  .rr-book-tiles-grid .rr-tile-read span[aria-hidden]{display:none}
  .rr-library .rr-book-tiles-grid a.rr-tile-read:is(:focus-visible,:hover){background:#dab68318}
 }
+
+.rr-library .rr-shelf-heading{flex-wrap:wrap;row-gap:6px}
+.rr-library .rr-shelf-heading button{display:inline-flex;gap:7px;align-items:center}
+@media(max-width:740px){
+ .rr-library .rr-shelf-heading button:not(.rr-primary){padding-inline:8px}
+ .rr-book-tiles-grid .rr-binding{container-type:inline-size}
+ .rr-book-tiles-grid .rr-binding h3{min-width:0;width:100%}
+ .rr-book-tiles-grid h3 button{width:100%;text-wrap:balance;overflow-wrap:anywhere}
+ .rr-book-tiles-grid .rr-binding .rr-title-phrase{
+  display:block;font-size:clamp(14px,11.4cqi,18px);letter-spacing:-.022em;line-height:1.18
+ }
+}

@@ -7,7 +7,8 @@ import {source} from "@/lib/release-intelligence";
 // Ordered left-to-right on the first row and right-to-left on the return.
 // Tab order follows the work from the changed file to the release owner.
 const stops = ["Java diff", "Rule", "Policy", "JUnit", "CLI", "Review"];
-const route = "M15 13H85Q96 13 96 24V26Q96 37 85 37H15";
+// The last 10% is reserved for the turn into the return row.
+const route = "M15 13H90Q98 13 98 21V29Q98 37 90 37H15";
 export default function ArchitectureTrace({stages}:{stages:string[][]}) {
   const [active,setActive]=useState(-1);
   const select=(index:number)=>setActive(active===index?-1:index);
@@ -17,7 +18,7 @@ export default function ArchitectureTrace({stages}:{stages:string[][]}) {
         <path d={route} stroke="#507678" strokeWidth=".5"/>
         <path d={route} stroke="#ffcf85" strokeWidth=".65" pathLength="170" strokeDasharray="170"
           strokeDashoffset={170-34*Math.max(0,active)}/>
-        <path fill="#ffe2a4" d="M32 11.5L35 13 32 14.5ZM65 11.5L68 13 65 14.5ZM94.5 23L96 27 97.5 23ZM68 35.5L65 37 68 38.5ZM35 35.5L32 37 35 38.5Z"/>
+        <path fill="#ffe2a4" d="M28.8 11.6L31.6 13 28.8 14.4ZM58.8 11.6L61.6 13 58.8 14.4ZM92.3 35.5L89 37 92.3 38.5ZM61.2 35.6L58.4 37 61.2 38.4ZM31.2 35.6L28.4 37 31.2 38.4Z"/>
       </svg>
       {stages.map(([name],i)=><button type="button" key={name}
         style={{gridColumn:i<3?i+1:6-i,gridRow:i<3?1:2}} aria-controls={'ri-stage-'+i}

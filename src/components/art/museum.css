@@ -94,3 +94,11 @@
 .art-room :is(.art-annotated-bibliography ul,.art-editorial-sources ol){list-style:decimal-leading-zero outside;padding-left:2.5em}
 .art-room :is(.art-annotated-bibliography,.art-editorial-sources) li{border-top:1px solid #87673a52;padding:12px 0 0 8px;hanging-punctuation:first}
 .art-room :is(.art-annotated-bibliography,.art-editorial-sources) li::marker {color:#765423;font:italic 1.1em Georgia,serif}
+@media screen {
+  .art-room .era-front .era-baroque {width:48%;height:96%;mask-image:none;opacity:.74;right:3%}
+  .art-room .era-front:has(.era-baroque) h1 {max-width:46%}
+  @media(max-width:820px) {
+    .art-room .era-front .era-baroque {width:80%;height:29vw;right:6%}
+    .art-room .era-front:has(.era-baroque) h1 {max-width:17ch}
+  }
+}
