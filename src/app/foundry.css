@@ -354,7 +354,6 @@ html[data-artwork-visibility=quiet] :is(.after-hours-light,.foundry-stage:after)
  .edition #engineering .main-link-row{padding-block:8px}
  .edition #learning .main-discovery{margin-top:12px}
  .edition #checkout-replay .heritage-row-content{padding-block:16px}
- .edition #checkout-replay .heritage-row-picture{height:clamp(214px,60vw,350px);min-height:0}
  .edition #project-work .price-detail{margin-top:10px}
  .edition #project-work .bench-explanation{min-height:2em}
  .edition #project-work .slip+p{margin-block:9px 5px}

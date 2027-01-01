@@ -391,6 +391,11 @@ test("the sundial, slider and recorded checkout table share a single selection",
     const action = (await page.locator(".arc-switch").boundingBox())!;
     const caption = (await page.locator("#checkout-replay figcaption").boundingBox())!;
     const order = (await arc.boundingBox())!;
+    if (width <= 760) {
+      const scene = (await page.locator("#checkout-replay figure > img").first().boundingBox())!;
+      const content = (await page.locator("#checkout-replay .heritage-row-content").boundingBox())!;
+      expect(scene.y + scene.height).toBeLessThanOrEqual(content.y + 1);
+    }
     expect(action.y + action.height + 12).toBeLessThanOrEqual(caption.y);
     expect(order.y + order.height).toBeLessThan(action.y);
   }

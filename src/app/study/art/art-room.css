@@ -480,7 +480,8 @@
   align-self:start;display:block;background:#263e34;color:#fff8df;padding:.8rem 1rem;
   margin:1rem 0;line-height:1.5;overflow-wrap:anywhere;text-wrap:balance
  }
- .art-room .art-study-navigation [aria-pressed=true]{background:#273d34;color:#fff7e2}
+ .art-room .art-study-navigation button[aria-pressed=true]{background:#273d34;color:#fff7e2}
+ .art-room .art-study-navigation button[aria-pressed=true]:hover{background:#374f43}
  .art-room .art-study-question{font:calc(1.1rem * var(--art-text-scale))/1.6 Georgia,serif;border-color:#b28e52}
  .art-room .art-detail-heading>p:last-child{font-size:calc(1rem * var(--art-text-scale))}
  .art-room .art-entrance-routes a:focus-visible{outline-color:#fff0d2}
