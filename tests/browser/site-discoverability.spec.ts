@@ -408,6 +408,19 @@ test('a browser history write limit leaves project filtering usable',async ({pag
   await expect(page.locator('.main-directory article')).toHaveCount(7);
 });
 
+test('only the focused Studio doorway catches the light', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/study');
+  const rooms=page.locator('#learning-rooms section');
+  await expect(rooms).toHaveCount(3);
+  for(const index of [0,1,2]){
+    await rooms.nth(index).getByRole('link').first().focus();
+    await expect.poll(()=>rooms.locator('.shelf-scene').evaluateAll(scenes=>
+      scenes.map(scene=>getComputedStyle(scene,'::before').opacity)
+    )).toEqual([0,1,2].map(i=>i===index?'1':'0'));
+  }
+});
+
 test('a room preview follows the selected doorway and returns focus on close', async ({page})=>{
   await page.goto('/study');
   const trigger=page.getByRole('button',{name:'Room map',exact:true});
@@ -448,9 +461,40 @@ test('the ruler, optics, receipt and price map preserve the selected price throu
   await expect(bench.locator('.price-map svg:visible')).toHaveCount(1);
   await bench.getByRole('slider').press('End');
   await expect(bench.locator('.slip')).toContainText('$99.85');
+  const field=bench.locator('.price-map svg:visible');
+  const marker=field.locator('g[transform]').first();
+  // The last missing cent is in a different column in each layout.
+  const [x,y]=await marker.evaluate(el=>{
+    const point=(el as SVGGElement).transform.baseVal.getItem(0).matrix;
+    return [point.e,point.f];
+  });
+  const [width,height]=await field.locator('rect.mismatches').evaluate(el=>[
+    Number(el.getAttribute('width')),Number(el.getAttribute('height')),
+  ]);
+  expect(Math.floor(y/5)*(width/5)+Math.floor(x/5)).toBe(9985);
+  await expect(field.locator('path[vector-effect]')).toHaveAttribute('d',`M0 ${y}H${width}M${x} 0V${height}`);
   await bench.getByRole('button',{name:/Apply repair/}).click();
   await expect(bench.locator('.price-map')).toHaveAccessibleName(/0 mismatches.*99\.85/);
   await expect(bench.locator('.slip .whole').last()).toHaveText('0¢');
   await bench.getByRole('button',{name:/Undo repair/}).click();
   await expect(bench.locator('.slip .whole').last()).toHaveText('1¢');
+});
+
+test('practice navigation stays full width and its saved draft note clears the button', async ({page}) => {
+  await page.goto('/study/journeys/practice');
+  const nav=page.locator('.studio-nav').first();
+  await expect(nav).toBeVisible();
+  const viewport=page.viewportSize()!.width;
+  if (viewport >= 1140) {
+    await expect(page.getByRole('link',{name:'Reading Room', exact:true}).first()).toBeVisible();
+    expect((await nav.boundingBox())!.width).toBeGreaterThan(760);
+  }
+  const save=page.locator('.workshop-save');
+  await expect(save).toContainText('Your drafts resume here after saving');
+  if (viewport < 600) {
+    const button=await save.getByRole('button').first().boundingBox();
+    const note=await save.getByText(/Your drafts resume here/).boundingBox();
+    expect(note!.y).toBeGreaterThanOrEqual(button!.y + button!.height - 1);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

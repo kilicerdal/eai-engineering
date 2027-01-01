@@ -417,7 +417,7 @@
     ],
     "provenance": [
       [
-        "Before 1881",
+        "Undated gap",
         "The museum describes substantial gaps in the early ownership history.",
         {
           "title": "Mauritshuis · Acquisition and early conservation",
@@ -425,8 +425,16 @@
         }
       ],
       [
-        "1881 and 1903",
-        "Arnoldus Andries des Tombe purchased the painting in 1881; it entered the Mauritshuis through his bequest in 1903.",
+        "1881",
+        "Arnoldus Andries des Tombe purchased the painting.",
+        {
+          "title": "Mauritshuis · Girl with a Pearl Earring",
+          "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring"
+        }
+      ],
+      [
+        "1903",
+        "The painting entered the Mauritshuis through his bequest.",
         {
           "title": "Mauritshuis · Girl with a Pearl Earring",
           "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring"

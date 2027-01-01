@@ -116,6 +116,16 @@ export default function Home() {
   <div className="heritage-row heritage-row--reverse" id="atelier">
     <figure className="heritage-row-picture">
      <Image src="/atelier/nightdesk.webp" alt="A brass lamp illuminates a drawing and a bronze eAI model against the evening skyline." fill sizes="(max-width: 760px) 152vw, 78vw" />
+     <svg className="window-study" aria-hidden="true" viewBox="0 0 650 650" preserveAspectRatio="xMidYMid slice"
+       stroke="currentColor" strokeWidth="1.2" fill="none" strokeLinecap="round">
+       {/* Study on the blank left edge of the optical drawing. */}
+       <g transform="matrix(.85 0 -.27 .7 220 419)">
+         <path d="M1 85V37a30 30 0 0 1 60 0v48zM5 85V37a26 26 0 0 1 52 0v48M5 37h52M6 52h50M5 68h52M31 11v74M18 15v70M44 15v70"/>
+         <path d="M9 24h44M9 37l22-26 22 26M-5 85h73M-4 37h72M31 1v92M-5 89h69" strokeWidth=".55"/>
+         <path d="M-5 8h74M-6 80V7m73 75V5M1 91h60" strokeDasharray="5 3" strokeWidth=".6"/>
+         <path d="M-8 10l4-4M65 10l4-4M0 93l4-4m55 4 4-4"/>
+       </g>
+     </svg>
      <span aria-hidden="true" className="after-hours-light"/>
      <span className="makers-mark" aria-hidden="true">eAI</span>
      <CollectionArt title="After Hours" src="/atelier/nightdesk.webp" caption="A small bronze model of the foundry letters stands on the drafting table at dusk."/>

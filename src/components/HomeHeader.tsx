@@ -178,7 +178,11 @@ export default function HomeHeader(){
         e.preventDefault();setMenuOpen(true);
         requestAnimationFrame(()=>header.current?.querySelector<HTMLAnchorElement>('#atlas-nav a')?.focus());
       }
-    }} onClick={()=>setMenuOpen(!menuOpen)}>
+    }} onClick={event=>{
+      // Keep Escape and the arrow keys in the header after touch activation.
+      event.currentTarget.focus({preventScroll:true});
+      setMenuOpen(!menuOpen);
+    }}>
       <span id="current-home-stop" hidden>Current section · {chapter<0 ? 'Foundry' : chapters[chapter][1]}</span>
       <span className="menu-label">Menu</span>
       <svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="currentColor" strokeWidth="1.5" fill="none"/></svg>

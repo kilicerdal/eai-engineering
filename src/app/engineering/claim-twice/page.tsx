@@ -17,6 +17,49 @@ import "../order-once/story.css";
 const capture: ClaimCapture = recorded;
 checkedClaims(capture);
 const source = `${capture.source.repository}/blob/${capture.source.commit}`;
+const claimSources = [
+  {
+    heading: "Implementation",
+    links: [
+      [
+        "Claim API and atomic upsert",
+        "app/server.js",
+        "Inspect request hashes, replay responses and conflicts.",
+      ],
+      [
+        "Queue acknowledgement ordering",
+        "app/sqsClaimsProcessor.js",
+        "Processing precedes acknowledgement; failures are retained and reported.",
+      ],
+      [
+        "Bucket/object idempotency key",
+        "app/claimsProcessor.js",
+        "Follow the stable ingestion key into the API request.",
+      ],
+      [
+        "Database uniqueness",
+        "docker/init.sql",
+        "Inspect the unique index on the idempotency key.",
+      ],
+    ],
+  },
+  {
+    heading: "Evidence and regression tests",
+    links: [
+      [
+        "Capture and independent observations",
+        "scripts/capture-redelivery.js",
+        "Inspect the actual queue replay, HTTP outcomes and database queries.",
+      ],
+      [
+        "Failure and retry regressions",
+        "tests/integration/queueFailures.spec.js",
+        "Inspect acknowledgement loss, changed content and later valid messages.",
+      ],
+    ],
+  },
+];
+
 export const metadata: Metadata = {
   twitter: {card:"summary_large_image",title:'The claim that arrived twice',description:"Recorded synthetic engineering evidence and source you can inspect.",images:["/images/engineering/claim-twice-share.png"]},
   title: "The claim that arrived twice | eAI Engineering",
@@ -209,15 +252,23 @@ export default function ClaimTwicePage() {
           </dl>
           <p>{capture.setup}</p>
           <h3>Reproduce locally</h3>
-          <pre>{`git clone ${capture.source.repository}.git
+          <div className="claim-terminals">
+            <section>
+              <h4>Terminal 1 · Keep Moto running</h4>
+              <pre>{`git clone ${capture.source.repository}.git
 cd ai-healthcare-quality-platform
 git checkout ${capture.source.commit}
 npm ci
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-simulator.txt
-.venv/bin/moto_server -H 127.0.0.1 -p 4311
-# In another terminal, with the disposable PostgreSQL lab on 55432:
+.venv/bin/moto_server -H 127.0.0.1 -p 4311`}</pre>
+            </section>
+            <section>
+              <h4>Terminal 2 · Capture the replay</h4>
+              <pre>{`# In another terminal, with the disposable PostgreSQL lab on 55432:
 `}<mark>npm run showcase:capture</mark></pre>
+            </section>
+          </div>
           <p>
             The local eai_quality PostgreSQL lab is supplied by the Playwright
             showcase’s db:local:start command. The capture uses a fresh
@@ -306,51 +357,26 @@ python3 -m venv .venv
           <h2 id="claim-source-heading">Inspect each part of the promise.</h2>
           <p>These links are pinned to the exact capture source commit.</p>
         </div>
-        <div className="failure-source-grid">
-          {[
-            [
-              "Claim API and atomic upsert",
-              "app/server.js",
-              "Inspect request hashes, replay responses and conflicts.",
-            ],
-            [
-              "Queue acknowledgement ordering",
-              "app/sqsClaimsProcessor.js",
-              "Processing precedes acknowledgement; failures are retained and reported.",
-            ],
-            [
-              "Bucket/object idempotency key",
-              "app/claimsProcessor.js",
-              "Follow the stable ingestion key into the API request.",
-            ],
-            [
-              "Database uniqueness",
-              "docker/init.sql",
-              "Inspect the unique index on the idempotency key.",
-            ],
-            [
-              "Capture and independent observations",
-              "scripts/capture-redelivery.js",
-              "Inspect the actual queue replay, HTTP outcomes and database queries.",
-            ],
-            [
-              "Failure and retry regressions",
-              "tests/integration/queueFailures.spec.js",
-              "Inspect acknowledgement loss, changed content and later valid messages.",
-            ],
-          ].map(([title, path, description]) => (
-            <a
-              key={path}
-              href={`${source}/${path}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span aria-hidden="true">↗</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </a>
-          ))}
-        </div>
+        {claimSources.map(({heading, links})=>
+          <div className="claim-references" key={heading}>
+            <h3>{heading}</h3>
+            <div className="failure-source-grid">
+              {links.map(([title, path, description]) => (
+                <a
+                  key={path}
+                  href={`${source}/${path}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span aria-hidden="true">↗</span>
+                  <code>{path}</code>
+                  <h4>{title}</h4>
+                  <p>{description}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
       <section
         className="failure-decisions"

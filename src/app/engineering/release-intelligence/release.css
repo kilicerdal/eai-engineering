@@ -485,6 +485,7 @@
 .ri-page #cases details[open] a:first-of-type {margin-right:1em}
 
 /* Beam and pendants share a pivot angle in opposite directions. */
+.ri-page .ri-penny-rim{position:absolute;inset:0;pointer-events:none;background:url(/collection/ri-penny-rim.svg) 47% 51%/cover no-repeat}
 .ri-scale{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;background:#071b20}
 .ri-page:has(.ri-study [aria-pressed=true],#decision .ri-reset){--tilt:8deg}
 .ri-page:has(.ri-study [aria-pressed=true],#decision .ri-reset) .ri-scale{opacity:1}

@@ -24,6 +24,37 @@ const baseline = evaluation.baseline;
 const recovery = evaluation.recovery;
 const { sol, luna } = modelComparison.models;
 const { restart, handoff } = evidenceHandoff.arms;
+const causeNames: Record<keyof typeof blindEvaluation.byCause, string> = {
+  db_latency: "Database latency",
+  worker_stopped: "Worker stopped",
+  dependency_config: "Dependency configuration",
+  healthy: "Healthy",
+  unknown: "Unknown",
+};
+
+function BlindResults() {
+  return <table className="lab-causes">
+    <caption>Correct diagnoses by cause · 10 trials each</caption>
+    <thead><tr><th scope="col">Cause</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead>
+    {Object.entries(causeNames).map(([cause, name]) => {
+      const result = blindEvaluation.byCause[cause as keyof typeof causeNames];
+      const corrections = blindEvaluation.corrected.filter(item => item.cause === cause);
+      return <tbody key={cause} className={corrections.length ? "has-corrections" : undefined}>
+        <tr>
+          <th scope="row">{name}</th>
+          <td>{result.recovery.passed}</td>
+          <td>{result["cause-contract"].passed}</td>
+        </tr>
+        {corrections.length > 0 && <tr><td colSpan={3}>
+          {corrections.map(({ id, trial, label }) =>
+            <a key={id} href={`${viewer}#blind-correction-${id}-${trial}`}>
+              <span>{label}</span> <span>· Trial {trial} <span aria-hidden="true">↗</span></span>
+            </a>)}
+        </td></tr>}
+      </tbody>;
+    })}
+  </table>;
+}
 const invoice = evaluation.incidentResults["invoice-window"];
 const orphan = evaluation.incidentResults["orphan-alert"];
 
@@ -100,7 +131,22 @@ export default function AgentReliabilityLab() {
           <section className="lab-evidence main-replay-panel lab-reproduction" id="reproduction" aria-labelledby="lab-reproduction-heading">
             <p className="atlas-eyebrow">REPRODUCIBILITY / RECORD BOUNDARY</p>
             <h2 id="lab-reproduction-heading">What would it take to rerun this evidence?</h2>
-            <p>The website evidence index pins the record to {source.tag} and commit <code>{source.commit}</code>, but it does not include a complete environment manifest or reproduction command. The viewer displays saved results. Opening it makes no model calls and does not rerun the evaluation.</p>
+            <dl className="lab-boundary">
+              <div>
+                <dt>Included in the evidence index</dt>
+                <dd>Release {source.tag} · Saved results</dd>
+                <dd>Source commit
+                  <code>{source.commit.match(/.{1,8}/g)?.map((chunk, index) =>
+                    <span key={index}>{chunk}<wbr/></span>)}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>Missing from the index</dt>
+                <dd>Complete environment manifest</dd>
+                <dd>Reproduction command</dd>
+              </div>
+            </dl>
+            <p>The viewer displays saved results. Opening it makes no model calls and does not rerun the evaluation.</p>
             <p>Use the tagged source tree and release artifacts to inspect the project’s own setup instructions. These counts and scores apply only to this recorded synthetic evaluation.</p>
             <div className="lab-links">
               <a href={`${source.repository}/tree/${source.tag}`}>Inspect the tagged source tree ↗</a>
@@ -183,23 +229,16 @@ export default function AgentReliabilityLab() {
               <a href="/evidence/agent-reliability-lab.json">Evidence index <span aria-hidden="true">↗</span></a>
             </div>
           </section>
-          <section className="lab-evidence main-replay-panel lab-experiment" id="blind-evaluation" aria-labelledby="lab-blind-heading">
+          <section className="lab-evidence main-replay-panel lab-experiment lab-blind" id="blind-evaluation" aria-labelledby="lab-blind-heading">
             <div>
               <p className="atlas-eyebrow">Default cause-label contract</p>
               <h2 id="lab-blind-heading">Blind evaluation</h2>
               <h3>{blindEvaluation.previous.passed}/{blindEvaluation.previous.runs} → {blindEvaluation.revised.passed}/{blindEvaluation.revised.runs} correct, grounded diagnoses</h3>
+              <BlindResults/>
             </div>
             <div>
               <p>Each prompt ran twice on {blindEvaluation.incidents} fresh synthetic incidents. The model received no answer key. The revised contract corrected one SQL diagnosis and two worker diagnoses. Both prompts scored 10/10 on each of the other three cause categories.</p>
               <p><a href={`${viewer}#blind-evaluation`}>Open the live blind scorecard <span aria-hidden="true">↗</span></a></p>
-              <div className="lab-trial-links">
-                <h4>Inspect the three corrected failures</h4>
-                <ul>
-                  {blindEvaluation.corrected.map(({ id, trial, label }) => (
-                    <li key={id}><a href={`${viewer}#blind-correction-${id}-${trial}`}>{label} · Trial {trial} <span aria-hidden="true">↗</span></a></li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </section>
           <section className="lab-evidence main-replay-panel lab-experiment" id="model-comparison" aria-labelledby="lab-model-heading">

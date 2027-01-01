@@ -32,7 +32,12 @@ for(const term of ['Explore an idea','Work through a question','Prepare for an e
 if(!resume.includes('Start something new')) errors.push('Saved-work resume needs a visible start-fresh path.');
 if(!artCss.includes('overflow-x:auto') || !artCss.includes('flex-wrap:nowrap')) errors.push('Art Room mobile navigation should stay in a horizontal scrollable row.');
 if(!storyReader.includes('<NobelReadingTools') || !storyReader.includes('collection={s.collection}')) errors.push('Discovery and Nobel accounts must share the same reading controls.');
-if(!storyReader.includes('contents.map(section') || !storyReader.includes('On this page · {contents.length} sections')) errors.push('Story contents must be generated from the same section list as reading progress.');
+if(!/<NobelReadingTools\b[^>]*sections=\{contents\}/.test(storyReader)
+  || !readerTools.includes('sections.map(section')
+  || !readerTools.includes('[...sections].reverse().find(')
+  || !readerTools.replace(/<\/?span>/g,'').includes('On this page · {sections.length} sections')) {
+  errors.push('Story contents must be generated from the same section list as reading progress.');
+}
 if(!readerTools.includes("collection==='discoveries'?'/study/curiosity/discoveries':'/study/nobel'") || !readerTools.includes('collectionPath(collection)')) errors.push('Saved reading paths and cookie scope must match each collection route.');
 if(!readerTools.includes('KnowledgeCollectionResume') || !readerTools.includes('dai-${collection}-reading-progress-v1')) errors.push('Collection resume must use per-collection local progress records.');
 if(!knowledgeCss.includes(':focus-visible') || !knowledgeCss.includes('@media(max-width:760px)')) errors.push('Knowledge pages need explicit keyboard focus and phone layout rules.');

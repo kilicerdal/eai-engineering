@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="733" viewBox="0 0 950 733" fill="none">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="786" y1="360" x2="690" y2="440">
+      <stop stop-color="#fffde5"/>
+      <stop offset=".22" stop-color="#ffefae"/>
+      <stop offset=".6" stop-color="#ffbf67" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#d57c39" stop-opacity=".15"/>
+    </linearGradient>
+    <path id="rim" d="M710 450A59 59 0 1 1 773 450" stroke="url(#light)"/>
+  </defs>
+  <use href="#rim" stroke-width="7" opacity=".22"/>
+  <use href="#rim" stroke-width="3.3"/>
+</svg>

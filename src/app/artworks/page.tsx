@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ArtworkViewer from "@/components/ArtworkViewer";
 import { artworks } from "@/lib/artworks";
+import {PlateDetail, GalleryTransition} from "./PlateDetails";
 import "./gallery.css";
 
 export const metadata = publicPageMetadata(
@@ -74,7 +75,7 @@ export default function ArtworksPage() {
                   <h3>{art.title}</h3>
                   <ArtworkViewer id={key} study={{id:key, width, height, title:art.title, caption:art.alt, inspiration:art.label, transformation:art.caption}} />
                 </header>
-                <p>{art.caption}</p>
+                <p className="gallery-engineering-text"><PlateDetail name={key as keyof typeof studies}/>{art.caption}</p>
                 <nav aria-label={art.title}>
                   <Link href={route}>{art.label} →</Link>
                   <Link href={route + art.target}>{art.action} →</Link>
@@ -84,12 +85,13 @@ export default function ArtworksPage() {
           );
         })}
       </div>
+      <GalleryTransition/>
       <h2 id="heritage">Heritage studies</h2>
       <p>Follow a stone arch, a painted circle or a trail of ink into an imagined space. Each study begins with the detail that inspired it.</p>
       <a href="#gallery-top">Back to collections ↑</a>
       <div className="artwork-gallery">
         {artworks.map((a, index) => (
-          <article key={a.id} data-vertical={a.height > a.width || undefined}>
+          <article key={a.id} data-work={a.id} data-vertical={a.height > a.width || undefined}>
             <Image src={`/images/heritage/${a.id}.webp`} alt={a.caption} width={a.width} height={a.height} sizes={index === 0 || index === artworks.length - 1 ? "(max-width: 1610px) 92vw, 1450px" : "(max-width: 760px) 100vw, (max-width: 1610px) 45vw, 700px"} loading="lazy" />
             <div>
               <header className="gallery-caption">
@@ -97,7 +99,7 @@ export default function ArtworksPage() {
                 <h3>{a.title}</h3>
                 <ArtworkViewer id={a.id}/>
               </header>
-              <p><em>{a.inspiration}</em> {a.transformation}</p>
+              <p className="gallery-reference"><em>{a.inspiration}</em><span>{a.transformation}</span></p>
             </div>
           </article>
         ))}

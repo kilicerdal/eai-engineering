@@ -16,8 +16,7 @@
  clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);position:absolute;
  width:13px;height:32px;top:-9px;right:7%;pointer-events:none
 }
-.rr-home .rr-book-tiles-grid[data-owned] .rr-binding{margin-bottom:26px}
-.rr-home .rr-return-row:after,.rr-book-tiles-grid[data-owned] .rr-binding:before{
+.rr-home .rr-return-row:after{
  content:"";position:absolute;pointer-events:none;
  height:15px;inset:auto -4px -15px -3px;transform:none;border:0;box-shadow:0 8px 9px #0008;
  background:linear-gradient(#d3a36a,#472212 17%,transparent 22% 74%,#371906 75%,#85512c 96%,#201410),
@@ -41,13 +40,14 @@
  .rr-v24 .rr-discover .rr-category-nav{margin:0}
 }
 @media(min-width:641px) and (max-width:900px){
+ .rr-home .rr-hero-art{object-position:80% 50%}
  .rr-home .rr-hero-actions{max-width:18rem}
 }
 @media(max-width:640px){
  .rr-home .rr-hero{padding-bottom:22px!important}
- .rr-home .rr-hero-art {max-height:33.35vw}
- .rr-home .rr-hero:after{background:linear-gradient(transparent 19vw,#071521 33.35vw)}
- html:not([data-artwork-visibility=quiet]) .rr-home .rr-hero-copy{padding-top:calc(32vw - 1.8rem)}
+ .rr-home .rr-hero-art{max-height:45vw;object-position:76% 50%}
+ .rr-home .rr-hero:after{background:linear-gradient(transparent 36vw,#071521 45vw)}
+ html:not([data-artwork-visibility=quiet]) .rr-home .rr-hero-copy{padding-top:calc(44vw - 1.8rem)}
  .rr-home .rr-room-heading .rr-exlibris{padding:6px 8px}
  .rr-dialog .rr-book-brief{grid-template-columns:minmax(56px,23%) minmax(0,1fr)}
 }

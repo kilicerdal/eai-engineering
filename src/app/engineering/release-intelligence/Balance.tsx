@@ -26,7 +26,9 @@ function Suspension({id,x,y}:{id:string;x:number;y:number}){
 export default function Balance({restored=false}:{restored?:boolean}) {
   const id=restored?'ri-restored':'ri-candidate';
   const piece=(name:keyof typeof cuts)=><use href={'#'+id} clipPath={`url(#${id}-${name})`}/>;
-  return <svg className={restored?'ri-restored':'ri-scale'} viewBox="0 0 950 733"
+  return <>
+    {!restored && <span className="ri-penny-rim" aria-hidden="true"/>}
+    <svg className={restored?'ri-restored':'ri-scale'} viewBox="0 0 950 733"
     preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id={id+'-brass'} x1="0" y1=".25" x2="1" y2=".36">
@@ -62,10 +64,11 @@ export default function Balance({restored=false}:{restored?:boolean}) {
             <ellipse cx={x} cy="505" rx="129" ry="6" fill={'url(#'+id+'-shade)'}/>
             <Suspension id={id} x={x} y={y}/>
             {piece(side)}
+            {side==='right' && <image href="/collection/ri-penny-rim.svg" width="950" height="733"/>}
           </g>
         </g>
       )}
     </g>
     {piece('pillar')}
-  </svg>;
+  </svg></>;
 }

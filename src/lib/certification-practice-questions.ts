@@ -1,4 +1,220 @@
 import type {CertQuestion} from './certification-content';
+
+// Reuse identical feedback within each track. Keys identify wording, independent of choice order.
+// Keep explanations that occur only once with their question.
+const sharedExplanations = {
+  // cloud-practitioner
+  1: "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
+  2: "This directly addresses an estimate mistaken for ongoing spend monitoring.",
+  3: "This concerns paying for idle capacity under an uncertain forecast, rather than the problem demonstrated here.",
+  4: "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
+  5: "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
+  6: "This directly addresses misunderstanding shared responsibility.",
+  7: "This concerns loss of individual accountability, rather than the problem demonstrated here.",
+  8: "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here.",
+  9: "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here.",
+  10: "This concerns lack of evidence about actual cost drivers, rather than the problem demonstrated here.",
+  11: "This directly addresses a mismatch between the storage model and the data task.",
+  12: "This directly addresses paying for idle capacity under an uncertain forecast.",
+  13: "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
+  14: "This directly addresses lack of evidence about actual cost drivers.",
+  15: "This directly addresses loss of individual accountability.",
+  16: "This concerns a purchasing obligation mismatched to uncertain demand, rather than the problem demonstrated here.",
+  17: "This directly addresses repeated distant delivery of cacheable content.",
+  18: "This directly addresses confusing capacity adjustment with failure resilience.",
+  // ai-practitioner
+  19: "This directly addresses aggregate accuracy hiding important errors.",
+  20: "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
+  21: "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
+  22: "This concerns missing current grounding information, rather than the problem demonstrated here.",
+  23: "This directly addresses retrieved data crossing into an authorization role.",
+  24: "This concerns aggregate accuracy hiding important errors, rather than the problem demonstrated here.",
+  25: "This concerns missing output-format constraints, rather than the problem demonstrated here.",
+  26: "This directly addresses unnecessary context increasing generation cost.",
+  27: "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
+  28: "This directly addresses missing current grounding information.",
+  29: "This concerns unmeasured variation across intended use conditions, rather than the problem demonstrated here.",
+  30: "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here.",
+  31: "This concerns missing data lineage and usage authorization, rather than the problem demonstrated here.",
+  32: "This directly addresses unmeasured variation across intended use conditions.",
+  33: "This directly addresses training evidence mistaken for generalization.",
+  34: "This directly addresses missing data lineage and usage authorization.",
+  35: "This directly addresses missing output-format constraints.",
+  // istqb-foundation
+  36: "This directly addresses an ambiguous requirement that cannot guide a clear test.",
+  37: "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here.",
+  38: "This concerns combination rules left implicit, rather than the problem demonstrated here.",
+  39: "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
+  40: "This directly addresses execution counts hiding untested risk.",
+  41: "This concerns conformance without meeting user needs, rather than the problem demonstrated here.",
+  42: "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
+  43: "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
+  44: "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
+  45: "This directly addresses automation volume mistaken for useful detection.",
+  46: "This directly addresses passing tests mistaken for proof of defect absence.",
+  47: "This directly addresses late feedback on a requirement inconsistency.",
+  48: "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
+  49: "This concerns automation volume mistaken for useful detection, rather than the problem demonstrated here.",
+  50: "This directly addresses combination rules left implicit.",
+  51: "This directly addresses unresolved findings despite completing a review meeting.",
+  // solutions-architect
+  52: "This directly addresses unnecessary database network exposure.",
+  53: "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
+  54: "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
+  55: "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
+  56: "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
+  57: "This directly addresses redundancy that leaves a shared failure point.",
+  58: "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
+  59: "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
+  60: "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
+  61: "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
+  62: "This directly addresses read load not separated from permitted freshness trade-offs.",
+  63: "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
+  64: "This concerns unnecessary database network exposure, rather than the problem demonstrated here.",
+  65: "This directly addresses ignoring flexibility in a workload’s interruption tolerance.",
+  66: "This directly addresses encryption mistaken for protection against authorized deletion.",
+  67: "This directly addresses replication mistaken for historical recovery.",
+  68: "This concerns storage savings that violate access latency, rather than the problem demonstrated here.",
+  69: "This directly addresses a read-scaling measure aimed at a write bottleneck.",
+  70: "This directly addresses storage savings that violate access latency.",
+  71: "This directly addresses overbroad cross-account authorization.",
+  72: "This directly addresses an untested recovery-time assumption.",
+  73: "This directly addresses ignoring the application’s storage interface requirement.",
+  74: "This concerns a cost model missing data-transfer effects, rather than the problem demonstrated here.",
+  75: "This directly addresses a cost model missing data-transfer effects.",
+  // developer-associate
+  76: "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
+  77: "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
+  78: "This directly addresses deployment execution mistaken for application health.",
+  79: "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
+  80: "This directly addresses acknowledgement before durable business completion.",
+  81: "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
+  82: "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
+  83: "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
+  84: "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
+  85: "This directly addresses a credential embedded in source control.",
+  86: "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
+  87: "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
+  88: "This concerns acknowledgement before durable business completion, rather than the problem demonstrated here.",
+  89: "This directly addresses retry amplification during throttling.",
+  90: "This concerns missing end-to-end request correlation, rather than the problem demonstrated here.",
+  91: "This directly addresses untested configuration changes bypassing release evidence.",
+  92: "This directly addresses retries represented as distinct business operations.",
+  93: "This directly addresses overprivileged workload execution.",
+  94: "This directly addresses missing end-to-end request correlation.",
+  95: "This directly addresses code-only rollback assumed to reverse data changes.",
+  96: "This concerns optimization chosen without locating the bottleneck, rather than the problem demonstrated here.",
+  97: "This directly addresses an unchecked event-schema assumption.",
+  98: "This directly addresses sensitive diagnostic data disclosed to clients.",
+  99: "This directly addresses optimization chosen without locating the bottleneck.",
+  // test-automation
+  100: "This directly addresses automation investment disconnected from expected reuse.",
+  101: "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
+  102: "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
+  103: "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
+  104: "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
+  105: "This directly addresses tool selection based on an unrepresentative demonstration.",
+  106: "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here.",
+  107: "This directly addresses tight coupling between test intent and environment details.",
+  108: "This concerns automation that executes without detecting the targeted defect, rather than the problem demonstrated here.",
+  109: "This concerns growing maintenance and runtime without measured value, rather than the problem demonstrated here.",
+  110: "This directly addresses missing build-to-evidence traceability.",
+  111: "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
+  112: "This directly addresses a misleading denominator in automation reporting.",
+  113: "This concerns automation investment disconnected from expected reuse, rather than the problem demonstrated here.",
+  114: "This directly addresses growing maintenance and runtime without measured value.",
+  115: "This directly addresses test interference through shared mutable state.",
+  116: "This concerns missing build-to-evidence traceability, rather than the problem demonstrated here.",
+  117: "This directly addresses automation that executes without detecting the targeted defect.",
+  // ai-testing
+  118: "This directly addresses an exact-output oracle mismatched to variable valid output.",
+  119: "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
+  120: "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
+  121: "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
+  122: "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
+  123: "This directly addresses post-hoc acceptance criteria chosen to fit a result.",
+  124: "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
+  125: "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here.",
+  126: "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
+  127: "This directly addresses treating a difficult oracle as the absence of all testable properties.",
+  128: "This concerns misattribution of evaluation results to the wrong artifact, rather than the problem demonstrated here.",
+  129: "This directly addresses a semantic mismatch in input data.",
+  130: "This directly addresses missing reproducibility of development evidence.",
+  131: "This directly addresses ignoring false-positive burden when assessing a classifier.",
+  132: "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
+  133: "This directly addresses an aggregate gain hiding a consequential subgroup regression.",
+  134: "This concerns an exact-output oracle mismatched to variable valid output, rather than the problem demonstrated here.",
+  135: "This directly addresses aggregate performance concealing operating-condition gaps.",
+  136: "This directly addresses misattribution of evaluation results to the wrong artifact.",
+  // generative-ai-testing
+  137: "This directly addresses output volume concealing repeated narrow coverage.",
+  138: "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
+  139: "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
+  140: "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
+  141: "This directly addresses sensitive data disclosure through testing prompts.",
+  142: "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
+  143: "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
+  144: "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
+  145: "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
+  146: "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here.",
+  147: "This directly addresses grounding in obsolete rather than approved requirements.",
+  148: "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
+  149: "This directly addresses an underspecified prompt inviting invented assumptions.",
+  150: "This directly addresses local speed gains mistaken for end-to-end value.",
+  151: "This concerns output volume concealing repeated narrow coverage, rather than the problem demonstrated here.",
+  152: "This directly addresses generated assertions treated as an independent oracle.",
+  153: "This directly addresses fabricated provenance in a generated explanation.",
+  154: "This concerns tool access expanding before an operational adoption plan, rather than the problem demonstrated here.",
+  155: "This directly addresses generated suggestions crossing an action-authorization boundary.",
+  156: "This directly addresses confounded evaluation of prompt changes.",
+  157: "This directly addresses adoption dependent on undocumented individual knowledge.",
+  158: "This directly addresses tool access expanding before an operational adoption plan.",
+  // github-actions
+  159: "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
+  160: "This directly addresses troubleshooting detached from the failing execution.",
+  161: "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
+  162: "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
+  163: "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
+  164: "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
+  165: "This directly addresses an action interface promised but not implemented.",
+  166: "This concerns a moving dependency reference undermining reproducibility, rather than the problem demonstrated here.",
+  167: "This directly addresses copy-based drift in shared automation.",
+  168: "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here.",
+  169: "This directly addresses file order mistaken for a job dependency.",
+  170: "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
+  171: "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
+  172: "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
+  173: "This directly addresses an unsafe trust boundary in workflow execution.",
+  174: "This directly addresses a rerun hiding rather than explaining an intermittent failure.",
+  175: "This directly addresses an unannounced breaking change in a shared action.",
+  176: "This directly addresses missing provenance for organization-wide automation.",
+  177: "This concerns file order mistaken for a job dependency, rather than the problem demonstrated here.",
+  178: "This directly addresses a trigger-filter mismatch preventing intended execution.",
+  179: "This directly addresses a moving dependency reference undermining reproducibility.",
+  180: "This directly addresses declared variation that never reaches the executed test.",
+  // github-copilot
+  181: "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
+  182: "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
+  183: "This directly addresses tool authority exceeding a read-only explanation task.",
+  184: "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
+  185: "This directly addresses general knowledge substituted for repository-specific context.",
+  186: "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
+  187: "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
+  188: "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here.",
+  189: "This concerns unnecessary credential disclosure in coding context, rather than the problem demonstrated here.",
+  190: "This directly addresses missing constraints in a coding request.",
+  191: "This directly addresses an interaction metric mistaken for overall productivity.",
+  192: "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
+  193: "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
+  194: "This directly addresses generated implementation violating a compatibility constraint.",
+  195: "This directly addresses unnecessary credential disclosure in coding context.",
+  196: "This directly addresses approval without reviewing the proposed change scope.",
+  197: "This directly addresses a name-based assumption about asynchronous behavior.",
+  198: "This directly addresses overfitting a patch to one demonstration.",
+  199: "This concerns generated implementation violating a compatibility constraint, rather than the problem demonstrated here.",
+  200: "This directly addresses plausible reasoning mistaken for verification.",
+} as const;
+
 // Frozen original exercises. Preserve IDs, option order and answer identity for existing saves.
 export const practiceQuestions500:CertQuestion[]=[
   {
@@ -15,10 +231,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This directly addresses an estimate mistaken for ongoing spend monitoring.",
-      "This concerns paying for idle capacity under an uncertain forecast, rather than the problem demonstrated here.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here."
+      sharedExplanations[1],
+      sharedExplanations[2],
+      sharedExplanations[3],
+      sharedExplanations[4]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     "reviewed": "2026-11-15"
@@ -37,10 +253,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses an estimate mistaken for ongoing spend monitoring.",
-      "This concerns paying for idle capacity under an uncertain forecast, rather than the problem demonstrated here.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here."
+      sharedExplanations[2],
+      sharedExplanations[3],
+      sharedExplanations[4],
+      sharedExplanations[1]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     "reviewed": "2026-11-15"
@@ -59,10 +275,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
-      "This directly addresses misunderstanding shared responsibility.",
-      "This concerns loss of individual accountability, rather than the problem demonstrated here.",
-      "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here."
+      sharedExplanations[5],
+      sharedExplanations[6],
+      sharedExplanations[7],
+      sharedExplanations[8]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
     "reviewed": "2026-11-15"
@@ -81,10 +297,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here.",
-      "This concerns lack of evidence about actual cost drivers, rather than the problem demonstrated here.",
-      "This directly addresses a mismatch between the storage model and the data task."
+      sharedExplanations[5],
+      sharedExplanations[9],
+      sharedExplanations[10],
+      sharedExplanations[11]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
     "reviewed": "2026-11-15"
@@ -103,9 +319,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns paying for idle capacity under an uncertain forecast, rather than the problem demonstrated here.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
+      sharedExplanations[3],
+      sharedExplanations[4],
+      sharedExplanations[1],
       "The supplied evidence demonstrates an estimate mistaken for ongoing spend monitoring."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
@@ -125,10 +341,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses paying for idle capacity under an uncertain forecast.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here."
+      sharedExplanations[12],
+      sharedExplanations[4],
+      sharedExplanations[1],
+      sharedExplanations[13]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
     "reviewed": "2026-11-15"
@@ -147,10 +363,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses misunderstanding shared responsibility.",
-      "This concerns loss of individual accountability, rather than the problem demonstrated here.",
-      "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here.",
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here."
+      sharedExplanations[6],
+      sharedExplanations[7],
+      sharedExplanations[8],
+      sharedExplanations[5]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
     "reviewed": "2026-11-15"
@@ -169,10 +385,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here.",
-      "This concerns lack of evidence about actual cost drivers, rather than the problem demonstrated here.",
-      "This directly addresses a mismatch between the storage model and the data task.",
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here."
+      sharedExplanations[9],
+      sharedExplanations[10],
+      sharedExplanations[11],
+      sharedExplanations[5]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
     "reviewed": "2026-11-15"
@@ -191,10 +407,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses lack of evidence about actual cost drivers.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here."
+      sharedExplanations[14],
+      sharedExplanations[4],
+      sharedExplanations[1],
+      sharedExplanations[13]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     "reviewed": "2026-11-15"
@@ -213,10 +429,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
-      "This directly addresses paying for idle capacity under an uncertain forecast."
+      sharedExplanations[4],
+      sharedExplanations[1],
+      sharedExplanations[13],
+      sharedExplanations[12]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
     "reviewed": "2026-11-15"
@@ -235,9 +451,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns loss of individual accountability, rather than the problem demonstrated here.",
-      "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here.",
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
+      sharedExplanations[7],
+      sharedExplanations[8],
+      sharedExplanations[5],
       "The supplied evidence demonstrates misunderstanding shared responsibility."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
@@ -257,10 +473,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns lack of evidence about actual cost drivers, rather than the problem demonstrated here.",
+      sharedExplanations[10],
       "The supplied evidence demonstrates a mismatch between the storage model and the data task.",
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here."
+      sharedExplanations[5],
+      sharedExplanations[9]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
     "reviewed": "2026-11-15"
@@ -279,10 +495,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
-      "This directly addresses lack of evidence about actual cost drivers."
+      sharedExplanations[4],
+      sharedExplanations[1],
+      sharedExplanations[13],
+      sharedExplanations[14]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     "reviewed": "2026-11-15"
@@ -301,10 +517,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
+      sharedExplanations[1],
+      sharedExplanations[13],
       "The supplied evidence demonstrates paying for idle capacity under an uncertain forecast.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here."
+      sharedExplanations[4]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
     "reviewed": "2026-11-15"
@@ -323,10 +539,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses loss of individual accountability.",
-      "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here.",
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here."
+      sharedExplanations[15],
+      sharedExplanations[8],
+      sharedExplanations[5],
+      sharedExplanations[9]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
     "reviewed": "2026-11-15"
@@ -345,10 +561,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns lack of evidence about actual cost drivers, rather than the problem demonstrated here.",
-      "This concerns a purchasing obligation mismatched to uncertain demand, rather than the problem demonstrated here.",
-      "This directly addresses repeated distant delivery of cacheable content.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here."
+      sharedExplanations[10],
+      sharedExplanations[16],
+      sharedExplanations[17],
+      sharedExplanations[9]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
     "reviewed": "2026-11-15"
@@ -367,10 +583,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
+      sharedExplanations[1],
+      sharedExplanations[13],
       "The supplied evidence demonstrates lack of evidence about actual cost drivers.",
-      "This concerns confusing capacity adjustment with failure resilience, rather than the problem demonstrated here."
+      sharedExplanations[4]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     "reviewed": "2026-11-15"
@@ -389,10 +605,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
-      "This concerns loss of individual accountability, rather than the problem demonstrated here.",
-      "This directly addresses confusing capacity adjustment with failure resilience."
+      sharedExplanations[1],
+      sharedExplanations[13],
+      sharedExplanations[7],
+      sharedExplanations[18]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
     "reviewed": "2026-11-15"
@@ -411,10 +627,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here.",
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here.",
-      "This directly addresses loss of individual accountability."
+      sharedExplanations[8],
+      sharedExplanations[5],
+      sharedExplanations[9],
+      sharedExplanations[15]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
     "reviewed": "2026-11-15"
@@ -433,10 +649,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a purchasing obligation mismatched to uncertain demand, rather than the problem demonstrated here.",
-      "This directly addresses repeated distant delivery of cacheable content.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here.",
-      "This concerns lack of evidence about actual cost drivers, rather than the problem demonstrated here."
+      sharedExplanations[16],
+      sharedExplanations[17],
+      sharedExplanations[9],
+      sharedExplanations[10]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
     "reviewed": "2026-11-15"
@@ -455,9 +671,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here.",
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
-      "This concerns loss of individual accountability, rather than the problem demonstrated here.",
+      sharedExplanations[1],
+      sharedExplanations[13],
+      sharedExplanations[7],
       "This directly addresses a purchasing obligation mismatched to uncertain demand."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
@@ -477,10 +693,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns misunderstanding shared responsibility, rather than the problem demonstrated here.",
-      "This concerns loss of individual accountability, rather than the problem demonstrated here.",
-      "This directly addresses confusing capacity adjustment with failure resilience.",
-      "This concerns operational effort competing with product work, rather than the problem demonstrated here."
+      sharedExplanations[13],
+      sharedExplanations[7],
+      sharedExplanations[18],
+      sharedExplanations[1]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
     "reviewed": "2026-11-15"
@@ -499,10 +715,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns repeated distant delivery of cacheable content, rather than the problem demonstrated here.",
-      "This concerns an estimate mistaken for ongoing spend monitoring, rather than the problem demonstrated here.",
+      sharedExplanations[5],
+      sharedExplanations[9],
       "The supplied evidence demonstrates loss of individual accountability.",
-      "This concerns a mismatch between the storage model and the data task, rather than the problem demonstrated here."
+      sharedExplanations[8]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
     "reviewed": "2026-11-15"
@@ -521,10 +737,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses aggregate accuracy hiding important errors.",
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here."
+      sharedExplanations[19],
+      sharedExplanations[20],
+      sharedExplanations[21],
+      sharedExplanations[22]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
     "reviewed": "2026-11-15"
@@ -543,10 +759,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This directly addresses retrieved data crossing into an authorization role.",
-      "This concerns aggregate accuracy hiding important errors, rather than the problem demonstrated here.",
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here."
+      sharedExplanations[21],
+      sharedExplanations[23],
+      sharedExplanations[24],
+      sharedExplanations[20]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
     "reviewed": "2026-11-15"
@@ -565,10 +781,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This directly addresses unnecessary context increasing generation cost."
+      sharedExplanations[21],
+      sharedExplanations[22],
+      sharedExplanations[25],
+      sharedExplanations[26]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
     "reviewed": "2026-11-15"
@@ -587,10 +803,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
-      "This directly addresses aggregate accuracy hiding important errors."
+      sharedExplanations[20],
+      sharedExplanations[21],
+      sharedExplanations[22],
+      sharedExplanations[19]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
     "reviewed": "2026-11-15"
@@ -609,10 +825,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
-      "This directly addresses missing current grounding information.",
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This concerns unmeasured variation across intended use conditions, rather than the problem demonstrated here."
+      sharedExplanations[27],
+      sharedExplanations[28],
+      sharedExplanations[25],
+      sharedExplanations[29]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
     "reviewed": "2026-11-15"
@@ -631,10 +847,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
-      "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here.",
-      "This concerns missing data lineage and usage authorization, rather than the problem demonstrated here.",
-      "This directly addresses unmeasured variation across intended use conditions."
+      sharedExplanations[27],
+      sharedExplanations[30],
+      sharedExplanations[31],
+      sharedExplanations[32]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
     "reviewed": "2026-11-15"
@@ -653,10 +869,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses retrieved data crossing into an authorization role.",
-      "This concerns aggregate accuracy hiding important errors, rather than the problem demonstrated here.",
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here."
+      sharedExplanations[23],
+      sharedExplanations[24],
+      sharedExplanations[20],
+      sharedExplanations[21]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
     "reviewed": "2026-11-15"
@@ -675,10 +891,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This directly addresses unnecessary context increasing generation cost.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here."
+      sharedExplanations[22],
+      sharedExplanations[25],
+      sharedExplanations[26],
+      sharedExplanations[21]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
     "reviewed": "2026-11-15"
@@ -697,10 +913,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
+      sharedExplanations[21],
+      sharedExplanations[22],
       "The supplied evidence demonstrates aggregate accuracy hiding important errors.",
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here."
+      sharedExplanations[20]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
     "reviewed": "2026-11-15"
@@ -719,10 +935,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses missing current grounding information.",
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This concerns unmeasured variation across intended use conditions, rather than the problem demonstrated here.",
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here."
+      sharedExplanations[28],
+      sharedExplanations[25],
+      sharedExplanations[29],
+      sharedExplanations[27]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
     "reviewed": "2026-11-15"
@@ -741,10 +957,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here.",
-      "This concerns missing data lineage and usage authorization, rather than the problem demonstrated here.",
-      "This directly addresses unmeasured variation across intended use conditions.",
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here."
+      sharedExplanations[30],
+      sharedExplanations[31],
+      sharedExplanations[32],
+      sharedExplanations[27]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
     "reviewed": "2026-11-15"
@@ -763,9 +979,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns aggregate accuracy hiding important errors, rather than the problem demonstrated here.",
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
+      sharedExplanations[24],
+      sharedExplanations[20],
+      sharedExplanations[21],
       "The supplied evidence demonstrates retrieved data crossing into an authorization role."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
@@ -785,10 +1001,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
+      sharedExplanations[25],
       "The supplied evidence demonstrates unnecessary context increasing generation cost.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here."
+      sharedExplanations[21],
+      sharedExplanations[22]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
     "reviewed": "2026-11-15"
@@ -807,10 +1023,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This directly addresses training evidence mistaken for generalization."
+      sharedExplanations[21],
+      sharedExplanations[22],
+      sharedExplanations[25],
+      sharedExplanations[33]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
     "reviewed": "2026-11-15"
@@ -829,9 +1045,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This concerns unmeasured variation across intended use conditions, rather than the problem demonstrated here.",
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
+      sharedExplanations[25],
+      sharedExplanations[29],
+      sharedExplanations[27],
       "The supplied evidence demonstrates missing current grounding information."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
@@ -851,10 +1067,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing data lineage and usage authorization, rather than the problem demonstrated here.",
+      sharedExplanations[31],
       "The supplied evidence demonstrates unmeasured variation across intended use conditions.",
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
-      "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here."
+      sharedExplanations[27],
+      sharedExplanations[30]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
     "reviewed": "2026-11-15"
@@ -873,10 +1089,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses missing data lineage and usage authorization.",
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here."
+      sharedExplanations[34],
+      sharedExplanations[20],
+      sharedExplanations[21],
+      sharedExplanations[22]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
     "reviewed": "2026-11-15"
@@ -895,10 +1111,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
-      "This directly addresses training evidence mistaken for generalization.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here."
+      sharedExplanations[22],
+      sharedExplanations[25],
+      sharedExplanations[33],
+      sharedExplanations[21]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
     "reviewed": "2026-11-15"
@@ -917,10 +1133,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses missing output-format constraints.",
-      "This concerns unmeasured variation across intended use conditions, rather than the problem demonstrated here.",
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
-      "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here."
+      sharedExplanations[35],
+      sharedExplanations[29],
+      sharedExplanations[27],
+      sharedExplanations[30]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
     "reviewed": "2026-11-15"
@@ -939,10 +1155,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing data lineage and usage authorization, rather than the problem demonstrated here.",
+      sharedExplanations[31],
       "This concerns unnecessary context increasing generation cost, rather than the problem demonstrated here.",
       "This directly addresses unsupported trust in generated recommendations.",
-      "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here."
+      sharedExplanations[30]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
     "reviewed": "2026-11-15"
@@ -961,10 +1177,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns training evidence mistaken for generalization, rather than the problem demonstrated here.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here.",
-      "This directly addresses missing data lineage and usage authorization."
+      sharedExplanations[20],
+      sharedExplanations[21],
+      sharedExplanations[22],
+      sharedExplanations[34]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
     "reviewed": "2026-11-15"
@@ -983,10 +1199,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing output-format constraints, rather than the problem demonstrated here.",
+      sharedExplanations[25],
       "The supplied evidence demonstrates training evidence mistaken for generalization.",
-      "This concerns choosing a learning approach without considering labels, rather than the problem demonstrated here.",
-      "This concerns missing current grounding information, rather than the problem demonstrated here."
+      sharedExplanations[21],
+      sharedExplanations[22]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
     "reviewed": "2026-11-15"
@@ -1005,10 +1221,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns unmeasured variation across intended use conditions, rather than the problem demonstrated here.",
-      "This concerns unsupported trust in generated recommendations, rather than the problem demonstrated here.",
-      "This concerns retrieved data crossing into an authorization role, rather than the problem demonstrated here.",
-      "This directly addresses missing output-format constraints."
+      sharedExplanations[29],
+      sharedExplanations[27],
+      sharedExplanations[30],
+      sharedExplanations[35]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
     "reviewed": "2026-11-15"
@@ -1027,10 +1243,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses an ambiguous requirement that cannot guide a clear test.",
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here.",
-      "This concerns combination rules left implicit, rather than the problem demonstrated here.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here."
+      sharedExplanations[36],
+      sharedExplanations[37],
+      sharedExplanations[38],
+      sharedExplanations[39]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1049,10 +1265,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses execution counts hiding untested risk.",
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here.",
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
+      sharedExplanations[40],
+      sharedExplanations[41],
+      sharedExplanations[42],
+      sharedExplanations[43]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1071,10 +1287,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
-      "This directly addresses automation volume mistaken for useful detection."
+      sharedExplanations[42],
+      sharedExplanations[43],
+      sharedExplanations[44],
+      sharedExplanations[45]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1093,10 +1309,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses passing tests mistaken for proof of defect absence.",
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here.",
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
+      sharedExplanations[46],
+      sharedExplanations[41],
+      sharedExplanations[42],
+      sharedExplanations[43]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1115,10 +1331,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here.",
-      "This directly addresses late feedback on a requirement inconsistency.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
+      sharedExplanations[44],
+      sharedExplanations[37],
+      sharedExplanations[47],
+      sharedExplanations[43]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1137,10 +1353,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here.",
-      "This concerns combination rules left implicit, rather than the problem demonstrated here.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
-      "This directly addresses an ambiguous requirement that cannot guide a clear test."
+      sharedExplanations[37],
+      sharedExplanations[38],
+      sharedExplanations[39],
+      sharedExplanations[36]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1159,10 +1375,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
-      "This concerns automation volume mistaken for useful detection, rather than the problem demonstrated here.",
-      "This directly addresses combination rules left implicit.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here."
+      sharedExplanations[48],
+      sharedExplanations[49],
+      sharedExplanations[50],
+      sharedExplanations[39]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1181,10 +1397,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here.",
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This directly addresses execution counts hiding untested risk."
+      sharedExplanations[41],
+      sharedExplanations[42],
+      sharedExplanations[43],
+      sharedExplanations[40]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1203,10 +1419,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
-      "This directly addresses automation volume mistaken for useful detection.",
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here."
+      sharedExplanations[43],
+      sharedExplanations[44],
+      sharedExplanations[45],
+      sharedExplanations[42]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1225,10 +1441,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here.",
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This directly addresses passing tests mistaken for proof of defect absence."
+      sharedExplanations[41],
+      sharedExplanations[42],
+      sharedExplanations[43],
+      sharedExplanations[46]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1247,10 +1463,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here.",
-      "This directly addresses late feedback on a requirement inconsistency.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here."
+      sharedExplanations[37],
+      sharedExplanations[47],
+      sharedExplanations[43],
+      sharedExplanations[44]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1269,10 +1485,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns combination rules left implicit, rather than the problem demonstrated here.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
+      sharedExplanations[38],
+      sharedExplanations[39],
       "The supplied evidence demonstrates an ambiguous requirement that cannot guide a clear test.",
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here."
+      sharedExplanations[37]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1291,10 +1507,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns automation volume mistaken for useful detection, rather than the problem demonstrated here.",
-      "This directly addresses combination rules left implicit.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
-      "This concerns execution counts hiding untested risk, rather than the problem demonstrated here."
+      sharedExplanations[49],
+      sharedExplanations[50],
+      sharedExplanations[39],
+      sharedExplanations[48]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1313,10 +1529,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
+      sharedExplanations[42],
+      sharedExplanations[43],
       "The supplied evidence demonstrates execution counts hiding untested risk.",
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here."
+      sharedExplanations[41]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1335,10 +1551,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
+      sharedExplanations[44],
       "The supplied evidence demonstrates automation volume mistaken for useful detection.",
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here."
+      sharedExplanations[42],
+      sharedExplanations[43]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1357,10 +1573,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
+      sharedExplanations[42],
+      sharedExplanations[43],
       "The supplied evidence demonstrates passing tests mistaken for proof of defect absence.",
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here."
+      sharedExplanations[41]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1380,9 +1596,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates late feedback on a requirement inconsistency.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here."
+      sharedExplanations[43],
+      sharedExplanations[44],
+      sharedExplanations[37]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1401,10 +1617,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns combination rules left implicit, rather than the problem demonstrated here.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
-      "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
-      "This directly addresses unresolved findings despite completing a review meeting."
+      sharedExplanations[38],
+      sharedExplanations[39],
+      sharedExplanations[48],
+      sharedExplanations[51]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1424,9 +1640,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates combination rules left implicit.",
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
-      "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
-      "This concerns automation volume mistaken for useful detection, rather than the problem demonstrated here."
+      sharedExplanations[39],
+      sharedExplanations[48],
+      sharedExplanations[49]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1445,9 +1661,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
-      "This concerns a fix checked without assessing side effects, rather than the problem demonstrated here.",
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
+      sharedExplanations[42],
+      sharedExplanations[43],
+      sharedExplanations[44],
       "This directly addresses conformance without meeting user needs."
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
@@ -1467,10 +1683,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns combination rules left implicit, rather than the problem demonstrated here.",
+      sharedExplanations[38],
       "This directly addresses a fix checked without assessing side effects.",
-      "This concerns an ambiguous requirement that cannot guide a clear test, rather than the problem demonstrated here.",
-      "This concerns unresolved findings despite completing a review meeting, rather than the problem demonstrated here."
+      sharedExplanations[44],
+      sharedExplanations[37]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1489,10 +1705,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns sequence-dependent behavior missing from isolated input tests, rather than the problem demonstrated here.",
-      "This concerns execution counts hiding untested risk, rather than the problem demonstrated here.",
-      "This directly addresses unresolved findings despite completing a review meeting.",
-      "This concerns combination rules left implicit, rather than the problem demonstrated here."
+      sharedExplanations[39],
+      sharedExplanations[48],
+      sharedExplanations[51],
+      sharedExplanations[38]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1511,10 +1727,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns late feedback on a requirement inconsistency, rather than the problem demonstrated here.",
+      sharedExplanations[42],
       "This directly addresses sequence-dependent behavior missing from isolated input tests.",
       "This concerns passing tests mistaken for proof of defect absence, rather than the problem demonstrated here.",
-      "This concerns conformance without meeting user needs, rather than the problem demonstrated here."
+      sharedExplanations[41]
     ],
     "source": "https://istqb.org/?download_id=3345&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -1533,10 +1749,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses unnecessary database network exposure.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here."
+      sharedExplanations[52],
+      sharedExplanations[53],
+      sharedExplanations[54],
+      sharedExplanations[55]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -1555,10 +1771,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
-      "This directly addresses redundancy that leaves a shared failure point.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here."
+      sharedExplanations[56],
+      sharedExplanations[57],
+      sharedExplanations[58],
+      sharedExplanations[59]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -1577,10 +1793,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
-      "This directly addresses read load not separated from permitted freshness trade-offs.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here."
+      sharedExplanations[60],
+      sharedExplanations[61],
+      sharedExplanations[62],
+      sharedExplanations[63]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -1599,10 +1815,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns unnecessary database network exposure, rather than the problem demonstrated here.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This directly addresses ignoring flexibility in a workload’s interruption tolerance."
+      sharedExplanations[64],
+      sharedExplanations[53],
+      sharedExplanations[54],
+      sharedExplanations[65]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -1621,10 +1837,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This directly addresses unnecessary database network exposure."
+      sharedExplanations[53],
+      sharedExplanations[54],
+      sharedExplanations[55],
+      sharedExplanations[52]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -1643,10 +1859,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses redundancy that leaves a shared failure point.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here."
+      sharedExplanations[57],
+      sharedExplanations[58],
+      sharedExplanations[59],
+      sharedExplanations[56]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -1665,10 +1881,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
-      "This directly addresses read load not separated from permitted freshness trade-offs.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here."
+      sharedExplanations[61],
+      sharedExplanations[62],
+      sharedExplanations[63],
+      sharedExplanations[60]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -1687,10 +1903,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This directly addresses ignoring flexibility in a workload’s interruption tolerance.",
-      "This concerns unnecessary database network exposure, rather than the problem demonstrated here."
+      sharedExplanations[53],
+      sharedExplanations[54],
+      sharedExplanations[65],
+      sharedExplanations[64]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -1709,10 +1925,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
+      sharedExplanations[54],
+      sharedExplanations[55],
       "The supplied evidence demonstrates unnecessary database network exposure.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here."
+      sharedExplanations[53]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -1731,9 +1947,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
+      sharedExplanations[58],
+      sharedExplanations[59],
+      sharedExplanations[56],
       "The supplied evidence demonstrates redundancy that leaves a shared failure point."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
@@ -1754,9 +1970,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates read load not separated from permitted freshness trade-offs.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here."
+      sharedExplanations[63],
+      sharedExplanations[60],
+      sharedExplanations[61]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -1775,10 +1991,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
+      sharedExplanations[54],
       "The supplied evidence demonstrates ignoring flexibility in a workload’s interruption tolerance.",
-      "This concerns unnecessary database network exposure, rather than the problem demonstrated here.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here."
+      sharedExplanations[64],
+      sharedExplanations[53]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -1797,10 +2013,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This directly addresses encryption mistaken for protection against authorized deletion."
+      sharedExplanations[54],
+      sharedExplanations[55],
+      sharedExplanations[58],
+      sharedExplanations[66]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -1819,10 +2035,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses replication mistaken for historical recovery.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here."
+      sharedExplanations[67],
+      sharedExplanations[59],
+      sharedExplanations[56],
+      sharedExplanations[63]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -1841,10 +2057,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns storage savings that violate access latency, rather than the problem demonstrated here.",
-      "This directly addresses a read-scaling measure aimed at a write bottleneck.",
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here."
+      sharedExplanations[68],
+      sharedExplanations[69],
+      sharedExplanations[60],
+      sharedExplanations[61]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -1863,10 +2079,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This directly addresses storage savings that violate access latency.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here."
+      sharedExplanations[54],
+      sharedExplanations[55],
+      sharedExplanations[70],
+      sharedExplanations[53]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -1885,10 +2101,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This directly addresses encryption mistaken for protection against authorized deletion.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here."
+      sharedExplanations[55],
+      sharedExplanations[58],
+      sharedExplanations[66],
+      sharedExplanations[54]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -1907,10 +2123,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
-      "This directly addresses replication mistaken for historical recovery."
+      sharedExplanations[59],
+      sharedExplanations[56],
+      sharedExplanations[63],
+      sharedExplanations[67]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -1929,10 +2145,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses a read-scaling measure aimed at a write bottleneck.",
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
-      "This concerns storage savings that violate access latency, rather than the problem demonstrated here."
+      sharedExplanations[69],
+      sharedExplanations[60],
+      sharedExplanations[61],
+      sharedExplanations[68]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -1951,10 +2167,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This directly addresses storage savings that violate access latency.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here."
+      sharedExplanations[55],
+      sharedExplanations[70],
+      sharedExplanations[53],
+      sharedExplanations[54]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -1973,10 +2189,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
+      sharedExplanations[58],
       "The supplied evidence demonstrates encryption mistaken for protection against authorized deletion.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here."
+      sharedExplanations[54],
+      sharedExplanations[55]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -1995,10 +2211,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
+      sharedExplanations[56],
+      sharedExplanations[63],
       "The supplied evidence demonstrates replication mistaken for historical recovery.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here."
+      sharedExplanations[59]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2017,9 +2233,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
-      "This concerns storage savings that violate access latency, rather than the problem demonstrated here.",
+      sharedExplanations[60],
+      sharedExplanations[61],
+      sharedExplanations[68],
       "The supplied evidence demonstrates a read-scaling measure aimed at a write bottleneck."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
@@ -2040,9 +2256,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates storage savings that violate access latency.",
-      "This concerns encryption mistaken for protection against authorized deletion, rather than the problem demonstrated here.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here."
+      sharedExplanations[53],
+      sharedExplanations[54],
+      sharedExplanations[55]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2061,10 +2277,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
-      "This directly addresses overbroad cross-account authorization.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here."
+      sharedExplanations[58],
+      sharedExplanations[59],
+      sharedExplanations[71],
+      sharedExplanations[55]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2083,10 +2299,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This directly addresses an untested recovery-time assumption."
+      sharedExplanations[56],
+      sharedExplanations[63],
+      sharedExplanations[60],
+      sharedExplanations[72]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2105,10 +2321,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses ignoring the application’s storage interface requirement.",
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
-      "This concerns storage savings that violate access latency, rather than the problem demonstrated here.",
-      "This concerns a cost model missing data-transfer effects, rather than the problem demonstrated here."
+      sharedExplanations[73],
+      sharedExplanations[61],
+      sharedExplanations[68],
+      sharedExplanations[74]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2127,10 +2343,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This directly addresses a cost model missing data-transfer effects.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here."
+      sharedExplanations[58],
+      sharedExplanations[75],
+      sharedExplanations[54],
+      sharedExplanations[55]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2149,10 +2365,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here.",
-      "This directly addresses overbroad cross-account authorization.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here."
+      sharedExplanations[59],
+      sharedExplanations[71],
+      sharedExplanations[55],
+      sharedExplanations[58]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2171,10 +2387,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here.",
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
-      "This directly addresses an untested recovery-time assumption.",
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here."
+      sharedExplanations[63],
+      sharedExplanations[60],
+      sharedExplanations[72],
+      sharedExplanations[56]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2193,10 +2409,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns ignoring flexibility in a workload’s interruption tolerance, rather than the problem demonstrated here.",
-      "This concerns storage savings that violate access latency, rather than the problem demonstrated here.",
-      "This concerns a cost model missing data-transfer effects, rather than the problem demonstrated here.",
-      "This directly addresses ignoring the application’s storage interface requirement."
+      sharedExplanations[61],
+      sharedExplanations[68],
+      sharedExplanations[74],
+      sharedExplanations[73]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2215,10 +2431,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses a cost model missing data-transfer effects.",
-      "This concerns overbroad cross-account authorization, rather than the problem demonstrated here.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here."
+      sharedExplanations[75],
+      sharedExplanations[54],
+      sharedExplanations[55],
+      sharedExplanations[58]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2238,9 +2454,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates overbroad cross-account authorization.",
-      "This concerns redundancy that leaves a shared failure point, rather than the problem demonstrated here.",
-      "This concerns replication mistaken for historical recovery, rather than the problem demonstrated here.",
-      "This concerns an untested recovery-time assumption, rather than the problem demonstrated here."
+      sharedExplanations[55],
+      sharedExplanations[58],
+      sharedExplanations[59]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2259,10 +2475,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns ignoring the application’s storage interface requirement, rather than the problem demonstrated here.",
+      sharedExplanations[60],
       "The supplied evidence demonstrates an untested recovery-time assumption.",
-      "This concerns read load not separated from permitted freshness trade-offs, rather than the problem demonstrated here.",
-      "This concerns a read-scaling measure aimed at a write bottleneck, rather than the problem demonstrated here."
+      sharedExplanations[56],
+      sharedExplanations[63]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2281,10 +2497,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
-      "This directly addresses deployment execution mistaken for application health.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here."
+      sharedExplanations[76],
+      sharedExplanations[77],
+      sharedExplanations[78],
+      sharedExplanations[79]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2303,10 +2519,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses acknowledgement before durable business completion.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here."
+      sharedExplanations[80],
+      sharedExplanations[81],
+      sharedExplanations[82],
+      sharedExplanations[83]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2325,10 +2541,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
-      "This directly addresses a credential embedded in source control.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here."
+      sharedExplanations[84],
+      sharedExplanations[85],
+      sharedExplanations[86],
+      sharedExplanations[87]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2347,10 +2563,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
-      "This directly addresses deployment execution mistaken for application health.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here."
+      sharedExplanations[77],
+      sharedExplanations[78],
+      sharedExplanations[79],
+      sharedExplanations[76]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2369,10 +2585,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns acknowledgement before durable business completion, rather than the problem demonstrated here.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This directly addresses retry amplification during throttling."
+      sharedExplanations[88],
+      sharedExplanations[81],
+      sharedExplanations[82],
+      sharedExplanations[89]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2391,10 +2607,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This directly addresses acknowledgement before durable business completion."
+      sharedExplanations[81],
+      sharedExplanations[82],
+      sharedExplanations[83],
+      sharedExplanations[80]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2413,10 +2629,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses a credential embedded in source control.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here."
+      sharedExplanations[85],
+      sharedExplanations[86],
+      sharedExplanations[87],
+      sharedExplanations[84]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2436,9 +2652,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates deployment execution mistaken for application health.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here."
+      sharedExplanations[79],
+      sharedExplanations[76],
+      sharedExplanations[77]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2457,10 +2673,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This directly addresses retry amplification during throttling.",
-      "This concerns acknowledgement before durable business completion, rather than the problem demonstrated here."
+      sharedExplanations[81],
+      sharedExplanations[82],
+      sharedExplanations[89],
+      sharedExplanations[88]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2479,10 +2695,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
+      sharedExplanations[82],
+      sharedExplanations[83],
       "The supplied evidence demonstrates acknowledgement before durable business completion.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here."
+      sharedExplanations[81]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2501,9 +2717,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
+      sharedExplanations[86],
+      sharedExplanations[87],
+      sharedExplanations[84],
       "The supplied evidence demonstrates a credential embedded in source control."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
@@ -2523,10 +2739,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing end-to-end request correlation, rather than the problem demonstrated here.",
-      "This directly addresses untested configuration changes bypassing release evidence.",
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here."
+      sharedExplanations[90],
+      sharedExplanations[91],
+      sharedExplanations[76],
+      sharedExplanations[77]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2545,10 +2761,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
+      sharedExplanations[82],
       "The supplied evidence demonstrates retry amplification during throttling.",
-      "This concerns acknowledgement before durable business completion, rather than the problem demonstrated here.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here."
+      sharedExplanations[88],
+      sharedExplanations[81]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2567,10 +2783,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This directly addresses retries represented as distinct business operations."
+      sharedExplanations[82],
+      sharedExplanations[83],
+      sharedExplanations[86],
+      sharedExplanations[92]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2589,10 +2805,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses overprivileged workload execution.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here."
+      sharedExplanations[93],
+      sharedExplanations[87],
+      sharedExplanations[84],
+      sharedExplanations[79]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2611,10 +2827,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses untested configuration changes bypassing release evidence.",
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
-      "This concerns missing end-to-end request correlation, rather than the problem demonstrated here."
+      sharedExplanations[91],
+      sharedExplanations[76],
+      sharedExplanations[77],
+      sharedExplanations[90]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2633,10 +2849,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This directly addresses missing end-to-end request correlation.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here."
+      sharedExplanations[82],
+      sharedExplanations[83],
+      sharedExplanations[94],
+      sharedExplanations[81]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2655,10 +2871,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This directly addresses retries represented as distinct business operations.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here."
+      sharedExplanations[83],
+      sharedExplanations[86],
+      sharedExplanations[92],
+      sharedExplanations[82]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2677,10 +2893,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
-      "This directly addresses overprivileged workload execution."
+      sharedExplanations[87],
+      sharedExplanations[84],
+      sharedExplanations[79],
+      sharedExplanations[93]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2699,9 +2915,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
-      "This concerns missing end-to-end request correlation, rather than the problem demonstrated here.",
+      sharedExplanations[76],
+      sharedExplanations[77],
+      sharedExplanations[90],
       "The supplied evidence demonstrates untested configuration changes bypassing release evidence."
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
@@ -2721,10 +2937,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This directly addresses missing end-to-end request correlation.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here."
+      sharedExplanations[83],
+      sharedExplanations[94],
+      sharedExplanations[81],
+      sharedExplanations[82]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2743,10 +2959,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
+      sharedExplanations[86],
       "The supplied evidence demonstrates retries represented as distinct business operations.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here."
+      sharedExplanations[82],
+      sharedExplanations[83]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2765,10 +2981,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
+      sharedExplanations[84],
+      sharedExplanations[79],
       "The supplied evidence demonstrates overprivileged workload execution.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here."
+      sharedExplanations[87]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2787,10 +3003,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses code-only rollback assumed to reverse data changes.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
-      "This concerns missing end-to-end request correlation, rather than the problem demonstrated here.",
-      "This concerns optimization chosen without locating the bottleneck, rather than the problem demonstrated here."
+      sharedExplanations[95],
+      sharedExplanations[77],
+      sharedExplanations[90],
+      sharedExplanations[96]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2810,9 +3026,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates missing end-to-end request correlation.",
-      "This concerns retries represented as distinct business operations, rather than the problem demonstrated here.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here."
+      sharedExplanations[81],
+      sharedExplanations[82],
+      sharedExplanations[83]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2831,10 +3047,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
-      "This directly addresses an unchecked event-schema assumption.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here."
+      sharedExplanations[86],
+      sharedExplanations[87],
+      sharedExplanations[97],
+      sharedExplanations[83]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2853,10 +3069,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This directly addresses sensitive diagnostic data disclosed to clients."
+      sharedExplanations[84],
+      sharedExplanations[79],
+      sharedExplanations[76],
+      sharedExplanations[98]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2875,10 +3091,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here.",
-      "This concerns missing end-to-end request correlation, rather than the problem demonstrated here.",
-      "This concerns optimization chosen without locating the bottleneck, rather than the problem demonstrated here.",
-      "This directly addresses code-only rollback assumed to reverse data changes."
+      sharedExplanations[77],
+      sharedExplanations[90],
+      sharedExplanations[96],
+      sharedExplanations[95]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2897,10 +3113,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This directly addresses optimization chosen without locating the bottleneck.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here."
+      sharedExplanations[86],
+      sharedExplanations[99],
+      sharedExplanations[82],
+      sharedExplanations[83]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -2919,10 +3135,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here.",
-      "This directly addresses an unchecked event-schema assumption.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here."
+      sharedExplanations[87],
+      sharedExplanations[97],
+      sharedExplanations[83],
+      sharedExplanations[86]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -2941,10 +3157,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here.",
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
-      "This directly addresses sensitive diagnostic data disclosed to clients.",
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here."
+      sharedExplanations[79],
+      sharedExplanations[76],
+      sharedExplanations[98],
+      sharedExplanations[84]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -2963,10 +3179,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing end-to-end request correlation, rather than the problem demonstrated here.",
-      "This concerns optimization chosen without locating the bottleneck, rather than the problem demonstrated here.",
+      sharedExplanations[90],
+      sharedExplanations[96],
       "The supplied evidence demonstrates code-only rollback assumed to reverse data changes.",
-      "This concerns retry amplification during throttling, rather than the problem demonstrated here."
+      sharedExplanations[77]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
     "reviewed": "2026-11-15"
@@ -2985,10 +3201,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses optimization chosen without locating the bottleneck.",
-      "This concerns an unchecked event-schema assumption, rather than the problem demonstrated here.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here."
+      sharedExplanations[99],
+      sharedExplanations[82],
+      sharedExplanations[83],
+      sharedExplanations[86]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
     "reviewed": "2026-11-15"
@@ -3008,9 +3224,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates an unchecked event-schema assumption.",
-      "This concerns a credential embedded in source control, rather than the problem demonstrated here.",
-      "This concerns overprivileged workload execution, rather than the problem demonstrated here.",
-      "This concerns sensitive diagnostic data disclosed to clients, rather than the problem demonstrated here."
+      sharedExplanations[83],
+      sharedExplanations[86],
+      sharedExplanations[87]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
     "reviewed": "2026-11-15"
@@ -3029,10 +3245,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns code-only rollback assumed to reverse data changes, rather than the problem demonstrated here.",
+      sharedExplanations[76],
       "The supplied evidence demonstrates sensitive diagnostic data disclosed to clients.",
-      "This concerns deployment execution mistaken for application health, rather than the problem demonstrated here.",
-      "This concerns untested configuration changes bypassing release evidence, rather than the problem demonstrated here."
+      sharedExplanations[84],
+      sharedExplanations[79]
     ],
     "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
     "reviewed": "2026-11-15"
@@ -3051,10 +3267,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses automation investment disconnected from expected reuse.",
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
+      sharedExplanations[100],
+      sharedExplanations[101],
+      sharedExplanations[102],
+      sharedExplanations[103]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3073,10 +3289,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This directly addresses tool selection based on an unrepresentative demonstration."
+      sharedExplanations[102],
+      sharedExplanations[103],
+      sharedExplanations[104],
+      sharedExplanations[105]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3095,10 +3311,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here.",
-      "This directly addresses tight coupling between test intent and environment details.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
+      sharedExplanations[104],
+      sharedExplanations[106],
+      sharedExplanations[107],
+      sharedExplanations[103]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3117,10 +3333,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns automation that executes without detecting the targeted defect, rather than the problem demonstrated here.",
-      "This concerns growing maintenance and runtime without measured value, rather than the problem demonstrated here.",
-      "This directly addresses missing build-to-evidence traceability.",
-      "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here."
+      sharedExplanations[108],
+      sharedExplanations[109],
+      sharedExplanations[110],
+      sharedExplanations[111]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3139,10 +3355,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This directly addresses a misleading denominator in automation reporting.",
-      "This concerns automation investment disconnected from expected reuse, rather than the problem demonstrated here.",
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here."
+      sharedExplanations[102],
+      sharedExplanations[112],
+      sharedExplanations[113],
+      sharedExplanations[101]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3161,10 +3377,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This directly addresses growing maintenance and runtime without measured value."
+      sharedExplanations[102],
+      sharedExplanations[103],
+      sharedExplanations[104],
+      sharedExplanations[114]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3183,10 +3399,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This directly addresses automation investment disconnected from expected reuse."
+      sharedExplanations[101],
+      sharedExplanations[102],
+      sharedExplanations[103],
+      sharedExplanations[100]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3205,10 +3421,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This directly addresses tool selection based on an unrepresentative demonstration.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here."
+      sharedExplanations[103],
+      sharedExplanations[104],
+      sharedExplanations[105],
+      sharedExplanations[102]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3227,10 +3443,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here.",
-      "This directly addresses tight coupling between test intent and environment details.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here."
+      sharedExplanations[106],
+      sharedExplanations[107],
+      sharedExplanations[103],
+      sharedExplanations[104]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3249,10 +3465,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses test interference through shared mutable state.",
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here.",
-      "This concerns missing build-to-evidence traceability, rather than the problem demonstrated here.",
-      "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here."
+      sharedExplanations[115],
+      sharedExplanations[106],
+      sharedExplanations[116],
+      sharedExplanations[111]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3271,10 +3487,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns growing maintenance and runtime without measured value, rather than the problem demonstrated here.",
-      "This directly addresses missing build-to-evidence traceability.",
-      "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
-      "This concerns automation that executes without detecting the targeted defect, rather than the problem demonstrated here."
+      sharedExplanations[109],
+      sharedExplanations[110],
+      sharedExplanations[111],
+      sharedExplanations[108]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3293,10 +3509,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses a misleading denominator in automation reporting.",
-      "This concerns automation investment disconnected from expected reuse, rather than the problem demonstrated here.",
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here."
+      sharedExplanations[112],
+      sharedExplanations[113],
+      sharedExplanations[101],
+      sharedExplanations[102]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3315,10 +3531,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses automation that executes without detecting the targeted defect.",
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
+      sharedExplanations[117],
+      sharedExplanations[101],
+      sharedExplanations[102],
+      sharedExplanations[103]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3337,10 +3553,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This directly addresses growing maintenance and runtime without measured value.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here."
+      sharedExplanations[103],
+      sharedExplanations[104],
+      sharedExplanations[114],
+      sharedExplanations[102]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3359,10 +3575,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
+      sharedExplanations[102],
+      sharedExplanations[103],
       "The supplied evidence demonstrates automation investment disconnected from expected reuse.",
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here."
+      sharedExplanations[101]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3381,10 +3597,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
+      sharedExplanations[104],
       "The supplied evidence demonstrates tool selection based on an unrepresentative demonstration.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
+      sharedExplanations[102],
+      sharedExplanations[103]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3404,9 +3620,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates tight coupling between test intent and environment details.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here."
+      sharedExplanations[103],
+      sharedExplanations[104],
+      sharedExplanations[106]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3425,10 +3641,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here.",
-      "This concerns missing build-to-evidence traceability, rather than the problem demonstrated here.",
-      "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
-      "This directly addresses test interference through shared mutable state."
+      sharedExplanations[106],
+      sharedExplanations[116],
+      sharedExplanations[111],
+      sharedExplanations[115]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3448,9 +3664,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates missing build-to-evidence traceability.",
-      "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
-      "This concerns automation that executes without detecting the targeted defect, rather than the problem demonstrated here.",
-      "This concerns growing maintenance and runtime without measured value, rather than the problem demonstrated here."
+      sharedExplanations[111],
+      sharedExplanations[108],
+      sharedExplanations[109]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3469,9 +3685,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns automation investment disconnected from expected reuse, rather than the problem demonstrated here.",
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
+      sharedExplanations[113],
+      sharedExplanations[101],
+      sharedExplanations[102],
       "The supplied evidence demonstrates a misleading denominator in automation reporting."
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
@@ -3491,10 +3707,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns tool selection based on an unrepresentative demonstration, rather than the problem demonstrated here.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here.",
-      "This directly addresses automation that executes without detecting the targeted defect."
+      sharedExplanations[101],
+      sharedExplanations[102],
+      sharedExplanations[103],
+      sharedExplanations[117]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3513,10 +3729,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
+      sharedExplanations[104],
       "The supplied evidence demonstrates growing maintenance and runtime without measured value.",
-      "This concerns tight coupling between test intent and environment details, rather than the problem demonstrated here.",
-      "This concerns a common automation defect corrupting many results, rather than the problem demonstrated here."
+      sharedExplanations[102],
+      sharedExplanations[103]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3535,10 +3751,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing build-to-evidence traceability, rather than the problem demonstrated here.",
+      sharedExplanations[116],
       "This directly addresses a common automation defect corrupting many results.",
-      "This concerns test interference through shared mutable state, rather than the problem demonstrated here.",
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here."
+      sharedExplanations[104],
+      sharedExplanations[106]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3557,10 +3773,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing build-to-evidence traceability, rather than the problem demonstrated here.",
-      "This concerns a misleading denominator in automation reporting, rather than the problem demonstrated here.",
+      sharedExplanations[116],
+      sharedExplanations[111],
       "The supplied evidence demonstrates test interference through shared mutable state.",
-      "This concerns a timing assumption replacing a readiness condition, rather than the problem demonstrated here."
+      sharedExplanations[106]
     ],
     "source": "https://istqb.org/?download_id=3435&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3579,10 +3795,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses an exact-output oracle mismatched to variable valid output.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
+      sharedExplanations[118],
+      sharedExplanations[119],
+      sharedExplanations[120],
+      sharedExplanations[121]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3601,10 +3817,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This directly addresses post-hoc acceptance criteria chosen to fit a result."
+      sharedExplanations[120],
+      sharedExplanations[121],
+      sharedExplanations[122],
+      sharedExplanations[123]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3623,10 +3839,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here.",
-      "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
-      "This directly addresses treating a difficult oracle as the absence of all testable properties."
+      sharedExplanations[124],
+      sharedExplanations[125],
+      sharedExplanations[126],
+      sharedExplanations[127]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3645,10 +3861,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
-      "This concerns misattribution of evaluation results to the wrong artifact, rather than the problem demonstrated here.",
-      "This directly addresses a semantic mismatch in input data.",
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here."
+      sharedExplanations[126],
+      sharedExplanations[128],
+      sharedExplanations[129],
+      sharedExplanations[125]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3667,10 +3883,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses missing reproducibility of development evidence.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
+      sharedExplanations[130],
+      sharedExplanations[119],
+      sharedExplanations[120],
+      sharedExplanations[121]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3689,10 +3905,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This directly addresses an exact-output oracle mismatched to variable valid output."
+      sharedExplanations[119],
+      sharedExplanations[120],
+      sharedExplanations[121],
+      sharedExplanations[118]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3711,10 +3927,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This directly addresses post-hoc acceptance criteria chosen to fit a result.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here."
+      sharedExplanations[121],
+      sharedExplanations[122],
+      sharedExplanations[123],
+      sharedExplanations[120]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3733,10 +3949,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
-      "This directly addresses ignoring false-positive burden when assessing a classifier.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here."
+      sharedExplanations[124],
+      sharedExplanations[131],
+      sharedExplanations[122],
+      sharedExplanations[132]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3755,10 +3971,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here.",
-      "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
-      "This directly addresses treating a difficult oracle as the absence of all testable properties.",
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here."
+      sharedExplanations[125],
+      sharedExplanations[126],
+      sharedExplanations[127],
+      sharedExplanations[124]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3777,10 +3993,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns misattribution of evaluation results to the wrong artifact, rather than the problem demonstrated here.",
-      "This directly addresses a semantic mismatch in input data.",
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here.",
-      "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here."
+      sharedExplanations[128],
+      sharedExplanations[129],
+      sharedExplanations[125],
+      sharedExplanations[126]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3799,10 +4015,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This directly addresses an aggregate gain hiding a consequential subgroup regression.",
-      "This concerns an exact-output oracle mismatched to variable valid output, rather than the problem demonstrated here.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here."
+      sharedExplanations[120],
+      sharedExplanations[133],
+      sharedExplanations[134],
+      sharedExplanations[119]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3821,10 +4037,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This directly addresses missing reproducibility of development evidence."
+      sharedExplanations[119],
+      sharedExplanations[120],
+      sharedExplanations[121],
+      sharedExplanations[130]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3843,10 +4059,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
+      sharedExplanations[120],
+      sharedExplanations[121],
       "The supplied evidence demonstrates an exact-output oracle mismatched to variable valid output.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here."
+      sharedExplanations[119]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3865,10 +4081,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
+      sharedExplanations[122],
       "The supplied evidence demonstrates post-hoc acceptance criteria chosen to fit a result.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
+      sharedExplanations[120],
+      sharedExplanations[121]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3887,10 +4103,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses ignoring false-positive burden when assessing a classifier.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here."
+      sharedExplanations[131],
+      sharedExplanations[122],
+      sharedExplanations[132],
+      sharedExplanations[124]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3909,10 +4125,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
+      sharedExplanations[126],
       "The supplied evidence demonstrates treating a difficult oracle as the absence of all testable properties.",
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here."
+      sharedExplanations[124],
+      sharedExplanations[125]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3932,9 +4148,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates a semantic mismatch in input data.",
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here.",
-      "This concerns missing reproducibility of development evidence, rather than the problem demonstrated here.",
-      "This concerns misattribution of evaluation results to the wrong artifact, rather than the problem demonstrated here."
+      sharedExplanations[125],
+      sharedExplanations[126],
+      sharedExplanations[128]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3953,10 +4169,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses an aggregate gain hiding a consequential subgroup regression.",
-      "This concerns an exact-output oracle mismatched to variable valid output, rather than the problem demonstrated here.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here."
+      sharedExplanations[133],
+      sharedExplanations[134],
+      sharedExplanations[119],
+      sharedExplanations[120]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3975,10 +4191,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
+      sharedExplanations[120],
+      sharedExplanations[121],
       "The supplied evidence demonstrates missing reproducibility of development evidence.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here."
+      sharedExplanations[119]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -3997,10 +4213,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
-      "This directly addresses aggregate performance concealing operating-condition gaps.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here."
+      sharedExplanations[122],
+      sharedExplanations[132],
+      sharedExplanations[135],
+      sharedExplanations[121]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4019,9 +4235,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
+      sharedExplanations[122],
+      sharedExplanations[132],
+      sharedExplanations[124],
       "The supplied evidence demonstrates ignoring false-positive burden when assessing a classifier."
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
@@ -4041,9 +4257,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns an exact-output oracle mismatched to variable valid output, rather than the problem demonstrated here.",
-      "This concerns post-hoc acceptance criteria chosen to fit a result, rather than the problem demonstrated here.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
+      sharedExplanations[134],
+      sharedExplanations[119],
+      sharedExplanations[120],
       "The supplied evidence demonstrates an aggregate gain hiding a consequential subgroup regression."
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
@@ -4063,10 +4279,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This directly addresses misattribution of evaluation results to the wrong artifact."
+      sharedExplanations[120],
+      sharedExplanations[121],
+      sharedExplanations[122],
+      sharedExplanations[136]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4085,10 +4301,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
-      "This directly addresses aggregate performance concealing operating-condition gaps.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here."
+      sharedExplanations[132],
+      sharedExplanations[135],
+      sharedExplanations[121],
+      sharedExplanations[122]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4108,9 +4324,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "This directly addresses data leakage inflating apparent generalization.",
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here.",
-      "This concerns a semantic mismatch in input data, rather than the problem demonstrated here.",
-      "This concerns an aggregate gain hiding a consequential subgroup regression, rather than the problem demonstrated here."
+      sharedExplanations[132],
+      sharedExplanations[124],
+      sharedExplanations[125]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4129,10 +4345,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This directly addresses misattribution of evaluation results to the wrong artifact.",
-      "This concerns aggregate performance concealing operating-condition gaps, rather than the problem demonstrated here."
+      sharedExplanations[121],
+      sharedExplanations[122],
+      sharedExplanations[136],
+      sharedExplanations[120]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4152,9 +4368,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates aggregate performance concealing operating-condition gaps.",
-      "This concerns ignoring false-positive burden when assessing a classifier, rather than the problem demonstrated here.",
-      "This concerns data leakage inflating apparent generalization, rather than the problem demonstrated here.",
-      "This concerns treating a difficult oracle as the absence of all testable properties, rather than the problem demonstrated here."
+      sharedExplanations[121],
+      sharedExplanations[122],
+      sharedExplanations[132]
     ],
     "source": "https://istqb.org/?download_id=9558&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4173,10 +4389,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses output volume concealing repeated narrow coverage.",
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here."
+      sharedExplanations[137],
+      sharedExplanations[138],
+      sharedExplanations[139],
+      sharedExplanations[140]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4195,10 +4411,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses sensitive data disclosure through testing prompts.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here."
+      sharedExplanations[141],
+      sharedExplanations[142],
+      sharedExplanations[143],
+      sharedExplanations[144]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4217,10 +4433,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here.",
-      "This directly addresses grounding in obsolete rather than approved requirements.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here."
+      sharedExplanations[145],
+      sharedExplanations[146],
+      sharedExplanations[147],
+      sharedExplanations[144]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4239,10 +4455,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This directly addresses output volume concealing repeated narrow coverage."
+      sharedExplanations[138],
+      sharedExplanations[139],
+      sharedExplanations[140],
+      sharedExplanations[137]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4261,10 +4477,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
-      "This directly addresses an underspecified prompt inviting invented assumptions.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here."
+      sharedExplanations[148],
+      sharedExplanations[142],
+      sharedExplanations[149],
+      sharedExplanations[140]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4283,10 +4499,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
-      "This directly addresses sensitive data disclosure through testing prompts."
+      sharedExplanations[142],
+      sharedExplanations[143],
+      sharedExplanations[144],
+      sharedExplanations[141]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4305,10 +4521,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here.",
-      "This directly addresses grounding in obsolete rather than approved requirements.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here."
+      sharedExplanations[146],
+      sharedExplanations[147],
+      sharedExplanations[144],
+      sharedExplanations[145]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4327,10 +4543,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses local speed gains mistaken for end-to-end value.",
-      "This concerns output volume concealing repeated narrow coverage, rather than the problem demonstrated here.",
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here."
+      sharedExplanations[150],
+      sharedExplanations[151],
+      sharedExplanations[138],
+      sharedExplanations[139]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4349,10 +4565,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
+      sharedExplanations[139],
+      sharedExplanations[140],
       "The supplied evidence demonstrates output volume concealing repeated narrow coverage.",
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here."
+      sharedExplanations[138]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4371,10 +4587,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
-      "This directly addresses an underspecified prompt inviting invented assumptions.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here."
+      sharedExplanations[142],
+      sharedExplanations[149],
+      sharedExplanations[140],
+      sharedExplanations[148]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4393,10 +4609,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
+      sharedExplanations[143],
+      sharedExplanations[144],
       "The supplied evidence demonstrates sensitive data disclosure through testing prompts.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here."
+      sharedExplanations[142]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4416,9 +4632,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates grounding in obsolete rather than approved requirements.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here."
+      sharedExplanations[144],
+      sharedExplanations[145],
+      sharedExplanations[146]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4437,10 +4653,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns output volume concealing repeated narrow coverage, rather than the problem demonstrated here.",
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This directly addresses local speed gains mistaken for end-to-end value."
+      sharedExplanations[151],
+      sharedExplanations[138],
+      sharedExplanations[139],
+      sharedExplanations[150]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4459,10 +4675,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This directly addresses generated assertions treated as an independent oracle."
+      sharedExplanations[139],
+      sharedExplanations[140],
+      sharedExplanations[148],
+      sharedExplanations[152]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4482,9 +4698,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates an underspecified prompt inviting invented assumptions.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here."
+      sharedExplanations[140],
+      sharedExplanations[148],
+      sharedExplanations[142]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4503,10 +4719,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This directly addresses fabricated provenance in a generated explanation."
+      sharedExplanations[143],
+      sharedExplanations[144],
+      sharedExplanations[145],
+      sharedExplanations[153]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4525,10 +4741,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns tool access expanding before an operational adoption plan, rather than the problem demonstrated here.",
-      "This directly addresses generated suggestions crossing an action-authorization boundary.",
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here."
+      sharedExplanations[154],
+      sharedExplanations[155],
+      sharedExplanations[145],
+      sharedExplanations[146]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4547,10 +4763,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
+      sharedExplanations[138],
+      sharedExplanations[139],
       "The supplied evidence demonstrates local speed gains mistaken for end-to-end value.",
-      "This concerns output volume concealing repeated narrow coverage, rather than the problem demonstrated here."
+      sharedExplanations[151]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4569,10 +4785,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This directly addresses generated assertions treated as an independent oracle.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here."
+      sharedExplanations[140],
+      sharedExplanations[148],
+      sharedExplanations[152],
+      sharedExplanations[139]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4591,10 +4807,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
-      "This directly addresses confounded evaluation of prompt changes.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here."
+      sharedExplanations[143],
+      sharedExplanations[156],
+      sharedExplanations[148],
+      sharedExplanations[142]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4613,10 +4829,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here.",
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This directly addresses fabricated provenance in a generated explanation.",
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here."
+      sharedExplanations[144],
+      sharedExplanations[145],
+      sharedExplanations[153],
+      sharedExplanations[143]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4635,10 +4851,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses generated suggestions crossing an action-authorization boundary.",
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here.",
-      "This concerns tool access expanding before an operational adoption plan, rather than the problem demonstrated here."
+      sharedExplanations[155],
+      sharedExplanations[145],
+      sharedExplanations[146],
+      sharedExplanations[154]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4657,10 +4873,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This directly addresses adoption dependent on undocumented individual knowledge."
+      sharedExplanations[138],
+      sharedExplanations[139],
+      sharedExplanations[140],
+      sharedExplanations[157]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4679,10 +4895,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
+      sharedExplanations[148],
       "The supplied evidence demonstrates generated assertions treated as an independent oracle.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here."
+      sharedExplanations[139],
+      sharedExplanations[140]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4701,10 +4917,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses confounded evaluation of prompt changes.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here."
+      sharedExplanations[156],
+      sharedExplanations[148],
+      sharedExplanations[142],
+      sharedExplanations[143]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4723,10 +4939,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
+      sharedExplanations[145],
       "The supplied evidence demonstrates fabricated provenance in a generated explanation.",
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
-      "This concerns generated suggestions crossing an action-authorization boundary, rather than the problem demonstrated here."
+      sharedExplanations[143],
+      sharedExplanations[144]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4745,9 +4961,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns local speed gains mistaken for end-to-end value, rather than the problem demonstrated here.",
-      "This concerns adoption dependent on undocumented individual knowledge, rather than the problem demonstrated here.",
-      "This concerns tool access expanding before an operational adoption plan, rather than the problem demonstrated here.",
+      sharedExplanations[145],
+      sharedExplanations[146],
+      sharedExplanations[154],
       "The supplied evidence demonstrates generated suggestions crossing an action-authorization boundary."
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
@@ -4767,10 +4983,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This directly addresses adoption dependent on undocumented individual knowledge.",
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here."
+      sharedExplanations[139],
+      sharedExplanations[140],
+      sharedExplanations[157],
+      sharedExplanations[138]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4789,9 +5005,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This concerns fabricated provenance in a generated explanation, rather than the problem demonstrated here.",
-      "This concerns grounding in obsolete rather than approved requirements, rather than the problem demonstrated here.",
+      sharedExplanations[148],
+      sharedExplanations[142],
+      sharedExplanations[143],
       "The supplied evidence demonstrates confounded evaluation of prompt changes."
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
@@ -4811,10 +5027,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
+      sharedExplanations[140],
       "The supplied evidence demonstrates adoption dependent on undocumented individual knowledge.",
-      "This concerns generated assertions treated as an independent oracle, rather than the problem demonstrated here.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here."
+      sharedExplanations[138],
+      sharedExplanations[139]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4833,10 +5049,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This directly addresses tool access expanding before an operational adoption plan.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here."
+      sharedExplanations[140],
+      sharedExplanations[148],
+      sharedExplanations[158],
+      sharedExplanations[139]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4855,10 +5071,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here.",
-      "This directly addresses tool access expanding before an operational adoption plan.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here."
+      sharedExplanations[148],
+      sharedExplanations[158],
+      sharedExplanations[139],
+      sharedExplanations[140]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4878,9 +5094,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates tool access expanding before an operational adoption plan.",
-      "This concerns an underspecified prompt inviting invented assumptions, rather than the problem demonstrated here.",
-      "This concerns confounded evaluation of prompt changes, rather than the problem demonstrated here.",
-      "This concerns sensitive data disclosure through testing prompts, rather than the problem demonstrated here."
+      sharedExplanations[139],
+      sharedExplanations[140],
+      sharedExplanations[148]
     ],
     "source": "https://istqb.org/?download_id=6295&sdm_process_download=1",
     "reviewed": "2026-11-15"
@@ -4899,10 +5115,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
-      "This directly addresses troubleshooting detached from the failing execution.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here."
+      sharedExplanations[159],
+      sharedExplanations[160],
+      sharedExplanations[161],
+      sharedExplanations[162]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -4921,10 +5137,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This directly addresses an action interface promised but not implemented."
+      sharedExplanations[159],
+      sharedExplanations[163],
+      sharedExplanations[164],
+      sharedExplanations[165]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -4943,10 +5159,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a moving dependency reference undermining reproducibility, rather than the problem demonstrated here.",
-      "This directly addresses copy-based drift in shared automation.",
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here."
+      sharedExplanations[166],
+      sharedExplanations[167],
+      sharedExplanations[164],
+      sharedExplanations[168]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -4965,10 +5181,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses file order mistaken for a job dependency.",
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here."
+      sharedExplanations[169],
+      sharedExplanations[170],
+      sharedExplanations[171],
+      sharedExplanations[172]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -4987,10 +5203,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses troubleshooting detached from the failing execution.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here."
+      sharedExplanations[160],
+      sharedExplanations[161],
+      sharedExplanations[162],
+      sharedExplanations[159]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5009,10 +5225,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This directly addresses an action interface promised but not implemented.",
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here."
+      sharedExplanations[163],
+      sharedExplanations[164],
+      sharedExplanations[165],
+      sharedExplanations[159]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5031,10 +5247,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses copy-based drift in shared automation.",
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here.",
-      "This concerns a moving dependency reference undermining reproducibility, rather than the problem demonstrated here."
+      sharedExplanations[167],
+      sharedExplanations[164],
+      sharedExplanations[168],
+      sharedExplanations[166]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5053,10 +5269,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This directly addresses an unsafe trust boundary in workflow execution."
+      sharedExplanations[170],
+      sharedExplanations[171],
+      sharedExplanations[172],
+      sharedExplanations[173]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5075,10 +5291,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This directly addresses file order mistaken for a job dependency."
+      sharedExplanations[170],
+      sharedExplanations[171],
+      sharedExplanations[172],
+      sharedExplanations[169]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5097,9 +5313,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
+      sharedExplanations[161],
+      sharedExplanations[162],
+      sharedExplanations[159],
       "The supplied evidence demonstrates troubleshooting detached from the failing execution."
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
@@ -5119,10 +5335,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
+      sharedExplanations[164],
       "The supplied evidence demonstrates an action interface promised but not implemented.",
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here."
+      sharedExplanations[159],
+      sharedExplanations[163]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5141,9 +5357,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here.",
-      "This concerns a moving dependency reference undermining reproducibility, rather than the problem demonstrated here.",
+      sharedExplanations[164],
+      sharedExplanations[168],
+      sharedExplanations[166],
       "The supplied evidence demonstrates copy-based drift in shared automation."
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
@@ -5163,10 +5379,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This directly addresses an unsafe trust boundary in workflow execution.",
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here."
+      sharedExplanations[171],
+      sharedExplanations[172],
+      sharedExplanations[173],
+      sharedExplanations[170]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5185,10 +5401,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
+      sharedExplanations[171],
+      sharedExplanations[172],
       "The supplied evidence demonstrates file order mistaken for a job dependency.",
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here."
+      sharedExplanations[170]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5207,10 +5423,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses a rerun hiding rather than explaining an intermittent failure.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here."
+      sharedExplanations[174],
+      sharedExplanations[162],
+      sharedExplanations[159],
+      sharedExplanations[163]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5229,10 +5445,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here.",
-      "This directly addresses an unannounced breaking change in a shared action.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here."
+      sharedExplanations[164],
+      sharedExplanations[168],
+      sharedExplanations[175],
+      sharedExplanations[163]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5251,10 +5467,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses missing provenance for organization-wide automation.",
-      "This concerns file order mistaken for a job dependency, rather than the problem demonstrated here.",
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here."
+      sharedExplanations[176],
+      sharedExplanations[177],
+      sharedExplanations[170],
+      sharedExplanations[171]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5273,10 +5489,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
+      sharedExplanations[172],
       "The supplied evidence demonstrates an unsafe trust boundary in workflow execution.",
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here."
+      sharedExplanations[170],
+      sharedExplanations[171]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5295,10 +5511,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This directly addresses a trigger-filter mismatch preventing intended execution."
+      sharedExplanations[171],
+      sharedExplanations[172],
+      sharedExplanations[161],
+      sharedExplanations[178]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5317,10 +5533,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
-      "This directly addresses a rerun hiding rather than explaining an intermittent failure."
+      sharedExplanations[162],
+      sharedExplanations[159],
+      sharedExplanations[163],
+      sharedExplanations[174]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5339,10 +5555,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here.",
-      "This directly addresses an unannounced breaking change in a shared action.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here."
+      sharedExplanations[168],
+      sharedExplanations[175],
+      sharedExplanations[163],
+      sharedExplanations[164]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5361,10 +5577,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns file order mistaken for a job dependency, rather than the problem demonstrated here.",
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This directly addresses missing provenance for organization-wide automation."
+      sharedExplanations[177],
+      sharedExplanations[170],
+      sharedExplanations[171],
+      sharedExplanations[176]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5383,10 +5599,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This directly addresses a moving dependency reference undermining reproducibility.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here."
+      sharedExplanations[172],
+      sharedExplanations[161],
+      sharedExplanations[179],
+      sharedExplanations[171]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5405,10 +5621,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This directly addresses a trigger-filter mismatch preventing intended execution.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here."
+      sharedExplanations[172],
+      sharedExplanations[161],
+      sharedExplanations[178],
+      sharedExplanations[171]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5427,10 +5643,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an unannounced breaking change in a shared action, rather than the problem demonstrated here.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
+      sharedExplanations[159],
+      sharedExplanations[163],
       "The supplied evidence demonstrates a rerun hiding rather than explaining an intermittent failure.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here."
+      sharedExplanations[162]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5450,9 +5666,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates an unannounced breaking change in a shared action.",
-      "This concerns copy-based drift in shared automation, rather than the problem demonstrated here.",
-      "This concerns missing provenance for organization-wide automation, rather than the problem demonstrated here.",
-      "This concerns an unsafe trust boundary in workflow execution, rather than the problem demonstrated here."
+      sharedExplanations[163],
+      sharedExplanations[164],
+      sharedExplanations[168]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5471,10 +5687,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a trigger-filter mismatch preventing intended execution, rather than the problem demonstrated here.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
+      sharedExplanations[170],
+      sharedExplanations[171],
       "The supplied evidence demonstrates missing provenance for organization-wide automation.",
-      "This concerns file order mistaken for a job dependency, rather than the problem demonstrated here."
+      sharedExplanations[177]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5493,10 +5709,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This directly addresses a moving dependency reference undermining reproducibility.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here."
+      sharedExplanations[161],
+      sharedExplanations[179],
+      sharedExplanations[171],
+      sharedExplanations[172]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5515,10 +5731,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
+      sharedExplanations[161],
       "The supplied evidence demonstrates a trigger-filter mismatch preventing intended execution.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here."
+      sharedExplanations[171],
+      sharedExplanations[172]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5538,9 +5754,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates a moving dependency reference undermining reproducibility.",
-      "This concerns declared variation that never reaches the executed test, rather than the problem demonstrated here.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here."
+      sharedExplanations[171],
+      sharedExplanations[172],
+      sharedExplanations[161]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5559,10 +5775,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
-      "This directly addresses declared variation that never reaches the executed test.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here."
+      sharedExplanations[161],
+      sharedExplanations[162],
+      sharedExplanations[180],
+      sharedExplanations[172]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5581,10 +5797,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here.",
-      "This directly addresses declared variation that never reaches the executed test.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here."
+      sharedExplanations[162],
+      sharedExplanations[180],
+      sharedExplanations[172],
+      sharedExplanations[161]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5604,9 +5820,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates declared variation that never reaches the executed test.",
-      "This concerns troubleshooting detached from the failing execution, rather than the problem demonstrated here.",
-      "This concerns a rerun hiding rather than explaining an intermittent failure, rather than the problem demonstrated here.",
-      "This concerns an action interface promised but not implemented, rather than the problem demonstrated here."
+      sharedExplanations[172],
+      sharedExplanations[161],
+      sharedExplanations[162]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
     "reviewed": "2026-11-15"
@@ -5625,10 +5841,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
-      "This directly addresses tool authority exceeding a read-only explanation task.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here."
+      sharedExplanations[181],
+      sharedExplanations[182],
+      sharedExplanations[183],
+      sharedExplanations[184]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5647,10 +5863,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses general knowledge substituted for repository-specific context.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here."
+      sharedExplanations[185],
+      sharedExplanations[182],
+      sharedExplanations[186],
+      sharedExplanations[187]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5669,10 +5885,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here.",
-      "This concerns unnecessary credential disclosure in coding context, rather than the problem demonstrated here.",
-      "This directly addresses missing constraints in a coding request.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here."
+      sharedExplanations[188],
+      sharedExplanations[189],
+      sharedExplanations[190],
+      sharedExplanations[187]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5691,10 +5907,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses an interaction metric mistaken for overall productivity.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here."
+      sharedExplanations[191],
+      sharedExplanations[192],
+      sharedExplanations[193],
+      sharedExplanations[184]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5713,10 +5929,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses generated implementation violating a compatibility constraint.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here."
+      sharedExplanations[194],
+      sharedExplanations[192],
+      sharedExplanations[193],
+      sharedExplanations[184]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5735,10 +5951,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
-      "This directly addresses tool authority exceeding a read-only explanation task.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here."
+      sharedExplanations[182],
+      sharedExplanations[183],
+      sharedExplanations[184],
+      sharedExplanations[181]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5757,10 +5973,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
-      "This directly addresses general knowledge substituted for repository-specific context."
+      sharedExplanations[182],
+      sharedExplanations[186],
+      sharedExplanations[187],
+      sharedExplanations[185]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5779,10 +5995,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns unnecessary credential disclosure in coding context, rather than the problem demonstrated here.",
-      "This directly addresses missing constraints in a coding request.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
-      "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here."
+      sharedExplanations[189],
+      sharedExplanations[190],
+      sharedExplanations[187],
+      sharedExplanations[188]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5801,10 +6017,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This directly addresses an interaction metric mistaken for overall productivity."
+      sharedExplanations[192],
+      sharedExplanations[193],
+      sharedExplanations[184],
+      sharedExplanations[191]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5823,10 +6039,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This directly addresses unnecessary credential disclosure in coding context."
+      sharedExplanations[193],
+      sharedExplanations[184],
+      sharedExplanations[181],
+      sharedExplanations[195]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5845,10 +6061,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This directly addresses generated implementation violating a compatibility constraint."
+      sharedExplanations[192],
+      sharedExplanations[193],
+      sharedExplanations[184],
+      sharedExplanations[194]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5868,9 +6084,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates tool authority exceeding a read-only explanation task.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here."
+      sharedExplanations[184],
+      sharedExplanations[181],
+      sharedExplanations[182]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5889,10 +6105,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
+      sharedExplanations[186],
+      sharedExplanations[187],
       "The supplied evidence demonstrates general knowledge substituted for repository-specific context.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here."
+      sharedExplanations[182]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5912,9 +6128,9 @@ export const practiceQuestions500:CertQuestion[]=[
     "answer": 0,
     "explanations": [
       "The supplied evidence demonstrates missing constraints in a coding request.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
-      "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here.",
-      "This concerns unnecessary credential disclosure in coding context, rather than the problem demonstrated here."
+      sharedExplanations[187],
+      sharedExplanations[188],
+      sharedExplanations[189]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5933,10 +6149,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
+      sharedExplanations[193],
+      sharedExplanations[184],
       "The supplied evidence demonstrates an interaction metric mistaken for overall productivity.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here."
+      sharedExplanations[192]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5955,10 +6171,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This directly addresses unnecessary credential disclosure in coding context.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here."
+      sharedExplanations[184],
+      sharedExplanations[181],
+      sharedExplanations[195],
+      sharedExplanations[193]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5977,10 +6193,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
+      sharedExplanations[193],
+      sharedExplanations[184],
       "The supplied evidence demonstrates generated implementation violating a compatibility constraint.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here."
+      sharedExplanations[192]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -5999,10 +6215,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
-      "This directly addresses approval without reviewing the proposed change scope.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here."
+      sharedExplanations[186],
+      sharedExplanations[196],
+      sharedExplanations[181],
+      sharedExplanations[182]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6021,10 +6237,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
-      "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here.",
-      "This directly addresses a name-based assumption about asynchronous behavior."
+      sharedExplanations[186],
+      sharedExplanations[187],
+      sharedExplanations[188],
+      sharedExplanations[197]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6043,10 +6259,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This directly addresses overfitting a patch to one demonstration.",
-      "This concerns generated implementation violating a compatibility constraint, rather than the problem demonstrated here.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here."
+      sharedExplanations[193],
+      sharedExplanations[198],
+      sharedExplanations[199],
+      sharedExplanations[192]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6065,10 +6281,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
+      sharedExplanations[181],
       "The supplied evidence demonstrates unnecessary credential disclosure in coding context.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here."
+      sharedExplanations[193],
+      sharedExplanations[184]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6087,10 +6303,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This directly addresses plausible reasoning mistaken for verification."
+      sharedExplanations[193],
+      sharedExplanations[184],
+      sharedExplanations[181],
+      sharedExplanations[200]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6109,10 +6325,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses approval without reviewing the proposed change scope.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here."
+      sharedExplanations[196],
+      sharedExplanations[181],
+      sharedExplanations[182],
+      sharedExplanations[186]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6131,10 +6347,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here.",
-      "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here.",
-      "This directly addresses a name-based assumption about asynchronous behavior.",
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here."
+      sharedExplanations[187],
+      sharedExplanations[188],
+      sharedExplanations[197],
+      sharedExplanations[186]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6153,10 +6369,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 0,
     "explanations": [
-      "This directly addresses overfitting a patch to one demonstration.",
-      "This concerns generated implementation violating a compatibility constraint, rather than the problem demonstrated here.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here."
+      sharedExplanations[198],
+      sharedExplanations[199],
+      sharedExplanations[192],
+      sharedExplanations[193]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6175,10 +6391,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 2,
     "explanations": [
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here.",
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This directly addresses plausible reasoning mistaken for verification.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here."
+      sharedExplanations[184],
+      sharedExplanations[181],
+      sharedExplanations[200],
+      sharedExplanations[193]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6197,9 +6413,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
-      "This concerns a name-based assumption about asynchronous behavior, rather than the problem demonstrated here.",
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
+      sharedExplanations[181],
+      sharedExplanations[182],
+      sharedExplanations[186],
       "The supplied evidence demonstrates approval without reviewing the proposed change scope."
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
@@ -6219,10 +6435,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns an interaction metric mistaken for overall productivity, rather than the problem demonstrated here.",
+      sharedExplanations[188],
       "The supplied evidence demonstrates a name-based assumption about asynchronous behavior.",
-      "This concerns missing constraints in a coding request, rather than the problem demonstrated here.",
-      "This concerns overfitting a patch to one demonstration, rather than the problem demonstrated here."
+      sharedExplanations[186],
+      sharedExplanations[187]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"
@@ -6241,9 +6457,9 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 3,
     "explanations": [
-      "This concerns generated implementation violating a compatibility constraint, rather than the problem demonstrated here.",
-      "This concerns plausible reasoning mistaken for verification, rather than the problem demonstrated here.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
+      sharedExplanations[199],
+      sharedExplanations[192],
+      sharedExplanations[193],
       "The supplied evidence demonstrates overfitting a patch to one demonstration."
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
@@ -6263,10 +6479,10 @@ export const practiceQuestions500:CertQuestion[]=[
     ],
     "answer": 1,
     "explanations": [
-      "This concerns general knowledge substituted for repository-specific context, rather than the problem demonstrated here.",
+      sharedExplanations[181],
       "The supplied evidence demonstrates plausible reasoning mistaken for verification.",
-      "This concerns tool authority exceeding a read-only explanation task, rather than the problem demonstrated here.",
-      "This concerns approval without reviewing the proposed change scope, rather than the problem demonstrated here."
+      sharedExplanations[193],
+      sharedExplanations[184]
     ],
     "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
     "reviewed": "2026-11-15"

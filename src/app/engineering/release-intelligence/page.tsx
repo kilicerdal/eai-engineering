@@ -333,14 +333,16 @@ export default function ReleasePage() {
             {id === "policy" && (
               <>
                 <h3>Missing or failing test</h3>
+                <code className="ri-policy-outcome ri-fail">BLOCK <span>exit 1</span></code>
                 <p>
-                  <code>BLOCK · exit 1</code> The reviewer can hold the change
+                  The reviewer can hold the change
                   to request missing evidence. A failed assertion demonstrates a
                   violation of the promise.
                 </p>
                 <h3>After repair</h3>
+                <code className="ri-policy-outcome ri-pass">MAPPED CHECKS PASSED <span>exit 3</span></code>
                 <p>
-                  <code>MAPPED CHECKS PASSED · exit 3</code> All three checks
+                  All three checks
                   now pass. Confirm the source and revision of the run before
                   considering approval.
                 </p>
@@ -421,10 +423,15 @@ export default function ReleasePage() {
               <>
                 <ol>
                   {timeline.map(([name, body, url]) => (
-                    <li key={name}>
+                    <li key={name} data-stage={name}>
                       <details>
                         <summary>{name}</summary>
                         <p>{body}</p>
+                        {name==="Verification" && (
+                          <div className="ri-key-path" aria-hidden="true">
+                            <span><kbd>Key</kbd> Input</span><i>→</i><span>URL</span><i>→</i><span>API response</span>
+                          </div>
+                        )}
                         <a href={url}>Inspect this step ↗</a>
                       </details>
                     </li>

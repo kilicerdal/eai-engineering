@@ -1,0 +1,42 @@
+.workshop-page .space-wrap>header h1 {text-wrap:balance}
+.workshop-page .workshop-links {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:clamp(14px,1.25vw,17px);
+}
+.workshop-page .workshop-links a {display:inline-block;align-content:center;min-height:44px}
+.workshop-page .workshop-links a:last-child {text-align:end}
+.workshop-page .path-steps {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  max-width:620px;margin:24px 0 16px;padding:0;border:0;
+}
+.workshop-page .path-steps button {
+  display:grid;justify-items:center;align-content:start;gap:10px;
+  margin:0;padding:8px 2px;min-width:0;position:relative;
+  background:none;border:0;color:#c4d0d6;
+}
+.workshop-page .path-steps button:not(:last-child)::after {
+  content:"";position:absolute;left:calc(50% + 10px);width:calc(100% - 20px);
+  top:17px;height:1px;background:#b79b6c9e;
+}
+.workshop-page .path-steps button[aria-current=step] {background:none;color:#f3c981;font-weight:600}
+.workshop-page .path-steps button:is(:hover,:focus-visible) {color:#ffdfaa;text-decoration:underline;text-underline-offset:4px}
+.workshop-stop {
+  display:grid;place-content:center;width:20px;height:20px;
+  border-radius:50%;border:1px solid #cfb381;color:#f6d398;font:600 13px/1 var(--interface);
+}
+.workshop-page [aria-current=step] .workshop-stop {
+  background:#f5cf87;border:3px solid #122230;box-shadow:0 0 0 1px #e9bf77,0 0 12px #efbf7350
+}
+.workshop-purchase {
+  display:flex;align-items:center;gap:clamp(8px,2vw,22px);
+  padding:14px clamp(5px,2vw,22px);background:linear-gradient(100deg,#203c47,transparent);
+  border-inline-start:2px solid #c3a473;
+}
+.workshop-purchase p {margin:0;max-width:65ch}
+.workshop-receipt {flex:none;width:clamp(50px,8vw,76px);transform:rotate(-4deg)}
+.workshop-page .workshop-save [role=status] {color:#c3d0d6;font-size:.93rem}
+@media(max-width:600px) {
+  .workshop-page .workshop-links span {display:none}
+  .workshop-page .workshop-save [role=status] {display:block;margin-top:6px}
+  .workshop-page .path-steps button{font-size:14px}
+}

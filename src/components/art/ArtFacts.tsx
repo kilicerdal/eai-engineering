@@ -1,5 +1,6 @@
+import { EvidenceLabel } from './ArtStudyFigures';
 import Link from 'next/link';
-import {artFacts,factLabels,type ArtFact} from '@/lib/art/facts';
+import {artFacts,type ArtFact} from '@/lib/art/facts';
 import {artPaintings} from '@/lib/art/collection';
 
 function Entry({fact,returnTo}:{fact:ArtFact;returnTo:string}) {
@@ -7,7 +8,7 @@ function Entry({fact,returnTo}:{fact:ArtFact;returnTo:string}) {
  return <article className="art-fact-entry">
   <p className="art-kicker">{fact.category}</p>
   <details id={fact.id}>
-   <summary><span>{fact.title}</span><small>{factLabels[fact.kind]}</small></summary>
+   <summary><span>{fact.title}</span><EvidenceLabel kind={fact.kind}/></summary>
    <p>{fact.text}</p>
    <aside><strong>Why it matters</strong><p>{fact.why}</p></aside>
    {work&&<p><Link className="art-fact-work" href={'/study/art/painting/'+work.id}>Continue with {work.title} →</Link></p>}

@@ -76,9 +76,8 @@
 .price-proof{border-block:1px solid #ffe3b733;margin:12px 0;padding:10px 0;justify-content:space-between;font:14px var(--ui)}
 .price-proof b{display:block;color:#fff3db;font:clamp(23px,2.4vw,48px)/1.35 var(--mono)}
 .price-proof span:last-child{text-align:right}
-.price-proof span:nth-child(2) b,.rebate-bench[data-fixed=true] .price-proof span:last-child b{color:#a4eed5}
+[data-fixed=true] .price-proof .price-total b{color:#99efcf}
 @media(max-width:410px){.price-proof{font-size:13px;gap:5px}}
-[data-fixed=true] .price-proof span:not(:first-child) b{color:#99efcf}
 .price-comparison [role=status]{min-height:3.6em}
 @media(max-width:460px){
  .price-jump,.price-jump label{gap:6px}
@@ -93,7 +92,13 @@
 [data-lens="0"] .glass-element:nth-last-of-type(3),[data-lens="1"] .glass-element:nth-last-of-type(2),[data-lens="2"] .glass-element:last-of-type{--lit:1;filter:drop-shadow(0 0 7px #ffd486)}
 .glass-element use+use{opacity:var(--lit,0)}
 .rebate-bench .bench-reading{max-width:none}
-.slip{margin:21px 0 16px;padding:18px 22px 25px;mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,transparent 0) bottom/10px 6px repeat-x;color:#2c2015;background:url(/collection/paper.svg),linear-gradient(112deg,#fcecd0,#ecd5b2);box-shadow:0 10px 30px #0004,inset 1px 0 white;font:clamp(14px,1.05vw,19px)/1.5 var(--mono);font-variant-numeric:tabular-nums}
+/* The mask clips the receipt, so put its shadow on the outer paper edge. */
+.slip-edge{position:relative;filter:drop-shadow(0 3px 2px #0105078f)}
+.slip-edge:before{
+ content:"";position:absolute;inset:auto 1% 1px 37%;height:11px;
+ background:#02090cd1;box-shadow:0 3px 7px #02090c;transform-origin:left;rotate:.85deg
+}
+.slip{position:relative;margin:21px 0 16px;padding:18px 22px 25px;mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,transparent 0) bottom/10px 6px repeat-x;color:#2c2015;background:url(/collection/paper.svg),linear-gradient(112deg,#fcecd0,#ecd5b2);box-shadow:inset 1px 0 white;font:clamp(14px,1.05vw,19px)/1.5 var(--mono);font-variant-numeric:tabular-nums}
 .slip>div{display:flex;justify-content:space-between;gap:5px}
 .slip .whole{padding-right:2ch}
 .slip>div>span{font-variant-numeric:tabular-nums}
@@ -116,3 +121,49 @@
  html:not([data-decorative-motion=reduced]) .glass-element{transition:filter .38s}
 }
 @media(max-width:760px){.price-field{grid-template-columns:1fr}.price-field small{grid-column:1}.bench-lenses button{font-size:14px}.slip{padding:16px 16px 23px}.bench-explanation{font-size:15px}}
+
+/* Ten purchase bands share the same scale as the marks and pointer hit testing. */
+.price-band-scale {position:relative;grid-column:2;min-height:20px;font-size:13px}
+.rebate-bench figcaption .price-band-scale span {position:absolute;translate:-50% 0;color:#c1d5d4}
+.rebate-bench .price-jump {
+  flex-wrap:nowrap;gap:clamp(6px,1vw,15px);padding-top:13px;
+  border-top:1px solid #a6a99452;font-variant-numeric:tabular-nums
+}
+.rebate-bench .price-jump label {flex-wrap:nowrap}
+.rebate-bench .price-jump label span {white-space:nowrap}
+.rebate-bench .price-jump strong {display:grid;justify-items:end;gap:4px;font-size:clamp(19px,2vw,32px)}
+.rebate-bench .price-jump small {color:#d3e0df;font:13px/1.25 var(--ui)}
+.rebate-bench .price-index {white-space:nowrap;font-size:14px}
+.rebate-bench .price-jump input {min-height:48px}
+@media(max-width:1040px) {
+  .price-band-scale span:not(:first-child,:nth-child(6),:last-child) {display:none}
+  .rebate-bench .price-jump label span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .rebate-bench .price-jump input {width:58px}
+}
+.slip .fraction-ink {
+  color:#8f3918;font-weight:650;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em
+}
+.receipt-delta {border-bottom:1px solid currentColor}
+.rebate-bench[data-fixed=true] .receipt-delta {border-bottom:3px double currentColor}
+.rebate-bench .price-proof {
+  display:grid;align-items:stretch;grid-template-columns:1.65fr minmax(max-content,1fr);gap:12px;
+}
+.price-pair {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.price-total {text-align:right;border-inline-start:1px solid #cfaf7766;padding-inline-start:12px}
+.price-proof small {
+  display:block;grid-column:1/-1;font:500 13px/1.35 var(--ui);color:#e8cca1;
+  letter-spacing:.045em;margin-bottom:6px;
+}
+.price-proof .price-pair span:last-child {text-align:left}
+.price-proof .price-pair span:last-child b {color:#a4eed5}
+.price-proof .price-total b {color:#ffc282}
+.price-proof .price-total small {margin-bottom:10px}
+@media(max-width:370px),(761px <= width <= 930px) {
+  .rebate-bench .price-proof {grid-template-columns:1fr}
+  .price-total {
+    display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;
+    border-inline-start:0;border-top:1px solid #cfaf7766;padding:10px 0 0
+  }
+  .price-proof .price-total small {margin-bottom:0}
+  .price-proof .price-total span {display:flex;align-items:center;gap:8px}
+}

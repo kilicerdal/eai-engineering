@@ -2,16 +2,25 @@ import {expect, test} from '@playwright/test';
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'});
 
-test('phone artwork keeps both edges and an edition retains its binding in every shelf view',async({page})=>{
+test('phone artwork frames the open book and lamp and an edition retains its binding in every shelf view',async({page})=>{
   await page.goto('/study/reading');
   const art=page.locator('.rr-hero-art');
   await expect(art).toBeInViewport({ratio:1});
-  // The lamp and open book sit at opposite edges. A narrower cover crop cuts them off.
+  // The open book starts 22% across reader.webp and the lamp shade ends at 92%.
+  // Frame both in the taller phone crop, including the fold in the middle.
   const crop=await art.evaluate(async(node:HTMLImageElement)=>{
     await node.decode();
-    return (node.clientWidth/node.clientHeight)/(node.naturalWidth/node.naturalHeight);
+    const {clientWidth:w,clientHeight:h,naturalWidth,naturalHeight}=node;
+    const width=h*naturalWidth/naturalHeight;
+    const offset=(w-width)*parseFloat(getComputedStyle(node).objectPosition)/100;
+    const x=(fraction:number)=>(offset+width*fraction)/w;
+    return {height:h/w,leftPage:x(.22),fold:x(.5),lamp:x(.92)};
   });
-  expect(crop).toBeGreaterThan(.98);
+  expect(crop.height).toBeGreaterThan(.42);
+  expect(crop.leftPage).toBeGreaterThan(0);
+  expect(crop.fold).toBeGreaterThan(.3);
+  expect(crop.fold).toBeLessThan(.5);
+  expect(crop.lamp).toBeLessThan(1);
   await expect(page.getByRole('link',{name:/Enter the library/})).toBeInViewport({ratio:1});
   const covers=page.locator('.rr-book-tiles-grid .rr-binding');
   await expect(covers.first()).toBeVisible();

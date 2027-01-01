@@ -82,3 +82,91 @@
  .settlement-story .v41-recovery-steps h3{margin:0 0 6px}
  .settlement-story .v41-recovery-steps p{margin:0;font-size:15px}
 }
+
+.settlement-story table.worker-runs {
+  min-width: 0;
+  max-width: 48rem;
+  table-layout: fixed;
+  margin-block: 24px;
+}
+.worker-runs th:first-child {width: 40%}
+.settlement-story .worker-runs :is(td,th) {vertical-align: middle; overflow-wrap: anywhere}
+.worker-runs td {color: #e1f2ee}
+.worker-marks {display: flex; gap: 4px; justify-content: end; margin-bottom: 5px; flex-wrap: wrap}
+.worker-marks i {width: 10px; height: 10px; border: 1.5px solid #a3dfca; border-radius: 50%}
+.worker-marks [data-claimed=true] {background: #a3dfca}
+.settlement-story .v41-flow .v41-atomic {border: 2px solid #a3dfca}
+.v41-flow .v41-delivery {position: relative; margin-top: 34px}
+.v41-flow .v41-delivery::before, .v41-flow .v41-delivery::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  color: #a3dfca;
+}
+.v41-flow .v41-delivery::before {bottom: 100%; height: 44px; border-left: 2px dashed}
+.v41-flow .v41-delivery::after {
+  top: -12px;
+  margin-left: -4px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: solid;
+  border-width: 0 2px 2px 0;
+}
+
+.settlement-story .reservation {max-width: 30rem; margin: 24px 0; font-size: 14px; color: #a3dfca}
+.reservation figcaption {color: #f3ede3; margin-bottom: 10px}
+.reservation figcaption + div {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px}
+.reservation span + span, .reservation .return-to-block {color: #f8ce91}
+.reservation .unit-strip {
+  position: relative;
+  height: 18px;
+  margin-block-start: 6px;
+  background: linear-gradient(90deg,#83cebb 90%,#f8ce91 90%);
+}
+.reservation .unit-strip span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#080e14aa 1px,transparent 1px) 0 0 / 1%,
+              linear-gradient(90deg,#080e14 2px,transparent 2px) 0 0 / 10%;
+}
+.return-to-block {display: flex; align-items: end; justify-content: end; gap: 8px; padding-right: calc(5% - 10px)}
+.return-to-block svg {flex: none; margin-bottom: 5px}
+.replay-reports a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  min-height: 48px;
+  padding: 10px 0;
+  color: #d9e7e3;
+  border-top: 1px solid #97baa545;
+  font-size: 14px;
+}
+.replay-reports b {font: 14px Plex,monospace; color: #94e6d0}
+.replay-reports a + a b {color: #ffb198}
+.replay-reports span {text-decoration: underline; text-underline-offset: 4px}
+.replay-reports a:hover span {color: #a3dfca}
+
+.settlement-story .rubric-record {margin: 24px 0; padding: 20px; background: #101e25}
+.rubric-record figcaption {font: 22px/1.3 Georgia,serif}
+.rubric-record ul {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,275px),1fr)); gap: 0 22px; margin: 16px 0 0; padding: 0; list-style: none}
+.rubric-record li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #fff2;
+  font-size: 14px;
+  color: #e5ebe7;
+  --result: #ffbd9c;
+}
+.rubric-record li[data-pass=true] {--result: #a3dfca}
+.rubric-record strong {font: 14px Plex, monospace; color: var(--result)}
+.rubric-record li span {display: grid; place-items: center; width: 21px; height: 21px; color: var(--result); border: 1px solid; line-height: 1}
+.rubric-record li[data-pass=true] span {border-radius: 50%}
+.archived-advice {max-width: 44rem; margin: 18px 0}
+.archived-advice figcaption {font-size: 14px; color: #c5d1d5}
+.archived-advice strong {display: block; font: 17px/1.8 Plex,monospace; color: #a3dfca}
+.settlement-story .archived-advice blockquote {margin: 12px 0; font: italic clamp(21px,2vw,27px)/1.45 Georgia,serif; text-wrap: pretty}

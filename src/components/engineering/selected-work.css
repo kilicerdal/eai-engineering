@@ -125,6 +125,10 @@
   @media(max-width:760px) {
     .ek-plate {min-height:clamp(196px,52vw,344px)}
     .ek-plate:after {background:linear-gradient(transparent 24%,#03080ac9 67%,#060d10)}
+    [data-case=playwright] .ek-plate:after {
+      background:linear-gradient(transparent 24%,#03080ac9 67%,#060d10),
+        radial-gradient(circle at 65.3% 57%,transparent 21%,#0b355557 46%)
+    }
     .case-title h3 {font-size:clamp(27px,7.2vw,40px);line-height:1.08}
     .project-result strong {font-size:clamp(22px,5.8vw,28px)}
     .main-project-copy {padding-bottom:8px}

@@ -7,7 +7,7 @@ import FieldSeal from './FieldSeal';
 import NobelPlate from './NobelPlate';
 import PhotonComparison from './PhotonComparison';
 import CopyCitation from './CopyCitation';
-import NobelReadingTools, { StoryContents } from './NobelReadingTools';
+import NobelReadingTools from './NobelReadingTools';
 import {CollectionReturnLink} from './CollectionReturnContext';
 import audit from '../../../data/knowledge/source-link-audit.json';
 
@@ -28,6 +28,29 @@ function Citations({ids}:{ids:string[]}){
      <span className="kn-citation-kind">{references[id].kind}</span>
    </li>)}</ol>
  </div>;
+}
+
+const skyEvents: Record<string, [string, string]> = {
+  '1948':['△','Prediction'], '1964':['◎','Observation'], '1965':['□','Publication'],
+  '1978':['✧','Recognition'], '1989–1992':['◎','Observation'],
+};
+
+function TimelineDate({slug,date}:{slug:string;date:string}) {
+  const event=slug==='cosmic-microwave-background' && skyEvents[date];
+  return <p className="kn-timeline-date">{date}
+    {event && <span className="kn-event"><span aria-hidden="true">{event[0]}</span>{event[1]}</span>}
+  </p>;
+}
+
+// Repeat each material motif in the index and the corresponding biography.
+function BatteryMark({slug,name}:{slug:string;name:string}) {
+  if(slug!=='2019-lithium-ion-battery')return null;
+  const motif=name==='M. Stanley Whittingham'
+    ? <><path d="M3 5h26M3 16h26M3 27h26"/><circle cx="10" cy="10.5" r="2"/><circle cx="22" cy="21.5" r="2"/></>
+    : name==='John B. Goodenough'
+    ? <><path d="m4 8 12-5 12 5v16l-12 5-12-5ZM4 8l12 6 12-6M16 14v15M4 16l12 6 12-6"/><circle cx="16" cy="14" r="2" fill="currentColor"/></>
+    : <path d="M10 5h12l6 11-6 11H10L4 16Zm0 0L7 1m15 4 3-4m3 15h4M4 16H0m10 11-3 4m15-4 3 4M12 9h8M9 16l4 7m10-7-4 7"/>;
+  return <svg aria-hidden="true" className="kn-material" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6">{motif}</svg>;
 }
 
 // Set a sentence from each investigation in display type at its original location.
@@ -78,9 +101,8 @@ export default function StoryReader({story:s}:{story:Story}){
     {discovery&&<a className="kn-text-link" href="#visual-journey">Explore the diagram ↓</a>}
     <a className="kn-text-link" href="#one-minute">One-minute summary ↓</a>
   </div></div><div><NobelPlate story={s}/></div></header>
-  <NobelReadingTools slug={s.slug} title={s.title} href={storyHref(s)} collection={s.collection} sections={contents}/>
+  <NobelReadingTools slug={s.slug} title={s.title} href={storyHref(s)} collection={s.collection} sections={contents} year={s.award?.year}/>
   <div className="kn-reader-layout">
-   <StoryContents year={s.award?.year}><summary>On this page · {contents.length} sections</summary><nav aria-label="Story contents">{contents.map(section=><a key={section.id} href={'#'+section.id}>{section.title}</a>)}</nav></StoryContents>
    <article className="kn-reading" aria-label={s.name+' detailed story'}>
     {discovery && <FieldRecord story={s}/>}
     <section className="kn-minute" id="one-minute"><p className="kn-kicker">IN ONE MINUTE</p><h2>{s.name}</h2><p>{s.summary}</p><Citations ids={s.summarySources}/></section>
@@ -95,8 +117,10 @@ export default function StoryReader({story:s}:{story:Story}){
      <div className="kn-margin"><Citations ids={section.sourceIds}/><div className="kn-passage-actions"><a href={'#'+section.id}>Link to this section</a><CopyCitation label="Copy section citation" value={`${s.name}. “${s.title}” ${s.collection==='discoveries'?'Great Discoveries':'Nobel Stories'}, dAI Learning Studio, 2026. https://www.eai.engineering${storyHref(s)}#${section.id}\nSection: ${section.title}\nSources: ${section.sourceIds.map(id=>references[id].title).join('; ')}` }/></div></div>{s.slug==='photoelectric-effect'&&section.id==='threshold'&&<PhotonComparison/>}</section>)}
     <aside className="kn-uncertainty" id="uncertainty"><p className="kn-kicker">OPEN QUESTIONS / HISTORICAL INTERPRETATION</p><h2>What remains uncertain?</h2><p>{s.uncertainty}</p><p className="kn-small">Established findings and open interpretation are kept distinct; uncertainty does not mean that all explanations are equally supported.</p></aside>
     {s.scholarship&&<section className="kn-scholarship" id="scholarship"><p className="kn-kicker">OPTIONAL / FOR A CLOSER READING</p><h2>Research notes.</h2><p className="kn-scholarship-intro">Who gets credit? What happened later? Read about the debate and why we chose this story.</p><details><summary>Explore four research notes</summary><div className="kn-scholarship-grid">{([['contribution','Contribution and credit'],['afterward','What followed'],['debate','Debate and limits'],['editorial','Why this study is here']] as const).map(([key,title])=>{const note=s.scholarship![key];return <article key={key}><h3>{title}</h3><p>{note.text}</p><Citations ids={note.sourceIds}/></article>})}</div></details></section>}
-    <section className="knowledge-timeline" id="timeline"><p className="kn-kicker">OBSERVATION / EVIDENCE / RECOGNITION</p><h2>Follow the timeline.</h2><ol>{s.timeline.map((t,index)=><li key={`${t.date}-${t.title}-${index}`}><p className="kn-timeline-date">{t.date}</p><div><h3>{t.title}</h3><p>{t.text}</p><Citations ids={t.sourceIds}/></div></li>)}</ol></section>
-    <section className="knowledge-people" id="people"><h2>The people behind the account.</h2><p className="kn-small">Select a name to read about that person’s role. These are some of the contributors documented in our sources.</p><div className="kn-contributor-map" aria-label="Contribution roles in this account">{s.people.map(p=><a key={p.name} href={'#'+personId(p.name)}><span>{p.role}</span><strong>{p.name}</strong></a>)}</div>{s.people.map(p=><article id={personId(p.name)} key={p.name}><h3>{p.name}</h3><p className="kn-person-role">{p.role}</p><p>{p.text}</p><Citations ids={p.sourceIds}/></article>)}</section>
+    <section className="knowledge-timeline" id="timeline"><p className="kn-kicker">OBSERVATION / EVIDENCE / RECOGNITION</p><h2>Follow the timeline.</h2><ol>{s.timeline.map((t,index)=><li key={`${t.date}-${t.title}-${index}`}><TimelineDate slug={s.slug} date={t.date}/><div><h3>{t.title}</h3><p>{t.text}</p>{t.sourceIds.length===1
+        ? <div className="knowledge-citations kn-event-source">Source · <a href={'#source-'+t.sourceIds[0]}>{references[t.sourceIds[0]].title.split(' · ')[0]}</a></div>
+        : <Citations ids={t.sourceIds}/>}</div></li>)}</ol></section>
+    <section className="knowledge-people" id="people"><h2>The people behind the account.</h2><p className="kn-small">Select a name to read about that person’s role. These are some of the contributors documented in our sources.</p><div className="kn-contributor-map" aria-label="Contribution roles in this account">{s.people.map(p=><a key={p.name} href={'#'+personId(p.name)}><BatteryMark slug={s.slug} name={p.name}/><span>{p.role}</span><strong>{p.name}</strong></a>)}</div>{s.people.map(p=><article id={personId(p.name)} key={p.name}><h3><BatteryMark slug={s.slug} name={p.name}/>{p.name}</h3><p className="kn-person-role">{p.role}</p><p>{p.text}</p><Citations ids={p.sourceIds}/></article>)}</section>
     <section className="kn-evidence" id="evidence"><p className="kn-kicker">READ WITH PRECISION</p><h2>What the evidence supports.</h2>{([['The observation or record',s.evidence.observed],['What was established',s.evidence.established],['The limits of this account',s.evidence.limit]] as const).map(([title,text])=><div key={title}><h3>{title}</h3><p>{text}</p></div>)}</section>
     <aside className="kn-reflection"><p className="kn-kicker">A QUESTION TO LEAVE WITH</p><p>{s.reflection}</p><span className="kn-small">An optional reflection. No score or required answer.</span></aside>
     <section className="knowledge-discussion" id="discussion"><p className="kn-kicker">OPTIONAL / FOR A GROUP OR A NOTEBOOK</p><h2>Questions for discussion.</h2><p>Choose a question and find a passage that supports your answer.</p><ol>{s.discussionPrompts.map((prompt,i)=><li key={prompt}><span>0{i+1}</span><p>{prompt}</p></li>)}</ol><p className="kn-small">Could another reader use the same passage to reach a different conclusion?</p></section>

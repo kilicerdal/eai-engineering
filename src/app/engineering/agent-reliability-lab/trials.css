@@ -1,9 +1,10 @@
 .lab-preview .study-capture > [role=region] {
-  border: clamp(8px, 1vw, 16px) solid #797973;
-  outline: 1px solid #c6c5ba;
+  border: clamp(16px, 2.25vw, 36px) solid #304251;
+  outline: 1px solid #748897;
   outline-offset: -3px;
   box-shadow: 0 12px 28px #0206084d;
 }
+.lab-preview .study-capture a { font-weight:600; text-decoration:underline }
 .lab-preview .study-capture > [role=region]:focus-visible {
   outline: 3px solid #ffd184;
   outline-offset: 2px;
@@ -77,3 +78,56 @@
     font-size: 13px;
   }
 }
+
+.lab-evidence .lab-boundary {
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr));
+  gap: 16px;
+  font: 15px/1.5 Inter,sans-serif;
+}
+.lab-boundary > div {
+  padding: 18px;
+  border-top: 2px solid #90d5cd;
+  background: linear-gradient(120deg,#16373e,#0b202f);
+}
+.lab-boundary > div + div {border: 1px dashed #b99966; background: none}
+.lab-boundary dt {color: #a8e4df; font-size: 17px}
+.lab-boundary > div + div dt {color: #f4ce90}
+.lab-boundary dd {margin: 9px 0 0; color: #dfebef}
+.lab-boundary dd code {display: block; margin-top: 4px; font: 14px/1.8 Plex,monospace; user-select: all; white-space: normal}
+.lab-boundary code span {display: inline-block; padding-right: .2em}
+.lab-boundary code span:nth-child(even) {color: #abd4e4}
+
+.lab-experiment.lab-blind {grid-template-columns: minmax(0,1.2fr) minmax(0,1fr)}
+.lab-blind .lab-causes {
+  width: 100%;
+  margin: 20px 0 12px;
+  font: 15px/1.4 Inter,sans-serif;
+  border-collapse: collapse;
+  color: #b6c9d2;
+}
+.lab-causes caption {text-align: left; color: #e0edee; padding-bottom: 14px}
+.lab-causes :is(td,th) {text-align: right; padding: 9px 4px; font-weight: 400}
+.lab-causes th:first-child {text-align: left; padding-left: 0}
+.lab-causes thead th {font-size: 13px}
+.lab-causes tbody {border-top: 1px solid #a8cbde45}
+.lab-causes tbody tr:first-child td {font: 16px/1.35 Plex,monospace; width: 20%}
+.lab-causes .has-corrections tr:first-child {color: #f1efdf}
+.lab-causes .has-corrections tr:first-child td:last-child {color: #a0ebda; background: #1b4344}
+.lab-causes td[colspan] {padding: 0 0 8px 14px}
+.lab-causes td a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  min-height: 44px;
+  border-left: 2px solid #77b9b1;
+  background: #102935;
+  text-align: left;
+  font-size: 14px;
+}
+.lab-causes td a + a {border-top: 1px solid #a8cbde45}
+.lab-causes td a > span + span {flex: none; font-variant-numeric: tabular-nums}
+.lab-causes td a:is(:hover,:focus-visible) {background: #1b4149; text-decoration: underline}

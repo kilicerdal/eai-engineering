@@ -59,7 +59,7 @@
 }
 .directory .finder .catalogue-line :is(label,p) { margin:0 }
 .directory .main-directory article>div {
-  background:linear-gradient(90deg,#071318fa 10%,#071318dd 86%,transparent);
+  background:linear-gradient(90deg,#071318 calc(100% - min(1.8vw,36px)),transparent);
 }
 .directory .main-directory article[data-featured] .project-art{aspect-ratio:950/733}
 .directory .main-directory [data-featured] .project-art img{object-fit:contain;background:#090f13}
@@ -100,6 +100,6 @@
  .directory .main-directory article>div{padding:8px 0 16px}
  .directory .main-directory .project-art{margin:0}
  .directory .main-directory h2{font-size:clamp(28px,8vw,38px)}
- .directory .main-directory article{margin:0 0 28px}
- .directory .main-directory article>div>.main-link-row{gap:6px 14px}
+ .directory .main-directory article:not(:last-child){margin-bottom:clamp(44px,12vw,64px)}
+ .directory .main-directory article>div>.main-link-row{gap:0 14px}
 }

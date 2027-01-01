@@ -214,6 +214,8 @@ export default function StudyAccount() {
                 Continue with Apple
               </button>}
             </div>}
+          {accountConfigured && accountProviders.email && (accountProviders.google || accountProviders.apple) &&
+            <p className="studio-account-or">or</p>}
           {accountConfigured && accountProviders.email && <form
             onSubmit={(event) => {
               event.preventDefault();
@@ -230,12 +232,19 @@ export default function StudyAccount() {
             <p className="studio-account-notice">
               Account sign-in is unavailable here. <Link href="/your-space#saving">Backup and recovery options →</Link>
             </p>}
-          <Link className="studio-account-browser" href="/study#my-learning">
-            Continue in this browser →
-          </Link>
-          <p className="studio-account-fine">
-            Clearing browser storage can remove local work. Signing in alone won’t upload or replace it.
-          </p>
+          <div className="studio-account-local">
+            <svg aria-hidden="true" viewBox="0 0 52 44" width="52" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+              <rect x="6" y="5" width="40" height="28" rx="2"/>
+              <path d="M2 34h48l-4 5H6zM21 34l1 2h8l1-2M7 12h38M10 9h2m2 0h2m2 0h2"/>
+              <path d="M19 19h14v9l-7-2-7 2zM26 18v8" stroke="#b2cfd4"/>
+            </svg>
+            <div>
+              <Link className="studio-account-browser" href="/study#my-learning">Continue in this browser →</Link>
+              <p className="studio-account-fine">
+                Clearing browser storage can remove local work. Signing in alone won’t upload or replace it.
+              </p>
+            </div>
+          </div>
         </>
       ) : (
         <>

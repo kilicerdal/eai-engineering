@@ -52,8 +52,8 @@ export default function NobelCollectionTools({stories,processLinks}:{stories:Nob
       const target=matchedSection(s);
       return <Link key={s.slug} href={storyHref(s)+(target?'#'+target:'')}>
         <time dateTime={s.award?.year}>{s.award?.year}</time>{s.plate}
-        <div><strong>{s.name.includes(' · ')?s.title:s.name}</strong><p className="kn-people">{s.award?.recipients.map((name,i)=><span key={name}>{i>0&&<b aria-hidden="true"> · </b>}{name}</span>)}</p>{query.trim()&&<small>{matchReason(s)}</small>}</div>
-        <span>{readingMinutes(s)} min →</span>
+        <div><strong>{s.name.includes(' · ')?s.title:s.name}</strong><p className="kn-people">{s.award?.recipients.map((name,i)=><span key={name}>{i>0&&<b aria-hidden="true"> · </b>}{name}</span>)} <small>{readingMinutes(s)} min</small></p>{query.trim()&&<small>{matchReason(s)}</small>}</div>
+        <span aria-hidden="true">→</span>
       </Link>
     })}</div>}</section>)}</>:<div className="nobel-empty"><h3>No studies match those filters.</h3><p>{query.trim()?`“${query.trim()}” did not match a study in ${field?fieldLabel(field):'the current selection'}${kind?` within ${kind}`:''}.`:'The selected filters have no matching studies.'} Clear one filter at a time to see which condition is narrowing the results.</p><div className="nobel-empty-actions">{query&&<button className="nobel-reset" onClick={()=>setQuery('')}>Clear search term</button>}{field&&<button className="nobel-reset" onClick={()=>setField('')}>Show every prize field</button>}{kind&&<button className="nobel-reset" onClick={()=>setKind('')}>Show every kind of work</button>}<button className="nobel-reset" onClick={()=>{setQuery('');setField('');setKind('')}}>Clear all filters</button></div></div>}
   </section>

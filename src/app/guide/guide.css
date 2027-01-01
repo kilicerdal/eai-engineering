@@ -20,3 +20,26 @@
  .help-guide [aria-label="Guide shortcuts"]{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:14px}
 }
 html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .your-space.help-guide{background-image:none}
+
+.help-guide .space-start article{display:flex;flex-direction:column}
+.help-guide .space-start h3{flex:1}
+.guide-sketch{width:164px;max-width:100%;height:60px;display:block;color:#e8bb7a;margin:12px 0}
+html:is([data-artwork-visibility=quiet],[data-comfort-focus=on]) .guide-sketch{display:none}
+.help-guide .guide-examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.help-guide .guide-examples article{display:flex;flex-direction:column;align-items:start}
+.help-guide .guide-examples article>a{margin-top:auto;padding-top:16px}
+.help-guide #choose .space-start{margin-block:18px}
+.help-guide .guide-examples blockquote{padding-left:14px;border-left:2px solid #bc9864;color:#faf0df;font:italic 20px/1.45 Georgia,serif;margin:14px 0;text-wrap:pretty}
+.help-guide .guide-examples .guide-instructions{font-size:15px;line-height:1.6}
+.guide-references article{display:grid;grid-template-columns:minmax(170px,1fr) 2.25fr;gap:10px 32px;padding:24px 0;border-top:1px solid #e5ce9c42}
+.guide-references h3{grid-row:span 2;text-wrap:balance}
+.guide-references article p{margin:0;max-width:68ch;line-height:1.65}
+@media(max-width:940px){
+  .help-guide .guide-examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-examples article:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .help-guide .guide-examples,.guide-references article{grid-template-columns:1fr}
+  .guide-references h3{grid-row:auto}
+  .guide-sketch{width:132px;height:48px}
+}

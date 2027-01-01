@@ -116,7 +116,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
       ].map(({title,rooms},index)=><section key={title}>
         <div className="shelf-scene">
           <Image src="/atelier/panorama.webp" alt="" fill sizes="(max-width:760px) 150vw, 100vw" />
-          <span aria-hidden="true">0{index+1}　/　{["Collections","Practice","Workshop"][index]}</span>
+          <span aria-hidden="true">0{index+1}</span>
         </div>
         <h2>{title}</h2>
         <div style={{gridRow:`span ${rooms.length}`}}>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<WorkshopSketch pen={href==="/study/writing"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>

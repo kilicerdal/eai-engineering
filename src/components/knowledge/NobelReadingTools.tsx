@@ -5,7 +5,7 @@ import {useEffect,useState} from 'react';
 type Collection='discoveries'|'nobel';
 type SavedReading={slug:string;title:string;href:string;section:string;sectionTitle:string;percent:number;updatedAt:number};
 type ReadingPreferences={size:0|1|2;focus:boolean};
-type Props={slug:string;title:string;href:string;sections:{id:string;title:string}[];collection?:Collection};
+type Props={year?:string;slug:string;title:string;href:string;sections:{id:string;title:string}[];collection?:Collection};
 const savedKey=(collection:Collection)=>`dai-${collection}-reading-progress-v1`;
 const preferenceKey=(collection:Collection)=>`dai-${collection}-reading-preferences-v1`;
 const cookieKey=(collection:Collection)=>`dai_${collection}_reading_v1`;
@@ -29,7 +29,7 @@ export function StoryContents({children,year}:{children:React.ReactNode;year?:st
   return (
     <aside className="knowledge-contents">
       {year&&<time dateTime={year} aria-hidden="true">{year}</time>}
-      <details
+      <details name="story-controls"
         onKeyDown={e => {
           if (e.key !== "Escape") return;
           e.currentTarget.open = false;
@@ -55,7 +55,7 @@ export function StoryContents({children,year}:{children:React.ReactNode;year?:st
   );
 }
 
-export default function NobelReadingTools({slug,title,href,sections,collection='nobel'}:Props){
+export default function NobelReadingTools({year,slug,title,href,sections,collection='nobel'}:Props){
  const [progress,setProgress]=useState(0);const [saved,setSaved]=useState<SavedReading>();const [storageStatus,setStorageStatus]=useState<'checking'|'saved'|'session'|'cleared'>('checking');const [preferences,setPreferences]=useState<ReadingPreferences>({size:0,focus:false});
  useEffect(()=>{
   const links = document.querySelectorAll<HTMLAnchorElement>(".knowledge-contents nav a");
@@ -78,7 +78,18 @@ export default function NobelReadingTools({slug,title,href,sections,collection='
  const resume=saved?.slug===slug&&saved.percent>=2?saved:undefined;
  return <div className="nobel-reading-tools" aria-label="Reading controls">
   <div className="nobel-reading-progress"><span>Reading progress</span><progress max="100" value={progress} aria-label={`${progress}% of this story read`}/><span>{progress}%</span></div>
-  <details className="story-reader-options"><summary>Reading options &amp; print</summary><div className="nobel-reading-actions"><div className="nobel-text-size" role="group" aria-label="Text size"><span>Text size</span><button type="button" aria-label="Decrease text size" onClick={()=>setSize(Math.max(0,preferences.size-1) as 0|1|2)} disabled={preferences.size===0}>A−</button><button type="button" aria-label="Increase text size" onClick={()=>setSize(Math.min(2,preferences.size+1) as 0|1|2)} disabled={preferences.size===2}>A+</button></div><button type="button" aria-pressed={preferences.focus} onClick={toggleFocus}>{preferences.focus?'Exit focused reading':'Focus reading'}</button><button type="button" onClick={()=>window.print()}>Print this story</button>{resume&&<><a href={`${href}#${resume.section}`}>Resume at “{resume.sectionTitle}” →</a><button type="button" onClick={clearSavedPosition}>Clear saved position</button></>}</div>
-  <span className="nobel-reading-saved" aria-live="polite">{storageStatus==='checking'?'Checking browser storage…':storageStatus==='cleared'?'Saved reading position cleared.':storageStatus==='saved'?'Reading progress is saved in this browser only.':'Reading progress is available while this tab stays open; browser storage is unavailable.'}</span></details>
+  <StoryContents year={year}>
+    <summary>On this page<span> · {sections.length} sections</span></summary>
+    <nav aria-label="Story contents">{sections.map(section=><a key={section.id} href={'#'+section.id}>{section.title}</a>)}</nav>
+  </StoryContents>
+  <details name="story-controls" className="story-reader-options" onKeyDown={e=>{
+    if(e.key==='Escape'){
+      e.currentTarget.open=false;
+      e.currentTarget.querySelector('summary')?.focus();
+    }
+  }} onBlur={e=>{
+    if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false;
+  }}><summary><span>Reading </span>options &amp; print</summary><div className="story-popover"><div className="nobel-reading-actions"><div className="nobel-text-size" role="group" aria-label="Text size"><span>Text size</span><button type="button" aria-label="Decrease text size" onClick={()=>setSize(Math.max(0,preferences.size-1) as 0|1|2)} disabled={preferences.size===0}>A−</button><button type="button" aria-label="Increase text size" onClick={()=>setSize(Math.min(2,preferences.size+1) as 0|1|2)} disabled={preferences.size===2}>A+</button></div><button type="button" aria-pressed={preferences.focus} onClick={toggleFocus}>{preferences.focus?'Exit focused reading':'Focus reading'}</button><button type="button" onClick={()=>window.print()}>Print this story</button>{resume&&<><a href={`${href}#${resume.section}`}>Resume at “{resume.sectionTitle}” →</a><button type="button" onClick={clearSavedPosition}>Clear saved position</button></>}</div>
+  <span className="nobel-reading-saved" aria-live="polite">{storageStatus==='checking'?'Checking browser storage…':storageStatus==='cleared'?'Saved reading position cleared.':storageStatus==='saved'?'Reading progress is saved in this browser only.':'Reading progress is available while this tab stays open; browser storage is unavailable.'}</span></div></details>
  </div>
 }

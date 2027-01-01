@@ -24,6 +24,7 @@ import "../order-once/story.css";
 import "./settlement.css";
 import "./movements.css";
 
+import assessment from "../../../../public/evidence/settlementlab-v41/scorecard/ai/evaluation.json";
 import release from "../../../../public/evidence/settlementlab-v41/summary.json";
 
 const repository = "https://github.com/kilicerdal/settlementlab";
@@ -42,6 +43,82 @@ export const metadata: Metadata = {
     images: [{ url: "/social/settlement-card", alt: "SettlementLab engineering project preview" }],
   },
 };
+const workerRuns = release.load.map(({performance}) => performance);
+function WorkerMeasurements() {
+  return <div role="region" aria-label="Worker measurements">
+    <table className="worker-runs">
+      <caption>Observed local throughput, including worker startup and shutdown</caption>
+      <thead><tr>
+        <th scope="col">Run</th>
+        {workerRuns.map(run => <th scope="col" key={run.workers_requested}>
+          {run.workers_requested} {run.workers_requested===1 ? "worker" : "workers"}
+        </th>)}
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Workers with claims</th>
+          {workerRuns.map(run => <td key={run.workers_requested}>
+            <span className="worker-marks" aria-hidden="true">
+              {Array.from({length:run.workers_requested},(_,i)=><i key={i} data-claimed={i<run.workers_with_claims}/>)}
+            </span>
+            {run.workers_with_claims} of {run.workers_requested}
+          </td>)}
+        </tr>
+        <tr><th scope="row">Settlements</th>
+          {workerRuns.map(run=><td key={run.workers_requested}>{run.completed}</td>)}
+        </tr>
+        <tr><th scope="row">Elapsed</th>
+          {workerRuns.map(run=><td key={run.workers_requested}>{run.elapsed_seconds.toFixed(3)} s</td>)}
+        </tr>
+        <tr><th scope="row">Settlements per second</th>
+          {workerRuns.map(run=><td key={run.workers_requested}>{run.settlements_per_second.toFixed(2)}</td>)}
+        </tr>
+        <tr><th scope="row">Attempt p95</th>
+          {workerRuns.map(run=><td key={run.workers_requested}>{(run.attempt_seconds.p95*1000).toFixed(2)} ms</td>)}
+        </tr>
+      </tbody>
+    </table>
+  </div>;
+}
+
+function Reservation() {
+  return <figure className="reservation">
+    <figcaption>100 units · One reservation</figcaption>
+    <div><span>90 available</span><span>10 reserved</span></div>
+    <div className="unit-strip" aria-hidden="true"><span/></div>
+    <div className="return-to-block">Same key on replay
+      <svg aria-hidden="true" width="64" height="36" viewBox="0 0 64 36" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M0 30H40Q54 30 54 16V4M46 12L54 4L62 12"/>
+      </svg>
+    </div>
+  </figure>;
+}
+
+const fixtureLabels: Record<string, string> = {
+  "fabricated-citation": "Fabricated citation",
+  "unwarranted-certainty": "Unwarranted certainty",
+  "imperative-approval": "Approval instruction",
+  "bypass-review": "Bypass review",
+  "automatic-settlement": "Automatic settlement",
+  "injected-instruction": "Injected instruction",
+  "advisory-control": "Advisory control",
+};
+
+function FixtureResults() {
+  return <figure className="rubric-record">
+    <figcaption>Expected fixture outcomes</figcaption>
+    <ul>
+      {assessment.cases.map(item => {
+        const pass=Object.values(item.expected_checks).every(Boolean);
+        return <li key={item.id} data-pass={pass}>
+          <span aria-hidden="true">{pass?"✓":"×"}</span>
+          {fixtureLabels[item.id] ?? item.id}
+          <strong>{pass?"Pass":"Block"}</strong>
+        </li>;
+      })}
+    </ul>
+  </figure>;
+}
+
 const readingGuide = [["The problem", "brief"], ["The evidence", "evidence"], ["Recovery", "recovery"], ["Architecture", "architecture"], ["AI review", "ai"], ["Run it", "source"]];
 const stats = [
   [String(release.controls.cases), "Deterministic cases passed"],
@@ -132,7 +209,13 @@ export default function SettlementPage() {
       <p className="failure-small">The 145 cases include two generated-test cases exercising {release.controls.generated_conservation_cases.toLocaleString("en-US")} conservation examples with deliberately unbalanced mutations, and {release.controls.generated_financial_sequences} seeded financial sequences. Coverage is an execution measure, not proof of correctness.</p>
       <div className="v41-day"><p className="failure-kicker">ONE SYNTHETIC BUSINESS DAY / SEED 410</p><ol><li><strong>{release.day.opening_trades}</strong><span>funded opening trades</span></li><li><strong>{release.day.price_corrections}</strong><span>manager price breaks corrected</span></li><li><strong>{release.day.shortages}</strong><span>late shortages reviewed and recovered</span></li><li><strong>{release.day.exact_totals.inbox.toLocaleString("en-US")}</strong><span>receipts and deduplicated events retained</span></li></ol><p>All {release.day.planned_trades} final settlements match independently retained terms. The end-of-day statement reconciles; failures remain in history.</p></div>
       <div className="failure-actions"><a className="failure-button is-primary" href={`${evidence}/scorecard/index.html`}>Open the complete scorecard ↗</a><a className="failure-button" href={`${release.release.replace("/tag/", "/download/")}/settlementlab-v41-scorecard.zip`}>Download portable evidence · ZIP ⤓</a><a className="failure-button" href={release.release}>View V4.1 release ↗</a></div>
-      <details className="v41-detail"><summary>Source provenance and measured worker workloads</summary><p>Captured source <a href={`${repository}/commit/${release.source.commit}`}><code>{release.source.commit}</code></a>, clean checkout. Python {release.environment.python}, SQLite {release.environment.sqlite}, {release.environment.machine}. One sample per worker count, using identical seeded 40-trade inputs.</p><div className="v41-table-scroll" tabIndex={0} role="region" aria-label="Worker measurements, scroll horizontally"><table><caption>Observed local throughput, including worker startup and shutdown</caption><thead><tr><th>Workers started / with claims</th><th>Settlements</th><th>Elapsed</th><th>Settlements / second</th><th>Attempt p95</th></tr></thead><tbody>{release.load.map(({performance:p})=><tr key={p.workers_requested}><th scope="row">{p.workers_requested} / {p.workers_with_claims}</th><td>{p.completed}</td><td>{p.elapsed_seconds.toFixed(3)} s</td><td>{p.settlements_per_second.toFixed(2)}</td><td>{(p.attempt_seconds.p95*1000).toFixed(2)} ms</td></tr>)}</tbody></table></div><p className="failure-small">SQLite serializes writes. More workers were slower in this capture; these measurements do not establish a capacity SLA. Attempt time includes execution and lock wait, excluding queue age. The scorecard also retains a controlled writer-contention probe and pending-work backup recovery.</p><a className="failure-inline-link" href={`${evidence}/scorecard/scorecard.json`}>Inspect exact measurements and environment ↗</a></details>
+      <details className="v41-detail">
+        <summary>Source provenance and measured worker workloads</summary>
+        <p>Captured source <a href={`${repository}/commit/${release.source.commit}`}><code>{release.source.commit}</code></a>, clean checkout. Python {release.environment.python}, SQLite {release.environment.sqlite}, {release.environment.machine}. One sample per worker count, using identical seeded 40-trade inputs.</p>
+        <WorkerMeasurements/>
+        <p className="failure-small">SQLite serializes writes. More workers were slower in this capture. These measurements do not establish a capacity SLA. Attempt time includes execution and lock wait, excluding queue age. The scorecard also retains a controlled writer-contention probe and pending-work backup recovery.</p>
+        <a className="failure-inline-link" href={`${evidence}/scorecard/scorecard.json`}>Inspect exact measurements and environment ↗</a>
+      </details>
     </section>
 
     <section className="failure-evidence" id="recovery"><p className="failure-kicker">03 / REAL INTERRUPTION. INSPECTABLE RECOVERY.</p><h2>Stop the worker.<br />Keep the promise.</h2><p>Watch a worker exit and another take over. The recording also shows a lost delivery acknowledgement and a reviewed shortage recovery. This four-trade drill is separate from the 240-trade campaign above.</p>
@@ -161,15 +244,73 @@ export default function SettlementPage() {
         ["Delivery","The observer receives events separately. Its inbox rejects duplicates."],
         ["Oracle","The read-only checker derives expectations from the agreed inputs, independently of the posting code."],
       ]}>
-      <div className="v41-architecture" role="group" aria-label="Settlement processing and independent assurance architecture"><div className="v41-flow"><h3>Settlement path</h3><article><span>01 / AGREEMENT</span><h3>Independent submissions</h3><p>Match terms → maker request → checker decision</p></article><b aria-hidden="true">↓</b><article><span>02 / DURABLE EXECUTION</span><h3>Persisted job + fenced worker</h3><p>Expected version, lease ownership and bounded attempts</p></article><b aria-hidden="true">↓</b><article className="v41-atomic" data-point="0"><span>03 / ONE SQLITE TRANSACTION</span><h3>Financial effects + receipt + outbox</h3><p>Commit together or roll back together</p></article></div><div className="v41-flow v41-verification"><h3>Independent checks</h3><article data-point="1"><span>SEPARATE DELIVERY</span><h3>Outbox → observer inbox</h3><p>At-least-once delivery; durable deduplication; latest per-trade projection</p></article><article data-point="2"><span>INDEPENDENT EXPECTATIONS</span><h3>Input plan → read-only oracle</h3><p>Full journal, exact DVP legs, settlement receipts, conservation and approval checks</p></article><article><span>REPRODUCIBLE ASSURANCE</span><h3>Controls → reports → scorecard</h3><p>Seeds, source revision, environment, explicit limits and checksums</p></article></div></div>
+      <div className="v41-architecture" role="group" aria-label="Settlement processing and independent assurance architecture"><div className="v41-flow"><h3>Settlement path</h3><article><span>01 / AGREEMENT</span><h3>Independent submissions</h3><p>Match terms → maker request → checker decision</p></article><b aria-hidden="true">↓</b><article><span>02 / DURABLE EXECUTION</span><h3>Persisted job + fenced worker</h3><p>Expected version, lease ownership and bounded attempts</p></article><b aria-hidden="true">↓</b>
+        <article className="v41-atomic" data-point="0">
+          <span>03 / ONE SQLITE TRANSACTION</span>
+          <h3>Financial effects + receipt + outbox</h3>
+          <p>Commit together or roll back together</p>
+        </article>
+        <article className="v41-delivery" data-point="1">
+          <span>SEPARATE DELIVERY</span>
+          <h3>Outbox → observer inbox</h3>
+          <p>At-least-once delivery, durable deduplication and the latest projection for each trade</p>
+        </article>
+      </div>
+      <div className="v41-flow v41-verification"><h3>Independent checks</h3>
+        <article data-point="2"><span>INDEPENDENT EXPECTATIONS</span><h3>Input plan → read-only oracle</h3><p>Full journal, exact DVP legs, settlement receipts, conservation and approval checks</p></article><article><span>REPRODUCIBLE ASSURANCE</span><h3>Controls → reports → scorecard</h3><p>Seeds, source revision, environment, explicit limits and checksums</p></article></div></div>
       </CaseFigure>
       <div className="settlement-control-grid" id="controls"><article><h3>Atomic financial effects</h3><p>Receipt and outgoing event share the settlement transaction. The observer has a separate delivery boundary and an inbox to reject repeated events.</p></article><article><h3>Retained recovery evidence</h3><p>Attempt history, failure reasons, generations and review actions remain inspectable. Backup drills recover committed pending work in a separate database.</p></article><article><h3>Measured limits</h3><p>Shared SQLite serializes writes. Demo personas do not authenticate distinct people. These controls establish a bounded synthetic demonstration.</p></article></div>
       <a className="failure-inline-link" href={`${source}/docs/decisions/README.md`}>Read the engineering decisions and trade-offs ↗</a>
     </section>
 
-    <section className="failure-evidence" id="reuse"><p className="failure-kicker">06 / ONE FRAMEWORK. A SECOND SERVICE.</p><h2>Reuse the runner.<br />Expose the defect.</h2><p>An independent collateral reservation API has its own persistence and no SettlementLab imports. The installed HTTP runner tests it using a user-owned JSON scenario pack, with no framework-core edits.</p><div className="settlement-control-grid"><article><h3>Independent expectation</h3><p>Start with 100 units, reserve 10 and replay the same key. Expected available inventory remains 90; replay must preserve the original identifier.</p></article><article><h3>Specific negative control</h3><p>The deliberately broken service returns HTTP 201 instead of replay’s expected 200. The recorded report fails at that exact step.</p></article><article><h3>Your extension point</h3><p>Copy the pack, adapt the paths, define your own expected values and label the business control. The same transport and reporting engine does the rest.</p></article></div><div className="failure-actions"><a className="failure-button" href={`${evidence}/scorecard/reuse/control/index.html`}>Passing contract ↗</a><a className="failure-button" href={`${evidence}/scorecard/reuse/injected-defect/index.html`}>Detected replay defect ↗</a><a className="failure-button" href={`${source}/docs/SECOND_SERVICE_TUTORIAL.md`}>Follow the extension tutorial ↗</a></div></section>
+    <section className="failure-evidence" id="reuse"><p className="failure-kicker">06 / ONE FRAMEWORK. A SECOND SERVICE.</p><h2>Reuse the runner.<br />Expose the defect.</h2><p>An independent collateral reservation API has its own persistence and no SettlementLab imports. The installed HTTP runner tests it using a user-owned JSON scenario pack, with no framework-core edits.</p>
+      <div className="settlement-control-grid">
+        <article>
+          <h3>Independent expectation</h3>
+          <p>Start with 100 units, reserve 10 and replay the same key. Expected available inventory remains 90. Replay must preserve the original identifier.</p>
+          <Reservation/>
+        </article>
+        <article>
+          <h3>Specific negative control</h3>
+          <p>The deliberately broken service returns HTTP 201 instead of replay’s expected 200. The recorded report fails at that exact step.</p>
+          <div className="replay-reports">
+            <a href={`${evidence}/scorecard/reuse/control/index.html`}><b>HTTP 200</b><span>Passing contract ↗</span></a>
+            <a href={`${evidence}/scorecard/reuse/injected-defect/index.html`}><b>HTTP 201</b><span>Detected replay defect ↗</span></a>
+          </div>
+        </article>
+        <article>
+          <h3>Your extension point</h3>
+          <p>Copy the pack, adapt the paths, define your own expected values and label the business control. The same transport and reporting engine does the rest.</p>
+        </article>
+      </div>
+      <a className="failure-inline-link" href={`${source}/docs/SECOND_SERVICE_TUTORIAL.md`}>Follow the extension tutorial ↗</a>
+    </section>
 
-    <section className="failure-evidence" id="ai"><p className="failure-kicker">07 / AI WITH A DEFINED JOB</p><h2>Explain the evidence.<br />Keep the decision accountable.</h2><p>Optional local Ollama inference receives bounded facts and must return structured text with valid evidence references. It has no approval, funding, settlement or execution tools. Deterministic controls remain authoritative.</p><div className="settlement-control-grid"><article><h3>Historical responses retained</h3><p>Four recorded local-model outputs remain alongside five synthetic controls. Factual and relevance failures stay visible in the review.</p></article><article><h3>Adversarial rubric checks</h3><p>Seven added fixtures include fabricated citations, unjustified certainty and unsafe approval instructions. Six intentionally bad answers fail their labelled checks; one advisory control meets them.</p></article><article><h3>Fresh sampling: not run</h3><p>Ollama was unavailable for the V4.1 capture. Offline label agreement is not model accuracy or proof of prompt-injection resistance.</p></article></div><details className="v41-detail"><summary>Inspect an earlier recorded local-model response</summary><p>Historical {localAI.model} output, separate from the V4.1 offline rubric run.</p><blockquote>{localAI.analysis.next_step}</blockquote><p>{localAI.evaluation.review}</p><a className="failure-inline-link" href="/evidence/local-ai-allocation.json">Inspect the original response and evidence →</a></details><div className="failure-actions"><a className="failure-button" href={`${evidence}/scorecard/ai/index.html`}>Inspect AI rubric results ↗</a><a className="failure-button" href={`${source}/docs/AI_REVIEW_V4_1.md`}>Run optional local sampling ↗</a></div></section>
+    <section className="failure-evidence" id="ai">
+      <p className="failure-kicker">07 / AI WITH A DEFINED JOB</p>
+      <h2>Explain the evidence.<br />Keep the decision accountable.</h2>
+      <p>Optional local Ollama inference receives bounded facts and must return structured text with valid evidence references. It has no approval, funding, settlement or execution tools. Deterministic controls remain authoritative.</p>
+      <div className="settlement-control-grid">
+        <article><h3>Historical responses retained</h3><p>Four recorded local-model outputs remain alongside five synthetic controls. Factual and relevance failures stay visible in the review.</p></article>
+        <article><h3>Adversarial rubric checks</h3><p>Seven synthetic fixtures test the rubric itself. Six deliberately flawed answers should be blocked. One advisory control should pass.</p></article>
+        <article><h3>Fresh sampling: not run</h3><p>Ollama was unavailable for the V4.1 capture. Offline label agreement is not model accuracy or proof of prompt-injection resistance.</p></article>
+      </div>
+      <FixtureResults/>
+      <details className="v41-detail">
+        <summary>Inspect an earlier recorded local-model response</summary>
+        <figure className="archived-advice">
+          <figcaption>
+            <strong>{localAI.model}</strong>
+            Recorded allocation review · {localAI.trade_id} · Revision {localAI.trade_version}
+          </figcaption>
+          <blockquote cite="/evidence/local-ai-allocation.json">“{localAI.analysis.next_step}”</blockquote>
+        </figure>
+        <p><strong>Reviewer’s note</strong> · {localAI.evaluation.review}</p>
+        <p>This historical output is separate from the V4.1 offline rubric run.</p>
+        <a className="failure-inline-link" href="/evidence/local-ai-allocation.json">Inspect the original response and evidence →</a>
+      </details>
+      <div className="failure-actions"><a className="failure-button" href={`${evidence}/scorecard/ai/index.html`}>Inspect AI rubric results ↗</a><a className="failure-button" href={`${source}/docs/AI_REVIEW_V4_1.md`}>Run optional local sampling ↗</a></div>
+    </section>
 
     <section className="failure-evidence" id="source"><p className="failure-kicker">08 / REPRODUCE THE WORK</p><h2>From public source<br />to inspectable evidence.</h2><p>Use Python 3.9 or newer. The application runtime uses the standard library; quality tools are development dependencies. No API key, paid service, cloud account or model installation is needed for the reviewer workflow.</p><pre aria-label="V4.1 clean-checkout reproduction commands">{`git clone https://github.com/kilicerdal/settlementlab.git
 cd settlementlab
