@@ -37,3 +37,5 @@
   .problem-lab-notes dt {background:none;border:none;padding:1rem 1rem .25rem}
   .problem-lab-notes dd {padding:.25rem 1rem 1rem}
 }
+.problem-page .engineering-journey li{padding-inline-start:1.6em;position:relative}
+.problem-page .engineering-journey .journey-num{position:absolute;inset-inline-start:0;font-variant-numeric:tabular-nums}

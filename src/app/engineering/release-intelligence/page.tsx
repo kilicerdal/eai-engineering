@@ -21,6 +21,7 @@ import {
 import { Decision, Penny } from "./Review";
 import "./release.css";
 import "./imprint.css";
+import "./ledger.css";
 
 export const metadata = publicPageMetadata(
   releasePath,
@@ -192,13 +193,13 @@ const executions = [
     "Direct API checks are counted separately from browser journeys.",
     "comparison.md",
   ],
-  ...["Chromium", "Firefox", "WebKit"].map((name) => [
+];
+const browserExecutions = ["Chromium", "Firefox", "WebKit"].map((name) => [
     "232",
     name,
     "Executions in " + name + ". The same journey can run in several engines.",
     "comparison.md",
-  ]),
-];
+  ]);
 const scope = [
   [
     "61",
@@ -269,9 +270,19 @@ export default function ReleasePage() {
             {id === "implementation" && <p>I built this independent SDET project, wrote the change-to-test policy checks, created controlled failures and investigated the review tool’s browser behavior.</p>}
             {id === "penny" && (
               <figure className="ri-tie">
-                <figcaption>10% of $1.05 <b>10.5¢</b></figcaption>
-                <div>Half even<b className="ri-fail">10¢</b>Candidate</div>
-                <div>Half up<b className="ri-pass">11¢</b>Required</div>
+                <figcaption>10% of $1.05 <b>10.5¢
+                  <svg className="ri-split" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+                    <defs><linearGradient id="half-penny" x2=".8" y2="1">
+                      <stop stopColor="#98582c"/><stop offset=".4" stopColor="#ffe0a0"/><stop offset=".7" stopColor="#d38851"/><stop offset="1" stopColor="#935431"/>
+                    </linearGradient></defs>
+                    <path d="M22 4A20 20 0 0 0 22 44Z" fill="url(#half-penny)" stroke="#e9b780"/>
+                    <path d="M26 4A20 20 0 0 1 26 44Z" fill="#132833" stroke="#dfac76" strokeDasharray="2 2"/>
+                    <path d="M19 8A16.4 16.4 0 0 0 19 40ZM29 8A16.4 16.4 0 0 1 29 40Z" stroke="#875a37" fill="none"/>
+                    <path d="M28 13l4-3m-4 9 8-6m-8 12 11-9m-11 15 13-11m-13 17 12-10m-8 12 6-5" stroke="#e8c79a" opacity=".65"/>
+                  </svg>
+                </b></figcaption>
+                <div data-rule="even">Half even<b className="ri-fail">10¢</b>Candidate</div>
+                <div data-rule="up">Half up<b className="ri-pass">11¢</b>Required</div>
               </figure>
             )}
             <ChapterPlate chapter={id}/>
@@ -402,7 +413,13 @@ export default function ReleasePage() {
                 <div className="ri-total"><Count record={executionTotal}/></div>
                 <h3>Execution breakdown</h3>
                 <div className="ri-counts">
-                  {executions.map(record => <Count key={record[1]} record={record}/>)}
+                  <div>{executions.map(record => <Count key={record[1]} record={record}/>)}</div>
+                  <div className="ri-engines">
+                    <svg aria-hidden="true" width="16" preserveAspectRatio="none" viewBox="0 0 16 100">
+                      <path d="M15 1Q8 1 8 7V44Q8 50 1 50Q8 50 8 56V93Q8 99 15 99" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/>
+                    </svg>
+                    {browserExecutions.map(record => <Count key={record[1]} record={record}/>)}
+                  </div>
                 </div>
                 <h3>Verification scope</h3>
                 <p>Read these counts separately. A stage can contain many executions. Accessibility views describe screens inspected.</p>

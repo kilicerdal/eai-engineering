@@ -7,6 +7,7 @@ import OpticalBench from "./OpticalBench";
 import CollectionArt from "../CollectionArt";
 import {ReleaseSession, RebateStudy, Verdicts} from "./ReleaseSession";
 import "./release-study.css";
+import "./proof-sheet.css";
 
 export default function ReleaseFeature({cover=false}:{cover?:boolean}){
  if(!cover)return <ReleaseSession><section className="ri-feature edition-teaser" id="project-work" tabIndex={-1} aria-labelledby="release-heading">
@@ -14,7 +15,7 @@ export default function ReleaseFeature({cover=false}:{cover?:boolean}){
  <LensGlints/>
  <div className="rebate-question">
   <p className="edition-label">01　/　Flagship project</p>
-  <h2 id="release-heading"><Link href={releasePath}>Release Intelligence</Link></h2>
+  <h2 id="release-heading"><Link href={releasePath}>Release <em>Intelligence</em></Link></h2>
   <p>A shop promises a 10% rebate. Half cents round up. What happens at <strong>$1.05</strong>?</p>
   <Verdicts/>
   <Link href={releasePath+"#decision"}>Take the release challenge →</Link>

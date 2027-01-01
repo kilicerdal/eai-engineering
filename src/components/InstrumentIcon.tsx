@@ -50,10 +50,18 @@ const marks = {
   ],
 };
 
-export default function InstrumentIcon({mark}: {mark: keyof typeof marks}) {
+const accents: Partial<Record<keyof typeof marks, string>> = {
+  compass: "M23 9l-4 10-6-6z",
+  voice: "M15 8h2v13h-2zM10 10h2v9h-2zM20 11h2v7h-2z",
+  study: "M6 12l10-5 10 5-10 4z",
+  bookmark: "M7 23l9-6 9 6v6l-9-6-9 6z",
+};
+
+export default function InstrumentIcon({mark, ink=false}: {mark: keyof typeof marks; ink?: boolean}) {
   const [outline,detail] = marks[mark];
   return <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" strokeLinejoin="round" strokeLinecap="round">
     <path d={outline} strokeWidth="1.55"/>
     <path d={detail} strokeWidth="1.1"/>
+    {ink && accents[mark] && <path d={accents[mark]} stroke="none" fill="currentColor"/>}
   </svg>;
 }

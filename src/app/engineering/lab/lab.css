@@ -36,3 +36,14 @@
   .lab-calendar span:first-child {padding:.55rem}
   .lab-weekly .lab-calendar strong {margin:0;font-size:1.6rem}
 }
+.investigation-page .lab-case-art img{object-position:50% 40%;transform:scale(1.2)}
+.lab-case-art[data-study=order-once] img{transform-origin:80% 40%}
+.lab-case-art[data-study=claim-twice] img{transform-origin:73% 50%}
+.investigation-page .lab-case-art[data-study=settlementlab] img{object-position:50% 18%}
+.lab-weekly .lab-kicker span{white-space:nowrap}
+.investigation-page .lab-weekly h3{margin-top:10px}
+@media(max-width:760px){
+ .investigation-page .lab-navigation{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .investigation-page .lab-navigation a{display:grid;place-items:center;grid-column:span 2;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:7px 1px;text-wrap:balance}
+ .investigation-page .lab-navigation a:nth-last-child(-n+2){grid-column:span 3}
+}

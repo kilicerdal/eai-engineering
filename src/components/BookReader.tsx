@@ -171,7 +171,7 @@ function RememberedReader({book,engraving,initialQuery}:ReaderProps&{initialQuer
    <button aria-label="Reading tools" title="Reading tools" data-reading-dialog-fallback="true" aria-haspopup="dialog" onClick={()=>setTools(true)}><ReaderIcon path="M4 12h1m6.5 0h1M19 12h1"/><span>Tools</span></button>
    <progress aria-label="Position in book by section" value={position.section+1} max={info.sections}/>
  </nav>}
- <header className="rr-reader-header"><div><p className="rr-eyebrow">SECTION {position.section+1} OF {info.sections}</p><h1>{book.title}</h1><p>{book.author}</p><p className="rr-small">Project Gutenberg edition {id}{'translator' in sourceDetails[id]?' · Translation credited to '+sourceDetails[id].translator:''}</p>
+ <header className="rr-reader-header" data-front={position.section===0||undefined}><div><p className="rr-eyebrow">SECTION {position.section+1} OF {info.sections}</p><h1>{book.title}</h1><p>{book.author}</p><p className="rr-small">Project Gutenberg edition {id}{'translator' in sourceDetails[id]?' · Translation credited to '+sourceDetails[id].translator:''}</p>
    <button className="rr-skip-text" disabled={!data} onClick={()=>{
      content.current?.focus({preventScroll:true});
      const paragraph=position.paragraph&&document.getElementById('text-'+position.paragraph);

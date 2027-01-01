@@ -47,6 +47,14 @@ export default function ArtworksPage() {
           <ArtworkViewer id="balance" study={scaleStudy} preview={
             <>
               <Image src="/collection/balance.webp" alt="" width={950} height={733} unoptimized loading="eager" />
+              {/* The amber window maps the visible excerpt back to the balance. */}
+              <svg className="gallery-finder" aria-hidden="true" viewBox="0 0 247 190" fill="none" stroke="currentColor" strokeWidth="3">
+                <path d="M126 9V142M112 147L119 136H133L141 147ZM58 40Q92 29 124 39T192 42M30 117L58 40L93 117ZM162 117L192 42L224 117Z"/>
+                <path d="M30 117Q61 139 93 117M162 117Q192 139 224 117M48 103L57 112L73 89"/>
+                <circle cx="192" cy="102" r="15"/>
+                <path d="M19 157H228" opacity=".5"/>
+                <rect x="108" y="57" width="126" height="83" stroke="#ffcb72" fill="#ffcb72" fillOpacity=".16" strokeWidth="5"/>
+              </svg>
               <span>Inspect the complete artwork <span aria-hidden="true">⛶</span></span>
             </>
           } />
@@ -54,17 +62,20 @@ export default function ArtworksPage() {
       </header>
       <h2 id="engineering">Engineering studies</h2>
       <div className="artwork-gallery">
-        {Object.entries(studies).map(([key, art]) => {
+        {Object.entries(studies).map(([key, art], index) => {
           const [width, height] = key === "balance" ? [950, 733] : [1774, 887];
           const route = "/engineering" + art.path;
           return (
             <article key={key} id={"study-" + key}>
               <Image src={`/collection/${key}.webp`} alt={art.alt} width={width} height={height} unoptimized />
               <div>
-                <h3>{art.title}</h3>
+                <header className="gallery-caption">
+                  <small aria-hidden="true">{String(index+1).padStart(2,"0")}</small>
+                  <h3>{art.title}</h3>
+                  <ArtworkViewer id={key} study={{id:key, width, height, title:art.title, caption:art.alt, inspiration:art.label, transformation:art.caption}} />
+                </header>
                 <p>{art.caption}</p>
                 <nav aria-label={art.title}>
-                  <ArtworkViewer id={key} study={{id:key, width, height, title:art.title, caption:art.alt, inspiration:art.label, transformation:art.caption}} />
                   <Link href={route}>{art.label} →</Link>
                   <Link href={route + art.target}>{art.action} →</Link>
                 </nav>
@@ -76,10 +87,17 @@ export default function ArtworksPage() {
       <h2 id="heritage">Heritage studies</h2>
       <a href="#gallery-top">Back to collections ↑</a>
       <div className="artwork-gallery">
-        {artworks.map(a => (
+        {artworks.map((a, index) => (
           <article key={a.id}>
-            <Image src={`/images/heritage/${a.id}.webp`} alt={a.caption} width={a.width} height={a.height} sizes="(max-width: 760px) 100vw, 45vw" loading="lazy" />
-            <div><h3>{a.title}</h3><p>{a.transformation}</p><ArtworkViewer id={a.id}/></div>
+            <Image src={`/images/heritage/${a.id}.webp`} alt={a.caption} width={a.width} height={a.height} sizes={index===0 ? "92vw" : "(max-width: 760px) 100vw, 45vw"} loading="lazy" />
+            <div>
+              <header className="gallery-caption">
+                <small aria-hidden="true">{String(index+1).padStart(2,"0")}</small>
+                <h3>{a.title}</h3>
+                <ArtworkViewer id={a.id}/>
+              </header>
+              <p>{a.transformation}</p>
+            </div>
           </article>
         ))}
       </div>

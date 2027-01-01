@@ -166,6 +166,9 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
         {[200,100].map(cols=>{
           const height=50000/cols;
           const width=cols*5;
+          const x=(cents%cols)*5+2.5, y=Math.floor(cents/cols)*5+2.5;
+          // Keep the selected price inside the chart even at the first and last tie.
+          const dx=x>width/2?-1:1, dy=y>height/2?-1:1;
           return <svg key={cols} aria-hidden="true" viewBox={`-7 -7 ${width+27} ${height+14}`}>
             <defs>
               <pattern id={`field-cent-${cols}`} patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2.5" cy="2.5" r="1.45" fill="#72c2ad"/></pattern>
@@ -175,7 +178,16 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
             <rect fill={`url(#field-cent-${cols})`} width={width} height={height}/>
             <circle cx={width+10} cy={height-2.5} r="2" fill="#72c2ad"/>
             <rect className="mismatches" fill={`url(#field-miss-${cols})`} width={width} height={height}/>
-            <circle fill="none" stroke="white" strokeWidth="2.5" r="8" cx={(cents%cols)*5+2.5} cy={Math.floor(cents/cols)*5+2.5}/>
+            <g transform={`translate(${x} ${y})`} stroke="#ffefd1" strokeWidth="2.5" fill="none">
+              <circle r="8"/>
+              {cols===100&&<>
+                <path transform={`scale(${dx} ${dy})`} d="M-20 0h15M5 0h15M0-20v15M0 5v15M6 6l37 36"/>
+                <g transform={`translate(${dx*107} ${dy*42})`}>
+                  <rect x="-65" y="-23" width="130" height="46" rx="3" fill="#05181d"/>
+                  <text y="10" textAnchor="middle" fill="#ffefd1" stroke="none" fontSize="30" fontFamily="monospace">{price}</text>
+                </g>
+              </>}
+            </g>
           </svg>
         })}
         <div aria-hidden="true" className="price-axis">{[0,20,40,60,80,100].map(n=><span key={n}>{"$"+n}</span>)}</div>

@@ -237,7 +237,12 @@ export function FlagshipProjects() {
                   <div className="project-result">
                     <span className="case-measure">{study.measure}</span>
                     {"indexResult" in study ? <>
-                      <strong className="gallery-label">{result}</strong>
+                      <strong className="gallery-label">{id==="agent-reliability" ?
+                        <span className="citation-pair" role="img" aria-label={result}>
+                          <span>{restart.supported}/{restart.runs} <small>supported</small></span>
+                          <span aria-hidden="true">→</span>
+                          <span>{handoff.supported}/{handoff.runs} <small>supported</small></span>
+                        </span> : result}</strong>
                       <strong className="index-label">{study.indexResult}</strong>
                     </> : <strong>{result}</strong>}
                     <span>Recorded · Synthetic</span>
@@ -246,7 +251,8 @@ export function FlagshipProjects() {
                   <div className="ek-card-actions">
                     <Link href={project.href}>{action} →<LinkProgress label={project.title}/></Link>
                     <ProjectScreenshot evidence={`${project.href}#evidence`} src={`/collection/${id}-case.webp`}
-                      title={project.title} caption={investigations[id].capture} preview={investigations[id].preview} demonstrates={captures[id]}
+                      title={project.title} caption={investigations[id].capture} preview={investigations[id].preview}
+                      captionInGallery={id==="healthcare" ? "Delivery outcome" : id==="settlement" ? "Trades verified" : id==="agent-reliability" ? "Strict passes" : undefined} demonstrates={captures[id]}
                       limitation="This snapshot cannot establish how a live system behaves. The project record explains which inputs were tested." />
                   </div>
                 </div>

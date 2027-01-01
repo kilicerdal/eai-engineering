@@ -14,6 +14,7 @@ import "../../threshold.css";
 import "../main-showcase.css";
 import "../studio.css";
 import "./lab.css";
+import "./trials.css";
 
 const preview = "/images/engineering/agent-reliability-lab.png";
 const title = "AI Agent Reliability Lab";
@@ -135,18 +136,21 @@ export default function AgentReliabilityLab() {
               </article>
               <section className="lab-trial-links" aria-label="Direct links to failed trials">
                 <h3>V2 · Failed trials by incident</h3>
-                {evaluation.failedTrialGroups.map((group) => (
-                  <div key={group.id}>
+                {evaluation.failedTrialGroups.map(group => (
+                  <div className="trial-grid" key={group.id}>
                     <h4>{group.label}</h4>
-                    <ul>
-                      {group.trials.map(({ arm, number }) => (
-                        <li key={`${arm}/${number}`}>
-                          <a href={`${viewer}#failed-trial-${group.id}/${arm}/${number}`}>
-                            {arm === "baseline" ? "Baseline" : "Recovery"} trial {number}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    {(["baseline", "recovery"] as const).map(arm =>
+                      <div className="trial-line" key={arm}>
+                        {Array.from({length:evaluation.repeats}, (_,i) => {
+                          const number = i + 1;
+                          const failed = group.trials.some(trial => trial.arm === arm && trial.number === number);
+                          return failed
+                            ? <a key={number} href={`${viewer}#failed-trial-${group.id}/${arm}/${number}`} data-arm={arm}>
+                                {arm === "baseline" ? "Baseline" : "Recovery"} trial {number}
+                              </a>
+                            : <span key={number} aria-hidden="true">—</span>;
+                        })}
+                      </div>)}
                   </div>
                 ))}
               </section>

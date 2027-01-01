@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import StageIcon from "./StageIcon";
 import Link from "next/link";
 import claimLedger from "@/data/project-claim-ledger.json";
 import { editionDetails, projectEdition } from "@/lib/project-editions";
@@ -144,9 +145,11 @@ export function ProjectDirectory() {
             <p>Trace a failure, inspect the evidence or read the source.</p>
           </div>
           <div className="project-index">
-            <label className="ri-search">Search projects
-              <input id="project-search" type="search" maxLength={120} value={search} onChange={event => filter(group,event.target.value)} placeholder="Try rebate, AI or checkout" />
-            </label>
+            <div className="catalogue-line">
+              <label className="ri-search" htmlFor="project-search">Search projects</label>
+              <p role="status" className="main-small">{items.length} {items.length === 1 ? "project" : "projects"}</p>
+            </div>
+            <input id="project-search" type="search" maxLength={120} value={search} onChange={event => filter(group,event.target.value)} placeholder="Try rebate, AI or checkout" />
             <div className="main-segments" role="group" aria-label="Project category">
               {projectGroups.map(g => {
                 const short = g.split(" ")[0];
@@ -157,13 +160,12 @@ export function ProjectDirectory() {
             </div>
           </div>
         </div>
-        <div className="directory-status">
-          <p role="status" className="main-small">{items.length} {items.length === 1 ? "project" : "projects"}</p>
-          {filtered && <button onClick={() => {
+        {filtered && <div className="directory-status">
+          <button onClick={() => {
             filter("All","");
             document.getElementById("project-search")?.focus();
-          }}>{items.length ? "Clear filters" : "Clear search and show all projects"}</button>}
-        </div>
+          }}>{items.length ? "Clear filters" : "Clear search and show all projects"}</button>
+        </div>}
         {!items.length&&<p>Try a subject such as “rebate” or “checkout”, or search all categories.</p>}
         <div className="main-directory" data-gallery={!filtered||undefined}>
           {items.map(project => <DirectoryEntry key={project.id} project={project} />)}
@@ -273,6 +275,11 @@ export function GuidedTour() {
         </article>
         <TourPreview />
         <nav className="tour-index" aria-label="Further investigations">
+          {item.id === "review" && <div className="tour-colophon" aria-hidden="true">
+            <StageIcon label="Checkout retry" />
+            <StageIcon label="Healthcare claim" />
+            <StageIcon label="SettlementLab" />
+          </div>}
           <h2>Further investigations</h2>
           <Link href="/engineering/release-intelligence#interview">Release Intelligence · two-minute interview walkthrough <span aria-hidden="true">→</span></Link>
           <Link href="/engineering/release-intelligence#decision">Investigate the missing penny <span aria-hidden="true">→</span></Link>

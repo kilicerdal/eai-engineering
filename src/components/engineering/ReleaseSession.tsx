@@ -60,7 +60,10 @@ export function Verdicts() {
         <p><strong>10¢ paid　/　11¢ owed</strong>{explanation}</p>
       </details>
     ))}
-    <p><strong>Two tests passed</strong>They checked $1.04 and $1.06. Would you ship this change?</p>
+    <p className="proof-note"><strong>Two tests passed</strong>
+      They checked <span className="checked-prices">$1.04 and $1.06<svg viewBox="0 0 136 13" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 5Q15 0 36 4C58 9 84 3 109 3T134 6M5 7Q29 3 48 6" />
+      </svg></span>. Would you ship this change?</p>
   </div>;
 }
 

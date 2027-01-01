@@ -108,8 +108,12 @@ export function Decision() {
   ].join("\n\n");
   return (
     <div className="ri-panel" data-repaired={answers.length>=4 || undefined}>
-      <div className="ri-meta">
-        Simulated pull request · REBATE-7 · Decision {step + 1} of 5
+      <div className="ri-meta ri-request">
+        <span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="5" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="15" cy="16" r="2"/>
+          <path d="M5 6v8m10 0V7q0-3-3-3h-2m3-3-3 3 3 3"/>
+        </svg>Simulated pull request · REBATE-7</span>
+        <span>Decision {step + 1} of 5</span>
       </div>
       <h3 ref={heading} tabIndex={-1} aria-describedby="ri-prompt">{r.title}</h3>
       {step === 0 && (
@@ -135,7 +139,7 @@ export function Decision() {
                 <td className="ri-pass">Pass</td>
               </tr>
               {answer !== undefined && (
-                <tr>
+                <tr className="ri-inserted">
                   <th scope="row">$1.05</th>
                   <td className="ri-pass">11¢</td>
                   <td className="ri-fail">10¢</td>
@@ -272,7 +276,7 @@ function PriceSweep({revision}: {revision:number}) {
           <strong className={count?"ri-fail":"ri-pass"}>
             {count} / {total.toLocaleString("en-US")} · {count ? "≈ "+percent.toFixed(1) : "0"}%
           </strong>
-          <div aria-hidden="true"><i style={{width:percent+"%"}}/></div>
+          <div aria-hidden="true" data-zero={count===0 || undefined}><i style={{width:percent+"%"}}/></div>
         </div>;
       })}
     </figure>
@@ -303,7 +307,7 @@ export function Penny() {
         <code>{rev === 0 ? (
           <>return (int) (<mark>(paid + 5L) / 10</mark>);</>
         ) : (
-          <>{"return BigDecimal.valueOf(paid, 1)\n  .setScale(0, "}<mark>RoundingMode.{rev === 1 ? "HALF_EVEN" : "HALF_UP"}</mark>{")\n  .intValueExact();"}</>
+          <>{"return BigDecimal.valueOf(paid, 1)\n  .setScale(0, "}<mark data-rule={rev===1?"even":"up"}>RoundingMode.{rev === 1 ? "HALF_EVEN" : "HALF_UP"}</mark>{")\n  .intValueExact();"}</>
         )}</code>
       </pre>
       <p>{rounding[rev]}</p>

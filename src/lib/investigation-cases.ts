@@ -10,7 +10,7 @@ export const labCases: LabCase[] = [
     "minutes": 5,
     "question": "A repeated checkout returned success. Did it preserve the original order?",
     "promise": "A repeated request with the same identity should return the original order without repeating the business effect.",
-    "image": "/images/engineering/order-once-share.png",
+    "image": "/collection/playwright.webp",
     "story": "/engineering/order-once",
     "predictions": [
       "Every successful response means a different order.",
@@ -78,7 +78,7 @@ export const labCases: LabCase[] = [
     "minutes": 5,
     "question": "Storage succeeded, but the queue acknowledgement failed. What should happen when delivery repeats?",
     "promise": "Redelivery should preserve the original synthetic claim; changed content with the same identity must not overwrite it.",
-    "image": "/images/engineering/claim-twice-share.png",
+    "image": "/collection/healthcare.webp",
     "story": "/engineering/claim-twice",
     "predictions": [
       "A repeated delivery always creates another claim.",
@@ -146,7 +146,7 @@ export const labCases: LabCase[] = [
     "minutes": 6,
     "question": "A collateral replay returned 201 where the independent contract expected 200. What does that prove?",
     "promise": "The same reservation request should replay its original identity, not be treated as another creation.",
-    "image": "/images/engineering/settlementlab-desktop.png",
+    "image": "/collection/settlement.webp",
     "story": "/engineering/settlementlab#reuse-v26",
     "predictions": [
       "Any failed test proves the intended defect was detected.",
@@ -214,7 +214,7 @@ export const labCases: LabCase[] = [
     "minutes": 4,
     "question": "A generated test compiles and expects 101 to be accepted. Should it be approved?",
     "promise": "A proposed expectation should match an independently authored contract before approval.",
-    "image": "/images/engineering/quiet-synthetic-mind-v1.webp",
+    "image": "/collection/quality-lab.svg",
     "story": "/engineering/private-lab",
     "predictions": [
       "Compiling proves that its expectation is correct.",

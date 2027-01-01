@@ -151,7 +151,19 @@
 .art-scholarship mark{background:#e7d8a9;color:inherit;padding:0 .05em}.art-search-results>li>h2{margin-bottom:8px}.art-search-results>li>h3,.art-search-results details h3{font:1.1rem/1.5 Georgia,serif}.art-search-results details{margin-top:20px}.art-search-results details section{padding:18px 0;border-top:var(--art-rule)}#scholarship-results{scroll-margin-top:24px}.art-journal-conflict{padding:16px;border:var(--art-rule);margin:16px 0}.art-observation [role=status] button{margin:8px}
 
 /* Reading and research: quieter hierarchy, preserved artwork proportions. */
-.art-object-reading{max-width:72ch;margin:24px 0 36px;padding:18px 22px;border:var(--art-rule);border-radius:8px}.art-object-reading summary{font-weight:600}.art-object-reading dl{margin:22px 0 0}.art-object-reading dt{font-size:13px;letter-spacing:.04em;margin-top:20px;color:var(--art-gold)}.art-object-reading dd{margin:7px 0 0;line-height:1.8}.art-essay-outline li p{font-size:13px;line-height:1.65;margin:6px 0 16px}.art-research-library .art-research-entry>h3{font-size:clamp(23px,2vw,29px);line-height:1.35;margin:0 0 20px;max-width:40ch}.art-research-library .art-research-entry :is(h3,h4){text-wrap:pretty}.art-research-library .art-research-entry>section>h3{font-size:21px;margin-top:26px}.art-research-entry dl{line-height:1.8}.art-research-entry dt{font-weight:600;margin-top:18px}.art-research-entry dd{margin:6px 0 20px}.art-evidence-source{display:inline-block;font-size:14px;margin-bottom:18px;line-height:1.6}.art-editorial-body>section>h3{max-width:38ch;text-wrap:pretty;line-height:1.35}.art-section-references{line-height:1.7}.art-terms dd p{margin:10px 0 0;font-size:inherit}.art-focused .art-object-reading{display:none}
+.art-object-reading{max-width:72ch;margin:24px 0 36px;padding:18px 22px;border:var(--art-rule);border-radius:8px}.art-object-reading summary{font-weight:600}.art-object-reading dl{margin:22px 0 0}.art-object-reading dt{font-size:13px;letter-spacing:.04em;margin-top:20px;color:var(--art-gold)}.art-object-reading dd{margin:7px 0 0;line-height:1.8}.art-essay-outline li p{font-size:13px;line-height:1.65;margin:6px 0 16px}.art-research-library .art-research-entry>h3{font-size:clamp(23px,2vw,29px);line-height:1.35;margin:0 0 20px;max-width:40ch}.art-research-library .art-research-entry :is(h3,h4){text-wrap:pretty}.art-research-library .art-research-entry>section>h3{font-size:21px;margin-top:26px}.art-research-entry dl{line-height:1.8}.art-research-entry dt{font-weight:600;margin-top:18px}.art-research-entry dd{margin:6px 0 20px}.art-evidence-source{display:inline-block;font-size:14px;margin-bottom:18px;line-height:1.6}.art-editorial-body>section>h3{max-width:38ch;text-wrap:pretty;line-height:1.35}.art-section-references{line-height:1.7}
+.art-chapter-number{display:none}
+@media screen and (min-width:1151px){
+ .art-room:not(.art-focused) .art-chapter-number{display:block;font:italic 92px/.9 Georgia,serif;letter-spacing:-.08em;color:#907956;margin-bottom:20px}
+}
+.art-painting-story .art-section-notes:not(:empty){
+ border-block:1px solid #9e8c675c;border-left:2px solid #997b45;background:#e7dfcd5c;
+ padding:10px 16px;max-width:68ch;margin-block:16px
+}
+.art-painting-story .art-section-notes .art-terms{border:0;padding:0;margin:0}
+.art-painting-story .art-section-notes .art-terms summary{display:list-item;font-weight:600;cursor:pointer;align-content:center}
+.art-painting-story .art-section-notes .art-section-references{margin:0;font-size:.875rem;line-height:1.65}
+.art-painting-story .art-terms+.art-section-references{margin-top:5px}.art-terms dd p{margin:10px 0 0;font-size:inherit}.art-focused .art-object-reading{display:none}
 @media(max-width:760px){.art-object-reading{padding:16px;margin-block:20px}.art-research-entry dd{margin-left:0}.art-research-library .art-research-entry>h3{font-size:24px}}
 
 /* Optional factual context stays in the existing study, with three calm starting points. */
@@ -173,8 +185,8 @@
 /* Subject information stays visible without replacing the artwork. */
 .art-tile-image{position:relative}.art-subject-label{position:absolute;bottom:8px;left:8px;background:#071622ed;color:#eee5d7;border:1px solid #b49a6666;padding:4px 8px;font-size:.75rem;line-height:1.4;border-radius:3px}.art-subject-context{margin-bottom:16px;font-size:.9em}
 
-/* Works on paper: the whole sheet stays proportional; research unfolds on request. */.art-paper-intro>p{max-width:66ch}.art-paper-jump{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin:2rem 0}.art-paper-group{scroll-margin-top:2rem;margin-block:3rem}.art-paper-object{border-top:1px solid var(--art-line,#b7a780);padding:1rem 0;scroll-margin-top:1.5rem}.art-paper-object>summary{cursor:pointer;font-size:1.15em;line-height:1.5}.art-paper-object>summary small{display:block;font-size:.78em;font-family:var(--font-sans,system-ui);margin:.35rem 0 0 1.3rem;color:var(--art-muted,#666)}.art-paper-object-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding:1.5rem 0}.art-paper-object figure{margin:0;min-width:0}.art-paper-object figcaption{font-size:.85em;line-height:1.7;padding-top:1rem;overflow-wrap:anywhere}.art-paper-study{min-width:0;max-width:72ch}.art-paper-study details{border-top:1px solid var(--art-line,#b7a780);padding:.8rem 0}.art-paper-study details>summary{cursor:pointer;font-weight:600}.art-paper-study li{margin-block:1rem}.art-paper-study dt{font-weight:650}.art-paper-study dd{margin:0 0 1rem}.art-paper-evidence article{padding:.5rem 1rem;border-inline-start:2px solid var(--art-line,#b7a780);margin:1rem 0}.art-paper-study p{overflow-wrap:anywhere}.art-on-paper .art-hub-cards ol{padding-left:1.2rem}.art-on-paper .art-hub-cards li{margin:.6rem 0}@media(max-width:850px){.art-paper-object-layout{grid-template-columns:minmax(0,1fr)}.art-paper-object>summary{font-size:1em}}@media print{.art-on-paper :is(.art-navigation,.art-fullscreen-button),.art-on-paper button{display:none}.art-paper-object-layout{display:block}.art-paper-object figure{max-width:60%;break-inside:avoid}.art-paper-study{max-width:none}}
-.art-on-paper>:not(.art-navigation){margin-inline:auto;width:min(100% - 40px,1280px)}.art-on-paper>.art-paper-intro{max-width:1280px}.art-on-paper>.art-paper-intro>:is(p,details){max-width:70ch}.art-on-paper>.art-paper-jump{margin-block:2rem}.art-on-paper>.art-room-footer{width:100%}.art-on-paper .art-paper-object-layout .art-paper-study{padding:0}.art-paper-object>summary{max-width:90ch}.art-paper-object:focus-within{scroll-margin-top:1rem}
+/* Works on paper: the whole sheet stays proportional; research unfolds on request. */.art-paper-intro>p{max-width:66ch}.art-paper-jump{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin:2rem 0}.art-paper-group{scroll-margin-top:2rem;margin-block:3rem}.art-paper-object{border-top:1px solid var(--art-line,#b7a780);padding:1rem 0;scroll-margin-top:1.5rem}.art-paper-object>summary{cursor:pointer;font-size:1.15em;line-height:1.5}.art-paper-object>summary small{display:block;font-size:.78em;font-family:var(--font-sans,system-ui);margin:.35rem 0 0;color:var(--art-muted,#666)}.art-paper-object-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding:1.5rem 0}.art-paper-object figure{margin:0;min-width:0}.art-paper-object figcaption{font-size:.85em;line-height:1.7;padding-top:1rem;overflow-wrap:anywhere}.art-paper-study{min-width:0;max-width:72ch}.art-paper-study details{border-top:1px solid var(--art-line,#b7a780);padding:.8rem 0}.art-paper-study details>summary{cursor:pointer;font-weight:600}.art-paper-study li{margin-block:1rem}.art-paper-study dt{font-weight:650}.art-paper-study dd{margin:0 0 1rem}.art-paper-evidence article{padding:.5rem 1rem;border-inline-start:2px solid var(--art-line,#b7a780);margin:1rem 0}.art-paper-study p{overflow-wrap:anywhere}.art-on-paper .art-hub-cards ol{padding-left:1.2rem}.art-on-paper .art-hub-cards li{margin:.6rem 0}@media(max-width:850px){.art-paper-object-layout{grid-template-columns:minmax(0,1fr)}.art-paper-object>summary{font-size:1em}}@media print{.art-on-paper :is(.art-navigation,.art-fullscreen-button),.art-on-paper button{display:none}.art-paper-object-layout{display:block}.art-paper-object figure{max-width:60%;break-inside:avoid}.art-paper-study{max-width:none}}
+.art-on-paper>:not(.art-navigation){margin-inline:auto;width:min(100% - 40px,1280px)}.art-on-paper>.art-paper-intro{max-width:1280px}.art-on-paper>.art-paper-intro>:is(p,details){max-width:70ch}.art-on-paper>.art-paper-jump{margin-block:2rem}.art-on-paper>.art-room-footer{width:100%}.art-on-paper .art-paper-object-layout .art-paper-study{padding:0}.art-paper-object:focus-within{scroll-margin-top:1rem}
 .art-compare-independent{height:480px!important;display:block!important;padding:0!important}.art-note-detail-preview{display:block;max-width:160px;max-height:180px;margin-block:.7rem;background:var(--art-line)}@media(max-width:700px){.art-compare-independent{height:360px!important}}
 .art-compare-image.art-compare-independent{height:auto!important;overflow:visible!important}.art-compare-independent .art-zoom-surface{height:400px;min-height:300px}.art-compare-independent .art-zoom-surface+p{color:var(--art-ink)}.art-compare-independent .art-zoom-controls{padding:12px}.art-compare-independent .art-small{padding:0 12px 12px}@media(max-width:700px){.art-compare-independent .art-zoom-surface{height:320px}}
 
@@ -314,7 +326,7 @@
 @media(prefers-contrast:more){.art-room{--art-muted:#34423c}.art-room :is(.art-small,.art-work-record>p,.art-context details>p){color:#26342f}}
 
 /* Long essay navigation stays in reach on wide screens; phone readers get a compact normal-flow index. */
-@media(min-width:1151px){.art-room .art-editorial-columns>.art-essay-toc{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}.art-room .art-painting-story .art-essay-toc{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}}
+@media(min-width:1151px){.art-room .art-editorial-columns>.art-essay-toc:not(.art-painting-story *){position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}}
 @media(max-width:760px){.art-room :is(button,summary){min-height:44px}.art-room .art-tool-row{align-items:stretch}}
 
 .art-room .art-view-caption,.art-detail-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.art-room .art-view-caption{justify-content:flex-end;margin-top:12px}.art-detail-choices{margin-right:auto}
@@ -326,8 +338,26 @@
 
 
 .art-room .art-grid .art-tile{display:flex;flex-direction:column}
-.art-room .art-paper-group .art-paper-object>summary{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(140px,30%);gap:20px;align-items:center;padding:12px 0}
-.art-room .art-paper-object>summary:after{content:none}
+.art-paper-group .art-paper-object>summary{
+ display:grid;grid-template-columns:200px minmax(0,2fr) minmax(0,1fr) auto 1.2em;
+ gap:clamp(12px,2vw,32px);align-items:center;padding:4px 0
+}
+.art-room .art-paper-group .sheet-preview img{height:220px}
+.art-paper-group .sheet-title{font:clamp(20px,1.8vw,28px)/1.2 Georgia,serif;text-wrap:pretty}
+.art-paper-group .sheet-title small{font:14px/1.5 var(--font-sans,system-ui);margin-top:9px}
+.art-paper-group .art-paper-object>summary:before{content:"";grid-area:1/3;border-top:2px dotted #ad9f85}
+.art-paper-group .art-paper-object>summary:after{content:"+";font:26px/1 Georgia,serif;color:var(--art-gold);text-align:center}
+.art-paper-group .art-paper-object[open]>summary:after{content:"−"}
+.art-paper-group .art-paper-object .sheet-time{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:850px){
+ .art-paper-group .art-paper-object>summary{grid-template-columns:clamp(68px,19vw,140px) minmax(0,1fr) 1.2em;gap:5px 12px}
+ .art-paper-group .sheet-preview{grid-row:1/3}
+ .art-room .art-paper-group .sheet-preview img{height:clamp(100px,24vw,164px)}
+ .art-paper-group .sheet-title{font-size:18px;align-self:end}
+ .art-paper-group .art-paper-object .sheet-time{grid-area:2/2;align-self:start}
+ .art-paper-group .art-paper-object>summary:before{display:none}
+ .art-paper-group .art-paper-object>summary:after{grid-area:1/3/3}
+}
 .sheet-preview{display:grid;position:relative;background:#e5dfd1;min-height:88px;place-items:center}
 .art-room .sheet-preview img{width:100%;height:110px;object-fit:contain}
 .art-room .sheet-preview .art-thumbnail-notice{font:12px/1.25 Arial;padding:4px;min-height:0}
@@ -342,17 +372,21 @@
 .art-filter-line:has(details[open]) .art-sort{grid-column:2/-1}
 @media(max-width:650px){
 
- .art-room .art-paper-group .art-paper-object>summary{grid-template-columns:80px minmax(0,1fr);gap:6px 14px}
- .art-paper-object .sheet-preview{grid-row:1/3}
- .art-paper-object summary small{grid-column:2}
- .art-room .art-editorial-body .art-return-artwork{position:sticky;top:6px;z-index:2;display:block;width:fit-content;background:#fcf7eb;padding:8px 12px;box-shadow:0 2px 8px #241e1620}
+ .art-room .art-editorial-body .art-return-artwork{display:block;width:fit-content;background:#fcf7eb;padding:8px 12px;box-shadow:0 2px 8px #241e1620}
 }
 
 
 /* Image boxes share a centreline. Each reproduction and its shadow fit inside the wall. */
 .art-collection .art-grid .art-tile-image img{width:auto;height:auto;max-width:100%;max-height:100%;box-shadow:var(--frame)}
 .art-collection .art-label,.art-main-painting figcaption,.art-paper-object figcaption,.art-vitruvian figcaption{padding:.65rem .85rem;background:#ebe6da;border-top:1px solid #ae966a}
-.art-collection .art-label>p{margin:0;font-size:.875rem;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;line-height:1.5}
+.art-collection .art-label>p{margin:0;font-size:.875rem;display:flex;gap:0 12px;flex-wrap:wrap;align-items:center;line-height:1.5}
+.art-collection .art-tile-caption .art-label :is(p>a,.art-period){display:inline-flex;align-items:center;min-height:28px}
+@media(pointer:coarse){
+ .art-collection .art-tile-caption .art-label :is(p>a,.art-period){min-height:36px}
+}
+.art-collection .art-tile-caption>.art-subject-label{position:static;padding:5px 12px;border:0;border-radius:0;background:#433b30;color:#fff5dc}
+.art-room .art-grid .art-tile-caption>.art-tile-actions{margin-top:auto;min-height:44px;border-top:var(--art-rule);padding:6px 0;gap:4px 8px}
+.art-tile-actions>a{display:flex;align-items:center;min-height:44px}
 .art-collection .art-tile-caption p>span{color:#685436;font-variant-numeric:tabular-nums}
 .art-room .art-collection .art-tile-caption h3{margin:6px 0;font:italic 400 clamp(19px,1.65vw,30px)/1.15 Georgia,serif;text-wrap:balance}
 .art-room .art-tile-caption [aria-pressed=true]{background:#174a44;color:white}
@@ -370,17 +404,20 @@
 }
 .art-room .art-grid .art-tile-caption{flex:1;display:flex;flex-direction:column}
 .art-collection .art-tile{padding:0;border:0}.art-collection .art-tile-caption>.art-label{display:block;margin-bottom:6px}
-.art-collection .art-tile-caption .art-annotated-work{margin:8px 0 0;line-height:1.55}
+.art-collection .art-tile-caption .art-annotated-work{
+ margin:10px 6% 18px;border-left:1px solid #957745;padding:0 0 0 12px;
+ font:italic calc(1.08rem * var(--art-text-scale,1))/1.5 Georgia,serif;max-width:47ch;text-wrap:pretty
+}
 @media(max-width:700px){
  .art-collection .art-label{padding:.5rem}
- .art-collection .art-label>p{gap:0}
+ .art-collection .art-collection-heading+.art-tabs{padding-top:14px}
+ .art-collection .art-tile-caption .art-annotated-work{margin:9px 9px 15px;font-size:calc(.96rem * var(--art-text-scale,1));padding-left:9px}
 }
-.art-room .art-grid .art-tile-caption>div:last-child{margin-top:auto}
-.art-room .art-paper-group .art-paper-object>summary>span:nth-child(2):after{content:" ＋";font-size:15px}
-.art-room .art-paper-group .art-paper-object[open]>summary>span:nth-child(2):after{content:" −"}
+
+
 
 @media screen{
- .art-room :is(.art-editorial-body p[id],.art-picasso-essay-section>p,.art-paper-study>p:not([class])){font:calc(1.16rem * var(--art-text-scale,1))/1.74 Georgia,serif;text-wrap:pretty;max-width:65ch}
+ .art-room :is(.art-editorial-body p[id]:where(:not(.art-section-references)),.art-picasso-essay-section>p,.art-paper-study>p:not([class])){font:calc(1.16rem * var(--art-text-scale,1))/1.74 Georgia,serif;text-wrap:pretty;max-width:65ch}
  .art-room .art-picasso-toc a{display:inline-flex;min-height:44px;align-items:center}
 }
 

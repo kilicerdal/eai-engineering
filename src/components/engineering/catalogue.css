@@ -42,3 +42,24 @@
   margin:0;padding-inline-start:clamp(20px,3vw,52px);align-items:center
  }
 }
+
+.directory .finder .catalogue-line {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:.125rem 1rem; flex-wrap:wrap; margin-top:.75rem;
+}
+.directory .finder .catalogue-line :is(label,p) { margin:0 }
+.directory .main-directory article>div {
+  background:linear-gradient(90deg,#071318f2 10%,#071318c9 82%,transparent);
+}
+@media(max-width:760px) {
+  .directory .main-directory [data-featured] .project-art { aspect-ratio:950/733 }
+  .directory .main-directory [data-featured] .project-art img { object-fit:contain; object-position:center; background:#090f13 }
+  .directory .main-directory .project-edition { display:grid; gap:.18em }
+}
+@media(min-width:900px) {
+  .directory .main-directory article:not([data-featured],:only-child,[data-gallery] [data-project=settlement],[data-gallery] [data-project=agent-reliability]) {
+    display:flex; flex-direction:column; align-items:stretch; gap:0;
+    &>div { flex:1; display:flex; flex-direction:column }
+    &>div>.main-link-row { margin-top:auto; padding-top:.75rem }
+  }
+}

@@ -34,3 +34,21 @@
   .study-gallery .project-mast{margin:-24px -24px 0;max-width:none}
   .study-gallery{padding:24px}
 }
+
+.study-gallery .gallery-finder{
+  position:absolute;inset:5% auto auto 4%;width:clamp(65px,23%,144px);
+  padding:4px;background:#06151ee6;color:#f3e0bc;border:1px solid #e3cf998a;
+}
+.study-gallery #heritage~.artwork-gallery article:first-child{grid-column:1/-1}
+.study-gallery article>div{padding-inline-start:2.5rem}
+.study-gallery .gallery-caption{position:relative;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.study-gallery .gallery-caption small{position:absolute;left:-2.5rem;color:#e4c48d;font:italic 18px Georgia,serif}
+.study-gallery .gallery-caption h3{line-height:1.2;margin:0;text-wrap:balance}
+.study-gallery .gallery-caption button.artwork-open{flex:none;width:44px;padding:0;background:none;color:#efd4a1;border-color:#dfc38268;font-size:0}
+.gallery-caption .artwork-open::before{content:"⤢";font:26px/1 Arial,sans-serif}
+.gallery-caption .artwork-open:hover{background:#fff2c81a}
+@media(max-width:760px){
+ .study-gallery article>div{padding-inline-start:1.85rem}
+ .study-gallery .gallery-caption small{left:-1.85rem;font-size:15px}
+ .study-gallery .gallery-caption{gap:6px}
+}

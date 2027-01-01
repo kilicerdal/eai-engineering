@@ -1,4 +1,5 @@
 import 'server-only';
+import {fieldTone} from './FieldSeal';
 import type { Story } from '@/lib/knowledge/story-types';
 import {AwardArt, Plate} from './Illustrations';
 import DiscoveryJourney from './DiscoveryJourney';
@@ -52,16 +53,13 @@ const descriptions: Record<string,string> = {
   'field-experiment-award': 'A group splits into two branches for comparison.',
 };
 
-const tones: Record<string, string> = {
-  Physics:'#345d85', Chemistry:'#21635f', Literature:'#74434a', Peace:'#4b557d', 'Physiology or Medicine':'#426951',
-};
 export default function NobelPlate({story, compact=false}: {story:Story; compact?:boolean}) {
   const {visual:kind,award}=story;
   const title=titles[kind];
   if(!title) return <ScientificFigure kind={kind} compact={compact}/>;
   return <>
     {award?<figure className={'kn-figure'+(compact?' kn-figure-compact':'')}>
-      <Plate tone={tones[award.field] || '#715335'} description={descriptions[kind]} year={award.year}>
+      <Plate tone={fieldTone(award.field)} description={descriptions[kind]} year={award.year}>
         <AwardArt kind={kind}/>
       </Plate>
       {!compact&&<figcaption>{title} · Conceptual illustration</figcaption>}

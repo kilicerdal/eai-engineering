@@ -1,4 +1,5 @@
 import './study-desk.css';
+import './conversation.css';
 import Link from 'next/link';
 import type {Metadata} from 'next';
 import StudyNavigation from '@/components/StudyNavigation';

@@ -1,0 +1,52 @@
+/* Let the drawer take visual priority without dimming keyboard focus. */
+.tutor-room #tutor-session-history ~ .tutor-work-area:not(:focus-within) {
+  opacity: .28;
+}
+.tutor-room .tutor-context-strip > a { display: block; width: fit-content; }
+.dai .tutor-room .tutor-selection {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+.tutor-room .tutor-selection > label { width: 100%; }
+.dai .tutor-room .tutor-selection > button {
+  margin: 0;
+  min-height: 44px;
+}
+.dai .tutor-room .tutor-selection > button:first-of-type {
+  color: #0b1c29;
+  background: #eac98b;
+  font-weight: 600;
+}
+.dai .tutor-room .tutor-selection > button:last-of-type {
+  color: #d6dfdf;
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 0;
+  text-underline-offset: .25em;
+  text-decoration: underline;
+}
+.dai .tutor-room .tutor-selection > button:enabled:hover { filter: brightness(1.1); }
+@media (max-width: 600px) {
+  .dai .tutor-room .tutor-conversation-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
+    padding: 12px;
+  }
+  .tutor-room .tutor-conversation-navigation :is(label,button:nth-of-type(4)) { grid-column: 1 / -1; }
+  .dai .tutor-room .tutor-conversation-navigation button {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: stretch;
+    padding: 7px 2px;
+    line-height: 1.35;
+    font-size: 13px;
+  }
+  .tutor-room .jump-phrase::first-letter { text-transform: uppercase; }
+  .tutor-room .jump-arrow { color: #f6d392; font-size: 18px; }
+  .tutor-room .jump-detail { display: none; }
+}

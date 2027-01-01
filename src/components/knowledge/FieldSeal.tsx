@@ -1,3 +1,8 @@
+const tones: Record<string, string> = {
+  Physics:'#345d85', Chemistry:'#21635f', Literature:'#74434a', Peace:'#4b557d', 'Physiology or Medicine':'#426951',
+};
+export const fieldTone = (field:string) => tones[field] ?? '#715335';
+
 const lines: Record<string, string> = {
   Physics: "M4 20Q20 -3 36 20Q20 43 4 20ZM20 4Q43 20 20 36Q-3 20 20 4Z",
   Chemistry: "M20 6L32 13V27L20 34L8 27V13ZM8 13L20 20L32 13M20 20V34",
@@ -7,7 +12,7 @@ const lines: Record<string, string> = {
 };
 export default function FieldSeal({field}:{field:string}) {
   return <svg viewBox="0 0 44 44" className="kn-seal" width="44" height="44" aria-hidden="true" fill="none" stroke="#f1cf8f">
-    <circle cx="22" cy="22" r="21" fill="#132e38"/>
+    <circle cx="22" cy="22" r="21" fill={fieldTone(field)}/>
     <circle cx="22" cy="22" r="18" strokeOpacity=".65" strokeDasharray="1 2"/>
     <path transform="translate(2 2)" strokeWidth="1.4" d={lines[field] ?? 'M7 16L20 8L33 16H7ZM11 18V28M17 18V28M23 18V28M29 18V28M7 30H33'}/>
   </svg>;

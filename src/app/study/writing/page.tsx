@@ -999,7 +999,7 @@ export default function WritingStudioPage() {
                 className="min-w-0 grow bg-transparent text-ellipsis"
               />
               <button id="writing-focus-toggle" type="button" aria-pressed={focusMode} onClick={()=>{setFocusMode(!focusMode);requestAnimationFrame(returnToEditor);}} className="min-h-11 rounded-lg border border-current px-3 py-2 text-sm">{focusMode?"Exit focus view":"Focus on writing"}</button>
-              <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+              <div className="draft-totals flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                 <span>{wordCount} words</span>
                 <span>{characterCount} characters</span>
                 <span>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 60" preserveAspectRatio="none">
+  <g stroke="#895424" fill="none" stroke-width="1" opacity=".42">
+    <path d="M273 0 155 44m285-44-52 44M603 0l9 44M760 0l85 44"/>
+    <path stroke-width=".5" d="M281 0 170 41m276-41-48 41M599 0l8 41M756 0l77 41"/>
+  </g>
+  <path fill="#9f6833" d="M151 44l4-4 4 4-4 4zm233 0 4-4 4 4-4 4zm224 0 4-4 4 4-4 4zm233 0 4-4 4 4-4 4z"/>
+</svg>
