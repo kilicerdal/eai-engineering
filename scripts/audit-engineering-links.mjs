@@ -41,6 +41,15 @@ const files = (await Promise.all(sourceRoots.map(collectFiles))).flat();
 const sourceEntries = await Promise.all(files.map(async (file) => [file, await readFile(file, "utf8")]));
 const allSource = sourceEntries.map(([, text]) => text).join("\n");
 const local = new Set();
+// Also check the plates loaded from CSS backgrounds and responsive sources.
+const collectPlates = text => {
+  for (const [asset] of text.matchAll(/\/atelier\/[\w.-]+\.(?:webp|svg)\b/g)) local.add(asset);
+};
+collectPlates(allSource);
+const src = path.join(root, "src");
+for (const file of await readdir(src, { recursive: true })) {
+  if (file.endsWith(".css")) collectPlates(await readFile(path.join(src, file), "utf8"));
+}
 const external = new Set();
 const sourceReferences = new Map();
 for (const [file, text] of sourceEntries) {
@@ -107,7 +116,7 @@ for (const href of local) {
   const [pathname, fragment] = href.split("#", 2);
   const route = pathname.split("?")[0] || "/";
   if (route === "/_not-found") continue;
-  if (/^\/(collection|evidence|images|media|fonts|downloads|examples)\//.test(route)) {
+  if (/^\/(atelier|collection|evidence|images|media|fonts|downloads|examples)\//.test(route)) {
     try { await access(path.join(root, "public", route.slice(1))); } catch { issues.push(`Missing local public asset: ${href}`); }
   } else if (["/favicon.ico", "/icon.png"].includes(route)) {
     try { await access(path.join(root, "src/app", route.slice(1))); } catch { issues.push(`Missing app icon asset: ${href}`); }

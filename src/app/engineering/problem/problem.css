@@ -5,3 +5,35 @@
 .problem-loop{margin-top:1.5rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid #a88e5b66;border-radius:10px;background:#0d2433}.problem-basis{font-size:.86rem;color:#b6c9d5}.problem-action{font-size:1.15rem}.problem-result,.problem-followup{padding:1rem;margin:1rem 0;border-left:3px solid #d9bc81;background:#102d3e}.problem-history{padding:1rem;margin:1rem 0;border:1px solid #3d5665;border-radius:6px}.problem-page pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto;font-size:.9rem;line-height:1.6}.problem-loop input:not([type=checkbox]){width:100%}
 
 .problem-resume,.problem-save,.problem-demo{padding:1rem;margin:1rem 0;border:1px solid #597082;border-radius:8px;background:#102636}.problem-resume h2{font:1.6rem Georgia,serif}.problem-demo{border-style:dashed}.problem-page input[type=file]{display:block;width:100%;margin:1rem 0}.problem-page :is(h3,summary):focus-visible{outline:3px solid #f5d593;outline-offset:4px}.problem-page pre:focus-visible{outline:3px solid #f5d593}.problem-result .lab-button-primary{width:100%;min-height:48px}
+
+
+.problem-lab-notes {
+  margin:1.5rem 0;
+  background:#091a26;
+  border-top:1px solid #d6bb844d;
+}
+.problem-lab-notes>div {
+  display:grid;
+  grid-template-columns:minmax(11rem,24%) minmax(0,1fr);
+  border-bottom:1px solid #d6bb844d;
+}
+.problem-lab-notes dt {
+  font:500 .85rem/1.6 Plex,monospace;
+  color:#f1cd91;
+  padding:1.25rem;
+  background:#122936;
+  border-right:1px solid #d6bb8470;
+}
+.problem-lab-notes dd {
+  color:#dde5e6;
+  font-size:1rem;
+  line-height:1.65;
+  margin:0;
+  padding:1rem 1.25rem;
+  max-width:70ch;
+}
+@media(max-width:680px) {
+  .problem-lab-notes>div {grid-template-columns:1fr;border-left:2px solid #d6bb8470}
+  .problem-lab-notes dt {background:none;border:none;padding:1rem 1rem .25rem}
+  .problem-lab-notes dd {padding:.25rem 1rem 1rem}
+}

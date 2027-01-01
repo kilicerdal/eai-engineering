@@ -1,0 +1,42 @@
+/* Keep the complete workshop in view from the press to the optical bench. */
+.studio-page .project-cover[data-plate=studio]{
+ display:flex;flex-direction:column;align-items:stretch;min-height:0;
+ background:linear-gradient(#071217,#091b22 65%)
+}
+.studio-page .project-cover[data-plate=studio]:before{display:none}
+.studio-page .project-cover[data-plate=studio]>img{
+ position:static;height:auto;order:2;z-index:auto;aspect-ratio:3;object-fit:contain
+}
+.studio-page .project-cover[data-plate=studio] .cover-type{
+ display:grid;grid-template-columns:1fr auto auto auto;gap:8px clamp(10px,1.6vw,28px);
+ padding:clamp(24px,2.5vw,46px) var(--gutter) 18px;align-items:center
+}
+.studio-page .project-cover[data-plate=studio] small{grid-column:1/-1}
+.studio-page .project-cover[data-plate=studio] h1{font-size:clamp(50px,4.45vw,90px);max-width:12em;margin:4px 0}
+.studio-page .project-cover[data-plate=studio] a{margin:0}
+.studio-page .project-cover[data-plate=studio] .edition-art{bottom:.5vw;top:auto}
+.studio-page .project-cover[data-plate=studio] .engraved-rule{order:3}
+@media(max-width:1120px){
+ .studio-page .project-cover[data-plate=studio] .cover-type{display:flex;flex-wrap:wrap}
+ .studio-page .project-cover[data-plate=studio] h1{max-width:none;width:100%}
+}
+@media(max-width:700px){
+ .studio-page .project-cover[data-plate=studio]>img{order:-1}
+ .studio-page .project-cover[data-plate=studio] .edition-art{top:calc(33.33vw - 46px);bottom:auto}
+ .studio-page .project-cover[data-plate=studio] .edition-art>button span{display:none}
+ .studio-page .project-cover[data-plate=studio] .cover-type{padding-top:14px;gap:4px 12px}
+ .studio-page .project-cover[data-plate=studio] h1{font-size:clamp(38px,10vw,54px)}
+}
+
+.studio-page .retry-pair>div{
+ background:linear-gradient(140deg,#162d30,#07131a);
+ border:1px solid #a6bcb438;display:flex;flex-direction:column;gap:10px
+}
+.studio-page .retry-pair strong{
+ color:#9fdfd1;margin-top:auto;letter-spacing:.15em;
+ padding-top:8px;border-top:1px solid #f8d49e40;font:500 12px/1.5 Plex,monospace
+}
+.studio-page .retry-pair strong span{
+ display:block;font:500 clamp(34px,3vw,48px)/1.1 Plex,monospace;
+ font-variant-numeric:tabular-nums;letter-spacing:-.04em
+}

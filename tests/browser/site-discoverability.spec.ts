@@ -346,6 +346,11 @@ test('a cross-room topic links public collections and closes by keyboard', async
   }
   const search=dialog.getByRole('searchbox');
   await expect(search).toBeFocused();
+  // Preserve original capitalization and highlight only the matching title text.
+  await search.fill('sUnrIsE');
+  await expect(dialog.locator('mark').first()).toHaveText('Sunrise');
+  await expect(dialog.getByRole('link',{name:/Impression, Sunrise/}).first()).toBeVisible();
+  await search.fill('Light');
   const paintings=dialog.locator("section").filter({hasText:"Impression, Sunrise"});
   const more=paintings.getByRole("button",{name:/Show more/});
   await more.press("Enter");

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {stories,references,storyHref,collectionHref,collectionTitle,storyReferences,readingMinutes,type Story} from '@/lib/knowledge/stories';
 import {DiscoveryRule} from './Illustrations';
+import {AwardChronology, FieldRecord, Watermark} from './Editions';
 import FieldSeal from './FieldSeal';
 import NobelPlate from './NobelPlate';
 import PhotonComparison from './PhotonComparison';
@@ -18,7 +19,15 @@ const linkReview=(id:string)=>{const record=(audit.sources as Record<string,{ok:
 const personId=(name:string)=>'person-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const storyCitation=(s:Story)=>`${s.name}. “${s.title}” ${s.collection==='discoveries'?'Great Discoveries':'Nobel Stories'}, dAI Learning Studio, 2026. https://www.eai.engineering${storyHref(s)}`;
 function sourceCitation(id:string){const r=references[id];return `${r.title}. ${r.kind}. ${r.url} Accessed ${citationDate(r.checked)}.`;}
-function Citations({ids}:{ids:string[]}){return <p className="knowledge-citations">Sources: {ids.map((id,i)=><span className="kn-citation-item" key={id}>{i>0&&<span aria-hidden="true"> · </span>}<a href={'#source-'+id}>{references[id].title.split(' · ')[0]}</a><span className="kn-citation-kind">{references[id].kind}</span></span>)}</p>}
+function Citations({ids}:{ids:string[]}){
+ return <div className="knowledge-citations">
+   <span>Sources</span>
+   <ol>{ids.map(id=><li key={id}>
+     <a href={'#source-'+id}>{references[id].title.split(' · ')[0]}</a>
+     <span className="kn-citation-kind">{references[id].kind}</span>
+   </li>)}</ol>
+ </div>;
+}
 
 // Set a sentence from each investigation in display type at its original location.
 const passages: Record<string,string> = {
@@ -29,10 +38,17 @@ const passages: Record<string,string> = {
  'cosmic-background': 'Removing obvious sources of interference did not make the signal disappear.',
 };
 function passage(text:string, visual:string) {
+ const formula='Kₘₐₓ = hf − φ';
+ if (visual==='light' && text.includes(formula)) {
+   const [intro,definition]=text.split(formula);
+   return <>{intro}<span className="kn-formula" role="math" aria-label="Maximum kinetic energy equals h times f minus phi">
+     <span><i>K</i><sub>max</sub></span> = <span><i>hf</i> − <i>φ</i>.</span>
+   </span>{definition.replace(/^\. /,'')}</>;
+ }
  const selected=passages[visual];
  if(!selected || !text.includes(selected)) return text;
  const [before,after]=text.split(selected);
- return <>{before}<em className="kn-extract">{selected}</em>{after}</>;
+ return <>{before}<em className="kn-extract"><Watermark kind={visual}/>{selected}</em>{after}</>;
 }
 
 export default function StoryReader({story:s}:{story:Story}){
@@ -55,9 +71,10 @@ export default function StoryReader({story:s}:{story:Story}){
   <div className="kn-reader-layout">
    <StoryContents year={s.award?.year}><summary>On this page · {contents.length} sections</summary><nav aria-label="Story contents">{contents.map(section=><a key={section.id} href={'#'+section.id}>{section.title}</a>)}</nav></StoryContents>
    <article className="kn-reading" aria-label={s.name+' detailed story'}>
+    {discovery && <FieldRecord story={s}/>}
     <section className="kn-minute" id="one-minute"><p className="kn-kicker">IN ONE MINUTE</p><h2>{s.name}</h2><p>{s.summary}</p><Citations ids={s.summarySources}/></section>
     <section className="kn-opening-question" id="story-opening"><p className="kn-kicker">THE QUESTION TO KEEP IN VIEW</p><h2>{s.question}</h2>{s.lead.map(p=><p key={p}>{p}</p>)}</section>
-    {s.award&&<section className="kn-award-record" id="award-record"><FieldSeal field={s.award.field}/><p className="kn-kicker">THE OFFICIAL AWARD</p><h2>{s.award.year} · {s.award.field}</h2><p>{s.award.recipients.join(' · ')}</p><blockquote><p>“{s.award.citation}”</p><cite><a href={references[s.award.sourceId].url} target="_blank" rel="noreferrer">Official award record ↗</a></cite></blockquote><p className="kn-small">{s.slug==='1921-einstein'?'Award year 1921; awarded in 1922. Einstein was the sole recipient.':s.slug==='1945-penicillin'?'A joint award to Fleming, Chain and Florey.':'The year shown is the official award year.'} The citation records the formal basis for recognition; it is not a complete history of the work or a full allocation of everyone’s contribution.</p></section>}
+    {s.award&&<section className="kn-award-record" id="award-record"><FieldSeal field={s.award.field}/><p className="kn-kicker">THE OFFICIAL AWARD</p><h2>{s.award.year} · {s.award.field}</h2><p className="kn-laureates">{s.award.recipients.join(' · ')}</p><blockquote><p>“{s.award.citation}”</p><cite><a href={references[s.award.sourceId].url} target="_blank" rel="noreferrer">Official award record ↗</a></cite></blockquote><AwardChronology story={s}/><p className="kn-small">{s.slug==='1921-einstein'?'Award year 1921; awarded in 1922. Einstein was the sole recipient.':s.slug==='1945-penicillin'?'A joint award to Fleming, Chain and Florey.':'The year shown is the official award year.'} The citation records the formal basis for recognition; it is not a complete history of the work or a full allocation of everyone’s contribution.</p></section>}
     {s.sections.map((section,i)=><section className="knowledge-essay-section" id={section.id} key={section.id}>
      <div className="kn-chapter">
       <span>Chapter {String(i+1).padStart(2,'0')} / {s.sections.length}{discovery&&<DiscoveryRule kind={s.visual}/>}</span>

@@ -6,6 +6,9 @@ test('five-minute tour is reachable, shareable and keyboard navigable',async({pa
  await page.locator('.home-professional-intro').getByRole('link',{name:'Take the five-minute project tour →',exact:true}).click();
  await expect(page).toHaveURL(/\/engineering\/tour$/);
  await expect(page.getByRole('heading',{name:'Three projects. Decisions you can inspect.',exact:true})).toBeVisible();
+ const stops=page.getByRole('group',{name:'Tour stops'});
+ await expect(stops.getByRole('button',{name:'01 Overview',exact:true})).toBeVisible();
+ await expect(stops.getByRole('button',{name:'04 Settlement',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'← Previous',exact:true})).toBeDisabled();
  await page.getByRole('button',{name:'Next stop →',exact:true}).click();
  const checkout=page.getByRole('heading',{name:'One checkout. Even when the request repeats.',exact:true});
@@ -22,7 +25,7 @@ test('five-minute tour is reachable, shareable and keyboard navigable',async({pa
  await page.getByRole('button',{name:'Next stop →',exact:true}).click();
  await expect(page.getByRole('link',{name:'Discuss an engineering role or project →',exact:true})).toHaveAttribute('href','/#contact');
  await expect(page.locator('.main-tour')).toContainText('AI assistance for implementation, test development and documentation');
- expect((await new AxeBuilder({page}).include('.main-tour').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+ expect((await new AxeBuilder({page}).include('.main-tour').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`artifacts/engineering-story/recruiter-tour-${info.project.name}.png`,fullPage:true});
  await page.getByRole('button',{name:'Start again ↻',exact:true}).click();await expect(page).toHaveURL(/#overview$/);

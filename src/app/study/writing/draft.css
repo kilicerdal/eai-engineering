@@ -1,0 +1,15 @@
+@media screen {
+ .dai .writing-columns .writing-editor-panel {
+   border-radius:3px;filter:drop-shadow(0 9px 10px #160d064a);padding-bottom:6px;
+   clip-path:polygon(0 0,100% 0,100% 99.5%,94% 99.7%,92% 99.45%,89% 99.9%,73% 99.5%,70% 99.75%,67% 99.6%,56% 99.9%,54% 99.5%,40% 99.8%,34% 99.42%,30% 99.6%,27% 99.48%,25% 99.86%,17% 99.5%,12% 99.89%,9% 99.64%,0 100%)
+ }
+}
+.paragraph-scale{
+ height:12px;background:repeating-linear-gradient(90deg,#f3d39c80 0 1px,transparent 1px 5%);position:relative;
+ margin:.5em 0 .9em;box-shadow:inset 0 -1px #d5b584
+}
+.paragraph-scale span{display:block;position:absolute;bottom:0;inset-inline:0;height:7px;clip-path:inset(0 calc(100% - var(--measure)) 0 0);
+ background:linear-gradient(90deg,#a5d3cc 75%,transparent 75%),repeating-linear-gradient(45deg,#ffcb80 0 2px,#6b381a 2px 5px)}
+.paragraph-scale:after{content:"";position:absolute;height:19px;top:-4px;border-right:2px solid #fff3df;left:75%}
+.dai article[data-revision]{position:relative;background:#ebcc8a0a}
+.dai article[data-revision]:before {content:"";position:absolute;inset:6px auto 6px 0;width:8px;border:2px solid #ecc47f;border-right:0;border-radius:5px 0 0 5px}

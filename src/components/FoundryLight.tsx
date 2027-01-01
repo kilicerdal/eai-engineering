@@ -58,6 +58,7 @@ export default function FoundryLight(){
     </defs>
     {/* Shadows meet the feet of the letters. The light travels parallel to the
         diagonal edges of the window in the base image. */}
+    <g className="cast-faces">
     <path fill="#120804" opacity=".36" d="M1301 198l57 10 183 448-48 6ZM1652 176l36 15 4 458-35 20q-22-8-23-32l-3-425q0-26 21-36ZM994 314Q1090 351 1078 489l40-6Q1122 335 994 314Z"/>
     <path fill="#120b0a" opacity=".33" d="M944 650h58l757 196h-66Zm443 14h59l414 107v16Zm160 5h55l258 67v15Z"/>
     <g fill="url(#foot-shadow)">
@@ -75,6 +76,7 @@ export default function FoundryLight(){
         <rect x={[784,1095,1416][index]} y="150" width="300" height="540" fill="url(#bronze-brush)"/>
       </g>
     )}
+    </g>
     <g className="window-beams" fill="url(#shaft)">
       <path d="M452 0H615L1490 507L489 123ZM647 10L731 11L1470 440L662 118Z"/>
       <path d="M324 78L406 98L1340 538L329 150Z" opacity=".48"/>

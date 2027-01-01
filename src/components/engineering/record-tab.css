@@ -1,0 +1,14 @@
+:is(#recorded-replay,.studio-case-actions) .record-tab{
+ display:inline-flex;align-items:center;gap:.4rem;width:fit-content;max-width:100%;
+ padding:.5rem 1.6rem .5rem .7rem;line-height:1.35;
+ clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+ background:linear-gradient(45deg,#d9b37c 50%,transparent 50%) right top/16px 16px no-repeat,
+  linear-gradient(145deg,#283d3f,#0b1c23);
+ border:1px solid #e1bb7d90;border-radius:3px;
+}
+:is(#recorded-replay,.studio-case-actions) .record-tab:is(:focus-visible,:hover){box-shadow:inset 0 0 0 2px #ffdb9f}
+:is(#recorded-replay,.studio-case-actions) .record-tab small{display:block;font:12px/1.5 Plex,monospace;color:#bad4d6;margin-top:2px}
+
+.studio-case-actions details .record-tab{margin:4px .5rem 6px 0;vertical-align:top}
+.record-tab>svg{flex-shrink:0}
+.record-tab small{overflow-wrap:anywhere}

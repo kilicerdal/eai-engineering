@@ -35,6 +35,8 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
   const paid = rebate(cents, repaired ? 2 : 1);
   const owed = Math.round(cents / 10);
   const last = prices.length - 1;
+  // Keep three adjacent checkpoints visible even at the range boundaries.
+  const first = Math.max(0, Math.min(index - 1, last - 2));
   const [target, setTarget] = useState("");
   const select = (n:number) => {
     setIndex(Math.min(last, Math.max(0, n)));
@@ -155,6 +157,10 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
        <div>
         <h4>Every cent from $0 to $100</h4>
         <p>{repaired?'After the repair, all 10,001 prices match.':'The 500 missed prices form a pattern, exactly 20¢ apart.'}</p>
+        <div className="price-detail" aria-hidden="true">
+          {prices.slice(first,first+3).map(value=><span key={value} data-selected={value===cents}>{"$"+(value/100).toFixed(2)}</span>)}
+          <i>20¢</i><i>20¢</i>
+        </div>
        </div>
        <div className="price-map" role="img" aria-label={`10,001 prices from zero through $100, read left to right. ${repaired?remaining:prices.length} mismatches. Selected price ${price}.`}>
         {[200,100].map(cols=>{
@@ -165,14 +171,16 @@ export default function RebateBench({ children, coin, prices, remaining }: Bench
               <pattern id={`field-cent-${cols}`} patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2.5" cy="2.5" r="1.45" fill="#72c2ad"/></pattern>
               <pattern id={`field-miss-${cols}`} patternUnits="userSpaceOnUse" width="100" height="5"><path d="M27.5 0L30 2.5 27.5 5 25 2.5Z" fill="#ffbd65"/></pattern>
             </defs>
+            <path d={[0,1,2,3,4,5].map(i=>'M0 '+height*i/5+'h'+width).join('')} stroke="#c9e8e2" opacity=".46"/>
             <rect fill={`url(#field-cent-${cols})`} width={width} height={height}/>
             <circle cx={width+10} cy={height-2.5} r="2" fill="#72c2ad"/>
             <rect className="mismatches" fill={`url(#field-miss-${cols})`} width={width} height={height}/>
             <circle fill="none" stroke="white" strokeWidth="2.5" r="8" cx={(cents%cols)*5+2.5} cy={Math.floor(cents/cols)*5+2.5}/>
           </svg>
         })}
+        <div aria-hidden="true" className="price-axis">{[0,20,40,60,80,100].map(n=><span key={n}>{"$"+n}</span>)}</div>
        </div>
-       <small>● Match　{!repaired&&<>◆ Underpaid　</>}◎ {price}</small>
+       <small><span>● Match</span>　{!repaired&&<>◆ Underpaid　</>}<span>◎ {price}</span></small>
       </div>
     </section>
   );

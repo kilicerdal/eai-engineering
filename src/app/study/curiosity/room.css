@@ -78,3 +78,15 @@
  .cq-preview .cq-feed.cq-v11 .cq-feed-top{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;padding:6px 0}
  .cq-preview .cq-feed.cq-v11 .cq-feed-top>div:first-child{flex-direction:column;align-items:start;gap:4px}
 }
+
+/* A mechanical register for the active collection. */
+.cq-feed-bottom .cq-progress{grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.cq-progress>span[role=status]{
+ display:block;width:fit-content;max-width:100%;font:500 18px/1.3 var(--mono,monospace);
+ color:#ffe0a5;background:linear-gradient(180deg,#172b36,#050e15 49%,#33434c 50%,#0f1d26 53%,#132534);
+ border:1px solid #997b4d;box-shadow:inset 0 2px 4px #050910;
+ border-radius:4px;padding:4px 10px;font-variant-numeric:tabular-nums
+}
+.cq-progress>span[role=status] span{font:13px/1.2 var(--interface,Arial);color:#dbe2e6}
+.cq-feed-bottom .cq-progress progress{width:100%;max-width:145px}
+@media(max-width:375px){.cq-progress>span[role=status]{font-size:15px;padding:3px 5px}.cq-feed-bottom .cq-progress small{overflow-wrap:anywhere}}

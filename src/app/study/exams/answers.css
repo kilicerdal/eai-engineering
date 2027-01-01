@@ -1,0 +1,26 @@
+.dai .exam-question-map [data-flagged] {position:relative;padding-top:12px}
+.exam-question-map [data-flagged]::after {
+  content:"";position:absolute;inset:0 0 auto auto;
+  width:15px;height:15px;
+  background:linear-gradient(45deg,#c08742,#ffe6a8 49%,#162532 50%);
+  border-radius:0 4px 0 3px;
+  box-shadow:-2px 2px 3px #0005;
+}
+.dai .exam-answer-options .exam-option-with-elimination {
+  border:1px solid #9dafa99c;border-radius:5px;gap:0;align-items:stretch;
+  grid-template-columns:minmax(0,1fr) max-content;
+}
+.dai .exam-option-with-elimination:has(:checked){border-color:#e1bd7b;background:#d9b97916}
+.dai .exam-option-with-elimination label {border:0;background:none;padding:12px;overflow-wrap:anywhere}
+.dai .exam-option-with-elimination>button {
+  padding:7px 12px;margin:0;min-height:44px;border:0;
+  border-left:1px solid #9dafa967;border-radius:0;color:#f6ce89;
+  font:500 14px/1.45 var(--interface);
+}
+.dai .exam-option-with-elimination>button:hover {background:#edc98d12}
+.dai .exam-option-with-elimination[data-eliminated=true]>button {color:#9bdcd0}
+.dai .exam-answer-options {container-type:inline-size}
+@container (max-width:420px) {
+  .dai .exam-answer-options .exam-option-with-elimination {grid-template-columns:minmax(0,1fr)}
+  .dai .exam-option-with-elimination>button {justify-self:stretch;text-align:right;border-left:0;border-top:1px solid #9dafa94a}
+}

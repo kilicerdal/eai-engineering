@@ -20,6 +20,7 @@ import {
 } from "@/lib/release-intelligence";
 import { Decision, Penny } from "./Review";
 import "./release.css";
+import "./imprint.css";
 
 export const metadata = publicPageMetadata(
   releasePath,

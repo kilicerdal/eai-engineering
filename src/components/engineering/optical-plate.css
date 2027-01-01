@@ -1,0 +1,31 @@
+/* The rays meet fixed surfaces. Show focus by lighting a lens in place. */
+.rebate-bench[data-fixed] .glass-element use:first-child{animation-name:none;transform:none}
+.rebate-bench .bench-lenses{scroll-margin-top:72px}
+.price-field small span:first-child{color:#9ae2ce}
+.price-field small span:last-child{color:white}
+.price-map{position:relative;padding-inline-start:3.1em;font:13px/1 var(--mono)}
+.price-map svg:first-child{display:block}
+.price-axis{position:absolute;inset:2.65% auto 2.65% 0;display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:#d0e2df}
+.price-axis span{line-height:0}
+.price-detail{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 0;position:relative;
+ margin:18px 2em 0;row-gap:18px;font:clamp(13px,1vw,17px) var(--mono);color:#dce7e4
+}
+.price-detail::before{
+ content:"";position:absolute;left:0;right:0;top:calc(1.2em + 6px);height:6px;
+ background:radial-gradient(circle at 50%,#87d6bf 1.3px,transparent 1.6px) center/2.5% 100%;background-position-x:1.28205%
+}
+.price-detail span{position:relative;width:max-content;transform:translateX(-50%);line-height:1.2}
+.price-detail span::after{
+ content:"";position:absolute;top:calc(100% + 5px);left:50%;width:8px;height:8px;background:var(--signal);transform:translateX(-50%) rotate(45deg)
+}
+.price-detail [data-selected=true]{color:var(--signal)}
+.price-detail [data-selected=true]::after{outline:1px solid white;outline-offset:2px}
+[data-fixed=true] .price-detail span::after{border-radius:50%}
+.price-detail i{display:flex;align-items:center;gap:5px;color:var(--signal);font:inherit}
+.price-detail i::before,.price-detail i::after{content:"";flex:1;height:6px;border:1px solid #9cb2b2;border-width:0 0 1px 1px}
+.price-detail i::after{transform:scaleX(-1)}
+@media(max-width:600px){
+ .price-map svg:first-child{display:none}
+ .price-axis{inset-block:1.36%}
+}

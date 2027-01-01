@@ -1,0 +1,109 @@
+/* Nobel exhibition. The illustration remains separate from the citation. */
+@media screen {
+ .knowledge-nobel .knowledge-entrance{
+   display:block;max-width:none;position:relative;isolation:isolate;
+   color:#fff8e9;background:#091625;padding-block:clamp(36px,4.6vw,92px);
+   padding-inline:max(var(--kn-pad),calc(50% - 724px))
+ }
+ .knowledge-nobel .kn-entrance-heading{max-width:min(48vw,675px)}
+ html:not([data-artwork-visibility=quiet]) .knowledge-nobel .knowledge-entrance::before{
+   content:'';position:absolute;inset:0;z-index:-1;
+   background:linear-gradient(90deg,#061322fa,#061322cf 34%,transparent 70%),url(/atelier/medal.webp) 70% 50%/cover
+ }
+ .knowledge-nobel .knowledge-entrance :is(.kn-kicker,h1 em){color:#f5d499}
+ .knowledge-nobel .knowledge-entrance :is(.kn-small,.kn-dek){color:#d2dae2}
+ .knowledge-nobel .knowledge-entrance .kn-primary{background:#f2d49c;color:#0a1926;border-color:transparent}
+ .knowledge-nobel .knowledge-entrance .kn-primary:hover{background:#ffe5b4}
+ .knowledge-nobel .knowledge-entrance a:focus-visible{outline-color:#ffdfa2}
+ .knowledge-nobel .knowledge-entrance-art{display:block;position:absolute;right:max(var(--kn-pad),calc(50% - 724px));bottom:3vw;width:min(36%,480px);background:#071525e8;border-top:1px solid #ac905f}
+ .knowledge-nobel .knowledge-entrance-art>div{padding:14px 20px;border:none}
+ .knowledge-nobel .knowledge-entrance-art strong{font-size:clamp(19px,1.7vw,28px);text-wrap:balance}
+ .knowledge-nobel .knowledge-entrance-art>div p{display:none}
+ .knowledge-nobel .knowledge-entrance-art span{font-size:12px;text-transform:uppercase;letter-spacing:.13em}
+}
+@media screen and (max-width:760px){
+ .knowledge-nobel .knowledge-entrance{padding-block:28px 0}
+ .knowledge-nobel .kn-entrance-heading{max-width:100%}
+ html:not([data-artwork-visibility=quiet]) .knowledge-nobel .knowledge-entrance{padding-top:clamp(168px,46vw,252px)}
+ html:not([data-artwork-visibility=quiet]) .knowledge-nobel .knowledge-entrance::before{
+   height:clamp(178px,49vw,274px);background:linear-gradient(transparent 60%,#091625),url(/atelier/medal.webp) 82% 48%/cover
+ }
+ .knowledge-nobel .knowledge-entrance-art{position:static;width:100%;margin-top:20px}
+ .knowledge-nobel .knowledge-entrance-art>div{padding:12px 0}
+}
+
+/* A restrained letterpress treatment for the existing official quotation. */
+.knowledge-room .kn-award-record{
+ text-align:center;background:linear-gradient(118deg,#faf9f1,#fffdf4 48%,#eee9d8);
+ border:1px solid #b9a374;outline:1px solid #d6c8a9;outline-offset:-8px;
+ padding:clamp(26px,4vw,54px);position:relative;break-inside:avoid
+}
+.kn-award-record::before,.kn-award-record::after{
+ content:'';position:absolute;inset:11px;pointer-events:none;
+ background:linear-gradient(#c2a872,#c2a872) left top/22px 2px no-repeat,
+ linear-gradient(#c2a872,#c2a872) left top/2px 22px no-repeat,
+ linear-gradient(#c2a872,#c2a872) right top/22px 2px no-repeat,
+ linear-gradient(#c2a872,#c2a872) right top/2px 22px no-repeat;
+ filter:drop-shadow(1px 1px 0 white)
+}
+.kn-award-record::after{transform:rotate(180deg)}
+.kn-award-record .kn-seal{float:none;margin:0 auto 12px}
+.knowledge-room main .kn-award-record h2{font:italic 20px/1.35 Georgia,serif;letter-spacing:0;margin:0}
+.knowledge-room .kn-award-record .kn-laureates{
+ border-top:1px solid #b5955c;margin:16px auto;padding-top:18px;
+ text-shadow:0 1px 0 white,0 -1px 1px #40536432;letter-spacing:.025em;
+ font:small-caps clamp(24px,2.3vw,36px)/1.27 Georgia,serif;text-wrap:balance
+}
+.knowledge-room .kn-award-record blockquote{margin:24px 0;padding:0;border:0;text-wrap:pretty}
+.knowledge-room .kn-award-record blockquote p{color:#46351f;font-size:clamp(20px,1.6vw,25px)}
+.knowledge-room .kn-award-record cite{font-size:14px}
+.kn-recognition,.kn-log{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+ border-block:var(--kn-rule);padding-block:16px;margin:20px 0
+}
+.kn-recognition>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+.kn-recognition dt,.kn-log dd{font:15px/1.4 Georgia,serif;margin:0;text-wrap:balance}
+.kn-recognition dd{font:24px/1.2 Georgia,serif;margin:0;color:var(--kn-gold);font-variant-numeric:lining-nums}
+.kn-recognition div+div{border-inline-start:var(--kn-rule)}
+.kn-recognition div+div dd{color:var(--kn-teal)}
+.knowledge-room .kn-award-record .kn-small{margin:0}
+.knowledge-room main .knowledge-citations{font:14px/1.48 Arial,sans-serif;overflow-wrap:anywhere;margin:18px 0 0}
+.knowledge-citations>span{text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:600}
+.knowledge-room .knowledge-citations ol{margin:0;padding:0 0 0 21px;display:grid;gap:6px;list-style-type:decimal}
+.knowledge-room .knowledge-citations li{padding:0;margin:0;display:list-item;border:0;font:inherit}
+.knowledge-room .knowledge-citations li::marker{color:var(--kn-gold)}
+.knowledge-room .knowledge-citations a{color:var(--kn-ink);text-underline-offset:2px;text-decoration-color:#9e9459}
+.knowledge-citations .kn-citation-kind{display:block;font-size:13px;line-height:1.4;padding:0;margin:2px 0 0;border:0}
+
+/* An investigator's margin, aligned with the source column on desktop. */
+.kn-log{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 20px}
+.kn-log dt{font:bold 11px/1.4 Arial,sans-serif;text-transform:uppercase;color:var(--kn-gold);letter-spacing:.12em;margin-bottom:6px}
+.knowledge-discoveries .kn-reading{
+ background-image:linear-gradient(#b5955c66,#b5955c66);background-repeat:no-repeat;
+ background-position:0 0;background-size:1px 100%;padding-left:clamp(16px,2.8vw,38px)
+}
+@media screen and (min-width:1200px){
+ .knowledge-discoveries:not([data-reading-focus]) .kn-reading{position:relative}
+ .knowledge-discoveries:not([data-reading-focus]) .kn-reading>.kn-log{position:absolute;top:0;right:0;width:23%;grid-template-columns:1fr;border-top:2px solid #966537}
+}
+.knowledge-discoveries .kn-extract{position:relative;isolation:isolate;padding-block:.5em}
+.knowledge-discoveries .kn-extract svg{width:100px;height:100%;position:absolute;inset:0 0 auto auto;opacity:.11;z-index:-1}
+.knowledge-room .kn-formula{display:flex;align-items:baseline;justify-content:center;gap:.45em;font:clamp(22px,2.5vw,32px)/1.4 'Cambria Math',Georgia,serif;margin:.8em 0;color:#174b50}
+.kn-formula sub{font-size:.56em;vertical-align:sub}
+@media(max-width:600px){
+ .kn-log{grid-template-columns:1fr;gap:8px}
+ .kn-log>div{display:grid;grid-template-columns:95px 1fr;align-items:baseline}
+ .kn-log dt{margin:0}
+ .kn-recognition dd{font-size:20px}
+ .knowledge-discoveries .kn-reading{background:none;padding:0}
+}
+@media(max-width:400px){
+ .kn-recognition{grid-template-columns:1fr}
+ .kn-recognition div+div{border:0;border-top:var(--kn-rule);padding-top:14px}
+}
+[data-artwork-visibility=quiet] .kn-extract svg,[data-reading-focus] .kn-extract svg{display:none}
+.knowledge-room[data-reading-focus] .kn-reading{background:none;padding-left:0}
+@media print{
+ .kn-extract svg,.kn-award-record::after,.kn-award-record::before{display:none}
+ .knowledge-room .kn-award-record{background:none;outline:none}
+}

@@ -64,7 +64,10 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
     <main className="studio-home">
       <section className="studio-hero" aria-labelledby="studio-title">
         <div className="horizon">
-          <Image src="/images/study/library-horizon.webp" alt="" fill preload sizes="100vw" className="studio-hero-image" />
+          <picture>
+            <source media="(min-width: 1000px)" srcSet="/atelier/observatory.webp"/>
+            <Image src="/images/study/library-horizon.webp" alt="" fill fetchPriority="high" sizes="100vw" className="studio-hero-image" />
+          </picture>
           <div className="celestial-light" />
           <div className="window-study" aria-hidden="true"/>
           <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
@@ -85,7 +88,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
         <StudyNavigation overlay />
         <div className="studio-hero-copy">
           <p className="studio-eyebrow">THE ART OF UNDERSTANDING</p>
-          <h1 id="studio-title">Explore what <span>you<br className="studio-desktop-break" /> <em>don’t</em></span> <em>yet know.</em></h1>
+          <h1 id="studio-title">Explore what <span>you<br className="studio-desktop-break" /> <em>don’t</em></span> <em>yet <i>know.</i></em></h1>
           <p className="studio-hero-subtitle">Ask questions. Study your sources. Put ideas into practice.</p>
           <div className="studio-actions">
             <StudyResumeShortcut art={artPaintings.map(({id,title,thumbnail,contentNote})=>({id,title,image:contentNote?undefined:thumbnail||undefined}))} />
@@ -98,12 +101,12 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
       {entrance}
       <TopicEntrance/>
       <nav id="learning-rooms" tabIndex={-1} className="quiet-rooms" aria-label="Choose a learning room">{[
-        {title:'Read, look and discover',scene:'/images/heritage/face-outlived-paper',rooms:[['Reading Room','Find a book and settle in.','/study/reading'],['Art Room','Look closely at one work and understand a choice the artist made.','/study/art'],['Curiosity Room','Follow one surprising claim back to its evidence.','/study/curiosity'],['Nobel Stories','See what the award recognized and what its citation leaves out.','/study/nobel']]},
-        {title:'Understand and practice',scene:'/collection/armillary.svg',rooms:[['AI Tutor','Leave with a clearer next step on your question.','/study/tutor'],['SAT & PSAT','Work through a reading, writing or math question.','/study/exams'],['Certification Studio','Try an AWS Cloud Practitioner question and check your reasoning.','/study/certifications']]},
-        {title:'Work with your own ideas',scene:'/images/heritage/city-in-the-drips',rooms:[['Your materials','Start with a source. Mark the passage that matters and return to it as you work.','/study/materials'],['Writing Studio','Develop a first draft, review its structure and compare revisions.','/study/writing']]}
-      ].map(({title,scene,rooms},index)=><section key={title}>
+        {title:'Read, look and discover',rooms:[['Reading Room','Find a book and settle in.','/study/reading'],['Art Room','Look closely at one work and understand a choice the artist made.','/study/art'],['Curiosity Room','Follow one surprising claim back to its evidence.','/study/curiosity'],['Nobel Stories','See what the award recognized and what its citation leaves out.','/study/nobel']]},
+        {title:'Understand and practice',rooms:[['AI Tutor','Leave with a clearer next step on your question.','/study/tutor'],['SAT & PSAT','Work through a reading, writing or math question.','/study/exams'],['Certification Studio','Try an AWS Cloud Practitioner question and check your reasoning.','/study/certifications']]},
+        {title:'Work with your own ideas',rooms:[['Your materials','Start with a source. Mark the passage that matters and return to it as you work.','/study/materials'],['Writing Studio','Develop a first draft, review its structure and compare revisions.','/study/writing']]}
+      ].map(({title,rooms},index)=><section key={title}>
         <div className="shelf-scene">
-          <Image src={scene.endsWith(".svg") ? scene : scene+".webp"} fill alt="" sizes="(max-width:760px) 100vw, 33vw" />
+          <Image src="/atelier/panorama.webp" alt="" fill sizes="(max-width:760px) 150vw, 100vw" />
           <span aria-hidden="true">0{index+1}　/　{["Collections","Practice","Workshop"][index]}</span>
         </div>
         <h2>{title}</h2>

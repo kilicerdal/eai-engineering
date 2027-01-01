@@ -84,3 +84,24 @@
  .cert-provider{padding:16px}
  .cert-compact-path{padding:10px 0}
 }
+
+/* Distinct tabs remain readable without provider branding. */
+.cert-compact-path .provider-code {
+  display:inline-block;padding:6px 14px;color:#072330;background:#ecd09b;
+  font:600 13px/1.25 var(--interface);letter-spacing:.06em;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)
+}
+[data-provider=istqb] .provider-code {
+  background:#95d4c5;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 100%,0 100%)
+}
+[data-provider=microsoft-github] .provider-code {
+  background:#bfcaee;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)
+}
+@media(forced-colors:active){.cert-compact-path .provider-code {clip-path:none;border:1px solid}}
+.cert-studio [role=timer] {
+  display:flex;align-items:center;gap:9px;color:#f2d196;
+  font:500 14px/1.4 var(--interface);font-variant-numeric:tabular-nums
+}
+.practice-watch {position:relative;display:inline-grid;place-items:center;flex:none;width:5.6em}
+.practice-watch svg {width:100%}
+.practice-watch span {position:absolute;padding-top:11%;font-size:1.04em}

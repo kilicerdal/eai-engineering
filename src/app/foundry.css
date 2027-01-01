@@ -214,3 +214,35 @@ html[data-artwork-visibility=quiet] :is(.after-hours-light,.makers-mark,.brass-s
  @keyframes motes{from{opacity:0;transform:translate(-28px,27px)}55%{opacity:.8}}
 }
 html[data-artwork-visibility=quiet] :is(.after-hours-light,.foundry-stage:after){display:none}
+
+/* The closer casting and its wide architectural view use different perspectives. */
+.edition .atlas-hero .foundry-kicker{
+ width:fit-content;line-height:1.65;letter-spacing:.11em;padding:.33em 1em;
+ border:1px solid #a67d49;color:#ffe0a8;border-radius:2px;
+ background:var(--brush),linear-gradient(168deg,#513820,#1d1918 62%,#382b22);
+ box-shadow:inset 0 0 0 2px #15120d,inset 0 0 0 3px #926c4059,0 3px 8px #0006;
+ text-shadow:0 1px #000
+}
+.edition .atlas-hero .foundry-kicker:before{display:none}
+.engraved-question{position:relative;white-space:nowrap;color:transparent;background:#0000}
+.engraved-question svg{position:absolute;inset:auto auto .21em 0;width:.39em;color:#f5be7a}
+@media(forced-colors:active),print{
+ .engraved-question svg{display:none}
+ .engraved-question{color:inherit}
+}
+@media(min-width:1600px) and (min-aspect-ratio:21/10){
+ .edition .atlas-hero{min-height:37vw}
+ .edition .atlas-hero-copy{padding-block:6.2vw 4vw;width:45%}
+ .edition .atlas-hero #hero-title{font-size:7vw}
+ .edition .foundry-stage{--origin:68%}
+ .foundry-light{width:max(100cqw,300cqh)}
+ .foundry-light .cast-faces{display:none}
+ .edition .foundry-stage:after{background:radial-gradient(ellipse at 69% 82%,#ffbb5e24,transparent 31%)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .edition .atlas-hero .foundry-kicker{padding-block:.18em;line-height:1.5;margin-block:0 8px}
+}
+@media(max-width:360px){
+ .edition .atlas-hero .foundry-kicker{font-size:10px;letter-spacing:.04em;padding-inline:.7em}
+ .edition .atlas-hero .foundry-stage{margin-top:-10px}
+}

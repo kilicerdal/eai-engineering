@@ -1,0 +1,24 @@
+.dai .path-active {container-type:inline-size}
+.dai .path-active .path-steps {display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px}
+.dai .path-active .path-steps button {text-wrap:balance;line-height:1.35;margin:0;min-width:0}
+@container (max-width:25em){
+  .dai .path-active .path-steps {
+    position:relative;grid-template-columns:minmax(0,1fr);gap:0;
+    padding:0 0 .75rem 1.2rem;
+  }
+  .dai .path-active .path-steps::before {
+    content:"";position:absolute;top:1.5rem;bottom:2.25rem;left:.34rem;
+    border-left:1px solid #c9b58575;
+  }
+  .dai .path-active .path-steps button {
+    position:relative;min-height:3rem;text-align:left;
+    border:none;background:transparent;color:#d0dce0;padding:.5rem .75rem;
+  }
+  .dai .path-active .path-steps button::before {
+    content:"";position:absolute;top:50%;left:-1.2rem;translate:0 -50%;
+    height:.75rem;width:.75rem;border:1px solid #b19765;
+    border-radius:50%;background:#102331;
+  }
+  .dai .path-active .path-steps [aria-current=step] {background:linear-gradient(90deg,#e1bd7b26,transparent);color:#fbd89a}
+  .dai .path-active .path-steps [aria-current=step]::before {background:#f5d08a;box-shadow:0 0 0 3px #edc98d29}
+}

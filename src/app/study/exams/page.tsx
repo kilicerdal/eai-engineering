@@ -1,3 +1,4 @@
+import './answers.css';
 import "../practice/entry.css";
 import {Suspense} from "react";
 import StudyNavigation from "@/components/StudyNavigation";

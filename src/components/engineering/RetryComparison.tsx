@@ -17,8 +17,8 @@ export default function RetryComparison() {
     <p className="atlas-eyebrow">RECORDED REPLAYS · SYNTHETIC DATA</p>
     <h2 id="retry-prediction">Which retry created a duplicate?</h2>
     <div className="retry-pair">
-      <div>Checkout retry<strong>HTTP {retry.status}</strong></div>
-      <div>Claim redelivery<strong>HTTP {claim.apiStatus}</strong></div>
+      <div>Checkout retry<strong>HTTP <span>{retry.status}</span></strong></div>
+      <div>Claim redelivery<strong>HTTP <span>{claim.apiStatus}</span></strong></div>
     </div>
     <div role="group" aria-labelledby="retry-prediction" className="retry-choices">
       {["Checkout", "Claim", "Neither"].map(label =>

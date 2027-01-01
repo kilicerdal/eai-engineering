@@ -184,7 +184,7 @@ test("hero starts exactly one high-priority request for The Foundry", async ({ p
   expect(requests).toHaveLength(1);
   expect(requests[0].priority).toBe("High");
   const imageUrl = new URL(requests[0].url);
-  expect(imageUrl.searchParams.get("url")).toBe("/collection/foundry.webp");
+  expect(imageUrl.searchParams.get("url")).toBe("/atelier/foundry.webp");
   expect(imageUrl.searchParams.get("q")).toBe("75");
 });
 

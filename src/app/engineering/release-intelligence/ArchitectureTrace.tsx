@@ -17,6 +17,7 @@ export default function ArchitectureTrace({stages}:{stages:string[][]}) {
         <path d={route} stroke="#507678" strokeWidth=".5"/>
         <path d={route} stroke="#ffcf85" strokeWidth=".65" pathLength="170" strokeDasharray="170"
           strokeDashoffset={170-34*Math.max(0,active)}/>
+        <path fill="#ffe2a4" d="M32 11.5L35 13 32 14.5ZM65 11.5L68 13 65 14.5ZM94.5 23L96 27 97.5 23ZM68 35.5L65 37 68 38.5ZM35 35.5L32 37 35 38.5Z"/>
       </svg>
       {stages.map(([name],i)=><button type="button" key={name}
         style={{gridColumn:i<3?i+1:6-i,gridRow:i<3?1:2}} aria-controls={'ri-stage-'+i}

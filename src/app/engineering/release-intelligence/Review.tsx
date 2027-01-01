@@ -190,8 +190,21 @@ export function Decision() {
             <>
               <details className="decision-paper" open>
                 <summary>Read my decision report</summary>
-                <small>REBATE-7　/　Independent recommendation</small>
-                <h3>{recommendation}</h3>
+                <div className="ri-docket">
+                  <div>
+                    <small>REBATE-7　/　Independent recommendation</small>
+                    <h3>{recommendation}</h3>
+                  </div>
+                  <svg viewBox="0 0 180 170" aria-hidden="true" fill="none" stroke="currentColor">
+                    <circle cx="90" cy="85" r="82" strokeWidth="3"/>
+                    <circle cx="90" cy="85" r="76" strokeWidth="6" strokeDasharray="1 4"/>
+                    <path strokeWidth="3" d="M90 21V126M64 140L90 126 116 140ZM38 52L90 39 142 52M38 52L16 104H60ZM142 52L120 104H164Z"/>
+                    <circle cx="90" cy="39" r="8" strokeWidth="4"/>
+                    <path fill="currentColor" d="M16 104Q38 135 60 104ZM120 104Q142 135 164 104Z"/>
+                  </svg>
+                  <span aria-hidden="true">HOLD</span>
+                </div>
+                <p className="ri-scope">Simulated review · No release authorized</p>
                 <p>{handoff}</p>
                 <dl>
                   <div><dt>Your opening call</dt><dd>{rounds[0].choices[answers[0]]}</dd></div>
@@ -207,7 +220,6 @@ export function Decision() {
                   <p><strong>{rounds[i].choices[a]}</strong></p>
                   <p>{rounds[i].advice[a]} {rounds[i].finding}</p>
                 </section>)}
-                <p>Simulated review · No release authorized</p>
                 <button onClick={()=>window.print()}>Print report</button>
               </details>
               <a
@@ -276,14 +288,14 @@ export function Penny() {
   return (
     <div className="ri-panel">
       <div className="ri-meta">Browser simulation · Java sources below</div>
-      <div className="ri-buttons">
+      <div className="ri-buttons ri-drawings">
         {revisions.map((label, i) => (
           <button
             aria-pressed={rev === i}
             onClick={() => setRev(i)}
             key={label}
           >
-            {label}
+            <span aria-hidden="true">0{i+1}</span>{label}
           </button>
         ))}
       </div>

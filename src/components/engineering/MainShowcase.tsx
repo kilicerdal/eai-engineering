@@ -10,6 +10,7 @@ import {
   showcaseProjects, projectGroups, tourSteps, portfolioOwnership, type ProjectGroup,
 } from "@/lib/main-showcase";
 import "./directory-tour.css";
+import "./catalogue.css";
 
 const projects = [releaseProject, ...showcaseProjects];
 type Project = (typeof projects)[number];
@@ -142,7 +143,7 @@ export function ProjectDirectory() {
             <h1 id="directory-title">Explore the projects.</h1>
             <p>Trace a failure, inspect the evidence or read the source.</p>
           </div>
-          <div>
+          <div className="project-index">
             <label className="ri-search">Search projects
               <input id="project-search" type="search" maxLength={120} value={search} onChange={event => filter(group,event.target.value)} placeholder="Try rebate, AI or checkout" />
             </label>
@@ -234,13 +235,13 @@ export function GuidedTour() {
         <div className="tour-stops" role="group" aria-label="Tour stops">
           {tourSteps.map((stop, i) => (
             <button key={stop.id} aria-pressed={i === step} onClick={() => go(i)}>
-              <span>{String(i + 1).padStart(2, "0")}</span>{stop.label}
+              <span>{String(i + 1).padStart(2, "0")}</span>{" "}<span className="tour-label">{stop.label}</span>
             </button>
           ))}
         </div>
         <article id="tour-current-stop" className="main-replay-panel" aria-labelledby="tour-stop-title">
-          <div className="tour-plate" aria-hidden="true">
-            <Image alt="" key={item.id} src={'/collection/'+stopArt[item.id]+'.webp'} fill sizes="(max-width: 760px) 94vw, 42vw" />
+          <div className="tour-plate" data-stop={item.id} aria-hidden="true">
+            <Image alt="" key={item.id} loading="eager" src={'/collection/'+stopArt[item.id]+'.webp'} fill sizes="(max-width: 760px) 94vw, 42vw" />
           </div>
           <div className="main-link-row tour-progress">
             <p className="main-small" role="status">Stop {step + 1} of {tourSteps.length} · {item.time}</p>
@@ -271,12 +272,13 @@ export function GuidedTour() {
           </div>
         </article>
         <TourPreview />
-        <nav className="main-link-row" aria-label="Further investigations">
-          <Link href="/engineering/release-intelligence#interview">Release Intelligence · two-minute interview walkthrough →</Link>
-          <Link href="/engineering/release-intelligence#decision">Investigate the missing penny →</Link>
-          <a href="https://kilicerdal.github.io/release-intelligence/#case-review">Try the Java release challenge ↗</a>
-          <Link href="/engineering/agent-reliability-lab#evidence-handoff">Compare the handoff experiment →</Link>
-          <a href="https://kilicerdal.github.io/agent-reliability-lab/#failed-trial-invoice-window/recovery/3">Inspect a failed diagnosis ↗</a>
+        <nav className="tour-index" aria-label="Further investigations">
+          <h2>Further investigations</h2>
+          <Link href="/engineering/release-intelligence#interview">Release Intelligence · two-minute interview walkthrough <span aria-hidden="true">→</span></Link>
+          <Link href="/engineering/release-intelligence#decision">Investigate the missing penny <span aria-hidden="true">→</span></Link>
+          <a href="https://kilicerdal.github.io/release-intelligence/#case-review">Try the Java release challenge <span>↗</span></a>
+          <Link href="/engineering/agent-reliability-lab#evidence-handoff">Compare the handoff experiment <span aria-hidden="true">→</span></Link>
+          <a href="https://kilicerdal.github.io/agent-reliability-lab/#failed-trial-invoice-window/recovery/3">Inspect a failed diagnosis <span>↗</span></a>
         </nav>
         <p className="main-small">{portfolioOwnership.direction} {portfolioOwnership.assistance}</p>
         <p className="main-small">{portfolioOwnership.scope}</p>

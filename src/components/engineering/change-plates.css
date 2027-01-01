@@ -1,0 +1,47 @@
+.change-story .replay-excerpts{
+ margin-block:1.3rem;display:block;background:#04121c;
+ border-block:1px solid #caa87155
+}
+.excerpt-pair{display:grid;grid-template-columns:2.75rem 1fr 1fr}
+.excerpt-pair+.excerpt-pair{border-top:1px solid #91c2c429}
+.excerpt-pair>span{
+ background:#173041;color:#bad2da;display:flex;justify-content:center;
+ padding-block:1rem;font:14px/1.5 Plex,monospace
+}
+.excerpt-pair article{
+ padding:1rem;min-width:0;border-left:1px solid #91c2c429
+}
+.change-story .excerpt-pair h3,.excerpt-context{
+ color:#f4c785;margin:0 0 .55rem;font:14px/1.5 var(--ui,Arial,sans-serif)
+}
+.excerpt-pair code{font:15px/1.6 Plex,monospace;color:#dae3e6}
+.excerpt-pair ins{background:#134a44;color:#b8ffe8;text-decoration:none}
+.excerpt-pair del{background:#49281f;color:#ffbfaa;text-decoration-thickness:1px}
+.change-story .snapshot-dates{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:1px;background:#b6975c50;border-block:1px solid #b6975c50;margin-block:1.5rem
+}
+.snapshot-dates>div{display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:#071925;padding:1.1rem}
+.snapshot-dates dt{font-size:.925em;color:#b2c2ca}
+.snapshot-dates dd{margin:0;color:#ffda94;font:500 clamp(17px,2vw,25px)/1.4 Plex,monospace;letter-spacing:-.035em}
+.stock-rail{
+ display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(2px,.35vw,6px);
+ margin:1rem 0;max-width:34rem
+}
+.stock-rail i{height:clamp(18px,3vw,32px);border:1px solid #9ce7d7;border-radius:1px;background:linear-gradient(#97d9c9,#5a9f9a)}
+.stock-rail i:nth-child(5n+1):not(:first-child){margin-left:3px}
+.stock-rail i[data-depleted]{background:none;border-color:#ffba93}
+@media(min-width:701px){
+ .excerpt-context{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:700px){
+ .excerpt-pair{grid-template-columns:2rem minmax(0,1fr)}
+ .excerpt-pair>span{grid-row:span 2}
+ .excerpt-pair article{padding:.7rem}
+ .excerpt-context{display:block}
+ .change-story .snapshot-dates{grid-template-columns:1fr}
+ .snapshot-dates>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.75rem}
+}
+@media(forced-colors:active){
+ .stock-rail i:not([data-depleted]){forced-color-adjust:none;background:CanvasText}
+}
