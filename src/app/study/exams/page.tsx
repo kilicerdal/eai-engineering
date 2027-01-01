@@ -1,5 +1,6 @@
 import './answers.css';
 import "../practice/entry.css";
+import "./workspace.css";
 import {Suspense} from "react";
 import StudyNavigation from "@/components/StudyNavigation";
 import QuietChapter from "@/components/QuietChapter";

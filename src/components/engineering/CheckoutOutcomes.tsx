@@ -65,7 +65,17 @@ export default function CheckoutOutcomes({
           <div>
             <dt>Notebook stock</dt>
             <dd>
-              {item.stockBefore} → {item.stockAfter}
+              <span className="stock-transfer">
+                {item.stockBefore} → {item.stockAfter}
+                <svg width="56" height="30" viewBox="0 0 56 30" aria-hidden="true" fill="none" stroke="currentColor">
+                  {Array.from({length:item.stockReduction},(_,index)=>
+                    <g key={index} transform={`translate(${index*18+1} 1)`}>
+                      <rect x="0" width="14" height="18" rx="1" strokeDasharray="2 2" opacity=".55"/>
+                      <rect x="9" y="8" width="14" height="18" rx="1" fill="#413623" stroke="#eac989"/>
+                      <path d="M12 8V26M15 13H20" stroke="#eac989"/>
+                    </g>)}
+                </svg>
+              </span>
               <small>Reduced by {item.stockReduction}, once</small>
             </dd>
           </div>

@@ -79,3 +79,34 @@
     .project-result strong { font-size: .9375rem }
   }
 }
+
+#engineering:not(:has(#project-index:checked)) {
+  @media (min-width:761px) {
+    :is([data-case=healthcare],[data-case=settlement]) {
+      .ek-plate img { transform: scale(1.15); transform-origin: 59% 36% }
+      .ek-plate:after {
+        background:linear-gradient(20deg,#050d10 4%,#020d11d9 28%,transparent 68%),
+          linear-gradient(0deg,#05111699,transparent 40%);
+      }
+      .project-result { display:grid; grid-template-rows:minmax(2.7em,auto) auto auto auto; gap:6px; }
+      .case-measure { align-self:end; }
+    }
+  }
+  [data-case=settlement] .main-project-copy { position:relative; isolation:isolate }
+  [data-case=settlement] .main-project-copy:before {
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    inset:2% 41% auto auto; width:22%; aspect-ratio:168/134;
+    background:url(/atelier/ledger-leaves.svg) center/contain no-repeat;
+    opacity:.18;
+  }
+  .project-result .citation-pair {
+    display:inline-flex; align-items:center; gap:.4em; color:inherit; font:inherit;
+  }
+  .citation-pair span { text-align:center; color:inherit; font:inherit }
+  .citation-pair small { display:block; font: .85rem/1.4 var(--ui); color:#d4e1e0 }
+  .capture-description { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  @container (width < 25rem) {
+    .project-result .citation-pair { font-size:clamp(19px,7cqw,26px) }
+    [data-case=agent-reliability] :is(.project-result,.ek-card-actions > a) { grid-column:1/-1 }
+  }
+}

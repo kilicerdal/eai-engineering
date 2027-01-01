@@ -35,6 +35,12 @@ function binding(book:Book){
  const index=readingBooks.indexOf(book);
  return {style:{backgroundColor:bindingColors[index%bindingColors.length]},'data-material':['cloth','leather','paper'][index%3]};
 }
+function AuthorName({author}:{author:string}) {
+ const ending = author.match(/(?:^|\s)(?:(?:\p{L}\.\s)+|\S+\s)\S+$/u);
+ if (!ending) return author;
+ const last=ending[0].trim();
+ return <>{author.slice(0,-last.length)}<span>{last}</span></>;
+}
 function shelfTime(words:number){
   if(words<15000)return estimateLength(words);
   const fast=Math.max(1,Math.round(words/15000)),slow=Math.round(words/12000);
@@ -105,11 +111,11 @@ function LibraryRooms(){
    const progress=place&&shelf[book.id]!=='Finished'&&!(browse.room==='discover'&&library.preferences.justBrowsing)?resumeSummary(book.id,place):null;
    return <article className="rr-book-tile" key={book.id} aria-label={book.title}>{view==='list'&&<span className="rr-mini-spine" {...binding(book)} aria-hidden="true">{info.motif}</span>}
    <div className="rr-binding" {...(view==='grid'&&binding(book))}>
-    {progress&&view==='grid'&&<span className="rr-silk" aria-hidden="true"/>}<p className="rr-tile-author">{book.author}</p>
+    {progress&&view==='grid'&&<span className="rr-silk" aria-hidden="true"/>}<p className="rr-tile-author"><AuthorName author={book.author}/></p>
     {view==='grid'&&<ReadingBookplate id={book.id}/>}
     <h3><button onClick={()=>setPreview(book)}>{book.title}</button></h3>
    </div>
-   <div className="rr-tile-data">{progress&&<div className="rr-place-line"><progress value={progress.percent} max={100} aria-label={`Saved place in ${book.title}`}/>{progress.percent?progress.percent+'%':'Opening'}</div>}<p className="rr-tile-time">{shelfTime(info.words)}{library.bookExtras?.[book.id]?.paused?' · Put aside':browse.room==='discover'&&shelf[book.id]?` · ${shelf[book.id]}`:''}</p>{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))&&<p className="rr-tile-reason">{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))!.text.slice(BOOK_REASON.length)}</p>}</div><div className="rr-book-actions"><Link className="rr-tile-read" href={readerLink(book.id)} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();setEntry(book.id);}}}>{library.positions[book.id]?'Resume':'Read'} <span aria-hidden="true">→</span><span className="sr-only"> {book.title}</span></Link><PassagePeek id={book.id}/></div>{browse.room==='books'&&shelf[book.id]==='Want to read'&&<button className="rr-pin-next" aria-pressed={library.upNext===book.id} disabled={!!libraryError} onClick={()=>pin(library.upNext===book.id?null:book.id)}>{library.upNext===book.id?'Up next · unpin':'Make this Up next'}</button>}</article>;})}</div>
+   <div className="rr-tile-data">{progress&&<div className="rr-place-line"><progress value={progress.percent} max={100} aria-label={`Saved place in ${book.title}`}/>{progress.percent?progress.percent+'%':'Opening'}</div>}<p className="rr-tile-time">{shelfTime(info.words)}{library.bookExtras?.[book.id]?.paused?' · Put aside':browse.room==='discover'&&shelf[book.id]?` · ${shelf[book.id]}`:''}</p>{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))&&<p className="rr-tile-reason">{library.notes.find(n=>n.bookId===book.id&&n.text.startsWith(BOOK_REASON))!.text.slice(BOOK_REASON.length)}</p>}</div><div className="rr-book-actions"><Link className="rr-tile-read" href={readerLink(book.id)} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();setEntry(book.id);}}}><svg aria-hidden="true" viewBox="0 0 24 20" className="rr-read-icon" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M2 3Q7 1 12 5Q17 1 22 3V16Q17 14 12 18Q7 14 2 16ZM12 5V18M5 6L9 7M19 6L15 7"/></svg>{library.positions[book.id]?'Resume':'Read'} <span aria-hidden="true">→</span><span className="sr-only"> {book.title}</span></Link><PassagePeek id={book.id}/></div>{browse.room==='books'&&shelf[book.id]==='Want to read'&&<button className="rr-pin-next" aria-pressed={library.upNext===book.id} disabled={!!libraryError} onClick={()=>pin(library.upNext===book.id?null:book.id)}>{library.upNext===book.id?'Up next · unpin':'Make this Up next'}</button>}</article>;})}</div>
  {pagination.pages>1&&<nav className="rr-page-nav" aria-label="Book pages"><button disabled={pagination.page===1} onClick={()=>turn(pagination.page-1)}>← Previous</button><span>Page {pagination.page} of {pagination.pages}</span><button disabled={pagination.page===pagination.pages} onClick={()=>turn(pagination.page+1)}>Next →</button></nav>}
  {browse.room==='discover'&&<div className="rr-more-discovery">
   <ReadingWelcome onBook={id=>setPreview(readingBooks.find(b=>b.id===id)!)} onRead={setEntry} onMood={mood=>change({mood,category:'All books',query:'',genre:'All',collection:'All books',journey:''})}/><LibrarianTable onBook={id=>setPreview(readingBooks.find(b=>b.id===id)!)}/>

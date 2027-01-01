@@ -1,0 +1,29 @@
+.cert-studio :is(.cert-question, #new-active-round) legend {
+  text-wrap: balance;
+  max-width: min(100%, 58ch);
+  overflow-wrap: anywhere;
+}
+.cert-studio .cert-session-meta:has([role=timer]) {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (max-width: 620px) {
+  .cert-studio .cert-session-meta:has([role=timer]) .round-purpose {
+    display: block;
+    color: #a8bfc3;
+  }
+  .cert-studio .cert-session-meta:has([role=timer]) .round-purpose > span { display: none; }
+  .cert-studio .cert-session-meta:has([role=timer]) > span {
+    font-size: 14px;
+    color: #f2ecdd;
+  }
+  .cert-studio .cert-session-meta [role=timer] {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .cert-studio .cert-session-meta .practice-watch { width: 5em; }
+}
+@media (max-width: 360px) {
+  .cert-studio .cert-session-meta [role=timer] { flex-direction: column; gap: 0; }
+}

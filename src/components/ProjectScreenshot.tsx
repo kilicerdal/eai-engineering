@@ -9,12 +9,13 @@ type Capture = {
   title: string;
   caption: string;
   preview: string;
+  captionInGallery?: string;
   demonstrates: string;
   evidence: string;
   limitation: string;
 };
 
-export default function ProjectScreenshot({src, title, caption, preview, demonstrates, evidence, limitation}: Capture) {
+export default function ProjectScreenshot({src, title, caption, preview, captionInGallery, demonstrates, evidence, limitation}: Capture) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -30,7 +31,10 @@ export default function ProjectScreenshot({src, title, caption, preview, demonst
       <span className="capture-crop">
         <Image src={src} alt="" width={1280} height={800} unoptimized />
       </span>
-      <b>{preview} </b>
+      <b>{captionInGallery ? <>
+        <span className="gallery-label" aria-hidden="true">{captionInGallery}</span>
+        <span className="capture-description">{preview}</span>
+      </> : preview} </b>
       <span>{caption}</span>
       <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <circle cx="8" cy="8" r="6"/><path d="M13 13l5 5M5 8h6M8 5v6"/>

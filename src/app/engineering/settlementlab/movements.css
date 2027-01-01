@@ -1,0 +1,46 @@
+.settlement-story .trade-movements :is(td, th) {
+  text-align: end;
+  vertical-align: middle;
+  padding-inline: clamp(6px, 1.3vw, 22px);
+}
+.settlement-story .trade-movements th:first-child {
+  text-align: start;
+  padding-inline-start: 18px;
+  position: relative;
+}
+.trade-movements [data-pair] th::before {
+  position: absolute;
+  content: "";
+  width: 7px;
+  inset: 50% auto -1px 2px;
+  border-inline-start: 1px solid #c6ae83;
+  border-block-start: 1px solid #c6ae83;
+}
+.trade-movements [data-pair=end] th::before {
+  inset-block: 0 50%;
+  transform: scaleY(-1);
+}
+.trade-movements tr > :last-child { border-inline-start: 1px solid #b9c5cb54; }
+.trade-movements .transfer-head {
+  display: inline-block;
+  width: 0;
+  vertical-align: .08em;
+  margin-inline-end: .38em;
+  border-block: .3em solid transparent;
+  border-left: .42em solid #b6d2ce;
+}
+.trade-movements .transfer-head[data-outgoing=true] { transform: rotate(180deg); }
+.settlement-story .trade-movements td[data-differs] {
+  background: #e0ae6e21;
+  color: #ffdd99;
+  font-weight: 650;
+}
+@media(max-width: 540px) {
+  .settlement-story .trade-movements :is(th,td) {
+    padding-inline: 3px;
+    font-size: 13px;
+  }
+  .settlement-story .trade-movements th:first-child { padding-inline-start: 12px; }
+  .settlement-story .trade-movements small {font-size: 12px;}
+  .trade-movements .transfer-head { margin-inline-end: 2px; }
+}

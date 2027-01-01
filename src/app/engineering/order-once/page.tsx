@@ -20,6 +20,7 @@ import {
   type OrderOnceCapture,
 } from "@/lib/engineering-story";
 import "./story.css";
+import "./retry-details.css";
 
 const capture: OrderOnceCapture = recorded;
 const summary = summarizeOrderOnce(capture);
@@ -133,7 +134,7 @@ export default function OrderOncePage() {
           ["Expected", "The model expects a 200 response and the same order identity."],
           ["Observed", "The injected defect returned 201 with a different identity. The run stopped at this step."],
         ]}>
-        <div className="failure-evidence-grid">
+        <div className="failure-evidence-grid retry-json">
           <article data-point="0" className="failure-evidence-card">
             <div className="failure-card-heading">
               <span className="failure-kicker">EXPECTED ON RETRY</span>

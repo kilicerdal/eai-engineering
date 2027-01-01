@@ -1,0 +1,50 @@
+.studio-writing .draft-totals {
+  font-variant-numeric: tabular-nums;
+  gap: 4px 12px;
+}
+.studio-writing .draft-totals > span:last-child {
+  margin-inline-start: auto;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.studio-writing .revision-pair {
+  display: grid;
+  margin-block: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+.studio-writing .revision-pair > div {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+}
+.studio-writing .revision-pair strong {
+  padding-block: 7px;
+  border-block: 1px solid #d9b97952;
+  margin-bottom: 8px;
+  color: #efd5a9;
+  font-size: 14px;
+}
+.studio-writing .revision-pair p {
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 17px/1.65 var(--reading);
+  margin: 0;
+}
+.studio-writing .revision-pair del { color: #ffdfda; background: #f8777426; }
+.studio-writing .revision-pair ins { color: #c9f8e5; background: #49c99326; text-underline-offset: .15em; }
+@media (max-width: 700px) {
+  .studio-writing .revision-pair { display: block; }
+  .studio-writing .revision-pair > div { display: block; padding-inline-start: 12px; }
+  .studio-writing .revision-pair strong { display: block; margin-top: 12px; }
+  .studio-writing .revision-pair :is(ins,del)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -12px;
+    margin-top: .35em;
+    height: .95em;
+    border-inline-start: 3px solid #f38778;
+  }
+  .studio-writing .revision-pair ins::before { border-color: #71cfac; }
+}

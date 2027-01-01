@@ -22,6 +22,7 @@ import localAI from "../../../../public/evidence/local-ai-allocation.json";
 import SettlementJourney from "@/components/engineering/SettlementJourney";
 import "../order-once/story.css";
 import "./settlement.css";
+import "./movements.css";
 
 import release from "../../../../public/evidence/settlementlab-v41/summary.json";
 
@@ -60,6 +61,28 @@ function delta(asset: string, value: number) {
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value / 100)
     : `${value.toLocaleString("en-US")} shares`;
 }
+function MovementTable() {
+  const { expected_movements: expected, observed_movements: observed } = release.oracle_sample;
+  return <table className="trade-movements">
+    <caption>Cash and securities by participant. A minus sign marks an outgoing movement.</caption>
+    <thead><tr><th>Party / asset</th><th>Expected</th><th>Observed</th></tr></thead>
+    <tbody>{expected.map((line, i) => {
+      const actual = observed[i];
+      const differs = line.asset !== actual.asset || line.participant !== actual.participant || line.delta !== actual.delta;
+      const pair = expected[i+1]?.participant === line.participant ? "start"
+        : expected[i-1]?.participant === line.participant ? "end" : undefined;
+      return <tr key={`${line.participant}-${line.asset}`} data-point={i} data-pair={pair}>
+        <th scope="row">{line.participant}<small>{line.asset}</small></th>
+        {[line, actual].map(({delta: change, asset}, column) =>
+          <td key={column} data-differs={differs || undefined}>
+            {change !== 0 && <span className="transfer-head" data-outgoing={change < 0} aria-hidden="true"/>}
+            {delta(asset, change)}
+          </td>)}
+      </tr>;
+    })}</tbody>
+  </table>;
+}
+
 export default function SettlementPage() {
   const {quantity, price_cents, symbol} = release.oracle_sample.accepted_terms;
   const cash = delta("CASH:USD", quantity * price_cents);
@@ -118,7 +141,7 @@ export default function SettlementPage() {
         ["Buyer shares", "The buyer received the agreed number of shares. The broker delivered the same quantity."],
         ["Seller cash", "The broker received the corresponding credit. The oracle compares signed amounts for each party."],
         ["Seller shares", "The broker delivered the shares to the buyer. A negative entry records that outgoing movement."],
-      ]}><div className="v41-table-scroll" tabIndex={0} role="region" aria-label="Economic movements by participant"><table><caption>Cash and securities by participant. A minus sign marks an outgoing movement.</caption><thead><tr><th>Party / asset</th><th>Expected</th><th>Observed</th></tr></thead><tbody>{release.oracle_sample.expected_movements.map((line,i)=><tr key={`${line.participant}-${line.asset}`} data-point={i}><th scope="row">{line.participant}<small>{line.asset}</small></th><td>{delta(line.asset,line.delta)}</td><td>{delta(release.oracle_sample.observed_movements[i].asset,release.oracle_sample.observed_movements[i].delta)}</td></tr>)}</tbody></table></div></CaseReport></div>
+      ]}><div className="v41-table-scroll" tabIndex={0} role="region" aria-label="Economic movements by participant"><MovementTable/></div></CaseReport></div>
       <CaseCheck example="settlement"/>
       <a className="failure-inline-link" href={`${evidence}/scorecard/economic-oracle.json`}>Inspect all 240 expected / observed comparisons ↗</a>
     </section>

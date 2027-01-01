@@ -6,6 +6,7 @@ import recorded from '../../../public/evidence/order-once.json';
 import { summarizeOrderOnce, type OrderOnceCapture } from '@/lib/engineering-story';
 import './recorded-replay.css';
 import './readings.css';
+import './replay-checks.css';
 
 const capture = recorded as OrderOnceCapture;
 const replay = summarizeOrderOnce(capture);
@@ -46,9 +47,9 @@ export default function RecordedReplay() {
               <tr><th scope="row">Retry check</th>{runs.map(([, retry], i) => <td key={i}>{retry.passed ? 'Passed' : 'Failed'}</td>)}</tr>
             </tbody>
             <tbody>
-              <tr><th scope="row">Orders saved</th>{checks.map((check, i) => <td key={i}>{check.orders ?? 'Not run'}</td>)}</tr>
-              <tr><th scope="row">Stock check</th>{checks.map((check, i) => <td key={i}>{check.stock ?? 'Not run'}</td>)}</tr>
-              <tr><th scope="row">Cart items</th>{checks.map((check, i) => <td key={i}>{check.cart ?? 'Not run'}</td>)}</tr>
+              <tr><th scope="row">Orders saved</th>{checks.map((check, i) => <td key={i} data-unchecked={check.orders == null || undefined}>{check.orders ?? 'Not run'}</td>)}</tr>
+              <tr><th scope="row">Stock check</th>{checks.map((check, i) => <td key={i} data-unchecked={check.stock == null || undefined}>{check.stock ?? 'Not run'}</td>)}</tr>
+              <tr><th scope="row">Cart items</th>{checks.map((check, i) => <td key={i} data-unchecked={check.cart == null || undefined}>{check.cart ?? 'Not run'}</td>)}</tr>
             </tbody>
           </table>
           <Link href="/engineering/order-once#evidence">Follow the complete evidence →</Link>

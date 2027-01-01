@@ -21,6 +21,14 @@ export function StudyTools({onViewChange}:{onViewChange?:()=>void}){
   </div>;
 }
 
+function IdeaStudy({name}: {name:string}){
+  return <svg width="32" height="28" viewBox="0 0 36 30" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+    {name==="Light" ? <><path d="M7 25 18 4l11 21zM0 17h11l12-4 13-4"/><path stroke="#97dbcb" d="m23 13 13 4"/><path stroke="#ec9666" d="m23 13 12 10"/></> :
+      name==="Time" ? <><path d="M7 3h22M18 3l8 19M5 19q11 14 26 0"/><path strokeDasharray="2 2" d="m18 3-9 19"/><circle cx="26" cy="22" r="3" fill="currentColor"/></> :
+      <><path d="M1 26V4h34v22zM1 26l21-13L1 4m34 22L22 13l13-9M13 9h15v10H13z"/><circle cx="22" cy="13" r="1.5" fill="currentColor"/></>}
+  </svg>;
+}
+
 export function TopicEntrance(){
   return <div className="topic-entry">
     <button type="button" aria-haspopup="dialog" onClick={e=>{e.currentTarget.focus();find();}}>
@@ -28,7 +36,7 @@ export function TopicEntrance(){
       Search across rooms
     </button>
     <span>Follow an idea</span>
-    {topics.slice(0,3).map(t=><button key={t.name} onClick={e=>{e.currentTarget.focus();find(t.name);}}>{t.name} ↗</button>)}
+    {topics.slice(0,3).map(t=><button key={t.name} onClick={e=>{e.currentTarget.focus();find(t.name);}}><IdeaStudy name={t.name}/>{t.name} ↗</button>)}
   </div>;
 }
 

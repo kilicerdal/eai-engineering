@@ -1,0 +1,27 @@
+/* Each line in the case register shares its track with the other case.
+   Opening one records disclosure keeps the two project credits aligned. */
+@media (min-width: 761px) {
+  #case-studies .studio-case-grid { row-gap: 0; }
+  #case-studies .studio-case {
+    display: grid;
+    grid-row: span 8;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #case-studies .studio-outcome { margin-block-start: 0; }
+  #case-studies .studio-case-actions {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    align-items: start;
+    gap: 0 12px;
+  }
+  #case-studies .studio-case-actions :is(.studio-primary-link, details) { grid-column: 1 / -1; }
+  #case-studies .studio-case-actions details { border-top: 1px solid #d2b68140; }
+}
+@media (min-width: 761px) and (max-width: 970px) {
+  #case-studies .studio-case { padding: 18px; }
+  #case-studies .studio-case-actions > a { text-wrap: balance; }
+}

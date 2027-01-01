@@ -1,0 +1,66 @@
+.dai .exam-question-map ol { grid-auto-rows: 1fr; }
+.dai .exam-question-shell .exam-question-map ol button {
+  height: 100%;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  border-width: 1px;
+}
+.dai .exam-question-map button[aria-current=step] {
+  box-shadow: inset 0 0 0 1px #e3bf7f;
+  background: linear-gradient(135deg,#35342e,#122332);
+}
+.dai .exam-question-map button b { font-weight: 500; }
+.dai .exam-question-map button .question-prefix { display: inline; font: inherit; color: inherit; }
+.dai .exam-question-map .question-short-state { display: none; }
+.dai .exam-question-map .question-state { line-height: 1.35; min-height: 2.7em; margin: 0; }
+@media (max-width: 960px) {
+  .dai .exam-question-shell .exam-question-map ol {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px;
+  }
+  .dai .exam-question-shell .exam-question-map ol button {
+    align-items: center;
+    padding: 8px 2px;
+    line-height: 1;
+  }
+  .dai .exam-question-map button b { font: 22px/1.1 var(--reading); }
+  .dai .exam-question-map button .question-state { display: none; }
+  .dai .exam-question-map button .question-prefix {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
+  }
+  .dai .exam-question-map button .question-short-state {
+    display: block;
+    font: 12px/1.25 var(--interface);
+    margin: 0;
+  }
+}
+.dai .exam-answer-options .exam-option-with-elimination label {
+  align-items: start;
+  min-height: 52px;
+}
+.dai .exam-answer-options .exam-option-with-elimination input[type=radio] {
+  margin-block-start: calc(.5lh - 7px);
+  width: 14px;
+  height: 14px;
+  font: inherit;
+}
+@container (min-width: 421px) {
+  .dai .exam-answer-options .exam-option-with-elimination {
+    grid-template-columns: minmax(0,1fr) 8.25rem;
+  }
+}
+@media (min-width: 1100px) {
+  .dai .exam-reading-pair:has(.exam-reading-source) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(20px, 3vw, 50px);
+    margin: 24px 0;
+  }
+  .dai .exam-reading-pair:has(.exam-reading-source) :is(.exam-reading-source,.exam-question-prompt) { margin-top: 0; }
+  .dai .exam-reading-pair .exam-passage { max-width: calc(68ch + 50px); }
+  .dai .exam-reading-pair:has(.exam-reading-source) .exam-answer-options { grid-template-columns: minmax(0,1fr); }
+  .dai .exam-reading-pair fieldset { min-width: 0; }
+}

@@ -81,3 +81,25 @@
  .rr-library .rr-peek summary{text-align:center;list-style-position:inside;margin-top:4px}
 }
 @media(max-width:374px){.rr-library .rr-book-tiles-grid{grid-template-columns:1fr}}
+
+.rr-library .rr-binding .rr-tile-author{text-wrap:balance;width:100%;font-kerning:normal}
+.rr-tile-author span{display:inline-block;max-width:100%}
+.rr-book-tiles-grid .rr-tile-time{
+ display:flex;gap:8px;align-items:center;text-align:center;justify-content:center;text-wrap:balance
+}
+.rr-book-tiles-grid .rr-tile-time:before,.rr-book-tiles-grid .rr-tile-time:after{
+ content:"";height:6px;flex:1 0 10px;border-bottom:1px solid #ba9b6877;
+ background:repeating-linear-gradient(90deg,#b398695e 0 1px,transparent 1px 5px) bottom / 100% 3px repeat-x,
+ repeating-linear-gradient(90deg,#c3a6748f 0 1px,transparent 1px 25px)
+}
+.rr-book-tiles-grid .rr-tile-time:before{transform:scaleX(-1)}
+.rr-read-icon{display:none}
+@media(max-width:740px){
+ .rr-library .rr-book-tiles-grid .rr-book-actions a.rr-tile-read{
+  background:transparent;color:#f9da9e;border-block:1px solid #ac925749;border-radius:0;
+  font-weight:500;align-items:center;gap:7px
+ }
+ .rr-book-tiles-grid .rr-read-icon{display:block;width:19px}
+ .rr-book-tiles-grid .rr-tile-read span[aria-hidden]{display:none}
+ .rr-library .rr-book-tiles-grid a.rr-tile-read:is(:focus-visible,:hover){background:#dab68318}
+}

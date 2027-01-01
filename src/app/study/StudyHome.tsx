@@ -11,7 +11,18 @@ import ExamPreparation from "@/components/ExamPreparation";
 import Link from "next/link";
 import Image from "next/image";
 import StudySubjectLink from "@/components/StudySubjectLink";
-import InstrumentIcon from "@/components/InstrumentIcon";
+function WorkshopSketch({ pen }: { pen: boolean }) {
+  return <svg className="workshop-sketch" aria-hidden="true" viewBox="0 0 72 70" width="66" height="64" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    {pen ? <g transform="rotate(37 36 36)">
+      <path d="M30 35V9q6-5 12 0v26l-2 3 4 6-8 23-8-23 4-6ZM30 32h12m-12 3h12m-10 3h8m-4 29V48m0-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>
+      <path strokeWidth=".65" d="M32 10v20m2-21v21m6-21v21m-8 12-2 3 4 13m6-16 2 3-4 13M19 65q9-9 17 2"/>
+    </g> : <g transform="rotate(-12 34 33)">
+      <path d="M18 6h27l10 11v39H18zM45 6v11h10M18 12h-6v50h36v-6M24 24h23m-23 5h16m-16 4h22"/>
+      <path strokeWidth=".65" d="M21 10h21m-21 2h19M22 40h28v12H22zM22 52l10-8 6 5 5-4 7 7M14 59h32M15 15v42m5 0h32M47 10v5h5"/>
+    </g>}
+    <path opacity=".5" strokeWidth=".7" d="M6 61l59-8M21 66l37-7M40 66l25-6"/>
+  </svg>;
+}
 import StudyGlyph from "@/components/StudyGlyph";
 import StudioAtlas from "@/components/StudioAtlas";
 import {artPaintings} from "@/lib/art/collection";
@@ -110,7 +121,7 @@ export default function StudyPage({entrance}:{entrance:ReactNode}) {
           <span aria-hidden="true">0{index+1}　/　{["Collections","Practice","Workshop"][index]}</span>
         </div>
         <h2>{title}</h2>
-        <div>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<InstrumentIcon mark={href==="/study/materials"?"folio":"dividers"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>
+        <div>{rooms.map(([name,detail,href])=><Link key={href} href={href}>{index===2&&<WorkshopSketch pen={href==="/study/writing"}/>}<strong>{name} <span aria-hidden="true">→</span></strong><span className="quiet-room-outcome">{detail}</span></Link>)}</div></section>)}</nav>
       <QuietChapter title="Your learning and plans" description="Sessions, plans and exam preparation"><LearningHome/><GoalLearning/><ExamPreparation/></QuietChapter>
       <QuietChapter title="Ask your Tutor here" description="The full embedded workspace, including your existing sessions"><SharedAIChat/></QuietChapter>
       <QuietChapter title="More ways to learn" description="Your library, reading resources and subject shortcuts"><p className="ri-related"><Link href="/engineering/release-intelligence#decision">Practice a release decision · Can two passing tests miss a defect? →</Link></p><LearningResources/>

@@ -10,7 +10,15 @@
 @supports(grid-template-rows:subgrid) {
   @media(min-width:861px) {
     .field-journal .main-notes-grid {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
-    .field-journal .main-notes-grid article {grid-row:span 10;grid-template-rows:subgrid}
+    /* Three opening lines, three heading/body pairs and the closing evidence link. */
+    .field-journal .main-notes-grid > article {
+      grid-row:span 10;
+      grid-template-rows:subgrid;
+      align-self:stretch;
+      row-gap:inherit;
+      align-items:start;
+    }
+    .field-journal .main-notes-grid > article h4 {align-self:end}
   }
 }
 .field-journal .main-notes-grid article :is(h3,p,h4) {margin:0}
@@ -24,6 +32,10 @@
   color:#f2ce8d;
 }
 .field-journal .main-notes-grid p {text-wrap:pretty}
+.field-journal .main-notes-grid h4:nth-of-type(2)+p {
+  font:400 clamp(21px,1.7vw,26px)/1.32 Newsreader,Georgia,serif;
+  color:#faeed5;
+}
 .field-journal .main-notes-grid a,.journal-postscripts a {display:inline-flex;align-items:center;min-height:44px;text-wrap:balance}
 .field-journal .journal-postscripts {
   padding:clamp(24px,4vw,56px);

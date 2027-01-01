@@ -5,6 +5,15 @@ import NobelPlate from './NobelPlate';
 import NobelCollectionTools from './NobelCollectionTools';
 import {KnowledgeCollectionResume} from './NobelReadingTools';
 
+// Small high-contrast silhouettes echo each investigation's larger plate.
+const objects: Record<string,string> = {
+  antikythera: "M14 2h4l1 4 3 1 4-2 2 3-2 4 1 2 4 1v4l-4 1-1 2 2 4-3 2-4-2-2 1-1 4h-4l-1-4-2-1-4 2-3-3 2-4-1-2-4-1v-4l4-1 1-2-2-4 3-3 4 2 2-1ZM16 9a7 7 0 1 0 .01 0M16 13a3 3 0 1 0 .01 0",
+  penicillin: "M2 13a14 9 0 1 0 28 0a14 9 0 1 0-28 0M4 13a12 7 0 1 0 24 0a12 7 0 1 0-24 0M2 18q14 12 28 0v3q-14 13-28 0ZM12 9a4 3 0 1 0 .01 0M21 13a2 2 0 1 0 .01 0M19 9a1 1 0 1 0 .01 0",
+  light: "M14 1h3v8h-3zM3 6l2-2 6 6-2 2ZM29 6l-2-2-6 6 2 2ZM3 16c9 3 17-3 26 0v4c-9-3-17 3-26 0ZM3 23c9 3 17-3 26 0v4c-9-3-17 3-26 0ZM14 13a2 2 0 1 0 .01 0",
+  'plate-tectonics': "M1 10l13-5-4 9 5 1-4 8-10 3ZM31 7l-13 5 4 1-5 11 14-4ZM17 2l-3 10 5 2-7 16 3-14-4-2Z",
+  'cosmic-background': "M4 9l20 14A14 14 0 0 1 4 9ZM7 9l11-2-5 6 2 1 5-6 2 10 2 1-3-15-16 3ZM20 3a2 2 0 1 0 .01 0M12 23l-3 7h14l-5-6Z",
+};
+
 export default function CollectionEntrance({collection}:{collection:Collection}){
   const discovery=collection==='discoveries';
   const selected=stories.filter(s=>s.collection===collection);
@@ -42,6 +51,7 @@ export default function CollectionEntrance({collection}:{collection:Collection})
         {selected.map((story,i) => (
           <Link href={storyHref(story)} key={story.slug}>
             <span>{String(i+1).padStart(2,'0')}</span>
+            <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="currentColor" fillRule="evenodd"><path d={objects[story.visual]}/></svg>
             {story.name}
             <small>{readingMinutes(story)} min →</small>
           </Link>

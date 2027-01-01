@@ -1,4 +1,5 @@
 import './draft.css';
+import './revision.css';
 import type {Metadata} from 'next';
 import {privatePageMetadata} from '@/lib/public-metadata';
 

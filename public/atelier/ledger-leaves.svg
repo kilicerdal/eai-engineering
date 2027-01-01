@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 134" fill="none" stroke="#92d6f5">
+  <g id="sheet"><path fill="#102632" d="M35 6h82v113H35z"/><path d="M42 27h68M42 34h68M42 46h68M42 58h68M42 70h68M42 82h68M42 94h68M42 106h68M61 27v79M95 27v79M42 18h27"/></g>
+  <use href="#sheet" transform="rotate(11 42 115)"/>
+  <use href="#sheet" transform="rotate(23 42 115)"/>
+</svg>

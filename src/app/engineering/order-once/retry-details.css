@@ -1,0 +1,32 @@
+.linked-metrics .stock-transfer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.linked-metrics .stock-transfer svg { flex: none; }
+@media (min-width: 900px) {
+  .failure-story .retry-json .failure-evidence-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+  /* Both JSON records use the same key order and a two-space indent.
+     Anchor the line at the end of the first highlight and extend it to the next. */
+  .failure-story .retry-json pre {
+    padding-inline: 1rem;
+    position: relative;
+    overflow: visible;
+  }
+  .failure-story .retry-json [data-point="0"] pre { z-index: 1; }
+  .failure-story .retry-json [data-point="0"] mark::after {
+    content: "";
+    position: absolute;
+    margin-top: .95em;
+    left: calc(1rem + 20ch);
+    right: calc(-4vw - 1rem - 1ch);
+    height: 1px;
+    background: linear-gradient(90deg, #99d3c5, #e5c282 60%, #fcad95);
+    pointer-events: none;
+  }
+}

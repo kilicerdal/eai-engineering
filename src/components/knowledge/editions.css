@@ -107,3 +107,36 @@
  .kn-extract svg,.kn-award-record::after,.kn-award-record::before{display:none}
  .knowledge-room .kn-award-record{background:none;outline:none}
 }
+
+@media screen{
+ .nobel-mode button[aria-pressed=true]{
+  position:relative;background:linear-gradient(120deg,#fffdf4,#ede3ce);border-color:#948469;
+  box-shadow:inset 0 3px #7f4f32,0 3px 5px #4430151f;font-weight:600;padding-inline:14px
+ }
+ .nobel-mode button[aria-pressed=true]:after{
+  content:"";position:absolute;inset:auto 0 -1px;margin:auto;width:14px;height:5px;
+  clip-path:polygon(0 100%,50% 0,100% 100%);background:#7f4f32
+ }
+ .kn-field-index a{
+  display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:auto minmax(0,1fr);
+  gap:3px 12px;justify-items:start;align-items:baseline
+ }
+ .kn-field-index .kn-seal{grid-row:1/3;align-self:center}
+ .kn-field-index small{grid-column:2;margin-inline:0}
+ .kn-field-group>header>div{border-inline-start:4px solid;padding-inline-start:14px}
+ .knowledge-room .kn-card-question>span{font-size:13px;letter-spacing:.095em;color:#704222}
+ .knowledge-room .discovery-index a{grid-template-columns:2ch auto minmax(0,1fr) auto}
+ .discovery-index svg{color:var(--kn-teal)}
+ .nobel-index .kn-people span{font:inherit;text-align:start}
+ .nobel-index .kn-people b{font-weight:normal}
+}
+@media screen and (max-width:760px){
+ .kn-field-index a{column-gap:7px}
+ .kn-field-index span{overflow-wrap:anywhere}
+ .nobel-index a{grid-template-columns:78px minmax(0,89px) minmax(0,1fr);gap:8px 18px}
+ .nobel-index .kn-people span{display:block;position:relative;padding-left:14px}
+ .kn-people b{display:none}
+ .kn-people span:before{content:"";position:absolute;top:.58em;left:1px;width:5px;height:5px;transform:rotate(45deg);background:#987842}
+ .knowledge-room .discovery-index a{column-gap:8px}
+ .discovery-index svg{width:24px}
+}

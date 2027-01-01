@@ -69,7 +69,7 @@ export default function Chapters({ chapters, paths }: { chapters: string[][]; pa
       {chapters.map(([id, title], i) => (
         <a key={id} href={"#" + id} aria-current={current === i ? "location" : undefined}
           onClick={closeAfterJump}>
-          <span>{String(i + 1).padStart(2, "0")}</span> {title}
+          <span>{String(i + 1).padStart(2, "0")}</span> <span className="ri-chapter-name">{title}</span>
         </a>
       ))}
     </div>
@@ -97,7 +97,7 @@ export default function Chapters({ chapters, paths }: { chapters: string[][]; pa
         }}
       >
         <summary>
-          {current + 1} / {chapters.length}　{chapters[current][1]}
+          <small>{current + 1} / {chapters.length}</small>　<strong>{chapters[current][1]}</strong>
           <span>Reading paths<span> &amp; chapters</span></span>
         </summary>
         <div>

@@ -1,4 +1,5 @@
 import './archive.css';
+import './documents.css';
 import StudyGuide from "@/components/StudyGuide";
 import StudyNavigation from "@/components/StudyNavigation";
 import "../workspaces.css";
